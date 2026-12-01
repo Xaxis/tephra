@@ -101,7 +101,12 @@
           "low": 0.005,
           "high": 0.08,
           "confidence": "low",
-          "basis": "TODO: resource estimates put an early fault-tolerant machine at hours to days per RSA-2048 key."
+          "basis": "A first machine breaks keys one at a time: published designs take {q-rsa2048-gidney2025-days} per RSA-2048 key with under a million qubits [@gidney-rsa-million-qubits-2025], a few days per P-256 key on 26,000 neutral atoms [@cain-oratomic-10000-atoms-2026], or {q-ecc256-google2026-runtime} per curve key on fast superconducting hardware [@babbush-ecc-cryptocurrency-whitepaper-2026]. A handful of keys a day is a few percent of the eventual capacity.",
+          "facts": [
+            "q-rsa2048-gidney2025-days",
+            "q-p256-oratomic2026-qubits",
+            "q-ecc256-google2026-runtime"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
@@ -109,7 +114,13 @@
           "low": 24,
           "high": 120,
           "confidence": "low",
-          "basis": "TODO: how fast more and faster machines follow the first."
+          "basis": "Vendor roadmaps promise about tenfold more logical qubits every two years or so: IonQ from {q-ionq-2027-logical} in 2027 to {q-ionq-2029-logical} in 2029 [@ionq-roadmap-2026], IBM from {q-ibm-starling-logical} in Starling (2029) to {q-ibm-bluejay-logical} in its successor, Blue Jay [@ibm-starling-roadmap-2025]. Roadmaps are claims, not delivery, so the range runs from two to ten years.",
+          "facts": [
+            "q-ionq-2027-logical",
+            "q-ionq-2029-logical",
+            "q-ibm-starling-logical",
+            "q-ibm-bluejay-logical"
+          ]
         },
         "describe": "A few keys per day at first; bulk capacity after several years."
       }
@@ -202,7 +213,11 @@
           "low": 0.1,
           "high": 0.6,
           "confidence": "low",
-          "basis": "A mature fleet starts with substantial capacity."
+          "basis": "A mature machine works at the rates the fastest designs project: {q-ecc256-litinski2023-rate} on 256-bit curves [@litinski-ecc-50m-toffoli-2023], or about {q-ecc256-google2026-primed} with precomputation [@babbush-ecc-cryptocurrency-whitepaper-2026]. That is over a hundred keys a day per machine: a large share of the eventual capacity, but not yet every exposed key on demand.",
+          "facts": [
+            "q-ecc256-litinski2023-rate",
+            "q-ecc256-google2026-primed"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
@@ -210,17 +225,85 @@
           "low": 6,
           "high": 36,
           "confidence": "low",
-          "basis": "Capacity is complete within a couple of years."
+          "basis": "Judgment, not measurement: once machines work, adding more is engineering and procurement rather than research. No source times this step."
         },
-        "describe": "Thousands of keys per day, rising to any key on demand."
+        "describe": "Hundreds to thousands of keys per day, rising to any exposed key on demand."
       }
     }
   ],
   "narrative": [
-    "TODO"
+    "Assume a quantum computer large and reliable enough to run Shor's algorithm exists. It computes private keys from public keys for RSA, finite-field Diffie-Hellman and every elliptic curve in common use. Symmetric ciphers and hashes keep their margins: NIST believes its approved symmetric primitives with at least 128 bits of classical security already meet its lowest post-quantum security category, and it will deprecate the vulnerable public-key algorithms after 2030 and disallow them after 2035 [@nist-ir-8547-2026].",
+    "Secrecy fails first, and it fails backwards in time. Anyone who recorded encrypted traffic can decrypt it once the machine runs, which is why US agencies warn of harvest now, decrypt later [@cisa-nsa-nist-quantum-readiness-2023] and BSI and 17 other EU states call it the most imminent threat [@bsi-pqc-joint-statement-press-2024]. Some secrets must hold for decades: US classified records are declassified automatically after {x-eo13526-auto-25}, and those that would reveal a human source can stay closed for 50 to 75 years [@eo-13526-2009]. Signatures fail differently. A forgery needs the machine to exist, but on that day every certificate, firmware key and coin whose public key is already visible becomes forgeable, so signatures have to move before any machine exists [@google-pqc-timeline-2029-2026]. Project Eleven counts {a-btc-exposed-p11-2026-11} in addresses whose public keys are already exposed [@projecteleven-risq-list-metrics-2026].",
+    "Migration is under way but uneven. 73% of human traffic to Cloudflare is post-quantum encrypted [@cloudflare-pq-still-safe-2026], yet only about 15% of the origin servers Cloudflare connects to use hybrid ML-KEM [@cloudflare-pq-visibility-2026], and 0.26% of mail servers support post-quantum key exchange [@schaumann-smtp-pqc-2026]. On the top million websites the hybrid X25519MLKEM768 is now the most common key exchange, at {di-tls-pq-negotiated-top1m-helme-2026} [@helme-top1m-2026], and 45.2% of SSH hosts support a post-quantum exchange [@haque-pqc-ssh-2026]. Signatures lag: the Web PKI rules do not yet allow ML-DSA certificates [@schaumann-pqc-certs-2026]. NIST notes that previous transitions took 10 to 20 years [@nist-ir-8547-2026].",
+    "The deep uncertainty is the date and the speed. Resource estimates keep falling: 20 million noisy qubits to factor RSA-2048 in 2019 [@gidney-ekera-rsa-20m-qubits-2019], under a million in 2025 [@gidney-rsa-million-qubits-2025], and under half a million for 256-bit elliptic curves in 2026, a result Google validated with a zero-knowledge proof rather than publish the circuits [@babbush-ecc-cryptocurrency-whitepaper-2026; @google-research-ecc-disclosure-blog-2026]. Hardware is far behind: Google's below-threshold error correction still left orders of magnitude to practical computation [@google-willow-nature-2024]. Surveyed experts put the chance of a cryptographically relevant machine within ten years at 28 to 49% [@gri-quantum-threat-timeline-2025], and BSI calls one by 2040 a reasonable expectation [@bsi-quantum-computer-status-2025]. Speed matters as much as the date: fast superconducting designs could take minutes per curve key, slower neutral-atom designs days [@babbush-ecc-cryptocurrency-whitepaper-2026; @cain-oratomic-10000-atoms-2026]."
   ],
-  "precedents": [],
+  "precedents": [
+    "Public-key breaks arrive as cost curves, and deployments outlive them. Factoring a 512-bit RSA key took {p-rsa512-1999-effort} of distributed computing in 1999; by 2016 it cost {p-rsa512-2016-faas} on rented cloud machines, while hundreds or thousands of 512-bit keys were still deployed [@valenta-faas-2016].",
+    "Shared parameters make one break pay many times. In 2015, precomputation for a single 1024-bit Diffie-Hellman group would have exposed 18% of popular HTTPS sites, and a second group 66% of IPsec VPNs and 26% of SSH servers; the authors judged this plausibly within NSA's resources [@adrian-imperfect-forward-secrecy-2015].",
+    "Agencies decrypt in bulk when they can. An NSA document from late 2009 described processing 1,000 requests an hour to decrypt VPN connections, expected to reach 100,000 an hour by the end of 2011 [@spiegel-nsa-war-internet-security-2014].",
+    "Transitions are slow even with a deadline. NIST deprecated SHA-1 in 2011 and set the end of 2030 for its removal from federal modules [@stevens-shattered-2017; @nist-sha1-retire-2022]. OpenSSH made a hybrid post-quantum exchange its default in 2022, and in 2026 45.2% of SSH hosts supported one [@openssh-release-notes; @haque-pqc-ssh-2026].",
+    "A capability can be proven without being shown. Google validated its 2026 elliptic-curve estimate with a zero-knowledge proof and engaged the US government first, withholding the circuits as responsible disclosure [@babbush-ecc-cryptocurrency-whitepaper-2026; @google-research-ecc-disclosure-blog-2026]."
+  ],
   "cases": [],
-  "facts": [],
-  "sources": []
+  "facts": [
+    "x-eo13526-auto-25",
+    "a-btc-exposed-p11-2026-11",
+    "di-tls-pq-negotiated-top1m-helme-2026",
+    "p-rsa512-1999-effort",
+    "p-rsa512-2016-faas",
+    "q-rsa2048-gidney2025-days",
+    "q-ecc256-google2026-runtime",
+    "q-ionq-2027-logical",
+    "q-ionq-2029-logical",
+    "q-ibm-starling-logical",
+    "q-ibm-bluejay-logical",
+    "q-ecc256-litinski2023-rate",
+    "q-ecc256-google2026-primed",
+    "q-p256-oratomic2026-qubits",
+    "q-rsa2048-ge2019-hours",
+    "q-ecc256-google2026-physical",
+    "q-gri2025-10y",
+    "q-cf-pq-share-2026-12",
+    "q-cf-origin-pq-2026-09b",
+    "q-ir8547-deprecate-2030",
+    "q-ir8547-past-migrations-10-20y",
+    "q-google-signatures-later",
+    "q-bsi-sndl-imminent",
+    "x-eo13526-human-sources-50-75",
+    "di-ssh-pq-hosts-2026",
+    "p-dh1024-https-share",
+    "p-dh1024-ipsec-share",
+    "p-dh1024-ssh-share"
+  ],
+  "sources": [
+    "nist-ir-8547-2026",
+    "cisa-nsa-nist-quantum-readiness-2023",
+    "bsi-pqc-joint-statement-press-2024",
+    "eo-13526-2009",
+    "google-pqc-timeline-2029-2026",
+    "projecteleven-risq-list-metrics-2026",
+    "cloudflare-pq-still-safe-2026",
+    "cloudflare-pq-visibility-2026",
+    "schaumann-smtp-pqc-2026",
+    "helme-top1m-2026",
+    "haque-pqc-ssh-2026",
+    "schaumann-pqc-certs-2026",
+    "gidney-ekera-rsa-20m-qubits-2019",
+    "gidney-rsa-million-qubits-2025",
+    "babbush-ecc-cryptocurrency-whitepaper-2026",
+    "google-research-ecc-disclosure-blog-2026",
+    "google-willow-nature-2024",
+    "gri-quantum-threat-timeline-2025",
+    "bsi-quantum-computer-status-2025",
+    "cain-oratomic-10000-atoms-2026",
+    "valenta-faas-2016",
+    "adrian-imperfect-forward-secrecy-2015",
+    "spiegel-nsa-war-internet-security-2014",
+    "stevens-shattered-2017",
+    "nist-sha1-retire-2022",
+    "openssh-release-notes",
+    "ionq-roadmap-2026",
+    "ibm-starling-roadmap-2025",
+    "litinski-ecc-50m-toffoli-2023"
+  ]
 }

@@ -41,7 +41,10 @@
           "low": 0.005,
           "high": 0.1,
           "confidence": "low",
-          "basis": "A first attack on a cipher this studied would cost a great deal per key."
+          "basis": "A first attack on a cipher this studied would likely be an agency-scale computation per key. The nearest published price is about {p-rsa1024-cost-lu} to factor one RSA-1024 key on rented GPUs [@lu-cognition-rsa260-2026]; at such prices only a few chosen keys are worth breaking.",
+          "facts": [
+            "p-rsa1024-cost-lu"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
@@ -49,7 +52,13 @@
           "low": 12,
           "high": 120,
           "confidence": "low",
-          "basis": "Specialized hardware lowers cost over years."
+          "basis": "Attack costs fall with dedicated hardware and scale: DES went from {p-des-deep-crack-time-1998} on a purpose-built machine in 1998 to {p-des-challenge-iii-1999} a year later [@eff-des-cracker-faq-1998; @distributed-net-des-1999], and RSA-512 from {p-rsa512-1999-effort} of computing to {p-rsa512-2016-faas} over 17 years [@valenta-faas-2016]. Assumed four years to full capacity, with a wide range.",
+          "facts": [
+            "p-des-deep-crack-time-1998",
+            "p-des-challenge-iii-1999",
+            "p-rsa512-1999-effort",
+            "p-rsa512-2016-faas"
+          ]
         },
         "describe": "One key at a time, at great cost, at first."
       }
@@ -97,7 +106,11 @@
           "low": 0.005,
           "high": 0.08,
           "confidence": "low",
-          "basis": "As for AES-128."
+          "basis": "AES-256 has far more margin than AES-128: the best full-cipher attacks cost about 2^254.4 against 2^126.1 [@bogdanov-biclique-aes-2011]. An attack reaching both would likely cost more per key at first than one reaching AES-128 alone.",
+          "facts": [
+            "p-aes256-biclique-full-round",
+            "p-aes128-biclique-full-round"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
@@ -105,17 +118,62 @@
           "low": 12,
           "high": 120,
           "confidence": "low",
-          "basis": "As for AES-128."
+          "basis": "The same cost curves as for AES-128 [@eff-des-cracker-faq-1998; @valenta-faas-2016], a year longer because the larger key adds cost at every step.",
+          "facts": [
+            "p-des-deep-crack-time-1998",
+            "p-rsa512-2016-faas"
+          ]
         },
         "describe": "One key at a time, at great cost, at first."
       }
     }
   ],
   "narrative": [
-    "TODO"
+    "Assume a cryptanalytic advance recovers AES keys from captured ciphertext at a cost a large agency can pay. Public-key cryptography and hashes are unaffected, but the data they help protect is usually encrypted with AES once the handshake is done: TLS 1.3 requires AES-128-GCM [@rfc8446-tls13-2018], IPsec requires AES-GCM [@rfc8221-esp-algorithms-2017], and cloud key services encrypt data keys with AES-256 [@aws-kms-cryptography].",
+    "Stored data fails worst. A break of a key exchange exposes sessions; a break of AES also exposes every recording, disk, backup and archive encrypted under it, and fixing that means re-encrypting the data, as NIST told agencies to do when DES was withdrawn [@fr-fips46-3-withdrawal-2005]. Traffic has a fallback: ChaCha20-Poly1305 was standardized so that a weakness in AES would not leave only the much slower 3DES [@rfc8439-chacha20-poly1305-2018], and WireGuard already uses it [@wireguard-protocol].",
+    "The scopes split on key size. US national-security systems standardize on AES-256 under CNSA 2.0 [@ietf-cnsa2-tls-profile-2026], so a break of AES-128 alone spares them, while a break of every key size reaches them too.",
+    "This is the least expected scenario in the set. The best attacks on full AES beat brute force by only about {p-aes-full-round-margin-2026} [@nasr-carlini-aes-7round-2026; @bogdanov-biclique-aes-2011], and NIST expects AES-128 to remain secure for decades even against quantum computers [@nist-pqc-faq]. AI-assisted cryptanalysis in 2026 sped up attacks on 7-round AES, but its authors say no production software has to change [@anthropic-cryptographic-weaknesses-2026]. The uncertainty is not when, but whether."
   ],
-  "precedents": [],
+  "precedents": [
+    "DES fell to money, not mathematics: a machine costing under {p-des-deep-crack-cost-1998} found a key in {p-des-deep-crack-time-1998} in 1998, and a distributed effort found one in {p-des-challenge-iii-1999} the next year [@eff-des-cracker-faq-1998; @distributed-net-des-1999].",
+    "Withdrawal left stored data behind: NIST withdrew DES in 2005 and told agencies to re-encrypt data protected with it, over objections citing investment in DES technology [@fr-fips46-3-withdrawal-2005].",
+    "Old ciphers linger in configurations. In 2016, 86% of TLS servers still offered Triple-DES and 1 to 2% of connections likely used it [@bhargavan-leurent-sweet32-2016]; NIST disallowed three-key Triple-DES for encryption only after 2023 [@nist-sp800-131ar2-2019].",
+    "Practical AES failures so far are failures of use, not of the cipher: a 2016 scan found {p-gcm-nonce-repeat-servers-2016} repeating GCM nonces, which fully breaks the authenticity of their connections [@bock-nonce-disrespecting-2016].",
+    "Brute-force costs fall steadily: factoring a 512-bit RSA key took {p-rsa512-1999-effort} in 1999 and cost {p-rsa512-2016-faas} in 2016 [@valenta-faas-2016]."
+  ],
   "cases": [],
-  "facts": [],
-  "sources": []
+  "facts": [
+    "p-aes-full-round-margin-2026",
+    "p-des-deep-crack-cost-1998",
+    "p-des-deep-crack-time-1998",
+    "p-des-challenge-iii-1999",
+    "p-gcm-nonce-repeat-servers-2016",
+    "p-rsa512-1999-effort",
+    "p-rsa512-2016-faas",
+    "p-rsa1024-cost-lu",
+    "p-aes256-biclique-full-round",
+    "p-aes128-biclique-full-round",
+    "p-des-reencrypt-stored-data",
+    "p-3des-server-support-2016"
+  ],
+  "sources": [
+    "rfc8446-tls13-2018",
+    "rfc8221-esp-algorithms-2017",
+    "aws-kms-cryptography",
+    "fr-fips46-3-withdrawal-2005",
+    "rfc8439-chacha20-poly1305-2018",
+    "wireguard-protocol",
+    "ietf-cnsa2-tls-profile-2026",
+    "nasr-carlini-aes-7round-2026",
+    "bogdanov-biclique-aes-2011",
+    "nist-pqc-faq",
+    "anthropic-cryptographic-weaknesses-2026",
+    "eff-des-cracker-faq-1998",
+    "distributed-net-des-1999",
+    "bhargavan-leurent-sweet32-2016",
+    "nist-sp800-131ar2-2019",
+    "bock-nonce-disrespecting-2016",
+    "valenta-faas-2016",
+    "lu-cognition-rsa260-2026"
+  ]
 }

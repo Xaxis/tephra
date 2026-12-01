@@ -30,7 +30,11 @@
             "low": 0.03,
             "high": 0.4,
             "confidence": "low",
-            "basis": "TODO: share of deployments that would use one specific generator; Dual_EC was the default only in some products."
+            "basis": "A standard generator is one choice among several: Dual EC was in over 50 validated modules, yet NIST said that did not mean it was widely used [@nist-vcat-report-2014]. It was the default only in some products, such as RSA's libraries [@checkoway-dual-ec-tls-2014].",
+            "facts": [
+              "c-dual-ec-drbg-cmvp-modules",
+              "s-dualec-default-bsafe"
+            ]
           }
         }
       ],
@@ -41,7 +45,7 @@
           "low": 1,
           "high": 1,
           "confidence": "high",
-          "basis": "Prediction is cheap for the trapdoor holder."
+          "basis": "The trapdoor's holder predicts output directly; a NIST review judged it highly likely that Dual EC's trapdoor allowed NSA exactly that [@nist-vcat-report-2014]."
         },
         "rampMonths": {
           "kind": "assumption",
@@ -49,7 +53,7 @@
           "low": 0,
           "high": 0,
           "confidence": "high",
-          "basis": "Immediate."
+          "basis": "Immediate: the capability exists before the flaw is public."
         },
         "describe": "Cheap for the holder of the trapdoor; impossible for everyone else."
       }
@@ -67,11 +71,14 @@
           ],
           "severity": {
             "kind": "assumption",
-            "value": 0.25,
-            "low": 0.05,
-            "high": 0.5,
+            "value": 0.1,
+            "low": 0.015,
+            "high": 0.4,
             "confidence": "low",
-            "basis": "TODO: share of keys generated on the affected platform during the flawed window."
+            "basis": "The Debian bug reached {s-debian-prng-ssl-hosts-affected} of over 50,000 TLS servers scanned, about 1.5% [@yilek-debian-keys-2009], and boot-time entropy failures exposed 0.50% of TLS hosts [@heninger-mining-ps-qs-2012]. A flaw in a more dominant platform could reach far more, hence the high end.",
+            "facts": [
+              "s-debian-prng-ssl-hosts-affected"
+            ]
           }
         }
       ],
@@ -82,7 +89,10 @@
           "low": 1,
           "high": 1,
           "confidence": "high",
-          "basis": "Weak keys can be enumerated cheaply once the flaw is known."
+          "basis": "Once the flaw is known, the affected keys form a small set: {s-debian-prng-keyspace} for Debian [@heninger-mining-ps-qs-2012].",
+          "facts": [
+            "s-debian-prng-keyspace"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
@@ -112,7 +122,12 @@
             "low": 0.05,
             "high": 0.5,
             "confidence": "low",
-            "basis": "TODO: share of secure elements from the affected vendor."
+            "basis": "ROCA reached at least a billion chips [@ria-roca-lessons-2018], about 24% of sampled laptop TPMs and more than half of Estonian citizen ID cards, but only a negligible share of TLS keys [@nemec-roca-2017].",
+            "facts": [
+              "s-roca-global-chips",
+              "s-roca-tpm-share",
+              "s-roca-estonia-share"
+            ]
           }
         }
       ],
@@ -123,7 +138,10 @@
           "low": 0.05,
           "high": 1,
           "confidence": "low",
-          "basis": "Per-key cost depends on the flaw; ROCA cost thousands of dollars of cloud time per 2048-bit key."
+          "basis": "Cost per key depends on the flaw. Taiwan's weak card keys were factored straight from the public certificate database [@bernstein-taiwan-coppersmith-2013], while Estonia judged ROCA critical only once the full research was published [@err-suspend-certificates-2017].",
+          "facts": [
+            "s-taiwan-keys-factored"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
@@ -131,17 +149,72 @@
           "low": 0,
           "high": 36,
           "confidence": "low",
-          "basis": "Optimizations follow publication."
+          "basis": "Methods improve after publication: ROCA's full paper followed the first disclosure by {c-roca-public-to-full-paper} [@crocs-roca-disclosure-2017], and the SIKE attack sped up about sixfold within a year [@cacm-sike-cracked-2022; @castryck-decru-sidh-2022].",
+          "facts": [
+            "c-roca-public-to-full-paper",
+            "c-sike-break-time-revised"
+          ]
         },
         "describe": "Moderate cost per key."
       }
     }
   ],
   "narrative": [
-    "TODO"
+    "Assume a widely used source of random numbers becomes predictable to an attacker, through a planted trapdoor or an accident, for every key and nonce it produced while the flaw was present. The algorithms are sound; the keys are not.",
+    "What fails is a cohort of keys, not a protocol. The Debian OpenSSL bug cut key generation to {s-debian-prng-keyspace} for about two years [@heninger-mining-ps-qs-2012], and Debian told users to regenerate all key material made with it since September 2006, including SSH, OpenVPN, DNSSEC and certificate keys [@debian-dsa-1571-2008]. A flaw in Infineon's key generation, ROCA, reached at least a billion chips [@ria-roca-lessons-2018], including about 24% of sampled laptop TPMs and more than half of Estonian citizen ID cards [@nemec-roca-2017]. Fixing the generator does not fix the keys it already made: Android's 2013 flaw left every wallet generated until then open to theft until its owner moved the coins to a new key [@bitcoin-org-android-alert-2013].",
+    "A backdoor is the hardest version to see. NIST standardized Dual_EC_DRBG in 2006 [@bernstein-dual-ec-backdoor-2015]; researchers showed in 2007 that it could hide a backdoor [@schneier-wired-dual-ec-2007], yet RSA's libraries still used it by default in 2013 [@checkoway-dual-ec-tls-2014; @wired-rsa-advisory-2013], and NIST advised against it only {c-dual-ec-drbg-public-to-nist-advice} after the warning [@nist-sp800-90-historical-info]. A NIST review later judged it highly likely that the trapdoor let NSA predict the output [@nist-vcat-report-2014]. Only the holder can exploit such a trapdoor, and others cannot tell it is in use: after unknown parties changed the Dual EC constant in Juniper's ScreenOS in 2012 [@checkoway-juniper-dual-ec-2016], Juniper said no detection existed for the resulting VPN decryption [@juniper-jsa10713-2015].",
+    "The uncertainty is breadth: how many deployments draw keys from the flawed source. Measured cases range from 0.50% of TLS hosts for boot-time entropy failures [@heninger-mining-ps-qs-2012] and {s-debian-prng-ssl-hosts-affected} of over 50,000 TLS servers for Debian [@yilek-debian-keys-2009] to most of a national ID card system for ROCA [@nemec-roca-2017]. Dual EC was in over 50 validated modules but, NIST said, not widely used [@nist-vcat-report-2014]."
   ],
-  "precedents": [],
+  "precedents": [
+    "Debian, 2006 to 2008: a Debian-specific change left OpenSSL's generator predictable for {c-debian-openssl-introduced-to-public} [@debian-dsa-1571-2008], and 30% of affected hosts were still vulnerable almost six months after disclosure [@yilek-debian-keys-2009].",
+    "Dual EC, 2006 to 2013: a generator publicly suspected of a backdoor stayed in the NIST standard for {c-dual-ec-drbg-public-to-nist-advice} after the warning, and NIST reopened the standard only days after leaked documents described NSA's SIGINT Enabling program [@schneier-wired-dual-ec-2007; @nist-sp800-90-historical-info; @nist-vcat-report-2014].",
+    "Juniper, 2012 to 2015: an unauthorized change to the Dual EC constant in ScreenOS stayed hidden for about {c-juniper-screenos-introduced-to-public}, and the generator was exploitable by whoever chose the constant from 2008 until April 2016 [@checkoway-juniper-dual-ec-2016].",
+    "Taiwan, 2013: weak keys on certified smart cards, about 10,000 of which had been issued without health tests, let researchers factor {s-taiwan-keys-factored} from the public certificate database; replacement ran through {s-taiwan-remediation} [@bernstein-taiwan-coppersmith-2013].",
+    "ROCA, 2017: Estonia suspended the certificates of {c-roca-estonia-cards-suspended} once the full research was published [@err-suspend-certificates-2017], and nearly 300,000 not renewed by the deadline were voided [@err-300000-not-renewed-2018]."
+  ],
   "cases": [],
-  "facts": [],
-  "sources": []
+  "facts": [
+    "s-debian-prng-keyspace",
+    "c-dual-ec-drbg-public-to-nist-advice",
+    "s-debian-prng-ssl-hosts-affected",
+    "c-debian-openssl-introduced-to-public",
+    "c-juniper-screenos-introduced-to-public",
+    "s-taiwan-keys-factored",
+    "s-taiwan-remediation",
+    "c-roca-estonia-cards-suspended",
+    "c-roca-public-to-full-paper",
+    "c-dual-ec-drbg-cmvp-modules",
+    "s-dualec-default-bsafe",
+    "s-roca-global-chips",
+    "s-roca-tpm-share",
+    "s-roca-estonia-share",
+    "c-sike-break-time-revised",
+    "c-debian-openssl-key-scope",
+    "s-debian-prng-residual-6-months",
+    "s-juniper-exposure-window",
+    "c-juniper-screenos-exposed-devices",
+    "c-roca-estonia-voided"
+  ],
+  "sources": [
+    "heninger-mining-ps-qs-2012",
+    "debian-dsa-1571-2008",
+    "ria-roca-lessons-2018",
+    "nemec-roca-2017",
+    "bitcoin-org-android-alert-2013",
+    "bernstein-dual-ec-backdoor-2015",
+    "schneier-wired-dual-ec-2007",
+    "checkoway-dual-ec-tls-2014",
+    "wired-rsa-advisory-2013",
+    "nist-sp800-90-historical-info",
+    "nist-vcat-report-2014",
+    "checkoway-juniper-dual-ec-2016",
+    "juniper-jsa10713-2015",
+    "yilek-debian-keys-2009",
+    "bernstein-taiwan-coppersmith-2013",
+    "err-suspend-certificates-2017",
+    "err-300000-not-renewed-2018",
+    "crocs-roca-disclosure-2017",
+    "cacm-sike-cracked-2022",
+    "castryck-decru-sidh-2022"
+  ]
 }

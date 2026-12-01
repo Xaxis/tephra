@@ -41,17 +41,25 @@
           "low": 0.1,
           "high": 0.8,
           "confidence": "low",
-          "basis": "A practical classical algorithm still costs compute per key at first."
+          "basis": "No classical break of a deployed curve exists to measure. The nearest analogues ran on one ordinary machine from the first day: the SIKE break in {c-sike-break-time-original} on one core [@cacm-sike-cracked-2022] and the Rainbow break in {c-rainbow-break-time} on a laptop [@beullens-rainbow-2022]. Compute per key still limits how many keys can be taken at first.",
+          "facts": [
+            "c-sike-break-time-original",
+            "c-rainbow-break-time"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
-          "value": 6,
-          "low": 1,
+          "value": 9,
+          "low": 2,
           "high": 24,
           "confidence": "low",
-          "basis": "Implementations and hardware improve fast once an algorithm is public."
+          "basis": "Published attacks get faster quickly: the SIKE attack went from about an hour to {c-sike-break-time-revised} [@cacm-sike-cracked-2022; @castryck-decru-sidh-2022], and MD5 collisions from eight hours on a PC in 2005 to {p-md5-collision-seconds-2007} in 2007 [@ietf-rfc4270-2005; @ietf-rfc6151-2011].",
+          "facts": [
+            "c-sike-break-time-revised",
+            "p-md5-collision-seconds-2007"
+          ]
         },
-        "describe": "Hours of cluster time per key at first, then minutes."
+        "describe": "Hours of compute per key at first, then minutes."
       }
     },
     {
@@ -82,17 +90,25 @@
           "low": 0.1,
           "high": 0.8,
           "confidence": "low",
-          "basis": "As for secp256k1."
+          "basis": "No classical break of a deployed curve exists to measure. The nearest analogues ran on one ordinary machine from the first day: the SIKE break in {c-sike-break-time-original} on one core [@cacm-sike-cracked-2022] and the Rainbow break in {c-rainbow-break-time} on a laptop [@beullens-rainbow-2022]. Compute per key still limits how many keys can be taken at first.",
+          "facts": [
+            "c-sike-break-time-original",
+            "c-rainbow-break-time"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
-          "value": 6,
-          "low": 1,
+          "value": 9,
+          "low": 2,
           "high": 24,
           "confidence": "low",
-          "basis": "As for secp256k1."
+          "basis": "Published attacks get faster quickly: the SIKE attack went from about an hour to {c-sike-break-time-revised} [@cacm-sike-cracked-2022; @castryck-decru-sidh-2022], and MD5 collisions from eight hours on a PC in 2005 to {p-md5-collision-seconds-2007} in 2007 [@ietf-rfc4270-2005; @ietf-rfc6151-2011].",
+          "facts": [
+            "c-sike-break-time-revised",
+            "p-md5-collision-seconds-2007"
+          ]
         },
-        "describe": "Hours of cluster time per key at first, then minutes."
+        "describe": "Hours of compute per key at first, then minutes."
       }
     },
     {
@@ -123,25 +139,82 @@
           "low": 0.1,
           "high": 0.8,
           "confidence": "low",
-          "basis": "As for secp256k1."
+          "basis": "No classical break of a deployed curve exists to measure. The nearest analogues ran on one ordinary machine from the first day: the SIKE break in {c-sike-break-time-original} on one core [@cacm-sike-cracked-2022] and the Rainbow break in {c-rainbow-break-time} on a laptop [@beullens-rainbow-2022]. Compute per key still limits how many keys can be taken at first.",
+          "facts": [
+            "c-sike-break-time-original",
+            "c-rainbow-break-time"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
-          "value": 6,
-          "low": 1,
+          "value": 9,
+          "low": 2,
           "high": 24,
           "confidence": "low",
-          "basis": "As for secp256k1."
+          "basis": "Published attacks get faster quickly: the SIKE attack went from about an hour to {c-sike-break-time-revised} [@cacm-sike-cracked-2022; @castryck-decru-sidh-2022], and MD5 collisions from eight hours on a PC in 2005 to {p-md5-collision-seconds-2007} in 2007 [@ietf-rfc4270-2005; @ietf-rfc6151-2011].",
+          "facts": [
+            "c-sike-break-time-revised",
+            "p-md5-collision-seconds-2007"
+          ]
         },
-        "describe": "Hours of cluster time per key at first, then minutes."
+        "describe": "Hours of compute per key at first, then minutes."
       }
     }
   ],
   "narrative": [
-    "TODO"
+    "Assume a new classical algorithm solves the elliptic-curve discrete logarithm problem for one curve family at practical cost, so that private keys follow from public keys on ordinary computers. No quantum computer is involved, and other curves, RSA and the post-quantum algorithms are untouched. Which curve falls decides who is hurt.",
+    "secp256k1 signs Bitcoin and Ethereum transactions [@bip340-schnorr-2020; @ethereum-yellow-paper-2025]. Project Eleven counts {a-btc-exposed-p11-2026-11} in addresses whose public keys are already visible [@projecteleven-risq-list-metrics-2026], and dormant coins cannot be fixed by a later fork [@babbush-ecc-cryptocurrency-whitepaper-2026]. The NIST P-curves sign web certificates and passkeys: the Web PKI allows only P-256, P-384 and P-521 for elliptic-curve keys, and WebAuthn falls back to P-256 [@cabf-baseline-requirements-2026; @w3c-webauthn-l3-2026]. Curve25519 carries modern key exchange: it sits inside OpenSSH's default exchange, is the only exchange in WireGuard, and underlies Signal's key agreement [@openssh-release-notes; @wireguard-protocol; @signal-x3dh-2016].",
+    "Hybrids decide much of the Curve25519 outcome. A hybrid exchange stays secure as long as one component holds [@ietf-tls-hybrid-design-16], and on the top million websites X25519MLKEM768 already outnumbers plain X25519, {di-tls-pq-negotiated-top1m-helme-2026} against {di-tls-kex-x25519-helme-2026} [@helme-top1m-2026]. Signatures have no such cushion yet: the Web PKI does not allow ML-DSA certificates [@schaumann-pqc-certs-2026], and the algorithms WebAuthn recommends are all classical [@w3c-webauthn-l3-2026].",
+    "There is no precedent for a classical break of a well-chosen curve. The largest public discrete-log computation reached a group of about 2^112 elements on a weak binary curve [@bernstein-sect113r2-ecdl-2016], against about 2^126 to 2^128 rho operations for the curves in use [@safecurves-rho]. How the NSA generated the NIST curve seeds is still unknown, though Filippo Valsorda, who offered a bounty for them, doubts it hides a weakness [@valsorda-nist-seeds-bounty-2023]. The elliptic-curve key losses on record came from implementations, such as bad randomness, biased nonces and timing leaks [@bitcoin-org-android-alert-2013; @putty-cve-2024-31497; @bernstein-lange-nistecc-2016]. The model therefore borrows its timing from the closest analogue, sudden classical breaks of newer schemes."
   ],
-  "precedents": [],
+  "precedents": [
+    "Sudden classical breaks do happen to newer schemes. SIKE fell {c-sike-round4-to-break} after NIST advanced it to a fourth round, to an attack that ran in {c-sike-break-time-original} on one core [@castryck-decru-sidh-2022; @cacm-sike-cracked-2022], and Rainbow, a signature finalist, to one that took {c-rainbow-break-time} on a laptop [@beullens-rainbow-2022].",
+    "Attacks speed up after publication. The SIKE attack fell from about an hour to {c-sike-break-time-revised} [@castryck-decru-sidh-2022], and MD5 collisions from eight hours in 2005 to {p-md5-collision-seconds-2007} by 2007 [@ietf-rfc4270-2005; @ietf-rfc6151-2011].",
+    "Breaking many keys costs little more than breaking one: with the rho method, a million keys cost about 1,000 times as much as one [@safecurves-rho].",
+    "Weak randomness has already emptied elliptic-curve wallets. A flaw in Android's random number generator left every Android Bitcoin wallet made before August 2013 open to theft [@bitcoin-org-android-alert-2013], and the Milk Sad seed flaw exposed over {s-milksad-wallets}, from which over {s-milksad-losses} was moved [@milksad-disclosure-2023].",
+    "Re-keying a ledger is slow. After Bitcoin's SegWit upgrade activated in 2017, it took about six years for 90% of transactions to use it [@chaincode-milton-shikhelman-2025]."
+  ],
   "cases": [],
-  "facts": [],
-  "sources": []
+  "facts": [
+    "a-btc-exposed-p11-2026-11",
+    "di-tls-pq-negotiated-top1m-helme-2026",
+    "di-tls-kex-x25519-helme-2026",
+    "c-sike-round4-to-break",
+    "c-sike-break-time-original",
+    "c-rainbow-break-time",
+    "c-sike-break-time-revised",
+    "p-md5-collision-seconds-2007",
+    "s-milksad-wallets",
+    "s-milksad-losses",
+    "p-ecdl-record-2016",
+    "p-rho-multitarget",
+    "q-bitcoin-p2pk-exposed"
+  ],
+  "sources": [
+    "bip340-schnorr-2020",
+    "ethereum-yellow-paper-2025",
+    "projecteleven-risq-list-metrics-2026",
+    "babbush-ecc-cryptocurrency-whitepaper-2026",
+    "cabf-baseline-requirements-2026",
+    "w3c-webauthn-l3-2026",
+    "openssh-release-notes",
+    "wireguard-protocol",
+    "signal-x3dh-2016",
+    "ietf-tls-hybrid-design-16",
+    "helme-top1m-2026",
+    "schaumann-pqc-certs-2026",
+    "bernstein-sect113r2-ecdl-2016",
+    "safecurves-rho",
+    "valsorda-nist-seeds-bounty-2023",
+    "bitcoin-org-android-alert-2013",
+    "putty-cve-2024-31497",
+    "bernstein-lange-nistecc-2016",
+    "castryck-decru-sidh-2022",
+    "cacm-sike-cracked-2022",
+    "beullens-rainbow-2022",
+    "ietf-rfc4270-2005",
+    "ietf-rfc6151-2011",
+    "milksad-disclosure-2023",
+    "chaincode-milton-shikhelman-2025"
+  ]
 }

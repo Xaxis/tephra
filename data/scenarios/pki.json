@@ -29,7 +29,7 @@
             "low": 0.6,
             "high": 1,
             "confidence": "low",
-            "basis": "Certificate Transparency and pinning catch some misuse; otherwise any name can be impersonated."
+            "basis": "A trusted root can sign for any name [@stevens-rogue-ca-2008]. Some misuse is caught: Chrome detected DigiNotar's rogue Google certificate on its own [@google-diginotar-mitm-blog-2011]. The rest of the web stays impersonable until the CA is distrusted."
           }
         }
       ],
@@ -40,7 +40,10 @@
           "low": 1,
           "high": 1,
           "confidence": "high",
-          "basis": "Issuing certificates costs nothing."
+          "basis": "Issuing certificates costs nothing once the key is held: DigiNotar's intruder issued {c-diginotar-rogue-certs} [@foxit-black-tulip-final-2012].",
+          "facts": [
+            "c-diginotar-rogue-certs"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
@@ -70,7 +73,10 @@
             "low": 0.15,
             "high": 0.6,
             "confidence": "low",
-            "basis": "TODO: one vendor's share of the HSM market."
+            "basis": "ABI ranks {dc-payment-hsm-vendors} in payment HSMs, with Thales first, but publishes no shares [@abi-payment-hsm-ranking-2025]. Assumed: the leading vendor's fleet holds about a third of the keys, with a wide range.",
+            "facts": [
+              "dc-payment-hsm-vendors"
+            ]
           }
         }
       ],
@@ -81,7 +87,7 @@
           "low": 0.05,
           "high": 0.5,
           "confidence": "low",
-          "basis": "Extraction needs access to each HSM or its network."
+          "basis": "Known extraction flaws in secure hardware need the device in hand and specialized equipment, as EUCLEAK did [@yubico-ysa-2024-03], so keys are taken one site at a time."
         },
         "rampMonths": {
           "kind": "assumption",
@@ -89,7 +95,10 @@
           "low": 3,
           "high": 36,
           "confidence": "low",
-          "basis": "Access is gained site by site."
+          "basis": "Judgment: access is gained site by site. Hardware that cannot take firmware updates keeps the flaw for its working life [@yubico-ysa-2024-03].",
+          "facts": [
+            "s-eucleak-no-update"
+          ]
         },
         "describe": "Site by site."
       }
@@ -110,7 +119,7 @@
             "low": 0.2,
             "high": 0.8,
             "confidence": "low",
-            "basis": "One major platform's share of devices."
+            "basis": "No source gives platform shares. One vendor's key reaches all its devices: every Windows device carries the same Secure Boot certificates [@microsoft-secure-boot-expiry-2026], and the Flame certificates affected all supported Windows releases [@microsoft-advisory-2718704-2012]. Assumed: one major platform is about half of the code-signing node."
           }
         }
       ],
@@ -121,7 +130,10 @@
           "low": 1,
           "high": 1,
           "confidence": "high",
-          "basis": "Signing costs nothing."
+          "basis": "Signing costs nothing once the key is held: Storm-0558 forged access to {c-storm-0558-enterprise-orgs} with one key [@csrb-storm-0558-report-2024].",
+          "facts": [
+            "c-storm-0558-enterprise-orgs"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
@@ -136,10 +148,57 @@
     }
   ],
   "narrative": [
-    "TODO"
+    "Assume an attacker gets the private key of a major trust anchor: a root certificate authority, a platform's code-signing key, or the keys inside one vendor's hardware security modules. Every algorithm is sound; the keys themselves are lost.",
+    "Concentration makes this matter. Nearly all browsers and operating systems derive their trusted roots from {di-root-store-concentration-2021}: Apple, Microsoft and NSS [@ma-tracing-roots-2021]; Let's Encrypt issues more than 66% of all certificates [@cloudflare-ct-insights-2025]; and every Windows device carries the same set of Microsoft Secure Boot certificates [@microsoft-secure-boot-expiry-2026]. A rogue certificate authority trusted by browsers can impersonate any website [@stevens-rogue-ca-2008]. DigiNotar's intruder issued at least {c-diginotar-rogue-certs} in 2011, and one was used against about 300,000 users, almost all in Iran [@foxit-black-tulip-final-2012].",
+    "Signing keys fail quietly. In 2023 one stolen Microsoft signing key, which should only have worked for consumer accounts, let Storm-0558 forge access to the mail of {c-storm-0558-enterprise-orgs} and 503 personal accounts and take about {c-storm-0558-state-emails} from the State Department alone; Microsoft does not know how the key was obtained [@csrb-storm-0558-report-2024]. Flame used a forged Microsoft certificate to pose as Windows Update [@cwi-flame-2012], and nearly 500 device models shipped Secure Boot with a key labelled DO NOT TRUST that was compromised in 2022 [@ars-pkfail-2024].",
+    "Hardware security modules hold payment keys, code-signing keys and the roots of cloud key services [@abi-payment-hsm-ranking-2025; @cabforum-code-signing-br; @aws-kms-cryptography]. ABI ranks eight payment HSM vendors, with Thales first, but no source publishes their shares [@abi-payment-hsm-ranking-2025]. The best-known extraction flaw needed the device in hand: EUCLEAK went unnoticed for 14 years in Infineon's library, but needed physical possession and specialized equipment [@ninjalab-eucleak-2024; @yubico-ysa-2024-03]. How far one vendor's flaw would reach is the main unknown."
   ],
-  "precedents": [],
+  "precedents": [
+    "DigiNotar, 2011: the company found rogue certificates in July and revoked some without telling Mozilla [@mozilla-diginotar-removal-followup-2011]; the attack became public only when a Gmail user posted a browser warning on 28 August, which Chrome had raised on its own, and DigiNotar was declared bankrupt {c-diginotar-public-to-bankruptcy} after disclosure [@foxit-black-tulip-final-2012; @google-diginotar-mitm-blog-2011].",
+    "Symantec, 2017 to 2018: after at least {s-symantec-misissued} were found misissued, Chrome removed trust in Symantec's certificates in two steps during 2018 [@tetelman-symantec-scan-2018; @google-symantec-distrust-2017], and Mozilla delayed its last step because over 1% of top sites still used them [@mozilla-symantec-delay-2018].",
+    "Storm-0558, 2023: the stolen key dated from 2016 and was due to be retired in 2021, but Microsoft had stopped rotating consumer keys; it invalidated the key on 24 June 2023, nine days after the State Department detected the intrusion [@csrb-storm-0558-report-2024].",
+    "RSA SecurID, 2011: after RSA was breached, Lockheed Martin was reportedly attacked with duplicated tokens, and RSA offered to replace virtually all of about 40 million tokens [@wired-rsa-securid-2011; @ars-rsa-securid-2011].",
+    "Gemalto, 2010: leaked documents describe NSA and GCHQ breaking into Gemalto, which makes some 2 billion SIM cards a year, and harvesting millions of SIM keys in three months; Gemalto said the intrusions it found could not have produced a massive theft [@intercept-great-sim-heist-2015; @gemalto-sim-investigation-2015]."
+  ],
   "cases": [],
-  "facts": [],
-  "sources": []
+  "facts": [
+    "di-root-store-concentration-2021",
+    "c-diginotar-rogue-certs",
+    "c-storm-0558-enterprise-orgs",
+    "c-storm-0558-state-emails",
+    "c-diginotar-public-to-bankruptcy",
+    "s-symantec-misissued",
+    "dc-payment-hsm-vendors",
+    "s-eucleak-no-update",
+    "c-diginotar-victim-ips",
+    "di-ca-le-issuance-share-2025",
+    "s-rsa-securid-tokens",
+    "s-pkfail-models",
+    "s-eucleak-latency"
+  ],
+  "sources": [
+    "ma-tracing-roots-2021",
+    "cloudflare-ct-insights-2025",
+    "microsoft-secure-boot-expiry-2026",
+    "stevens-rogue-ca-2008",
+    "foxit-black-tulip-final-2012",
+    "csrb-storm-0558-report-2024",
+    "cwi-flame-2012",
+    "ars-pkfail-2024",
+    "abi-payment-hsm-ranking-2025",
+    "cabforum-code-signing-br",
+    "aws-kms-cryptography",
+    "ninjalab-eucleak-2024",
+    "yubico-ysa-2024-03",
+    "mozilla-diginotar-removal-followup-2011",
+    "google-diginotar-mitm-blog-2011",
+    "tetelman-symantec-scan-2018",
+    "google-symantec-distrust-2017",
+    "mozilla-symantec-delay-2018",
+    "wired-rsa-securid-2011",
+    "ars-rsa-securid-2011",
+    "intercept-great-sim-heist-2015",
+    "gemalto-sim-investigation-2015",
+    "microsoft-advisory-2718704-2012"
+  ]
 }

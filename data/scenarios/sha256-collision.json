@@ -29,7 +29,7 @@
             "low": 0.4,
             "high": 0.9,
             "confidence": "low",
-            "basis": "Collisions do not touch HMAC, key derivation or existing signatures, only new signatures over attacker-influenced content."
+            "basis": "Collisions break only signatures over content an attacker can shape; shared-secret authentication and key derivation are unaffected [@ietf-rfc4270-2005], as is HMAC [@bellare-hmac-2006]. Most of SHA-256's integrity role is as a signature digest, so most of it is exposed, but not all."
           }
         }
       ],
@@ -40,25 +40,77 @@
           "low": 0.02,
           "high": 0.3,
           "confidence": "low",
-          "basis": "TODO: SHA-1 chosen-prefix collisions cost about $45k in 2020 after the first collision cost far more."
+          "basis": "The premise sets the price near SHA-1's in 2020: {p-sha1-shambles-actual-spend} spent, {p-sha1-shambles-cost-cp} estimated per chosen-prefix collision [@leurent-peyrin-shambles-2020]. At that price each collision is a project, so few are made at first.",
+          "facts": [
+            "p-sha1-shambles-actual-spend",
+            "p-sha1-shambles-cost-cp"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
-          "value": 24,
-          "low": 6,
+          "value": 36,
+          "low": 12,
           "high": 60,
           "confidence": "low",
-          "basis": "TODO: collision cost fell several-fold within three years for SHA-1."
+          "basis": "SHA-1 collision costs fell about tenfold in three years, from {p-sha1-shattered-cloud-cost} in 2017 [@stevens-shattered-2017] to {p-sha1-shambles-cost-ip} in 2020, and the authors projected under $10,000 for a chosen-prefix collision by 2025 [@leurent-peyrin-shambles-2020].",
+          "facts": [
+            "p-sha1-shattered-cloud-cost",
+            "p-sha1-shambles-cost-ip"
+          ]
         },
         "describe": "A costly computation per collision at first, falling with optimization."
       }
     }
   ],
   "narrative": [
-    "TODO"
+    "Assume anyone with tens of thousands of dollars of rented computing can make two different inputs with the same SHA-256 hash, each starting with a prefix of their choice. That is where SHA-1 stood in 2020 [@leurent-peyrin-shambles-2020]. Finding an input that matches a hash someone else already made stays infeasible.",
+    "What fails is any signature over content an attacker helped shape, because one signature then covers two documents. With MD5 this produced a rogue certificate authority trusted by every common browser in 2008 [@stevens-rogue-ca-2008], and Flame used a new chosen-prefix collision to pose as a Microsoft security update [@cwi-flame-2012]. Certificates and code signing are exposed, as is Git, which is moving its default to SHA-256 [@lwn-git-3-2026] and lets signatures vouch for everything a hash names [@git-hash-function-transition]. Commitment schemes built on collision-free hashing lose their guarantee [@halevi-micali-commitment-1996].",
+    "Much of what SHA-256 does is untouched. RFC 4270 found that among common Internet uses of a hash, collisions affect only signatures on messages and certificates, and even then only in limited circumstances; shared-secret authentication and key derivation are not affected [@ietf-rfc4270-2005]. HMAC's security does not rest on collision resistance [@bellare-hmac-2006], and PureEdDSA signatures survive hash collisions [@rfc8032-eddsa-2017].",
+    "The uncertainty is how far off this is. SHA-256 has 64 steps [@alamgir-sat-sha256-2024]; practical collisions reach 36 of them and theoretical attacks 38, or 39 if an unreviewed November 2026 preprint holds [@li-et-al-sha2-39steps-2026; @gong-et-al-sha256-39step-2026]. After more than a decade stuck at 31 steps, 2026 brought the first advance in 12 years [@zhang-et-al-sha256-37step-2026]. Full SHA-256 is still far out of reach [@alamgir-sat-sha256-2024], but SHA-1 went from a first theoretical attack in 2005 to a practical chosen-prefix collision in 2020 [@schneier-sha1-broken-2005; @leurent-peyrin-shambles-2020]."
   ],
-  "precedents": [],
+  "precedents": [
+    "MD5 fell in stages: first collisions in 2004, chosen-prefix collisions for X.509 certificates in 2007, a rogue certificate authority in 2008 [@ietf-rfc6151-2011; @stevens-lenstra-deweger-cpc-2007; @stevens-rogue-ca-2008]. Of the 30,000 certificates the researchers collected, about {p-md5-ca-usage-2008} were still signed with MD5 [@stevens-rogue-ca-2008].",
+    "Attackers can be ahead of the public. Flame used an unpublished chosen-prefix collision variant against a Microsoft certificate authority that still signed with MD5 in 2010, after CAs were thought to have stopped in 2009, and ran for at least {c-flame-md5-exploitation-to-discovered} before it was found [@cwi-flame-2012; @kaspersky-flame-qa-2012].",
+    "Costs fall fast once an attack is public. SHA-1's first collision cost about {p-sha1-shattered-cloud-cost} in GPU time in 2017 [@stevens-shattered-2017]; by 2020 a collision was priced at {p-sha1-shambles-cost-ip} and a chosen-prefix collision at {p-sha1-shambles-cost-cp} [@leurent-peyrin-shambles-2020].",
+    "Browsers move first and the tail runs for years. Firefox stopped trusting SHA-1 certificates in 2017, when they served well under 0.1% of web traffic [@mozilla-end-of-sha1-2017], but NIST set the end of 2030 for SHA-1 in federal modules [@nist-sha1-retire-2022].",
+    "Moving a hash out of a data format is slow: Git has supported SHA-256 repositories since 2020, but interoperability was about 100 patches into an estimated 200 to 400 in late 2025 [@lwn-git-sha256-2025]."
+  ],
   "cases": [],
-  "facts": [],
-  "sources": []
+  "facts": [
+    "p-md5-ca-usage-2008",
+    "c-flame-md5-exploitation-to-discovered",
+    "p-sha1-shattered-cloud-cost",
+    "p-sha1-shambles-cost-ip",
+    "p-sha1-shambles-cost-cp",
+    "p-sha1-shambles-actual-spend",
+    "p-hash-rfc4270-uses",
+    "p-sha256-steps",
+    "p-sha256-36step-practical-2026",
+    "p-sha256-38step-2026",
+    "p-sha256-39step-claim-2026",
+    "p-sha256-37step-2026"
+  ],
+  "sources": [
+    "leurent-peyrin-shambles-2020",
+    "stevens-rogue-ca-2008",
+    "cwi-flame-2012",
+    "lwn-git-3-2026",
+    "git-hash-function-transition",
+    "halevi-micali-commitment-1996",
+    "ietf-rfc4270-2005",
+    "bellare-hmac-2006",
+    "rfc8032-eddsa-2017",
+    "alamgir-sat-sha256-2024",
+    "li-et-al-sha2-39steps-2026",
+    "gong-et-al-sha256-39step-2026",
+    "zhang-et-al-sha256-37step-2026",
+    "schneier-sha1-broken-2005",
+    "ietf-rfc6151-2011",
+    "stevens-lenstra-deweger-cpc-2007",
+    "kaspersky-flame-qa-2012",
+    "stevens-shattered-2017",
+    "mozilla-end-of-sha1-2017",
+    "nist-sha1-retire-2022",
+    "lwn-git-sha256-2025"
+  ]
 }

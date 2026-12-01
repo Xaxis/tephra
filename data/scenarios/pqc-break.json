@@ -40,15 +40,22 @@
           "low": 0.2,
           "high": 1,
           "confidence": "low",
-          "basis": "TODO: the SIKE break ran in about an hour on one core."
+          "basis": "Past breaks of post-quantum candidates were cheap from the first day: SIKE fell in {c-sike-break-time-original} on one core [@cacm-sike-cracked-2022] and Rainbow in {c-rainbow-break-time} on a laptop [@beullens-rainbow-2022]. A break of a standard after years of scrutiny might cost more, hence the wide range.",
+          "facts": [
+            "c-sike-break-time-original",
+            "c-rainbow-break-time"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
-          "value": 3,
-          "low": 0,
+          "value": 6,
+          "low": 1,
           "high": 12,
           "confidence": "low",
-          "basis": "Public attack code would follow quickly."
+          "basis": "Published attacks improve within months: the SIKE attack went from about an hour to {c-sike-break-time-revised} [@cacm-sike-cracked-2022; @castryck-decru-sidh-2022].",
+          "facts": [
+            "c-sike-break-time-revised"
+          ]
         },
         "describe": "Practical on ordinary hardware."
       }
@@ -80,15 +87,22 @@
           "low": 0.2,
           "high": 1,
           "confidence": "low",
-          "basis": "TODO: Rainbow's break took a weekend on a laptop."
+          "basis": "Past breaks of post-quantum candidates were cheap from the first day: SIKE fell in {c-sike-break-time-original} on one core [@cacm-sike-cracked-2022] and Rainbow in {c-rainbow-break-time} on a laptop [@beullens-rainbow-2022]. A break of a standard after years of scrutiny might cost more, hence the wide range.",
+          "facts": [
+            "c-sike-break-time-original",
+            "c-rainbow-break-time"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
-          "value": 3,
-          "low": 0,
+          "value": 6,
+          "low": 1,
           "high": 12,
           "confidence": "low",
-          "basis": "As above."
+          "basis": "Published attacks improve within months: the SIKE attack went from about an hour to {c-sike-break-time-revised} [@cacm-sike-cracked-2022; @castryck-decru-sidh-2022].",
+          "facts": [
+            "c-sike-break-time-revised"
+          ]
         },
         "describe": "Practical on ordinary hardware."
       }
@@ -134,15 +148,18 @@
           "low": 0.1,
           "high": 0.8,
           "confidence": "low",
-          "basis": "A deeper attack may cost more at first."
+          "basis": "An attack deep enough to reach both standards is more likely to start as a heavy computation than as a laptop job; the AI-found lattice algorithms of 2026 are asymptotic and impractical at real parameters [@anthropic-formal-math-lattices-2026]. Set below the single-scheme case."
         },
         "rampMonths": {
           "kind": "assumption",
-          "value": 6,
-          "low": 1,
+          "value": 12,
+          "low": 3,
           "high": 24,
           "confidence": "low",
-          "basis": "As above."
+          "basis": "Rainbow's history fits a deeper attack: {c-rainbow-first-to-second-attack} passed between the first serious weakening and the practical key recovery [@beullens-uov-rainbow-eprint-2020; @beullens-rainbow-2022].",
+          "facts": [
+            "c-rainbow-first-to-second-attack"
+          ]
         },
         "describe": "Practical on clusters, then ordinary hardware."
       }
@@ -174,25 +191,85 @@
           "low": 0.05,
           "high": 0.6,
           "confidence": "low",
-          "basis": "Hash-based schemes are conservative; a break would likely be costly."
+          "basis": "SLH-DSA is hash-based [@nsa-cnsa-2-faq-2024], and the practical breaks of standard hashes on record are collisions; MD5's best preimage attack still cost 2^123.4 [@ietf-rfc6151-2011]. A break would likely be costly per signature at first.",
+          "facts": [
+            "p-md5-preimage-2009"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
-          "value": 12,
-          "low": 3,
-          "high": 36,
+          "value": 36,
+          "low": 12,
+          "high": 60,
           "confidence": "low",
-          "basis": "As above."
+          "basis": "Assumed to follow hash-attack cost curves, which for SHA-1 fell about tenfold in three years [@stevens-shattered-2017; @leurent-peyrin-shambles-2020].",
+          "facts": [
+            "p-sha1-shattered-cloud-cost",
+            "p-sha1-shambles-cost-ip"
+          ]
         },
         "describe": "Costly per signature at first."
       }
     }
   ],
   "narrative": [
-    "TODO"
+    "Assume a classical attack breaks one of NIST's post-quantum standards at practical cost after deployment has started. This has happened to candidates before: SIKE, in NIST's fourth round, was broken on a single core in about an hour [@cacm-sike-cracked-2022; @nist-ir-8545-2025], and Rainbow, a signature finalist, in a weekend on a laptop [@beullens-rainbow-2022; @nist-ir-8413-third-round-2022].",
+    "Hybrids decide what fails. A hybrid key exchange stays secure as long as one of its components holds [@ietf-tls-hybrid-design-16], and nearly all deployed post-quantum key exchange is hybrid: 99.99% of sites offering one use X25519MLKEM768 [@schaumann-pqc-use-2026-09]. A break of ML-KEM leaves those sessions with the classical security they had before. What fails is ML-KEM used alone, and US national-security systems are told they need not use hybrids [@nsa-cnsa-2-faq-2024]. Signatures are mixed: OpenSSH pairs ML-DSA with Ed25519 [@openssh-release-notes], but where ML-DSA signs alone a forgery needs nothing else.",
+    "The fallbacks are thin. HQC was chosen as a backup to ML-KEM because it rests on different mathematics, but its standard was still under development in October 2026 [@nist-hqc-selection-2025; @nist-ir-8547-2026]. SLH-DSA is the backup for ML-DSA [@nist-pqc-fips-release-2024], and it is not approved for US national-security systems [@nsa-cnsa-2-faq-2024]. ML-KEM and ML-DSA both rest on module lattices [@nist-fips-203-2024; @cloudflare-pq-auth-origins-2026], so a structural attack there would take them down together.",
+    "The risk is real but unmeasured. 48% of the 69 first-round submissions were broken by late 2023, as were 36% of those NIST picked to continue [@bernstein-qrcsp-microblog-2023]. The lattice standards have held: a 2024 quantum attack on lattices was found to fail after {c-chen-quantum-lattice-2024-claim-to-bug} [@chen-quantum-lattice-2024; @schneier-lattice-quantum-2024], and AI-found lattice algorithms in 2026 are asymptotic and impractical at ML-KEM and ML-DSA parameters [@anthropic-formal-math-lattices-2026]. Implementations are a separate risk: KyberSlash timing leaks let secret keys be recovered from several Kyber implementations, including the reference code [@bernstein-kyberslash-2024]."
   ],
-  "precedents": [],
+  "precedents": [
+    "SIKE went from fourth-round candidate to broken in {c-sike-round4-to-break}: the attack ran in {c-sike-break-time-original} on one core, and its own designers declared it insecure [@castryck-decru-sidh-2022; @cacm-sike-cracked-2022; @sike-team-statement].",
+    "Rainbow weakened before it broke: a 2020 attack left its parameters short of NIST's requirements, and the key recovery that took {c-rainbow-break-time} on a laptop followed {c-rainbow-first-to-second-attack} later; NIST did not select it [@beullens-uov-rainbow-eprint-2020; @beullens-rainbow-2022; @nist-ir-8413-third-round-2022].",
+    "Hybrids were built for exactly this. Cloudflare's 2019 experiment paired SIKE with X25519 so the classical exchange would hold if the new algorithm failed [@cloudflare-tls-pq-experiment-2019]; SIKE broke three years later [@castryck-decru-sidh-2022].",
+    "Claimed breaks can be wrong: a 2024 quantum attack on lattice problems was found to contain a bug that undid its claim {c-chen-quantum-lattice-2024-claim-to-bug} after it was posted [@chen-quantum-lattice-2024; @schneier-lattice-quantum-2024].",
+    "Implementation fixes spread unevenly: the Kyber reference code was patched for KyberSlash in December 2023, but some Kyber libraries were still unpatched in August 2025 [@kyberslash-libraries-2025]."
+  ],
   "cases": [],
-  "facts": [],
-  "sources": []
+  "facts": [
+    "c-chen-quantum-lattice-2024-claim-to-bug",
+    "c-sike-round4-to-break",
+    "c-sike-break-time-original",
+    "c-rainbow-break-time",
+    "c-rainbow-first-to-second-attack",
+    "c-sike-break-time-revised",
+    "p-md5-preimage-2009",
+    "p-sha1-shattered-cloud-cost",
+    "p-sha1-shambles-cost-ip",
+    "q-hybrid-rationale",
+    "q-slh-dsa-backup-role",
+    "q-hqc-standard-under-development-2026",
+    "q-round1-share-broken",
+    "q-anthropic-lattice-billions-qubits",
+    "q-scan-x25519mlkem768-share",
+    "c-rainbow-break-to-rejection"
+  ],
+  "sources": [
+    "cacm-sike-cracked-2022",
+    "nist-ir-8545-2025",
+    "beullens-rainbow-2022",
+    "nist-ir-8413-third-round-2022",
+    "ietf-tls-hybrid-design-16",
+    "schaumann-pqc-use-2026-09",
+    "nsa-cnsa-2-faq-2024",
+    "openssh-release-notes",
+    "nist-hqc-selection-2025",
+    "nist-ir-8547-2026",
+    "nist-pqc-fips-release-2024",
+    "nist-fips-203-2024",
+    "cloudflare-pq-auth-origins-2026",
+    "bernstein-qrcsp-microblog-2023",
+    "chen-quantum-lattice-2024",
+    "schneier-lattice-quantum-2024",
+    "anthropic-formal-math-lattices-2026",
+    "bernstein-kyberslash-2024",
+    "castryck-decru-sidh-2022",
+    "sike-team-statement",
+    "beullens-uov-rainbow-eprint-2020",
+    "cloudflare-tls-pq-experiment-2019",
+    "kyberslash-libraries-2025",
+    "ietf-rfc6151-2011",
+    "stevens-shattered-2017",
+    "leurent-peyrin-shambles-2020"
+  ]
 }

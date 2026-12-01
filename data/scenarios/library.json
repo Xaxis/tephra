@@ -26,11 +26,14 @@
           ],
           "severity": {
             "kind": "assumption",
-            "value": 0.8,
-            "low": 0.5,
-            "high": 1,
+            "value": 0.6,
+            "low": 0.3,
+            "high": 0.9,
             "confidence": "low",
-            "basis": "Most deployments of the affected versions are exposed until patched."
+            "basis": "Heartbleed reached an estimated 24 to 55% of all popular HTTPS sites at disclosure [@durumeric-matter-of-heartbleed-2014]. Not every site ran the affected library, so the share of the library's own deployments exposed was higher; assumed about 0.6, lower for a flaw confined to one release line.",
+            "facts": [
+              "c-heartbleed-share-popular-sites"
+            ]
           }
         }
       ],
@@ -41,7 +44,10 @@
           "low": 1,
           "high": 1,
           "confidence": "high",
-          "basis": "Exploitation is cheap and scriptable."
+          "basis": "Exploitation is cheap and scriptable: attempts from almost {c-heartbleed-attack-sources} began within 24 hours of Heartbleed's disclosure [@durumeric-matter-of-heartbleed-2014].",
+          "facts": [
+            "c-heartbleed-attack-sources"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
@@ -66,11 +72,14 @@
           ],
           "severity": {
             "kind": "assumption",
-            "value": 0.6,
-            "low": 0.3,
-            "high": 0.9,
+            "value": 0.4,
+            "low": 0.05,
+            "high": 0.8,
             "confidence": "low",
-            "basis": "One major platform's verifier, used by most software on it."
+            "basis": "Reach depends on which versions carry the flaw: CurveBall affected Windows 10 and Server 2016 and 2019 and every application relying on them [@nsa-csa-curveball-2020], while Psychic Signatures hit Java 15 to 18 when over 94% of production Java applications ran Java 8 or 11 [@madden-psychic-signatures-2022; @newrelic-java-ecosystem-2022].",
+            "facts": [
+              "s-psychic-exposure-adoption"
+            ]
           }
         }
       ],
@@ -81,7 +90,10 @@
           "low": 1,
           "high": 1,
           "confidence": "high",
-          "basis": "Forging takes no special compute."
+          "basis": "Forging needs no special compute: a public CurveBall demonstration appeared within a day of disclosure [@ars-curveball-exploit-2020].",
+          "facts": [
+            "c-curveball-public-to-poc"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
@@ -107,11 +119,14 @@
           ],
           "severity": {
             "kind": "assumption",
-            "value": 0.4,
-            "low": 0.1,
-            "high": 0.8,
+            "value": 0.25,
+            "low": 0.02,
+            "high": 0.7,
             "confidence": "low",
-            "basis": "Only releases and distributions that picked up the backdoored version."
+            "basis": "The one large modern attempt was caught early: xz's backdoor had reached mostly pre-release distributions such as Fedora Rawhide and Fedora 40 beta, and no RHEL version, when it was found [@freund-xz-oss-security-2024; @redhat-xz-alert-2024]. A backdoor that rode stable releases unnoticed could reach far further.",
+            "facts": [
+              "s-xz-limited-deployment"
+            ]
           }
         }
       ],
@@ -122,7 +137,7 @@
           "low": 1,
           "high": 1,
           "confidence": "high",
-          "basis": "The backdoor's owner has full use."
+          "basis": "The backdoor's owner has full use from the day it ships."
         },
         "rampMonths": {
           "kind": "assumption",
@@ -137,10 +152,46 @@
     }
   ],
   "narrative": [
-    "TODO"
+    "Assume a severe flaw in the code that most systems share, not in the mathematics: a dominant library leaks keys from memory, a platform's verifier accepts forged signatures, or a backdoor ships in a release. Every algorithm is sound; the implementation is not.",
+    "These failures move fast. Heartbleed let anyone read server memory on an estimated 24 to 55% of popular HTTPS sites, and exploitation attempts from almost {c-heartbleed-attack-sources} began within 24 hours of disclosure [@durumeric-matter-of-heartbleed-2014]. CurveBall broke certificate checks on Windows 10 and Server 2016 and 2019 [@nsa-csa-curveball-2020]; less than a day after disclosure a researcher showed how to impersonate any website or server with it [@ars-curveball-exploit-2020], and US agencies were given {s-curveball-ed-deadline} to patch [@cisa-ed-20-02-2020].",
+    "Patching is fast; repairing trust is not. Popular sites patched Heartbleed within days, but only about 10% of vulnerable sites replaced their certificates within a month, and 14% of those that did reused the same private key [@durumeric-matter-of-heartbleed-2014]. A key that leaked before the patch stays leaked, and Heartbleed's flaw had shipped for {c-heartbleed-release-to-public} before disclosure [@codenomicon-heartbleed-com-2014].",
+    "Breadth is the main uncertainty, because a flaw's reach depends on which versions carry it. Psychic Signatures broke ECDSA verification in Java 15 to 18 [@madden-psychic-signatures-2022], but in 2022 more than 94% of production Java applications still ran Java 8 or 11 [@newrelic-java-ecosystem-2022]. The xz backdoor was caught while it had reached mostly pre-release distributions [@freund-xz-oss-security-2024; @redhat-xz-alert-2024]. No source measures one library's share of deployed cryptography directly, so the severity ranges here are wide."
   ],
-  "precedents": [],
+  "precedents": [
+    "Heartbleed, 2014: the flaw shipped in OpenSSL for {c-heartbleed-release-to-public} [@codenomicon-heartbleed-com-2014]; the first exploitation attempt came 21 hours after disclosure, and 3% of top sites were still vulnerable almost two months on [@durumeric-matter-of-heartbleed-2014].",
+    "CurveBall, 2020: the flaw shipped in Windows 10 for about {c-curveball-introduced-to-public} before it was disclosed [@microsoft-lifecycle-windows-10; @msrc-cvrf-cve-2020-0601], and NSA, which found it, expected remote exploitation tools to be made quickly and widely available [@nsa-csa-curveball-2020].",
+    "Psychic Signatures, 2022: a rewrite of Java's elliptic-curve code let attackers bypass ECDSA signature checks entirely, and the fix took five months from report to release [@madden-psychic-signatures-2022].",
+    "xz, 2024: a backdoor slipped in by a contributor who had worked on the project since 2021 was found by an engineer chasing slow SSH logins {c-xz-backdoor-introduced-to-discovered} after the first backdoored release [@cox-xz-timeline-2024; @freund-xz-oss-security-2024].",
+    "BigSig, 2021: a flaw in Mozilla's NSS library, exploitable since a June 2012 refactoring, was fixed in NSS 3.73.0 in late 2021 [@project-zero-bigsig-2021]."
+  ],
   "cases": [],
-  "facts": [],
-  "sources": []
+  "facts": [
+    "c-heartbleed-attack-sources",
+    "s-curveball-ed-deadline",
+    "c-heartbleed-release-to-public",
+    "c-curveball-introduced-to-public",
+    "c-xz-backdoor-introduced-to-discovered",
+    "c-heartbleed-share-popular-sites",
+    "s-psychic-exposure-adoption",
+    "c-curveball-public-to-poc",
+    "s-xz-limited-deployment",
+    "s-heartbleed-cert-replacement",
+    "c-heartbleed-unpatched-2-months",
+    "c-curveball-public-to-patch"
+  ],
+  "sources": [
+    "durumeric-matter-of-heartbleed-2014",
+    "nsa-csa-curveball-2020",
+    "ars-curveball-exploit-2020",
+    "cisa-ed-20-02-2020",
+    "codenomicon-heartbleed-com-2014",
+    "madden-psychic-signatures-2022",
+    "newrelic-java-ecosystem-2022",
+    "freund-xz-oss-security-2024",
+    "redhat-xz-alert-2024",
+    "microsoft-lifecycle-windows-10",
+    "msrc-cvrf-cve-2020-0601",
+    "cox-xz-timeline-2024",
+    "project-zero-bigsig-2021"
+  ]
 }

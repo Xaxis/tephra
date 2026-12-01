@@ -40,25 +40,67 @@
           "low": 0.02,
           "high": 0.4,
           "confidence": "low",
-          "basis": "A first preimage attack would be costly per target."
+          "basis": "No precedent exists; the closest record is MD5, whose best preimage attack still cost 2^123.4 [@ietf-rfc6151-2011]. Assumed, as for collisions, that a first attack is a costly project per target.",
+          "facts": [
+            "p-md5-preimage-2009"
+          ]
         },
         "rampMonths": {
           "kind": "assumption",
-          "value": 24,
-          "low": 6,
-          "high": 60,
+          "value": 36,
+          "low": 12,
+          "high": 72,
           "confidence": "low",
-          "basis": "Costs fall with optimization."
+          "basis": "Assumed to follow the collision cost curve, which fell about tenfold in three years for SHA-1 [@stevens-shattered-2017; @leurent-peyrin-shambles-2020], with a wider range because preimage attacks have no history to calibrate against.",
+          "facts": [
+            "p-sha1-shattered-cloud-cost",
+            "p-sha1-shambles-cost-ip"
+          ]
         },
         "describe": "Costly per target at first."
       }
     }
   ],
   "narrative": [
-    "TODO"
+    "Assume that, given any existing message, someone can compute a different message with the same SHA-256 hash at practical cost. This is a second-preimage attack. Unlike a collision, it needs no help from the victim: it matches things that already exist.",
+    "That is far worse than a collision; RFC 4270 calls practical preimage attacks much more devastating in the real world [@ietf-rfc4270-2005]. Existing signatures, certificates and signed software can be matched by forgeries. Certificate Transparency's Merkle trees depend on second-preimage resistance [@ietf-rfc9162-2021], Bitcoin links its transactions and blocks by hash [@nakamoto-bitcoin-2008], and a broken hash could be used to rewrite a Git repository's history in ways that are hard to detect [@lwn-git-3-2026]. Systems that move to hash-based signatures make the hash their last line: the Ethereum Foundation notes that its security would then reduce to the hash function [@ef-pqai-1-keccak-2026].",
+    "Some uses depend on details the premise leaves open. Passwords should be salted and run through a password-hashing scheme [@nist-sp800-63b-4-2025], and HMAC and key derivation mix in secrets the attacker does not know [@ietf-rfc4270-2005]; whether they hold depends on the attack. Bitcoin mining searches for hashes that begin with zero bits [@nakamoto-bitcoin-2008], and what a preimage attack would do to that search is an open question.",
+    "Nothing like this has happened to a standard hash. MD5 has had practical collisions since 2004, yet its best preimage attack still cost 2^123.4 in 2011 [@ietf-rfc6151-2011]. SHA-256 collision attacks reach 36 of 64 steps in practice [@li-et-al-sha2-39steps-2026; @alamgir-sat-sha256-2024]. The scenario is a stress test of what would have to be rebuilt, not a forecast."
   ],
-  "precedents": [],
+  "precedents": [
+    "No standard hash has suffered a practical preimage attack. The best MD5 preimage attack in 2011 still cost 2^123.4, seven years after its first collisions [@ietf-rfc6151-2011].",
+    "Warning signs come as step counts. SHA-256 collision attacks were stuck at 31 steps for over a decade, then reached 37, 38 and possibly 39 in 2026 [@zhang-et-al-sha256-37step-2026; @li-et-al-sha2-39steps-2026; @gong-et-al-sha256-39step-2026].",
+    "Theoretical attacks turn practical slowly: the 31-step SHA-256 collision went from a 2013 theoretical attack to a practical one in 2024, taking 1.2 hours on 64 threads [@zhang-et-al-sha256-37step-2026; @li-et-al-31step-sha256-2024].",
+    "Retiring a hash takes a decade or more: NIST deprecated SHA-1 in 2011 and set the end of 2030 for its removal from federal modules [@stevens-shattered-2017; @nist-sha1-retire-2022].",
+    "Formats that name data by hash are the hardest to move: Git's SHA-256 support, available since 2020, still lacked GitHub support in 2026 [@lwn-git-sha256-2025; @lwn-git-3-2026]."
+  ],
   "cases": [],
-  "facts": [],
-  "sources": []
+  "facts": [
+    "p-md5-preimage-2009",
+    "p-sha1-shattered-cloud-cost",
+    "p-sha1-shambles-cost-ip",
+    "p-hash-preimage-worse",
+    "p-sha256-steps",
+    "p-sha256-36step-practical-2026",
+    "p-sha256-stagnation-2013-2025",
+    "p-sha256-31step-practical-2024"
+  ],
+  "sources": [
+    "ietf-rfc4270-2005",
+    "ietf-rfc9162-2021",
+    "nakamoto-bitcoin-2008",
+    "lwn-git-3-2026",
+    "ef-pqai-1-keccak-2026",
+    "nist-sp800-63b-4-2025",
+    "ietf-rfc6151-2011",
+    "li-et-al-sha2-39steps-2026",
+    "alamgir-sat-sha256-2024",
+    "zhang-et-al-sha256-37step-2026",
+    "gong-et-al-sha256-39step-2026",
+    "li-et-al-31step-sha256-2024",
+    "stevens-shattered-2017",
+    "nist-sha1-retire-2022",
+    "lwn-git-sha256-2025",
+    "leurent-peyrin-shambles-2020"
+  ]
 }
