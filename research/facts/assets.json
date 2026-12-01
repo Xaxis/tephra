@@ -1,0 +1,4220 @@
+{
+  "facts": [
+    {
+      "id": "a-btc-immediately-vulnerable-types",
+      "subject": "bitcoin-output-types",
+      "claim": "P2PK, P2MS and P2TR outputs expose a public key in the locking script from the moment they are funded, so they are exposed at rest to a key-recovery attack.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "Three of Bitcoin’s script types are immediately vulnerable to CRQCs: P2PK (Pay to Public Key), P2MS (Pay to MultiSig), and P2TR (Pay to TapRoot).",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-on-spend-types",
+      "subject": "bitcoin-output-types",
+      "claim": "P2PKH, P2SH, P2WPKH and P2WSH hide the public key behind a hash until the coin is spent; they become exposed at rest only if the key has already been revealed (address reuse).",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-20",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "glassnode-quantum-exposed-supply-2026"
+      ],
+      "quote": "Output types such as P2PKH, P2SH, P2WPKH, and P2WSH can hide public keys behind hashes while coins are at rest.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-address-reuse-mechanism",
+      "subject": "bitcoin-address-reuse",
+      "claim": "Once a hash-type address has spent once, any coins still held at that address have a published public key and are exposed at rest.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "If the public keys of one of the less susceptible script types (P2PKH, P2SH, P2WPKH, P2WSH) have already been exposed, such as through a previous spend from the same address, then these scripts also become vulnerable to long-range attacks.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-xpub-exposure",
+      "subject": "bitcoin-output-types",
+      "claim": "Extended public keys (xpubs) and wallet descriptors shared off-chain also reveal quantum-vulnerable public key information.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-07-24",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip360-p2mr"
+      ],
+      "quote": "Note: Extended public keys, commonly known as \"xpubs,\" and wallet descriptors also reveal quantum vulnerable public key information.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-all-types-on-spend",
+      "subject": "bitcoin-mempool-exposure",
+      "claim": "Every Bitcoin script type reveals its public key when spent, so all outputs are exposed while a spending transaction is unconfirmed or only recently mined.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "the vulnerability window is limited to the period when the transaction remains unconfirmed in mempools or has been mined in a recent block",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-block-interval",
+      "subject": "bitcoin-mempool-exposure",
+      "claim": "Bitcoin targets one block about every 10 minutes, which sets the typical window during which a spending transaction's public key is visible before confirmation.",
+      "value": 10,
+      "unit": "minutes",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "Bitcoin was designed to consistently produce blocks at a rate of approximately one block every 10 minutes.",
+      "notes": ""
+    },
+    {
+      "id": "a-settlement-times-by-chain",
+      "subject": "bitcoin-mempool-exposure",
+      "claim": "Transaction settlement windows that an on-spend attacker must beat range from about 400 ms (Solana) to about 12 s (Ethereum) to about 10 minutes on average (Bitcoin).",
+      "value": 10,
+      "unit": "minutes",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "about 400 milliseconds for Solana, about 12 seconds for Ethereum, about 10 minutes on average for Bitcoin",
+      "notes": "Value is the Bitcoin figure; Solana 400 milliseconds and Ethereum 12 seconds in the same quote."
+    },
+    {
+      "id": "a-p2mr-long-vs-short",
+      "subject": "bip-360",
+      "claim": "BIP-360 states that short exposure (mempool) attacks need faster quantum computers than long exposure attacks, and that early CRQCs are unlikely to be fast enough for them.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-07-24",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "bip360-p2mr"
+      ],
+      "quote": "It's unlikely that early CRQCs will be fast enough to perform short exposure attacks, making preparedness against long exposure attacks more time-critical.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-classical-ecc-break-scope",
+      "subject": "bip-360",
+      "claim": "BIP-360 presents removing the Taproot key path as protection both against CRQCs and against future classical cryptanalysis of Bitcoin's elliptic curve cryptography, so the same at-rest exposure map applies to scenario B.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-07-24",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip360-p2mr"
+      ],
+      "quote": "resistant to future cryptanalytic approaches that may compromise the elliptic curve cryptography (ECC) used by Bitcoin.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-p2pk-amount-chaincode",
+      "subject": "bitcoin-p2pk",
+      "claim": "P2PK outputs are about 0.025% of UTXOs but hold about 8.68% of BTC value, about 1,720,747 BTC (Chaincode citing an Erhardt dataset).",
+      "value": 1720747,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "represents only ~0.025% of current UTXOs but locks a disproportionate ~8.68% of Bitcoin’s value (~1,720,747 BTC)",
+      "notes": "Underlying data cited as [Erh23]; value share 0.0868, UTXO share 0.00025."
+    },
+    {
+      "id": "a-btc-p2ms-amount-chaincode",
+      "subject": "bitcoin-p2ms",
+      "claim": "Bare multisig (P2MS) outputs are about 1.037% of UTXOs but secure only about 57 BTC.",
+      "value": 57,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "While P2MS accounts for ~1.037% of UTXOs, these secure a mere ~57 BTC",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-p2tr-amount-chaincode",
+      "subject": "bitcoin-p2tr",
+      "claim": "P2TR outputs are about 32.5% of UTXOs but about 0.74% of BTC value, about 146,715 BTC.",
+      "value": 146715,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "P2TR outputs constitute ~32.5% of all UTXOs but represent only ~0.74% of Bitcoin’s total value (~146,715 BTC)",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-exposed-range-chaincode",
+      "subject": "bitcoin",
+      "claim": "Chaincode summarises published estimates of immediately vulnerable BTC as ranging from about 25% of supply (just over 4 million BTC) to upwards of 50% (almost 10 million BTC), with Project Eleven's 6.26 million (~30%) the most precise.",
+      "value": 6260000,
+      "unit": "BTC",
+      "low": 4000000,
+      "high": 10000000,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "Estimates vary from about 25% of the current supply (just over 4 million BTC) [BBH] to upwards of 50% (almost 10 million BTC) [Wui19], with some more precise estimates suggesting 6.26 million (~30%) [PE25]",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-exposed-p11-2025-01",
+      "subject": "bitcoin",
+      "claim": "Project Eleven reported about 6.26 million BTC held in addresses with exposed public keys as of mid January 2025 (Chaincode's text prints the year as 2015, an evident typo).",
+      "value": 6260000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-01",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "Project 11 reported that, as of mid January 2015, there were ~11.1 million BTC addresses with a non-zero balance and exposed public key for ~6.26 million BTC [PE25].",
+      "notes": "Reference [PE25] is Project Eleven 2025; the '2015' in the quote is a typo in the source."
+    },
+    {
+      "id": "a-btc-headline-chaincode",
+      "subject": "bitcoin",
+      "claim": "Chaincode's executive summary says CRQCs could enable theft of about 6.26 million BTC, about US$650 billion at the time.",
+      "value": 6260000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "potentially enabling the theft of ~6.26 million BTC (~US$650 billion)",
+      "notes": "USD 650 billion at May 2025 prices."
+    },
+    {
+      "id": "a-btc-lost-coins-2017",
+      "subject": "bitcoin",
+      "claim": "On-chain analysis cited by Chaincode put lost bitcoin at 2 to 3 million BTC in 2017, not all of it quantum-exposed.",
+      "value": null,
+      "unit": "BTC",
+      "low": 2000000,
+      "high": 3000000,
+      "asOf": "2017",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "put the figure at between 2-3 million BTC in 2017",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-exposed-p11-2026-11",
+      "subject": "bitcoin",
+      "claim": "Project Eleven's Risq List counts 7,222,274.85 BTC in quantum-vulnerable addresses at block 978,177 (snapshot 2026-11-30).",
+      "value": 7222274.85,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-11-30",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "projecteleven-risq-list-metrics-2026"
+      ],
+      "quote": "\"block_height\":\"978177\",\"total_btc\":\"7222274.84715729\"",
+      "notes": "Counts P2PK, P2MS, P2TR by script type plus every hash-type address that has spent and still holds a balance."
+    },
+    {
+      "id": "a-btc-exposed-reuse-p11-2026-11",
+      "subject": "bitcoin-address-reuse",
+      "claim": "Of that total, 5,290,032.47 BTC is attributed to address reuse (P2PKH, P2SH, P2WPKH, P2WSH reuse combined).",
+      "value": 5290032.47,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-11-30",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "projecteleven-risq-list-metrics-2026"
+      ],
+      "quote": "\"total_btc_due_to_address_reuse_all\":\"5290032.47175945\"",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-p2pk-p11-2026-11",
+      "subject": "bitcoin-p2pk",
+      "claim": "P2PK outputs hold 1,714,926.98 BTC in the 2026-11-30 Risq List snapshot.",
+      "value": 1714926.98,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-11-30",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "projecteleven-risq-list-metrics-2026"
+      ],
+      "quote": "\"total_btc_due_to_p2pk_script_type\":\"1714926.98080994\"",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-p2tr-p11-2026-11",
+      "subject": "bitcoin-p2tr",
+      "claim": "P2TR outputs hold 216,905.87 BTC in the 2026-11-30 Risq List snapshot.",
+      "value": 216905.87,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-11-30",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "projecteleven-risq-list-metrics-2026"
+      ],
+      "quote": "\"total_btc_due_to_taproot_script_type\":\"216905.86553559\"",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-p2ms-p11-2026-11",
+      "subject": "bitcoin-p2ms",
+      "claim": "P2MS (bare multisig) outputs hold 409.53 BTC in the 2026-11-30 Risq List snapshot.",
+      "value": 409.53,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-11-30",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "projecteleven-risq-list-metrics-2026"
+      ],
+      "quote": "\"total_btc_due_to_multisig_script_type\":\"409.52905231\"",
+      "notes": "Chaincode's 2025 figure for P2MS was about 57 BTC; the two classify bare multisig differently."
+    },
+    {
+      "id": "a-btc-exposed-p11-2025-12",
+      "subject": "bitcoin",
+      "claim": "One year earlier, at block 925,992 (snapshot 2025-12-01), the Risq List counted 6,753,953.79 BTC as vulnerable.",
+      "value": 6753953.79,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-12-01",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "projecteleven-risq-list-metrics-2026"
+      ],
+      "quote": "\"block_height\":\"925992\",\"total_btc\":\"6753953.79022717\"",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-exposed-p11-block900k",
+      "subject": "bitcoin",
+      "claim": "Back-computed for block 900,000 (June 2025), the Risq List gives 6,359,206.73 BTC exposed, against Presidio's estimate of about 6.5 million BTC at the same height.",
+      "value": 6359206.73,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-06",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "projecteleven-risq-list-metrics-2026"
+      ],
+      "quote": "\"block_height\":\"900000\",\"total_btc\":\"6359206.72964055\"",
+      "notes": "Snapshot created 2025-08-14 for historical block 900,000."
+    },
+    {
+      "id": "a-btc-exposed-p11-2026-05",
+      "subject": "bitcoin",
+      "claim": "Project Eleven's May 2026 report put about 6.9 million BTC, worth more than US$560 billion, as exposed under certain conditions.",
+      "value": 6900000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-06",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "theblock-projecteleven-qday-2026"
+      ],
+      "quote": "About 6.9 million bitcoins, now worth more than $560 billion, could be exposed to quantum risk under certain conditions.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-exposed-glassnode",
+      "subject": "bitcoin",
+      "claim": "Glassnode counts 6.04 million BTC (30.2% of issued supply) with a public key already visible on-chain; 13.99 million BTC (69.8%) shows no at-rest exposure.",
+      "value": 6040000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-20",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "glassnode-quantum-exposed-supply-2026"
+      ],
+      "quote": "By that measure, 6.04M BTC, or 30.2% of the issued supply, is exposed, while the remaining 13.99M BTC, or 69.8%, shows no public-key exposure at rest.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-structural-glassnode",
+      "subject": "bitcoin",
+      "claim": "Glassnode splits exposure into structural (script type reveals the key: 1.92 million BTC, 9.6%) and operational (reuse and custody behaviour: 4.12 million BTC, 20.6%).",
+      "value": 1920000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-20",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "glassnode-quantum-exposed-supply-2026"
+      ],
+      "quote": "Structural exposure accounts for 1.92M BTC, equivalent to 9.6% of issued supply. The larger share comes from operational exposure, which totals 4.12M BTC, or 20.6%.",
+      "notes": "Operational exposure 4.12M BTC (0.206 of supply)."
+    },
+    {
+      "id": "a-btc-exchange-exposed-glassnode-a",
+      "subject": "bitcoin-exchanges",
+      "claim": "Glassnode's summary puts exchange-related exposed balances at 1.63 million BTC (8.1% of issued BTC).",
+      "value": 1630000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-20",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "glassnode-quantum-exposed-supply-2026"
+      ],
+      "quote": "Within this bucket, exchange-related balances alone represent 1.63M BTC, or 8.1% of all issued BTC",
+      "notes": "Same article later gives 1.66M BTC (8.3%); see a-btc-exchange-exposed-glassnode-b."
+    },
+    {
+      "id": "a-btc-exchange-exposed-glassnode-b",
+      "subject": "bitcoin-exchanges",
+      "claim": "Later in the same article Glassnode gives exchange-related operationally exposed BTC as 1.66 million BTC (8.3% of supply), about 40% of all operationally exposed BTC.",
+      "value": 1660000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-20",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "glassnode-quantum-exposed-supply-2026"
+      ],
+      "quote": "Within the operationally unsafe bucket, 1.66M BTC, or 8.3% of total supply, is exchange-related.",
+      "notes": "Internal inconsistency with the 1.63M figure in the same article."
+    },
+    {
+      "id": "a-btc-coinbase-exposure-glassnode",
+      "subject": "bitcoin-exchanges",
+      "claim": "Under Glassnode's method only about 5% of Coinbase's labeled BTC balance is exposed.",
+      "value": 0.05,
+      "unit": "share",
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-20",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "glassnode-quantum-exposed-supply-2026"
+      ],
+      "quote": "Coinbase labeled balances appear largely concentrated in non-exposed structures (only 5% exposed balance)",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-binance-exposure-glassnode",
+      "subject": "bitcoin-exchanges",
+      "claim": "Under Glassnode's method 85% of Binance's and 100% of Bitfinex's labeled BTC balances are exposed.",
+      "value": 0.85,
+      "unit": "share",
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-20",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "glassnode-quantum-exposed-supply-2026"
+      ],
+      "quote": "Binance and Bitfinex show a comparatively high susceptible balance under this methodology – 85% and 100%, respectively.",
+      "notes": "Bitfinex 1.0. Exposure reflects wallet practice (address reuse), not the safety of customer funds today."
+    },
+    {
+      "id": "a-btc-entity-exposure-glassnode",
+      "subject": "bitcoin-custodians",
+      "claim": "Exposure among other labeled entities varies widely: Fidelity and CashApp near 2%, Grayscale about 50%, Robinhood and WisdomTree 100%.",
+      "value": null,
+      "unit": "share",
+      "low": 0.02,
+      "high": 1.0,
+      "asOf": "2026-05-20",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "glassnode-quantum-exposed-supply-2026"
+      ],
+      "quote": "Fidelity and CashApp sit near 2%, Grayscale at ~50%, while Robinhood and WisdomTree are 100% exposed.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-sovereign-exposure-glassnode",
+      "subject": "bitcoin-sovereign-holdings",
+      "claim": "Glassnode finds 0% quantum exposure for the US, UK and El Salvador government holdings.",
+      "value": 0,
+      "unit": "share",
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-20",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "glassnode-quantum-exposed-supply-2026"
+      ],
+      "quote": "Sovereign treasuries, on the other hand, show largely no public-key exposure: US, UK as well as El Salvador have 0% quantum exposure.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-exchange-safe-trend-glassnode",
+      "subject": "bitcoin-exchanges",
+      "claim": "The share of exchange-held BTC that is operationally safe fell from about 55% in 2018 to about 45% in 2026.",
+      "value": 0.45,
+      "unit": "share",
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-20",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "glassnode-quantum-exposed-supply-2026"
+      ],
+      "quote": "exchanges, which face far more complex wallet management, have drifted downward from ~55% in 2018 to ~45% today",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-exposed-presidio",
+      "subject": "bitcoin",
+      "claim": "Presidio Bitcoin estimates about 6.5 million BTC (about one third of supply) would be immediately vulnerable if a CRQC existed, measured at block 900,000 (2025-06-06).",
+      "value": 6500000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-06-06",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "However, if a CRQC existed today, an estimated ~6.5M BTC (~⅓ of supply) would be immediately vulnerable to theft due to long-exposed public keys.",
+      "notes": "Measurement date from the report: 'As of block height 900,000 (June 6, 2025)'. Project Eleven's Risq List gives 6,359,206.73 BTC for the same block."
+    },
+    {
+      "id": "a-btc-reuse-share-presidio",
+      "subject": "bitcoin-address-reuse",
+      "claim": "Presidio attributes over two-thirds of long-range exposure (about 4.5 million BTC) to address reuse, concentrated in a small number of large custodians.",
+      "value": 4500000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-06-06",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "Notably, over two-thirds of that vulnerable supply (~4.5M BTC) is attributed to “address reuse,” with much of it concentrated in a small number of large custodians",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-exposed-google",
+      "subject": "bitcoin",
+      "claim": "Google Quantum AI and coauthors count about 6.9 million BTC as vulnerable across all script types at the time of writing (March 2026).",
+      "value": 6900000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "At the time of writing ∼6.9M total bitcoin across all protocols are vulnerable.",
+      "notes": "Treats P2PK, P2TR and P2MS as 100% vulnerable and hash types as vulnerable when the address has appeared in an input and still holds a balance."
+    },
+    {
+      "id": "a-btc-dormant-google",
+      "subject": "bitcoin-p2pk",
+      "claim": "The same paper says dormant quantum-vulnerable bitcoin may reach 2.3 million BTC across all script types.",
+      "value": 2300000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "The total amount of dormant quantum-vulnerable bitcoin may reach 2.3 million BTC when all script types are considered.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-p2pk-google",
+      "subject": "bitcoin-p2pk",
+      "claim": "Google's paper puts a little over 1.7 million BTC, nearly 9% of all bitcoin, in P2PK outputs.",
+      "value": 1700000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "A little over 1.7 million bitcoin (nearly 9% of all bitcoin) is secured by P2PK locking scripts.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-p2tr-2025-flow-google",
+      "subject": "bitcoin-p2tr",
+      "claim": "P2TR outputs moved about 16.8 million BTC in 2025 and were 21.68% of all Bitcoin transactions that year.",
+      "value": 16800000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "bitcoin locked using modern P2TR scripts (which moved ∼16.8 million BTC in 2025 and which represented 21.68% of all Bitcoin transactions in 2025)",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-exposed-bip361",
+      "subject": "bitcoin",
+      "claim": "BIP-361 states that as of 2026-03-01 over 34% of all bitcoin had revealed a public key on-chain.",
+      "value": 0.34,
+      "unit": "share",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03-01",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "bip-0361-pq-migration-sunset"
+      ],
+      "quote": "As of March 1, 2026, over 34% of all bitcoin have revealed a public key on-chain",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-dormant-hrf",
+      "subject": "bitcoin-p2pk",
+      "claim": "HRF counts 1.72 million BTC (about US$188 billion) in very early address types thought dormant or lost, which owners cannot migrate.",
+      "value": 1720000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-10-31",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "hrf-quantum-threat-bitcoin-2025"
+      ],
+      "quote": "1.72 million bitcoin (~$188 billion) in very early address types thought to be potentially dormant or lost will be highly vulnerable to long-range quantum attacks.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-movable-hrf",
+      "subject": "bitcoin",
+      "claim": "HRF counts a further 4.49 million BTC (about US$495 billion) exposed at rest whose owners could secure them by moving.",
+      "value": 4490000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-10-31",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "hrf-quantum-threat-bitcoin-2025"
+      ],
+      "quote": "An additional 4.49 million bitcoin (~$495 billion) are vulnerable to long-range quantum attacks, but owners would be able to secure them by moving them to quantum-secure address types.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-exposed-deloitte",
+      "subject": "bitcoin",
+      "claim": "Deloitte's analysis (P2PK plus reused P2PKH only) found over 4 million BTC, about 25% of supply, potentially vulnerable.",
+      "value": 4000000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2020",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "deloitte-quantum-bitcoin-blockchain"
+      ],
+      "quote": "Nevertheless, there are still over 4 million BTC (about 25% of all Bitcoins) which are potentially vulnerable to a quantum attack.",
+      "notes": "Page metadata is dated 2024-10-26 but the text cites Google's 2019 supremacy claim and values 4M BTC at 'over 40 billion USD', implying an analysis date around 2020. asOf is approximate."
+    },
+    {
+      "id": "a-btc-p2pk-deloitte",
+      "subject": "bitcoin-p2pk",
+      "claim": "Deloitte found the P2PK balance practically constant at about 2 million BTC.",
+      "value": 2000000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2020",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "deloitte-quantum-bitcoin-blockchain"
+      ],
+      "quote": "p2pk addresses has stayed practically constant (circa 2M Bitcoins).",
+      "notes": "Higher than the ~1.7M BTC P2PK measured by Chaincode, Project Eleven and Google."
+    },
+    {
+      "id": "a-btc-p2pk-coinshares",
+      "subject": "bitcoin-p2pk",
+      "claim": "CoinShares (Christopher Bendiksen, February 2026) estimates about 1.6 million BTC, about 8% of supply, in legacy P2PK addresses.",
+      "value": 1600000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-02",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "theblock-coinshares-quantum-2026"
+      ],
+      "quote": "The firm estimated roughly 1.6 million BTC, about 8% of total supply, sits in these addresses.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-market-relevant-coinshares",
+      "subject": "bitcoin-p2pk",
+      "claim": "CoinShares argues only about 10,200 BTC sit in P2PK addresses large enough to cause appreciable market disruption if taken.",
+      "value": 10200,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-02",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "theblock-coinshares-quantum-2026"
+      ],
+      "quote": "only about 10,200 BTC are held in addresses large enough to cause any \"appreciable market disruption\" if compromised.",
+      "notes": "A deliberately narrow definition; disputes the 20-50% framing of Chaincode."
+    },
+    {
+      "id": "a-btc-p2pk-utxo-count-coinshares",
+      "subject": "bitcoin-p2pk",
+      "claim": "CoinShares says the remaining P2PK coins are spread across more than 32,000 UTXOs averaging about 50 BTC each.",
+      "value": 32000,
+      "unit": "UTXOs",
+      "low": null,
+      "high": null,
+      "asOf": "2026-02",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "theblock-coinshares-quantum-2026"
+      ],
+      "quote": "The remaining coins are spread across more than 32,000 individual UTXOs averaging around 50 BTC each.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-p2pk-addresses-presidio",
+      "subject": "bitcoin-p2pk",
+      "claim": "Presidio describes the core assumed-lost legacy supply as 1.72 million P2PK coins across almost 36,000 addresses.",
+      "value": 36000,
+      "unit": "addresses",
+      "low": null,
+      "high": null,
+      "asOf": "2026-04",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "1.72 million P2PK coins spread across almost 36,000 addresses",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-satoshi-chaincode",
+      "subject": "satoshi-era-coins",
+      "claim": "Chaincode cites estimates of 600,000 to 1.1 million BTC of Satoshi-era holdings sitting in P2PK outputs untouched since 2009-2010.",
+      "value": null,
+      "unit": "BTC",
+      "low": 600000,
+      "high": 1100000,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "Satoshi-era holdings: Estimated at between 600K and 1.1 million BTC [RR17].",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-patoshi-lerner",
+      "subject": "satoshi-era-coins",
+      "claim": "Sergio Demian Lerner's Patoshi analysis estimates that a single early miner, presumed to be Satoshi, mined close to 1.1 million BTC.",
+      "value": 1100000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2019-04-16",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "lerner-patoshi-2019"
+      ],
+      "quote": "I have three new strong arguments that Satoshi mined close to 1.1M coins (even more than the initial 1M I discovered).",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-patoshi-maxwell-dissent",
+      "subject": "satoshi-era-coins",
+      "claim": "Gregory Maxwell (nullc), quoted by Lerner, disputed the single-miner reading and put the coins plausibly attributable to one party nearer 200,000 BTC.",
+      "value": 200000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2019",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "lerner-patoshi-2019"
+      ],
+      "quote": "If you refer to the lines on the left side of the graph on the page the involved coins there are more like 200k.",
+      "notes": "Quoted inside Lerner's rebuttal post; disagreement with the 1.1M figure."
+    },
+    {
+      "id": "a-btc-satoshi-hrf",
+      "subject": "satoshi-era-coins",
+      "claim": "HRF repeats the 1.1 million BTC Satoshi estimate and places these coins in P2PK addresses with exposed public keys.",
+      "value": 1100000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2025-10-31",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "hrf-quantum-threat-bitcoin-2025"
+      ],
+      "quote": "Satoshi’s estimated 1.1 million BTC (worth over $130 billion), for example, reside in pay-to-public-key (P2PK) addresses with exposed public keys.",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-vs-eth-dormant-ef",
+      "subject": "ethereum",
+      "claim": "The EF Post-Quantum team estimates Ethereum's long-dormant exposure at about 0.1% of supply, against roughly 5% of Bitcoin's supply in early formats believed abandoned.",
+      "value": 0.001,
+      "unit": "share",
+      "low": null,
+      "high": null,
+      "asOf": "2026",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "ef-pq-ethereum-org-2026"
+      ],
+      "quote": "Ethereum's equivalent long-dormant exposure is closer to 0.1% (an EF estimate).",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-supply-20m",
+      "subject": "bitcoin-supply",
+      "claim": "The 20 millionth bitcoin was mined at block height 939,999 on 2026-03-09, leaving about 1 million BTC of the 21 million cap to issue.",
+      "value": 20000000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "theblock-20m-bitcoin-2026"
+      ],
+      "quote": "The milestone was reached at block height 939,999",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-supply-share-issued",
+      "subject": "bitcoin-supply",
+      "claim": "At the 20 millionth coin, more than 95.2% of the 21 million BTC cap had been issued.",
+      "value": 0.952,
+      "unit": "share",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03-09",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "theblock-20m-bitcoin-2026"
+      ],
+      "quote": "more than 95.2% of the foremost cryptocurrency's fixed 21 million cap has now been issued",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-supply-remaining",
+      "subject": "bitcoin-supply",
+      "claim": "The remaining 1 million BTC will take roughly 114 years to issue, with the final fractions expected around 2140.",
+      "value": 114,
+      "unit": "years",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03-09",
+      "kind": "estimate",
+      "confidence": "high",
+      "sources": [
+        "theblock-20m-bitcoin-2026"
+      ],
+      "quote": "The remaining 1 million BTC will take roughly 114 years to issue",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-supply-coingecko",
+      "subject": "bitcoin-supply",
+      "claim": "CoinGecko reports a circulating supply of 20,119,840 BTC on 2026-12-01.",
+      "value": 20119840,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "\"circulating_supply\":20119840.0",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-utxo-set-chaincode",
+      "subject": "bitcoin",
+      "claim": "Chaincode put the UTXO set at about 190 million UTXOs in May 2025.",
+      "value": 190000000,
+      "unit": "UTXOs",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "As of May 2025, the size of Bitcoin’s UTXO set is approximately 190 million UTXOs.",
+      "notes": "Presidio cites 173.19 million UTXOs from a 2025-05-18 mempool.space report; different snapshot or counting."
+    },
+    {
+      "id": "a-btc-utxo-value-concentration",
+      "subject": "bitcoin",
+      "claim": "In a 2025-05-18 UTXO report cited by Presidio, 97.75% of BTC value sat in 5,267,653 UTXOs (about 3.04% of 173.19 million), while 49.12% of UTXOs held under 1,000 sats.",
+      "value": 5267653,
+      "unit": "UTXOs",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05-18",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "97.75% of bitcoin’s value was concentrated in just 5,267,653 UTXOs, or about 3.04% of the 173.19 million UTXOs in the set.",
+      "notes": ""
+    },
+    {
+      "id": "a-crqc-fast-clock-minutes",
+      "subject": "crqc-resource-estimates",
+      "claim": "Google Quantum AI estimates that on superconducting hardware the secp256k1 discrete-log circuits could run in minutes with fewer than half a million physical qubits.",
+      "value": 500000,
+      "unit": "physical qubits",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "On superconducting architectures with 1e-3 physical error rates and planar connectivity, those circuits can execute in minutes using fewer than half a million physical qubits.",
+      "notes": "Upper bound on physical qubits; the paper withholds circuits and publishes a zero-knowledge proof of the estimate."
+    },
+    {
+      "id": "a-crqc-coinshares-13m",
+      "subject": "crqc-resource-estimates",
+      "claim": "CoinShares' February 2026 report says reversing one public key within a day would need a fault-tolerant machine with 13 million physical qubits.",
+      "value": 13000000,
+      "unit": "physical qubits",
+      "low": null,
+      "high": null,
+      "asOf": "2026-02",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "theblock-coinshares-quantum-2026"
+      ],
+      "quote": "reversing a public key within one day would require a fault-tolerant quantum computer with 13 million physical qubits.",
+      "notes": "Disagrees with Google's March 2026 estimate (under 0.5 million physical qubits, minutes). Different assumptions and dates."
+    },
+    {
+      "id": "a-crqc-two-scenarios",
+      "subject": "crqc-resource-estimates",
+      "claim": "Google's paper sets out two planning scenarios: fast-clock machines (superconducting, silicon, photonic) make on-spend and at-rest attacks viable at about the same time; slow-clock machines (neutral atom, ion trap) make at-rest attacks viable meaningfully sooner.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "Scenario 2: At-rest attacks become viable meaningfully sooner than on-spend attacks. This is a possibility if slow-clock quantum platforms advance more rapidly than fast-clock ones.",
+      "notes": ""
+    },
+    {
+      "id": "a-crqc-key-time-9min",
+      "subject": "bitcoin-mempool-exposure",
+      "claim": "Google's current estimate is around 9 minutes per private key derivation on a superconducting CRQC.",
+      "value": 9,
+      "unit": "minutes",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "around 9 minutes per private key derivation on a superconducting qubit CRQC",
+      "notes": ""
+    },
+    {
+      "id": "a-btc-onspend-41pct",
+      "subject": "bitcoin-mempool-exposure",
+      "claim": "Under idealized assumptions, Google estimates a primed fast-clock CRQC would succeed in an on-spend attack on a Bitcoin transaction slightly less than 41% of the time.",
+      "value": 0.41,
+      "unit": "probability",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "The probability of success is slightly less than 41% under the idealized assumptions stated in the caption.",
+      "notes": ""
+    },
+    {
+      "id": "a-ltc-onspend-3pct",
+      "subject": "bitcoin-mempool-exposure",
+      "claim": "With a 2.5-minute block target, the same model gives Litecoin an on-spend success probability below 3%.",
+      "value": 0.03,
+      "unit": "probability",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "we estimate the success probability of an on-spend attack using a superconducting qubit CRQC against Litecoin, a Bitcoin derivative which targets 2.5 minutes between blocks, to be less than 3%.",
+      "notes": ""
+    },
+    {
+      "id": "a-aggarwal-2027",
+      "subject": "crqc-resource-estimates",
+      "claim": "A 2017 analysis estimated that, on its most optimistic projections, a quantum computer able to break Bitcoin's signatures in under 10 minutes could exist as early as 2027.",
+      "value": 2027,
+      "unit": "year",
+      "low": null,
+      "high": null,
+      "asOf": "2017-10-28",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "aggarwal-quantum-attacks-bitcoin-2017"
+      ],
+      "quote": "By our most optimistic estimates, as early as 2027 a quantum computer could exist that can break the elliptic curve signature scheme in less than 10 minutes, the block time used in Bitcoin.",
+      "notes": ""
+    },
+    {
+      "id": "a-qday-p11-2030",
+      "subject": "crqc-timeline",
+      "claim": "Project Eleven's May 2026 report says Q-Day could come as early as 2030.",
+      "value": 2030,
+      "unit": "year",
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-06",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "theblock-projecteleven-qday-2026"
+      ],
+      "quote": "could come as early as 2030",
+      "notes": ""
+    },
+    {
+      "id": "a-qday-ef-2030s",
+      "subject": "crqc-timeline",
+      "claim": "The EF Post-Quantum team says most engineering roadmaps place cryptographic relevance in the early-to-mid 2030s.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "ef-pq-ethereum-org-2026"
+      ],
+      "quote": "Most engineering roadmaps place cryptographic relevance in the early-to-mid 2030s, assuming continued progress in error correction, qubit scaling, and manufacturing.",
+      "notes": ""
+    },
+    {
+      "id": "a-qday-expert-survey",
+      "subject": "crqc-timeline",
+      "claim": "Chaincode notes that a third of respondents to an expert survey gave a 50% or higher likelihood that CRQCs able to break Bitcoin's cryptography emerge between 2030 and 2035.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "a third of the respondents in a recent survey of global experts indicated a likelihood of 50% or more that CRQCs capable of breaking Bitcoin’s cryptography could emerge between 2030-2035.",
+      "notes": ""
+    },
+    {
+      "id": "a-qday-prize-15bit",
+      "subject": "crqc-capability",
+      "claim": "In April 2026 Project Eleven's 1 BTC Q-Day Prize went to a researcher who broke a 15-bit elliptic curve key on public quantum hardware, far from Bitcoin's 256-bit keys.",
+      "value": 15,
+      "unit": "bits",
+      "low": null,
+      "high": null,
+      "asOf": "2026-04-24",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "coindesk-qday-prize-2026"
+      ],
+      "quote": "A 15-bit key has a search space of 32,767 possibilities, tiny by comparison.",
+      "notes": ""
+    },
+    {
+      "id": "a-crqc-may-be-detected-onchain",
+      "subject": "crqc-capability",
+      "claim": "Google's authors argue that quantum progress will become more opaque near cryptographic relevance and that the first CRQCs may be detected on-chain rather than announced.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "Thus, it is conceivable that the existence of early CRQCs may first be detected on the blockchain rather than announced.",
+      "notes": ""
+    },
+    {
+      "id": "a-bip360-p2mr-definition",
+      "subject": "bip-360",
+      "claim": "BIP-360 (Pay-to-Merkle-Root, P2MR) proposes a soft-fork output type that works like P2TR but with the key-path spend removed.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-07-24",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip360-p2mr"
+      ],
+      "quote": "P2MR outputs operate with nearly the same functionality as P2TR (Pay-to-Taproot) outputs, but with the key path spend removed.",
+      "notes": ""
+    },
+    {
+      "id": "a-bip360-no-pq-sigs",
+      "subject": "bip-360",
+      "claim": "BIP-360 itself adds no post-quantum signature scheme; it names ML-DSA and SLH-DSA as candidates needing scrutiny.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-07-24",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip360-p2mr"
+      ],
+      "quote": "Quantum-resistant signature algorithms (e.g. ML-DSA or SLH-DSA) offer different levels of protection and should be scrutinized before use.",
+      "notes": ""
+    },
+    {
+      "id": "a-bip360-merged",
+      "subject": "bip-360",
+      "claim": "BIP-360 was merged into the bitcoin/bips repository on 2026-02-11 under the P2MR name; it remains at Draft status with no activation.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bitcoin-bips-commit-history-2026"
+      ],
+      "quote": "BIP360: Pay to Merkle Root (P2MR) (#1670)",
+      "notes": "Status line in the BIP header reads Draft (version 0.12.1, 2026-07-24)."
+    },
+    {
+      "id": "a-bip360-rename-p2tsh",
+      "subject": "bip-360",
+      "claim": "The BIP-360 changelog records a rewrite renaming P2QRH to P2TSH (version 0.10.0, dated 2025-09-17); the rename was announced publicly on Delving Bitcoin on 2025-12-19.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-09-17",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip360-p2mr"
+      ],
+      "quote": "Rewrote BIP for clarity and renamed from P2QRH to P2TSH",
+      "notes": ""
+    },
+    {
+      "id": "a-bip360-rename-p2mr",
+      "subject": "bip-360",
+      "claim": "The BIP was renamed from Pay-to-Tapscript-Hash (P2TSH) to Pay-to-Merkle-Root (P2MR) in version 0.11.0, 2026-02-10, after objections to the name from Pieter Wuille and others.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-02-10",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip360-p2mr"
+      ],
+      "quote": "Rename BIP from Pay-to-Tapscript-Hash (P2TSH) to Pay-to-Merkle-Root (P2MR)",
+      "notes": ""
+    },
+    {
+      "id": "a-bip360-keypath-removed-2025-07",
+      "subject": "bip-360",
+      "claim": "In July 2025 (v0.8.0) P2QRH was redesigned as P2TR with the vulnerable key path removed, and supported PQ algorithms were cut from three to two.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-07-07",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip360-p2mr"
+      ],
+      "quote": "P2QRH is now a P2TR with the vulnerable key path spend removed.",
+      "notes": ""
+    },
+    {
+      "id": "a-bip360-sqisign-removed",
+      "subject": "bip-360",
+      "claim": "SQIsign was dropped from BIP-360 consideration in January 2025 over performance.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-01-20",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip360-p2mr"
+      ],
+      "quote": "Remove SQIsign from consideration due to significant performance concerns.",
+      "notes": ""
+    },
+    {
+      "id": "a-bip360-wuille-neutral",
+      "subject": "bip-360",
+      "claim": "Pieter Wuille's naming comments on BIP-360 were explicitly not an argument for or against adopting it.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-02-06",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "delving-major-bip360-update-2025"
+      ],
+      "quote": "Neither is intended as an argument either for or against adoption of the BIP itself, which I’m not going to comment on.",
+      "notes": ""
+    },
+    {
+      "id": "a-bip360-critique-leishman",
+      "subject": "bip-360",
+      "claim": "A Delving Bitcoin critic argued BIP-360 does not improve Bitcoin's overall quantum posture, only Taproot's key-path weakness.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-02-12",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "delving-major-bip360-update-2025"
+      ],
+      "quote": "Nothing proposed here improves the quantum security posture for Bitcoin, it only “fixes” a potential weakness in taproot.",
+      "notes": ""
+    },
+    {
+      "id": "a-bip361-merged",
+      "subject": "bip-361",
+      "claim": "BIP-361, Post Quantum Migration and Legacy Signature Sunset (Lopp and coauthors), was assigned on 2026-02-11 and merged on 2026-04-14 as a Draft that requires a not-yet-written post-quantum signature BIP.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-04-14",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bitcoin-bips-commit-history-2026"
+      ],
+      "quote": "BIP361: Post Quantum Migration and Legacy Signature Sunset (#1895)",
+      "notes": ""
+    },
+    {
+      "id": "a-bip361-phase-a",
+      "subject": "bip-361",
+      "claim": "BIP-361 Phase A would permit sends from legacy scripts only to post-quantum scripts, 160,000 blocks (about 3 years) after activation.",
+      "value": 3,
+      "unit": "years",
+      "low": null,
+      "high": null,
+      "asOf": "2026-04-14",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip-0361-pq-migration-sunset"
+      ],
+      "quote": "160,000 blocks (~3 years) after BIP-361 activation.",
+      "notes": ""
+    },
+    {
+      "id": "a-bip361-phase-b",
+      "subject": "bip-361",
+      "claim": "BIP-361 Phase B would, 2 years after Phase A, restrict ECDSA/Schnorr spends to a quantum-safe rescue protocol, a flag day about five years after activation.",
+      "value": 5,
+      "unit": "years",
+      "low": null,
+      "high": null,
+      "asOf": "2026-04-14",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip-0361-pq-migration-sunset"
+      ],
+      "quote": "This is triggered by a well-publicized flag-day five years after activation.",
+      "notes": ""
+    },
+    {
+      "id": "a-bip361-p2pk-no-rescue",
+      "subject": "bip-361",
+      "claim": "BIP-361's authors support Hourglass for P2PK because no rescue protocol is believed possible for P2PK outputs.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-04-14",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip-0361-pq-migration-sunset"
+      ],
+      "quote": "BIP-361 authors support Hourglass for P2PK because it's not currently believed possible to construct a rescue protocol for P2PK UTXOs, as no knowledge asymmetry is known.",
+      "notes": ""
+    },
+    {
+      "id": "a-bip361-original-2025",
+      "subject": "bip-361",
+      "claim": "Lopp first posted the proposal to the bitcoindev list on 2025-07-12, with Phase A at 3 years after BIP-360 implementation and a Phase C seed-phrase recovery marked TBD.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-07-12",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "lopp-pq-migration-proposal-bdml-2025"
+      ],
+      "quote": "Disallows sending of any funds to quantum-vulnerable addresses, hastening the adoption of P2QRH address types.",
+      "notes": ""
+    },
+    {
+      "id": "a-hourglass-v1",
+      "subject": "hourglass",
+      "claim": "Hourglass v1 (Hunter Beast and Michael Casey, 2025-04-29) would limit spends of P2PK outputs to one per block to slow mass liquidation of P2PK coins.",
+      "value": 1,
+      "unit": "P2PK inputs per block",
+      "low": null,
+      "high": null,
+      "asOf": "2025-04-29",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "beast-casey-hourglass-v1-2025"
+      ],
+      "quote": "Hourglass restricts spending P2PK outputs to just one per block.",
+      "notes": ""
+    },
+    {
+      "id": "a-hourglass-v2-rate",
+      "subject": "hourglass",
+      "claim": "Hourglass v2 (2026-02-10) adds a cap of 1 BTC per block, roughly 144 BTC per day, on P2PK spends.",
+      "value": 144,
+      "unit": "BTC per day",
+      "low": null,
+      "high": null,
+      "asOf": "2026-02-10",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "beast-casey-hourglass-v2-2026"
+      ],
+      "quote": "Hourglass V2 further restricts the output amount to a maximum of 1 bitcoin per block, or roughly 144 bitcoin per day.",
+      "notes": ""
+    },
+    {
+      "id": "a-hourglass-v2-duration",
+      "subject": "hourglass",
+      "claim": "Under Hourglass v2 it would take more than 32 years to move all P2PK coins.",
+      "value": 32,
+      "unit": "years",
+      "low": null,
+      "high": null,
+      "asOf": "2026-02-10",
+      "kind": "estimate",
+      "confidence": "high",
+      "sources": [
+        "beast-casey-hourglass-v2-2026"
+      ],
+      "quote": "Under the rules of Hourglass V2, it would take more than 32 years to move all P2PK coins, dramatically reducing quantum-related market risks.",
+      "notes": ""
+    },
+    {
+      "id": "a-qramp-2025",
+      "subject": "qramp",
+      "claim": "QRAMP (Quantum-Resistant Address Migration Protocol, Agustin Cruz, 2025-02-11) proposed a mandatory migration period after which legacy ECDSA funds would be unspendable.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-02-11",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "cruz-qramp-bdml-2025"
+      ],
+      "quote": "enforcing a mandatory migration period for funds held in legacy Bitcoin addresses (secured by ECDSA)",
+      "notes": ""
+    },
+    {
+      "id": "a-qramp-beast-let-qc",
+      "subject": "freeze-vs-steal",
+      "claim": "Replying to QRAMP, Hunter Beast argued against confiscation and for letting quantum-capable parties free up old coins.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-02-19",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "beast-qramp-reply-bdml-2025"
+      ],
+      "quote": "The better option is to let those with quantum computers free up old coins.",
+      "notes": ""
+    },
+    {
+      "id": "a-dryja-commit-reveal",
+      "subject": "commit-reveal",
+      "claim": "Tadge Dryja's May 2025 soft-fork commit/reveal scheme would let owners of hash-type outputs whose public keys are still unknown spend safely after a CRQC appears.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-05-28",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "dryja-pq-commit-reveal-bdml-2025"
+      ],
+      "quote": "This scheme only works for keys that are pubkey hashes (or script hashes) with pubkeys that are unknown to the network.",
+      "notes": ""
+    },
+    {
+      "id": "a-cdr-2018",
+      "subject": "commit-reveal",
+      "claim": "Commit-delay-reveal migration was proposed in 2018 and requires a soft fork; it targets unspent hash-type outputs such as P2PKH whose keys are not yet exposed.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2018",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "It is assumed that a quantum-resistant signature scheme has already been agreed upon and deployed (via soft fork), with CDR also requiring a soft fork to change consensus rules.",
+      "notes": ""
+    },
+    {
+      "id": "a-sig-schnorr-size",
+      "subject": "pq-signatures",
+      "claim": "Schnorr signatures in Bitcoin are 64 bytes with 32-byte public keys (baseline for comparison).",
+      "value": 64,
+      "unit": "bytes",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "Schnorr 1989 ECC 32 bytes 1.0x 64 bytes 1.0x 1.0x 1.0x",
+      "notes": ""
+    },
+    {
+      "id": "a-sig-sphincs-size",
+      "subject": "pq-signatures",
+      "claim": "SPHINCS+ 128s (SLH-DSA family) signatures are 7,856 bytes, about 122 times a Schnorr signature, with 32-byte public keys.",
+      "value": 7856,
+      "unit": "bytes",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "SPHINCS+ 128s 2015 Hash 32 bytes 1.0x 7856 bytes 122x",
+      "notes": ""
+    },
+    {
+      "id": "a-sig-falcon-size",
+      "subject": "pq-signatures",
+      "claim": "FALCON-512 signatures are 666 bytes (about 10x Schnorr) with 897-byte public keys.",
+      "value": 666,
+      "unit": "bytes",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "FALCON 512 2017 Lattice 897 bytes 28x 666 bytes 10x",
+      "notes": ""
+    },
+    {
+      "id": "a-sig-dilithium-size",
+      "subject": "pq-signatures",
+      "claim": "CRYSTALS-Dilithium 44 (ML-DSA family) signatures are 2,420 bytes (about 38x Schnorr) with 1,312-byte public keys.",
+      "value": 2420,
+      "unit": "bytes",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "CRYSTALS-Dilithium 44 2017 Lattice 1312 bytes 41x 2420 bytes 38x",
+      "notes": ""
+    },
+    {
+      "id": "a-sig-shrincs-liquid",
+      "subject": "pq-signatures",
+      "claim": "In March 2026 Blockstream Research deployed a SHRINCS (SPHINCS+ variant) verifier on the Liquid sidechain; Presidio judges SHRINCS and SHRIMPS together the most likely first Bitcoin PQ signature choice.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "In March 2026, Blockstream Research deployed a SHRINCS verifier on the Liquid sidechain.",
+      "notes": ""
+    },
+    {
+      "id": "a-sig-blocksize-increase",
+      "subject": "pq-signatures",
+      "claim": "Because PQ signatures are much larger, Presidio expects a block size increase may be proposed alongside a PQ soft fork.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-04",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "a block size increase may be proposed to maintain practical transaction throughput.",
+      "notes": ""
+    },
+    {
+      "id": "a-migration-76-days",
+      "subject": "bitcoin-migration",
+      "claim": "A 2024 study estimated about 76 days to migrate every UTXO using 100% of block space.",
+      "value": 76,
+      "unit": "days",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "calculating that it would take approximately 76 days, assuming the migration of all UTXOs, 100% of block space dedicated to migration transactions",
+      "notes": ""
+    },
+    {
+      "id": "a-migration-142-days",
+      "subject": "bitcoin-migration",
+      "claim": "Another estimate (Lopp 2024) puts full-UTXO-set migration at 142 days with 100% of block space.",
+      "value": 142,
+      "unit": "days",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "Other estimates to migrate the full UTXO set with 100% block space utilization put the migration at 142 days [Lop24].",
+      "notes": ""
+    },
+    {
+      "id": "a-migration-25pct",
+      "subject": "bitcoin-migration",
+      "claim": "With 25% of block space for migration, Chaincode derives 305 to 568 days for the full UTXO set.",
+      "value": null,
+      "unit": "days",
+      "low": 305,
+      "high": 568,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "If 25% of block space were allocated to migration transactions, migration would require, based on the above ranges, 305 to 568 days to complete.",
+      "notes": ""
+    },
+    {
+      "id": "a-migration-presidio-value",
+      "subject": "bitcoin-migration",
+      "claim": "Presidio, counting by value rather than UTXO count, estimates ~1.1 days to move ~90% of BTC value and ~6.2 days for ~98% using all block space.",
+      "value": 1.1,
+      "unit": "days",
+      "low": null,
+      "high": null,
+      "asOf": "2026-04",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "it would take ~1.1 days to migrate ~90% of bitcoin’s value (~956,000 UTXOs) and ~6.2 days to migrate ~98% of bitcoin’s value (~5,267,000 UTXOs).",
+      "notes": "Disagrees with the 76 to 568 day figures because it ignores dust UTXOs; Presidio says the count-based estimates should not be treated as realistic forecasts."
+    },
+    {
+      "id": "a-chaincode-dual-track",
+      "subject": "bitcoin-pq-roadmap",
+      "claim": "Chaincode proposes contingency measures deployable within about 2 years in parallel with a comprehensive path of about 7 years.",
+      "value": 7,
+      "unit": "years",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "rapidly developing contingency measures (within approximately 2 years) that can be quickly deployed if needed while simultaneously pursuing a comprehensive ~7 year path to optimal quantum resistance.",
+      "notes": ""
+    },
+    {
+      "id": "a-chaincode-5-15-years",
+      "subject": "bitcoin-pq-roadmap",
+      "claim": "Chaincode's best case for the comprehensive path is 5 years and its worst case 15 years.",
+      "value": null,
+      "unit": "years",
+      "low": 5,
+      "high": 15,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "the entire process might complete within 5 years. However, under the worst-case scenario, across all phases, the timeline could extend to 15 years.",
+      "notes": ""
+    },
+    {
+      "id": "a-chaincode-playbook-month1",
+      "subject": "bitcoin-pq-roadmap",
+      "claim": "Chaincode's CRQC Response Playbook, as summarised by Presidio, first prohibits new quantum-vulnerable output types (about month one) and places PQ signature activation around month 6 to 7 if not already done.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-04",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "the priority (roughly month one) is to stop the problem from getting bigger by prohibiting new quantum-vulnerable output types.",
+      "notes": ""
+    },
+    {
+      "id": "a-bitcoin-pq-phase-2026",
+      "subject": "bitcoin-pq-roadmap",
+      "claim": "As of April 2026 there was no agreed specification and no deployment timeline; the ecosystem was still in the research and BIP-drafting phase.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-04",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "Currently, the ecosystem remains firmly in the first phase.",
+      "notes": ""
+    },
+    {
+      "id": "a-bdml-quantum-share",
+      "subject": "bitcoin-pq-roadmap",
+      "claim": "The share of bitcoindev mailing list messages about quantum rose from about 5% in 2024 to about 50% in early 2026.",
+      "value": 0.5,
+      "unit": "share",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "the share of messages discussing quantum-related topics has risen steadily from ~5% in 2024 to ~50% in 2026 (through March).",
+      "notes": ""
+    },
+    {
+      "id": "a-lopp-burn",
+      "subject": "freeze-vs-steal",
+      "claim": "Jameson Lopp argued in March 2025 for burning coins left in vulnerable addresses rather than letting quantum winners take them.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-03-16",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "lopp-against-quantum-recovery-2025"
+      ],
+      "quote": "An argument in favor of burning bitcoin in vulnerable addresses to prevent funds from being taken by those who win the quantum computing race.",
+      "notes": ""
+    },
+    {
+      "id": "a-anti-freeze-principle",
+      "subject": "freeze-vs-steal",
+      "claim": "The opposing view, quoted by Chaincode, is that not freezing user funds is an inviolable Bitcoin property.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "“not freezing user funds is one of Bitcoin’s inviolable properties”",
+      "notes": ""
+    },
+    {
+      "id": "a-coinshares-no-burn",
+      "subject": "freeze-vs-steal",
+      "claim": "CoinShares opposes burning, arguing it would violate the property rights of owners who may simply be inactive.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-02",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "theblock-coinshares-quantum-2026"
+      ],
+      "quote": "burning coins whose owners may simply be inactive would violate Bitcoin's property rights guarantees.",
+      "notes": ""
+    },
+    {
+      "id": "a-google-digital-salvage",
+      "subject": "freeze-vs-steal",
+      "claim": "Google's paper suggests governments could legalise regulated 'digital salvage' as a backstop while recommending that the community burn salvageable coins.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "it would be consistent for public policy to create a legal backstop by legalizing salvage while simultaneously recommending that the community exercise its autonomy to “burn” all salvageable coins.",
+      "notes": ""
+    },
+    {
+      "id": "a-presidio-summit-poll",
+      "subject": "freeze-vs-steal",
+      "claim": "At the Presidio Bitcoin Quantum Summit (2025), support for burning fell from 45% to 38% and for doing nothing rose from 22% to 29%; Hourglass stayed at 33%.",
+      "value": 0.38,
+      "unit": "share",
+      "low": null,
+      "high": null,
+      "asOf": "2025-10-31",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "hrf-quantum-threat-bitcoin-2025"
+      ],
+      "quote": "As shown in the post-summit poll results, support for the “burn” approach declined from 45% to 38%, while the percentage of participants preferring to “do nothing” rose from 22% to 29%.",
+      "notes": ""
+    },
+    {
+      "id": "a-soft-freeze-seed-recovery",
+      "subject": "freeze-vs-steal",
+      "claim": "BitMEX research outlines a soft freeze in which legacy spends are disabled but owners can recover coins by proving knowledge of the wallet seed phrase.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-04",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "Recent research by BitMEX outlines one path by which all legacy spends are turned off, while owners can recover coins by proving they control the original wallet’s seed phrase.",
+      "notes": ""
+    },
+    {
+      "id": "a-p2sh-2012",
+      "subject": "soft-fork-precedent",
+      "claim": "P2SH (BIP-16) was assigned on 2012-01-03 and its rules applied to blocks from 2012-04-01.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2012-04-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip-0016-p2sh"
+      ],
+      "quote": "These new rules should only be applied when validating transactions in blocks with timestamps >= 1333238400 (Apr 1 2012)",
+      "notes": ""
+    },
+    {
+      "id": "a-segwit-bip9-window",
+      "subject": "soft-fork-precedent",
+      "claim": "SegWit (BIP-141, assigned 2015-12-21) was deployed via BIP9 with signalling from 2016-11-15; it activated in August 2017.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2017-08",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip-0141-segwit"
+      ],
+      "quote": "For Bitcoin mainnet, the BIP9 starttime will be midnight 15 November 2016 UTC (Epoch timestamp 1479168000) and BIP9 timeout will be midnight 15 November 2017 UTC (Epoch timestamp 1510704000).",
+      "notes": "Activation month from Chaincode: 'After activating on the network in August 2017'."
+    },
+    {
+      "id": "a-segwit-adoption",
+      "subject": "soft-fork-precedent",
+      "claim": "It took about 6 years after August 2017 activation for 90% of transactions to consistently include a SegWit spend; conception to broad adoption took about 8.5 years.",
+      "value": 6,
+      "unit": "years",
+      "low": null,
+      "high": null,
+      "asOf": "2023",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "After activating on the network in August 2017, its use in transactions has steadily grown, but it took about 6 years for 90% of transactions to consistently involve a SegWit spend",
+      "notes": ""
+    },
+    {
+      "id": "a-taproot-activation",
+      "subject": "soft-fork-precedent",
+      "claim": "Taproot (BIP-341, assigned 2020-01-19) activated at block 709,632 in November 2021.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2021-11",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip-0341-taproot"
+      ],
+      "quote": "The deployment did activate at height 709632 on Bitcoin mainnet.",
+      "notes": "Month from Chaincode: 'The changes were activated on the Bitcoin network in November 2021.'"
+    },
+    {
+      "id": "a-taproot-conception",
+      "subject": "soft-fork-precedent",
+      "claim": "Chaincode dates Taproot and Schnorr from conception (early 2014) to activation (late 2021) at about 7.5 years; Taproot-spending transactions were 30-40% in mid-2025.",
+      "value": 7.5,
+      "unit": "years",
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "The combined Taproot and Schnorr changes were thus in progress, from original conception (early 2014) to activation (late 2021), for ~7.5 years, and the adoption is still ongoing",
+      "notes": ""
+    },
+    {
+      "id": "a-cve-2018-17144-days",
+      "subject": "soft-fork-precedent",
+      "claim": "By contrast, the 2018 inflation bug (CVE-2018-17144) was resolved within days.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2018-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "such as the 2018 inflation bug (CVE-2018-17144), which was resolved within days [BO19]",
+      "notes": ""
+    },
+    {
+      "id": "a-ibit-2025-risk",
+      "subject": "blackrock-ibit",
+      "claim": "BlackRock's iShares Bitcoin Trust prospectus amendment of 2025-05-09 warns that quantum computing could make Bitcoin's cryptography ineffective and compromise wallets holding the Trust's bitcoin.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-05-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ishares-ibit-posam-2025"
+      ],
+      "quote": "If quantum computing is able to advance in that way, there is a risk that quantum computing could result in the cryptography underlying the Bitcoin network becoming ineffective",
+      "notes": ""
+    },
+    {
+      "id": "a-ibit-2026-exposed-keys",
+      "subject": "blackrock-ibit",
+      "claim": "IBIT's 10-Q of 2026-11-06 adds that bitcoin held in addresses with exposed public keys could be taken even if the Trust's own coins were not, depressing the price.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-11-06",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ishares-ibit-10q-q3-2026"
+      ],
+      "quote": "because a significant amount of bitcoin is held in addresses whose public keys have already been exposed, a sufficiently advanced quantum computer could be used to misappropriate that bitcoin, even if the Trust’s own bitcoin were not compromised",
+      "notes": ""
+    },
+    {
+      "id": "a-us-treasury-qr-task-force",
+      "subject": "us-treasury",
+      "claim": "According to IBIT's 10-Q, the US Treasury announced a Quantum-Readiness Task Force on 2026-08-24 with a digital assets workstream.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-08-24",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "ishares-ibit-10q-q3-2026"
+      ],
+      "quote": "On August 24, 2026, the U.S. Treasury Department announced the establishment of a Quantum‑Readiness Task Force to support the financial sector’s transition to post-quantum cryptography",
+      "notes": "Single secondary mention in a filing; Treasury primary announcement not opened."
+    },
+    {
+      "id": "a-eth-eoa-exposure",
+      "subject": "ethereum-eoa",
+      "claim": "An Ethereum EOA's public key is revealed by the signature on its first transaction and stays exposed; EOA keys cannot be rotated without abandoning the account.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "Crucially, while an address initially masks the public key, the moment a user sends their first transaction, the digital signature reveals the full public key to the network",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-top1000-accounts",
+      "subject": "ethereum-eoa",
+      "claim": "Google estimates a fast-clock CRQC could break the 1,000 richest Ethereum accounts, holding about 20.5 million ETH, in less than nine days.",
+      "value": 20500000,
+      "unit": "ETH",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "We estimate that a quantum attacker using a fast-clock CRQC could crack the 1,000 highest-net-worth Ethereum accounts (at the time of writing, holding approximately 20.5 million ETH, see Figure 8) in less than nine days.",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-admin-70",
+      "subject": "ethereum-admin-keys",
+      "claim": "Among the top 500 contracts by ETH balance, at least 70, holding about 2.5 million ETH, are exposed through admin keys; breaking all 70 with a fast-clock CRQC would take under 15 hours.",
+      "value": 2500000,
+      "unit": "ETH",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "At the time of writing, among the top 500 contract accounts by ETH balance, at least 70 accounts, with total holdings of about 2.5 million ETH, see Figure 9, are at risk of account takeover by a quantum attacker due to Admin Vulnerability.",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-admin-stablecoins",
+      "subject": "stablecoins",
+      "claim": "About US$200 billion of stablecoins and tokenized real-world assets on Ethereum sit in contracts controlled by quantum-exposed admin keys.",
+      "value": 200000000000,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "∼200 billion USD in stablecoins and tokenized RWAs",
+      "notes": "USD 2026."
+    },
+    {
+      "id": "a-usdt-usdc-admin",
+      "subject": "stablecoins",
+      "claim": "USDT and USDC contracts grant mint, burn, freeze and upgrade rights to a few multisig-held accounts whose public keys are already exposed by past upgrades, a concentrated single point of quantum failure.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "Due to past upgrades, these public keys are exposed on the blockchain which creates the existential risk of a quantum attacker taking complete control over the smart contract.",
+      "notes": ""
+    },
+    {
+      "id": "a-usdc-tron-precedent",
+      "subject": "stablecoins",
+      "claim": "Precedent for a stablecoin leaving a host chain: Circle stopped minting USDC on TRON in February 2024 and allowed transfers out until February 2025.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2024-02",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "in February 2024, Circle announced [256] that they ceased minting new USDC on the TRON blockchain and allowed users to transfer their coin to other chains until February 2025.",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-vitalik-recovery-fork",
+      "subject": "ethereum",
+      "claim": "Vitalik Buterin's March 2024 plan for a quantum emergency: hard fork, roll back to before large-scale theft, disable EOA transactions, and let users move to smart-contract wallets by proving knowledge of their seed with a STARK.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2024-03-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "buterin-quantum-emergency-2024"
+      ],
+      "quote": "The blockchain would have to hard fork and users would have to download new wallet software, but few users would lose their funds.",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-vitalik-most-exposed",
+      "subject": "ethereum-eoa",
+      "claim": "Buterin notes that any account that has made even one transaction has revealed its public key, so most users would be exposed.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2024-03-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "buterin-quantum-emergency-2024"
+      ],
+      "quote": "But if a user has made even one transaction, then the signature of that transaction reveals the public key, which in a post-quantum world allows revealing the private key. And so most users would be vulnerable.",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-ef-pq-team",
+      "subject": "ethereum",
+      "claim": "The Ethereum Foundation formed a dedicated Post-Quantum Security team in January 2026 and targets core PQ infrastructure milestones by about 2029.",
+      "value": 2029,
+      "unit": "year",
+      "low": null,
+      "high": null,
+      "asOf": "2026-10-23",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "ethereum-org-future-proofing-2026"
+      ],
+      "quote": "Core post-quantum infrastructure milestones target completion by approximately 2029. These are planning targets and may shift.",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-eip8141-hegota",
+      "subject": "ethereum",
+      "claim": "EIP-8141 (native account abstraction, letting accounts choose their own signature verification) is being considered for the Hegota upgrade targeted for 2027.",
+      "value": 2027,
+      "unit": "year",
+      "low": null,
+      "high": null,
+      "asOf": "2026-10-23",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "ethereum-org-future-proofing-2026"
+      ],
+      "quote": "Hegotá (targeted for 2027): FOCIL (EIP-7805) is the consensus-layer headliner. Being considered for inclusion: EIP-8141 (native account abstraction).",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-target-2028",
+      "subject": "ethereum",
+      "claim": "At Devcon (November 2026) Justin Drake proposed December 2028 as the PQ target, with 2029 still the EF's internal deadline.",
+      "value": 2028,
+      "unit": "year",
+      "low": null,
+      "high": null,
+      "asOf": "2026-11-23",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "ef-pqai-0-2026"
+      ],
+      "quote": "At Devcon, Justin Drake put forward December 2028 as a target, with 2029 still the EF's internal deadline with a timeline review planned for January.",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-hash-based",
+      "subject": "ethereum",
+      "claim": "After more than a year of evaluation, the EF advocates hash-based cryptography to replace elliptic curves across consensus, accounts and data.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-11-23",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ef-pqai-0-2026"
+      ],
+      "quote": "After over a year of evaluating candidate signature schemes, we are advocating for hash-based cryptography to replace elliptic curves.",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-keccak-choice",
+      "subject": "ethereum",
+      "claim": "On 2026-11-24 the EF recommended Keccak-256 as the single hash for Ethereum's hash-based cryptography.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-11-24",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ef-pqai-1-keccak-2026"
+      ],
+      "quote": "We recommend Keccak-256 as the hash function for Ethereum's hash-based cryptography.",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-lean-2025",
+      "subject": "ethereum",
+      "claim": "The July 2025 lean Ethereum vision named quantum adversaries as a design target and hash-based cryptography as its foundation.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-07-31",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ef-lean-ethereum-2025"
+      ],
+      "quote": "Hash-based cryptography is emerging as the ideal foundation for lean Ethereum.",
+      "notes": ""
+    },
+    {
+      "id": "a-sol-ed25519-addresses",
+      "subject": "solana",
+      "claim": "Solana account addresses for ordinary keypairs are Ed25519 public keys, so public keys are exposed from account creation.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "solana-pubkey-docs"
+      ],
+      "quote": "Some account addresses are ed25519 public keys, with corresponding secret keys that are managed off-chain.",
+      "notes": ""
+    },
+    {
+      "id": "a-sol-winternitz-vault",
+      "subject": "solana",
+      "claim": "The Solana Winternitz Vault (repository created January 2025) is an opt-in quantum-resistant vault program using Winternitz one-time signatures.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "blueshift-solana-winternitz-vault-2025"
+      ],
+      "quote": "The **Solana Winternitz Vault** is a **quantum-resistant lamports vault** that leverages **Winternitz One-Time Signatures** (WOTS) for security.",
+      "notes": ""
+    },
+    {
+      "id": "a-algorand-ed25519",
+      "subject": "algorand",
+      "claim": "Algorand's consensus and built-in transactions use Ed25519, which is quantum-vulnerable.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "Algorand’s consensus and builtin transactions are based on quantum-vulnerable Ed25519 digital signature scheme.",
+      "notes": ""
+    },
+    {
+      "id": "a-algorand-falcon-state-proofs",
+      "subject": "algorand",
+      "claim": "Algorand State Proofs are signed with quantum-safe Falcon keys.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "algorand-state-proofs-docs"
+      ],
+      "quote": "each participants’ signature is produced using quantum-safe Falcon keys",
+      "notes": ""
+    },
+    {
+      "id": "a-algorand-first-pq-tx",
+      "subject": "algorand",
+      "claim": "Algorand executed its first PQC-secured transaction in 2025.",
+      "value": 2025,
+      "unit": "year",
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "Algorand executed its first PQC-secured transaction in 2025",
+      "notes": ""
+    },
+    {
+      "id": "a-qrl-xmss",
+      "subject": "qrl",
+      "claim": "The QRL, launched in 2018, has used the hash-based XMSS signature scheme from inception and is adding ML-DSA support.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "Its original design was based on the stateful post-quantum signature scheme known as XMSS [241] and it is currently adding support for the stateless post-quantum signature scheme called CRYSTALS-Dilithium [242] and recently standardized by NIST under the name ML-DSA [243].",
+      "notes": "Launch year from the same paper: 'the QRL [63, 64] launched in 2018 stands out as post-quantum from inception.'"
+    },
+    {
+      "id": "a-xrpl-mldsa-alphanet",
+      "subject": "xrp-ledger",
+      "claim": "The XRP Ledger deployed ML-DSA signatures on its AlphaNet test instance.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "the XRP Ledger (XRP) [56, 57], deployed post-quantum ML-DSA signatures on its AlphaNet test instance",
+      "notes": ""
+    },
+    {
+      "id": "a-cardano-hashed-addresses",
+      "subject": "cardano",
+      "claim": "Cardano addresses are blake2b-224 hashes of verifying keys, so spending keys can stay hidden until use.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "cardano-addresses-docs"
+      ],
+      "quote": "The addresses are a blake2b-224 hash of the relevant verifying/public keys",
+      "notes": ""
+    },
+    {
+      "id": "a-cardano-staking-exposure",
+      "subject": "cardano",
+      "claim": "Google notes Cardano's at-rest exposure mainly affects staking and governance voting keys published in registration certificates.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "in Cardano, at-rest vulnerabilities mainly affect staking activity in its Proof-of-Stake consensus protocol as well as voting in its decentralized governance system",
+      "notes": ""
+    },
+    {
+      "id": "a-account-chains-exposed",
+      "subject": "account-model-chains",
+      "claim": "Account-model chains (Ethereum, Solana, Rootstock, Algorand, TRON, XRP Ledger) make long-term public-key exposure inevitable, either using keys directly as addresses or exposing them on first transaction.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "either use public keys directly as account addresses (Solana) or expose them in the first transaction",
+      "notes": ""
+    },
+    {
+      "id": "a-mcap-bitcoin",
+      "subject": "bitcoin",
+      "claim": "Bitcoin market capitalisation was about US$1,219.47 billion on 2026-12-01 (CoinGecko).",
+      "value": 1219468271137,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "\"market_cap\":1219468271137",
+      "notes": "USD 2026, CoinGecko snapshot."
+    },
+    {
+      "id": "a-mcap-ethereum",
+      "subject": "ethereum",
+      "claim": "Ethereum market capitalisation was about US$206.40 billion on 2026-12-01 (CoinGecko).",
+      "value": 206403108643,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "\"market_cap\":206403108643",
+      "notes": "USD 2026, CoinGecko snapshot."
+    },
+    {
+      "id": "a-mcap-tether",
+      "subject": "usdt",
+      "claim": "Tether (USDT) market capitalisation was about US$173.20 billion on 2026-12-01 (CoinGecko).",
+      "value": 173204026518,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "\"market_cap\":173204026518",
+      "notes": "USD 2026, CoinGecko snapshot."
+    },
+    {
+      "id": "a-mcap-usd-coin",
+      "subject": "usdc",
+      "claim": "USD Coin (USDC) market capitalisation was about US$68.90 billion on 2026-12-01 (CoinGecko).",
+      "value": 68898985848,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "\"market_cap\":68898985848",
+      "notes": "USD 2026, CoinGecko snapshot."
+    },
+    {
+      "id": "a-mcap-ripple",
+      "subject": "xrp-ledger",
+      "claim": "XRP market capitalisation was about US$60.81 billion on 2026-12-01 (CoinGecko).",
+      "value": 60808950408,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "\"market_cap\":60808950408",
+      "notes": "USD 2026, CoinGecko snapshot."
+    },
+    {
+      "id": "a-mcap-solana",
+      "subject": "solana",
+      "claim": "Solana market capitalisation was about US$43.64 billion on 2026-12-01 (CoinGecko).",
+      "value": 43643304347,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "\"market_cap\":43643304347",
+      "notes": "USD 2026, CoinGecko snapshot."
+    },
+    {
+      "id": "a-mcap-cardano",
+      "subject": "cardano",
+      "claim": "Cardano market capitalisation was about US$5.66 billion on 2026-12-01 (CoinGecko).",
+      "value": 5664742470,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "\"market_cap\":5664742470",
+      "notes": "USD 2026, CoinGecko snapshot."
+    },
+    {
+      "id": "a-mcap-algorand",
+      "subject": "algorand",
+      "claim": "Algorand market capitalisation was about US$0.73 billion on 2026-12-01 (CoinGecko).",
+      "value": 734249071,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "\"market_cap\":734249071",
+      "notes": "USD 2026, CoinGecko snapshot."
+    },
+    {
+      "id": "a-mcap-quantum-resistant-ledger",
+      "subject": "qrl",
+      "claim": "QRL market capitalisation was about US$0.08 billion on 2026-12-01 (CoinGecko).",
+      "value": 82563794,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "\"market_cap\":82563794",
+      "notes": "USD 2026, CoinGecko snapshot."
+    },
+    {
+      "id": "a-mcap-total",
+      "subject": "crypto-market",
+      "claim": "Total crypto market capitalisation was about US$2.11 trillion on 2026-12-01 (CoinGecko).",
+      "value": 2105774462543,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "2105774462543.4731",
+      "notes": "USD 2026."
+    },
+    {
+      "id": "a-btc-dominance",
+      "subject": "crypto-market",
+      "claim": "Bitcoin was about 57.8% of total crypto market capitalisation on 2026-12-01 (CoinGecko).",
+      "value": 0.578,
+      "unit": "share",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "coingecko-markets-2026-12-01"
+      ],
+      "quote": "\"market_cap_percentage\":{\"btc\":57.83114614392687",
+      "notes": ""
+    },
+    {
+      "id": "a-sha256-roles",
+      "subject": "bitcoin-sha256",
+      "claim": "In Bitcoin SHA-256 is used for mining, transaction IDs, transaction signing (message hashing), checksums, and with RIPEMD-160 for public key hashes (HASH-160).",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "SHA-256 being used for a variety of purposes including mining (hashing of block headers to “mine” a block), generating transaction IDs, signing transactions, checksums and generating public key hashes (in combination with RIPEMD-160 in the form of HASH-160)",
+      "notes": ""
+    },
+    {
+      "id": "a-sha256-pow-whitepaper",
+      "subject": "bitcoin-sha256",
+      "claim": "The Bitcoin whitepaper's proof of work scans for a value whose SHA-256 hash begins with a number of zero bits, and blocks commit to transactions through a Merkle tree root.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2008-10-31",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "nakamoto-bitcoin-2008"
+      ],
+      "quote": "The proof-of-work involves scanning for a value that when hashed, such as with SHA-256, the hash begins with a number of zero bits.",
+      "notes": ""
+    },
+    {
+      "id": "a-grover-weakens-not-breaks",
+      "subject": "bitcoin-sha256",
+      "claim": "Grover's algorithm gives only a quadratic speedup, so SHA-256 and RIPEMD-160 are somewhat weakened but by no means broken by foreseeable CRQCs.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "high",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "For Bitcoin, the implication is that the security of SHA-256 and RIPEMD-160 is somewhat weakened, but by no means broken.",
+      "notes": ""
+    },
+    {
+      "id": "a-grover-mining-parallel",
+      "subject": "bitcoin-mining",
+      "claim": "Quantum mining cannot be easily parallelized and must compete with fast ASICs, so its impact on mining is judged limited and far off.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "Unlike classical mining, quantum mining cannot be easily parallelized",
+      "notes": ""
+    },
+    {
+      "id": "a-grover-mining-aggarwal",
+      "subject": "bitcoin-mining",
+      "claim": "Aggarwal et al. (2017) found Bitcoin's proof of work relatively resistant to quantum speedup for the following decade because ASICs are far faster than projected quantum clock speeds.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2017-10-28",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "aggarwal-quantum-attacks-bitcoin-2017"
+      ],
+      "quote": "We find that the proof-of-work used by Bitcoin is relatively resistant to substantial speedup by quantum computers in the next 10 years, mainly because specialized ASIC miners are extremely fast compared to the estimated clock speed of near-term quantum computers.",
+      "notes": ""
+    },
+    {
+      "id": "a-quantum-mining-risk",
+      "subject": "bitcoin-mining",
+      "claim": "If quantum mining did become dominant, Chaincode flags correlated forks and mining centralization as the main risks.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2025-05",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "chaincode-milton-shikhelman-2025"
+      ],
+      "quote": "there is the potential for network instability due to correlated fork events if aggressive quantum mining strategies are pursued, and there is a centralization risk if quantum mining becomes dominant.",
+      "notes": ""
+    },
+    {
+      "id": "a-p2sh-collision-margin",
+      "subject": "bitcoin-sha256",
+      "claim": "BIP-141 lengthened script hashes to 256 bits for P2WSH because 160-bit P2SH gives only about 2^80 collision security, which is no longer infeasible: collision resistance matters where a counterparty helps build the script.",
+      "value": 80,
+      "unit": "bits",
+      "low": null,
+      "high": null,
+      "asOf": "2015-12-21",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip-0141-segwit"
+      ],
+      "quote": "The increased size improves security against possible collision attacks, as 2<sup>80</sup> work is not infeasible anymore",
+      "notes": "Collision vs preimage distinction: preimage resistance of HASH-160 and SHA-256 protects key hashes and PoW; collision resistance matters for multi-party script commitments."
+    },
+    {
+      "id": "a-p2mr-hash-strength",
+      "subject": "bip-360",
+      "claim": "P2MR uses a 256-bit hash output, giving 128 bits of collision resistance and 256 bits of preimage resistance, the same as P2WSH.",
+      "value": 128,
+      "unit": "bits",
+      "low": null,
+      "high": null,
+      "asOf": "2026-07-24",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bip360-p2mr"
+      ],
+      "quote": "P2MR uses a 256-bit hash output, providing 128 bits of collision resistance and 256 bits of preimage resistance.",
+      "notes": ""
+    },
+    {
+      "id": "a-sha256-cryptanalysis-2026",
+      "subject": "bitcoin-sha256",
+      "claim": "As of November 2026 the EF summarises SHA-256 cryptanalysis as practical collisions on 35 of 64 rounds and the best collision attack on 38 rounds; full SHA-256 is unbroken.",
+      "value": 38,
+      "unit": "rounds",
+      "low": null,
+      "high": null,
+      "asOf": "2026-11-24",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "ef-pqai-1-keccak-2026"
+      ],
+      "quote": "But practical collisions reach 35 of its 64 rounds, and the best collision attack reaches 38, more than half of its total rounds",
+      "notes": "One paper cited by the EF is titled 'up to 37 Steps'; the EF text says 38."
+    },
+    {
+      "id": "a-broken-primitives-range",
+      "subject": "bitcoin-sha256",
+      "claim": "A systematic study of broken primitives in Bitcoin found effects ranging from minor privacy loss to complete breakdown of the currency, depending on which primitive breaks and how.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2016-02-19",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "giechaskiel-broken-primitives-2016"
+      ],
+      "quote": "Our analysis reveals a wide range of possible effects depending on the primitive and type of breakage, ranging from minor privacy violations to a complete breakdown of the currency.",
+      "notes": ""
+    },
+    {
+      "id": "a-android-securerandom-2013",
+      "subject": "android-securerandom-2013",
+      "claim": "On 2013-08-11 Bitcoin.org warned that a weakness in Android's secure random number generator made all Android-generated wallets to date vulnerable to theft; affected apps shipped key-rotation updates.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2013-08-11",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bitcoin-org-android-alert-2013"
+      ],
+      "quote": "We recently learned that a component of Android responsible for generating secure random numbers contains critical weaknesses, that render all Android wallets generated to date vulnerable to theft.",
+      "notes": ""
+    },
+    {
+      "id": "a-milksad-theft",
+      "subject": "milk-sad-2023",
+      "claim": "Weak entropy in Libbitcoin Explorer 3.x (bx seed, CVE-2023-39910) led to a 2023-07-12 theft of about 29.65 BTC (over US$850,000) by one actor.",
+      "value": 29.65,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2023-08-08",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "milksad-disclosure-2023"
+      ],
+      "quote": "We attribute these to one well-prepared actor, who stole around ~29.65 BTC worth upwards of $850,000 USD in Bitcoin alone (8/2023 exchange rate).",
+      "notes": "USD 2023."
+    },
+    {
+      "id": "a-milksad-scale",
+      "subject": "milk-sad-2023",
+      "claim": "The Milk Sad team saw theft transactions drawing from what looked like up to a thousand wallet owners on Bitcoin alone.",
+      "value": 1000,
+      "unit": "wallet owners",
+      "low": null,
+      "high": null,
+      "asOf": "2023-08-08",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "milksad-disclosure-2023"
+      ],
+      "quote": "The publicly visible Bitcoin transactions of the theft pull in funds from what looks like many different wallets, possibly by up to a thousand different wallet owners on Bitcoin alone.",
+      "notes": ""
+    },
+    {
+      "id": "a-trustwallet-loss",
+      "subject": "trust-wallet-2023",
+      "claim": "Trust Wallet's browser-extension weak-entropy flaw (CVE-2023-31290) led to losses of about US$170,000 across two exploitation waves.",
+      "value": 170000,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2023-04-22",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "milksad-disclosure-2023"
+      ],
+      "quote": "Despite our best efforts, two exploits occurred, resulting in a total loss of approximately $170,000 USD at the time of the attack.",
+      "notes": "Trust Wallet post-mortem text quoted by Milk Sad. USD 2023."
+    },
+    {
+      "id": "a-trustwallet-bounty",
+      "subject": "trust-wallet-2023",
+      "claim": "Trust Wallet paid a US$100,000 bug bounty to Ledger Donjon, which disclosed the flaw on 2022-11-17; public disclosure followed on 2023-04-22.",
+      "value": 100000,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2023-04",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "milksad-disclosure-2023"
+      ],
+      "quote": "Additionally, they paid a significant $100,000 USD bug bounty to Ledger Donjon for the coordinated disclosure.",
+      "notes": ""
+    },
+    {
+      "id": "a-profanity-2022",
+      "subject": "profanity-2022",
+      "claim": "1inch disclosed on 2022-09-15 that the Profanity vanity-address tool seeded private keys from far too little entropy, making generated addresses recoverable.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2022-09-15",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "oneinch-profanity-2022"
+      ],
+      "quote": "In early 2022, some of the 1inch contributors noticed that Profanity used a random 32-bit vector to seed 256-bit private keys and suspected it could be unsafe.",
+      "notes": ""
+    },
+    {
+      "id": "a-biased-nonces-2019",
+      "subject": "ecdsa-nonce-weakness",
+      "claim": "Breitner and Heninger computed hundreds of Bitcoin private keys from signatures made with biased nonces due to implementation flaws.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2019-01-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "breitner-heninger-biased-nonce-2019"
+      ],
+      "quote": "In this paper, we compute hundreds of Bitcoin private keys and dozens of Ethereum, Ripple, SSH, and HTTPS private keys by carrying out cryptanalytic attacks against digital signatures contained in public blockchains and Internet-wide scans.",
+      "notes": ""
+    },
+    {
+      "id": "a-polynonce-2023",
+      "subject": "ecdsa-nonce-weakness",
+      "claim": "Kudelski's Polynonce work (2023) showed that ECDSA nonces from weak PRNGs with algebraic relations leak the signing key.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2023-03-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "macchetti-related-nonce-ecdsa-2023"
+      ],
+      "quote": "We describe a new related nonce attack able to extract the original signing key from a small collection of ECDSA signatures generated with weak PRNGs.",
+      "notes": ""
+    },
+    {
+      "id": "a-halfhalf-2023",
+      "subject": "ecdsa-nonce-weakness",
+      "claim": "A 2023 study found a custom implementation emptying hundreds of compromised Bitcoin addresses over many years via weak 'half-half' nonces.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2023",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "rowe-half-half-nonces-2023"
+      ],
+      "quote": "identify and track the activities of an apparently custom ECDSA/Bitcoin implementation that has been used to empty hundreds of compromised Bitcoin addresses for many years.",
+      "notes": ""
+    },
+    {
+      "id": "a-bitforge-2023",
+      "subject": "bitforge-2023",
+      "claim": "Fireblocks' BitForge disclosure (2023-08-09) found zero-day flaws in GG18, GG20 and Lindell17 threshold-ECDSA implementations used by more than 15 wallet providers, blockchains and open-source projects.",
+      "value": 15,
+      "unit": "providers",
+      "low": null,
+      "high": null,
+      "asOf": "2023-08-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "fireblocks-bitforge-2023"
+      ],
+      "quote": "the team uncovered zero-day vulnerabilities in implementations used by more than 15 digital asset wallet providers, blockchains, and open-source pro",
+      "notes": "Quote is cut where the page text is truncated."
+    },
+    {
+      "id": "a-bitforge-impact",
+      "subject": "bitforge-2023",
+      "claim": "Left unremedied, the GG18/GG20 flaw would let an attacker exfiltrate the full private key from an MPC wallet.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2023-08-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "fireblocks-bitforge-2023"
+      ],
+      "quote": "would enable attackers to exploit a newly discovered flaw in the GG18 and GG20 protocols by exfiltrating the full private key due to a missing zero-knowledge proof.",
+      "notes": ""
+    },
+    {
+      "id": "a-bybit-loss",
+      "subject": "bybit-2025",
+      "claim": "The FBI attributed the theft of about US$1.5 billion from Bybit on or about 2025-02-21 to North Korea (TraderTraitor).",
+      "value": 1500000000,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2025-02-26",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "fbi-ic3-bybit-2025"
+      ],
+      "quote": "was responsible for the theft of approximately $1.5 billion USD in virtual assets from cryptocurrency exchange, Bybit, on or about February 21, 2025.",
+      "notes": "USD 2025."
+    },
+    {
+      "id": "a-bybit-cause",
+      "subject": "bybit-2025",
+      "claim": "The Bybit theft (401,347 ETH among over US$1.4 billion) came from a tampered Safe{Wallet} signing interface that showed signers a different transaction, not from any cryptographic break.",
+      "value": 401347,
+      "unit": "ETH",
+      "low": null,
+      "high": null,
+      "asOf": "2025-03-10",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "nccgroup-bybit-analysis-2025"
+      ],
+      "quote": "On 21st February 2025, Bybit suffered the largest cryptocurrency theft ever recorded, with more than $1.4 billion assets, including 401,347 ETH, drained from its cold wallet.",
+      "notes": ""
+    },
+    {
+      "id": "a-trezor-2020",
+      "subject": "hardware-wallets",
+      "claim": "Kraken Security Labs showed in January 2020 that seeds could be extracted from Trezor One and Model T with brief physical access, a flaw not fixable without hardware redesign; a BIP39 passphrase mitigates it.",
+      "value": 15,
+      "unit": "minutes",
+      "low": null,
+      "high": null,
+      "asOf": "2020-01-31",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "kraken-trezor-flaw-2020"
+      ],
+      "quote": "The attack requires just 15 minutes of physical access to the device.",
+      "notes": "Kraken says the flaw is hard to fix without a hardware redesign and recommends a BIP39 passphrase as mitigation."
+    },
+    {
+      "id": "a-liquid-2026",
+      "subject": "liquid-network",
+      "claim": "According to IBIT's 10-Q, a software vulnerability in the Liquid Network federated sidechain was exploited on 2026-09-06 to withdraw about 4,000 BTC from its reserves.",
+      "value": 4000,
+      "unit": "BTC",
+      "low": null,
+      "high": null,
+      "asOf": "2026-09-06",
+      "kind": "documented",
+      "confidence": "low",
+      "sources": [
+        "ishares-ibit-10q-q3-2026"
+      ],
+      "quote": "on September 6, 2026, a vulnerability in the software underlying the Liquid Network, a Bitcoin sidechain, was exploited to withdraw approximately 4,000 bitcoin from the network’s reserves.",
+      "notes": "Single mention in a risk-factor section; root cause not examined here."
+    },
+    {
+      "id": "a-cve-2018-17144-partial",
+      "subject": "cve-2018-17144",
+      "claim": "CVE-2018-17144 was reported on 2018-09-17 as a denial-of-service bug; developers patched it on 2018-09-18 while disclosing only the DoS part, withholding the inflation impact to give systems time to upgrade.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2018-09-20",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bitcoincore-cve-2018-17144-notice-2018"
+      ],
+      "quote": "In order to encourage rapid upgrades, the decision was made to immediately patch and disclose the less serious Denial of Service vulnerability, concurrently with reaching out to miners, businesses, and other affected systems while delaying publication of the full issue to give times for systems to upgrade.",
+      "notes": ""
+    },
+    {
+      "id": "a-cve-2018-17144-leak",
+      "subject": "cve-2018-17144",
+      "claim": "A public forum post revealed the full impact on 2018-09-20; by full disclosure over half of hashrate had upgraded and no exploitation was known.",
+      "value": 0.5,
+      "unit": "share of hashrate",
+      "low": null,
+      "high": null,
+      "asOf": "2018-09-20",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bitcoincore-cve-2018-17144-notice-2018"
+      ],
+      "quote": "At this time we believe over half of the Bitcoin hashrate has upgraded to patched nodes. We are unaware of any attempts to exploit this vulnerability.",
+      "notes": ""
+    },
+    {
+      "id": "a-zcash-secret",
+      "subject": "zcash-counterfeiting-2018",
+      "claim": "Zcash's counterfeiting flaw was found on 2018-03-01, fixed silently by the Sapling upgrade on 2018-10-28 and disclosed on 2019-02-05, kept secret for about 11 months even from most of the company's own engineers.",
+      "value": 11,
+      "unit": "months",
+      "low": null,
+      "high": null,
+      "asOf": "2019-02-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "Eleven months ago we discovered a counterfeiting vulnerability in the cryptography underlying some kinds of zero-knowledge proofs.",
+      "notes": ""
+    },
+    {
+      "id": "a-zcash-dates",
+      "subject": "zcash-counterfeiting-2018",
+      "claim": "The flaw was discovered by a Zcash Company cryptographer on 2018-03-01 and shared privately with two affected projects.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2018-03-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "The counterfeiting vulnerability was discovered by a cryptographer employed by the Zerocoin Electric Coin Company (aka The Zcash Company) on March 1st, 2018.",
+      "notes": ""
+    },
+    {
+      "id": "a-core-critical-adhoc",
+      "subject": "bitcoin-core-disclosure",
+      "claim": "Bitcoin Core's disclosure policy excludes critical bugs (coin theft, inflation) from its standard embargo timelines; they would most likely need an ad-hoc procedure.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bitcoincore-security-advisories-policy"
+      ],
+      "quote": "Critical bugs are not considered in the standard policy, as they would most likely require an ad-hoc procedure.",
+      "notes": ""
+    },
+    {
+      "id": "a-core-embargo",
+      "subject": "bitcoin-core-disclosure",
+      "claim": "Medium and High severity Bitcoin Core vulnerabilities are disclosed 2 weeks after the last affected release reaches end of life (about a year after the fix).",
+      "value": 2,
+      "unit": "weeks",
+      "low": null,
+      "high": null,
+      "asOf": "2026",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bitcoincore-security-advisories-policy"
+      ],
+      "quote": "Medium and High severity vulnerabilities will be disclosed 2 weeks after the last affected release goes End of Life",
+      "notes": ""
+    },
+    {
+      "id": "a-eth-bounty-max",
+      "subject": "ethereum-bug-bounty",
+      "claim": "The Ethereum Foundation bug bounty pays up to US$1,000,000 for protocol, client and compiler bugs.",
+      "value": 1000000,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ethereum-bug-bounty-2026"
+      ],
+      "quote": "Earn up to 1,000,000 USD and a place on the leaderboard by finding protocol, client and language compiler bugs affecting the Ethereum network.",
+      "notes": "USD 2026."
+    },
+    {
+      "id": "a-immunefi-paid",
+      "subject": "immunefi",
+      "claim": "Immunefi reports more than US$140 million paid in bounties across 650+ protocols and claims 93% of crypto's critical vulnerability disclosures.",
+      "value": 140000000,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2026-12-01",
+      "kind": "documented",
+      "confidence": "low",
+      "sources": [
+        "immunefi-homepage-2026"
+      ],
+      "quote": "93% of crypto's critical vulnerability disclosures come through Immunefi, and researchers here have been paid $140M+, more than the rest of the market combined.",
+      "notes": "Vendor self-reported figures. USD cumulative to 2026."
+    },
+    {
+      "id": "a-google-zk-disclosure",
+      "subject": "quantum-disclosure",
+      "claim": "Google Quantum AI withheld its ECDLP circuits and published a zero-knowledge proof of the resource estimates instead, framing this as responsible disclosure for hard-to-fix flaws.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "Consequently, we believe it is consistent with the principles of responsible disclosure to withhold the quantum circuits necessary to launch quantum attacks.",
+      "notes": ""
+    },
+    {
+      "id": "a-google-zk-bug",
+      "subject": "quantum-disclosure",
+      "claim": "Version 2 of the paper (2026-04-15) patched a software bug that had allowed an exploit against the soundness of its zero-knowledge proof.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-04-15",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "babbush-ecc-cryptocurrency-whitepaper-2026"
+      ],
+      "quote": "v2 patches software bug enabling exploit against ZKP soundness",
+      "notes": ""
+    },
+    {
+      "id": "a-bip361-covert-bleed",
+      "subject": "quantum-disclosure",
+      "claim": "BIP-361's authors warn a quantum attacker could withhold transactions and drain funds slowly so that Q-Day becomes known only much later.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-04-14",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "bip-0361-pq-migration-sunset"
+      ],
+      "quote": "Quantum attackers could compute the private key for known public keys then transfer all funds weeks or months later, in a covert bleed to not alert chain watchers.",
+      "notes": ""
+    },
+    {
+      "id": "a-presidio-agreement-hurdle",
+      "subject": "quantum-disclosure",
+      "claim": "Presidio names reaching agreement that quantum theft is even occurring as the first major hurdle of a rapid response.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-04",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "the first major, potential hurdle is reaching agreement that quantum-capable theft is even occurring.",
+      "notes": ""
+    },
+    {
+      "id": "a-milksad-fast-disclosure",
+      "subject": "milk-sad-2023",
+      "claim": "With thefts ongoing and no channel to affected users, the Milk Sad team chose publication within days rather than a long coordinated disclosure.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2023-08-08",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "milksad-disclosure-2023"
+      ],
+      "quote": "If we wanted to give affected bx wallet owners the chance to recover their funds, we would have to aim for a publication in days, not months.",
+      "notes": ""
+    },
+    {
+      "id": "a-bitcoin-emergency-precedents",
+      "subject": "soft-fork-precedent",
+      "claim": "Bitcoin has shipped rapid emergency fixes before: the 2010 value overflow, the 2013 chain split and the 2018 inflation bug.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-04",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "presidio-bitcoin-quantum-readiness-2026"
+      ],
+      "quote": "bitcoin has coordinated rapid emergency fixes before (2010 value overflow, 2013 chain split, 2018 inflation bug).",
+      "notes": ""
+    }
+  ],
+  "timelines": [
+    {
+      "id": "bitcoin-pq-proposals",
+      "title": "Bitcoin post-quantum proposals and signals",
+      "events": [
+        {
+          "date": "2018",
+          "precision": "year",
+          "kind": "introduced",
+          "actors": [
+            "tim-ruffing",
+            "adam-back"
+          ],
+          "text": "Commit-delay-reveal style migration schemes are proposed for moving unexposed coins after a quantum break.",
+          "sources": [
+            "chaincode-milton-shikhelman-2025"
+          ],
+          "quote": "The Commit-Delay-Reveal (CDR) protocol was proposed in 2018 [SIZ+18], with variants having been independently proposed in the same year on Twitter by Adam Back (referencing Johnson Lau) [Bac18] and on the Bitcoin Development Mailing List by Tim Ruffing [Ruf18]."
+        },
+        {
+          "date": "2024-12-18",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "hunter-beast"
+          ],
+          "text": "BIP number 360 is assigned to the P2QRH quantum-resistant output proposal.",
+          "sources": [
+            "bip360-p2mr"
+          ],
+          "quote": "Assigned BIP number."
+        },
+        {
+          "date": "2025-01-20",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "hunter-beast"
+          ],
+          "text": "SQIsign is dropped from BIP-360 over performance.",
+          "sources": [
+            "bip360-p2mr"
+          ],
+          "quote": "Remove SQIsign from consideration due to significant performance concerns."
+        },
+        {
+          "date": "2025-02-11",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "agustin-cruz"
+          ],
+          "text": "QRAMP proposes a mandatory migration deadline after which legacy ECDSA coins become unspendable.",
+          "sources": [
+            "cruz-qramp-bdml-2025"
+          ],
+          "quote": "enforcing a mandatory migration period for funds held in legacy Bitcoin addresses (secured by ECDSA)"
+        },
+        {
+          "date": "2025-02-19",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "hunter-beast"
+          ],
+          "text": "Hunter Beast opposes confiscation in the QRAMP thread.",
+          "sources": [
+            "beast-qramp-reply-bdml-2025"
+          ],
+          "quote": "I don't see why old coins should be confiscated."
+        },
+        {
+          "date": "2025-03-16",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "jameson-lopp"
+          ],
+          "text": "Jameson Lopp argues for burning coins in vulnerable addresses rather than allowing quantum recovery.",
+          "sources": [
+            "lopp-against-quantum-recovery-2025"
+          ],
+          "quote": "An argument in favor of burning bitcoin in vulnerable addresses to prevent funds from being taken by those who win the quantum computing race."
+        },
+        {
+          "date": "2025-04-29",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "hunter-beast",
+            "michael-casey"
+          ],
+          "text": "Hourglass proposes limiting P2PK spends to one per block.",
+          "sources": [
+            "beast-casey-hourglass-v1-2025"
+          ],
+          "quote": "Hourglass restricts spending P2PK outputs to just one per block."
+        },
+        {
+          "date": "2025-05",
+          "precision": "month",
+          "kind": "reported",
+          "actors": [
+            "chaincode-labs"
+          ],
+          "text": "Chaincode Labs publishes its quantum status report, estimating about 6.26 million BTC exposed.",
+          "sources": [
+            "chaincode-milton-shikhelman-2025"
+          ],
+          "quote": "potentially enabling the theft of ~6.26 million BTC (~US$650 billion)"
+        },
+        {
+          "date": "2025-05-28",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "tadge-dryja"
+          ],
+          "text": "Tadge Dryja posts a soft-fork commit/reveal scheme for unexposed hash-type outputs.",
+          "sources": [
+            "dryja-pq-commit-reveal-bdml-2025"
+          ],
+          "quote": "This scheme only works for keys that are pubkey hashes (or script hashes) with pubkeys that are unknown to the network."
+        },
+        {
+          "date": "2025-07-07",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "hunter-beast",
+            "ethan-heilman"
+          ],
+          "text": "BIP-360 is redesigned as Taproot with the key path removed.",
+          "sources": [
+            "bip360-p2mr"
+          ],
+          "quote": "P2QRH is now a P2TR with the vulnerable key path spend removed."
+        },
+        {
+          "date": "2025-07-12",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "jameson-lopp"
+          ],
+          "text": "Jameson Lopp posts the phased migration and legacy-signature sunset proposal to the bitcoindev list.",
+          "sources": [
+            "lopp-pq-migration-proposal-bdml-2025"
+          ],
+          "quote": "At a preset block-height, nodes reject transactions that rely on ECDSA/Schnorr keys."
+        },
+        {
+          "date": "2025-09-17",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "hunter-beast",
+            "ethan-heilman",
+            "isabel-foxen-duke"
+          ],
+          "text": "BIP-360 is rewritten and renamed from P2QRH to P2TSH (changelog date).",
+          "sources": [
+            "bip360-p2mr"
+          ],
+          "quote": "Rewrote BIP for clarity and renamed from P2QRH to P2TSH"
+        },
+        {
+          "date": "2025-10-31",
+          "precision": "day",
+          "kind": "reported",
+          "actors": [
+            "human-rights-foundation"
+          ],
+          "text": "HRF reports post-summit polling: support for burning falls from 45% to 38%.",
+          "sources": [
+            "hrf-quantum-threat-bitcoin-2025"
+          ],
+          "quote": "As shown in the post-summit poll results, support for the “burn” approach declined from 45% to 38%, while the percentage of participants preferring to “do nothing” rose from 22% to 29%."
+        },
+        {
+          "date": "2025-12-19",
+          "precision": "day",
+          "kind": "announced",
+          "actors": [
+            "hunter-beast"
+          ],
+          "text": "The P2TSH rewrite is announced on Delving Bitcoin.",
+          "sources": [
+            "delving-major-bip360-update-2025"
+          ],
+          "quote": "We have renamed this proposed output type \"Pay-to-Tapscript-Hash (P2TSH)\" for clarity"
+        },
+        {
+          "date": "2026-02-08",
+          "precision": "day",
+          "kind": "reported",
+          "actors": [
+            "coinshares",
+            "christopher-bendiksen"
+          ],
+          "text": "CoinShares argues only about 10,200 BTC would cause appreciable market disruption.",
+          "sources": [
+            "theblock-coinshares-quantum-2026"
+          ],
+          "quote": "only about 10,200 BTC are held in addresses large enough to cause any \"appreciable market disruption\" if compromised."
+        },
+        {
+          "date": "2026-02-10",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "hunter-beast",
+            "ethan-heilman",
+            "isabel-foxen-duke"
+          ],
+          "text": "BIP-360 is renamed Pay-to-Merkle-Root (P2MR).",
+          "sources": [
+            "bip360-p2mr"
+          ],
+          "quote": "Rename BIP from Pay-to-Tapscript-Hash (P2TSH) to Pay-to-Merkle-Root (P2MR)"
+        },
+        {
+          "date": "2026-02-10",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "hunter-beast",
+            "michael-casey"
+          ],
+          "text": "Hourglass v2 adds a 1 BTC per block cap on P2PK spends.",
+          "sources": [
+            "beast-casey-hourglass-v2-2026"
+          ],
+          "quote": "Hourglass V2 further restricts the output amount to a maximum of 1 bitcoin per block, or roughly 144 bitcoin per day."
+        },
+        {
+          "date": "2026-02-11",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "bip-editors"
+          ],
+          "text": "BIP-360 (P2MR) is merged into the bitcoin/bips repository as a Draft.",
+          "sources": [
+            "bitcoin-bips-commit-history-2026"
+          ],
+          "quote": "BIP360: Pay to Merkle Root (P2MR) (#1670)"
+        },
+        {
+          "date": "2026-02-11",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "jameson-lopp"
+          ],
+          "text": "BIP number 361 is assigned to the legacy signature sunset proposal.",
+          "sources": [
+            "bip-0361-pq-migration-sunset"
+          ],
+          "quote": "Assigned: 2026-02-11"
+        },
+        {
+          "date": "2026-03",
+          "precision": "month",
+          "kind": "introduced",
+          "actors": [
+            "blockstream-research"
+          ],
+          "text": "A SHRINCS post-quantum signature verifier is deployed on the Liquid sidechain.",
+          "sources": [
+            "presidio-bitcoin-quantum-readiness-2026"
+          ],
+          "quote": "In March 2026, Blockstream Research deployed a SHRINCS verifier on the Liquid sidechain."
+        },
+        {
+          "date": "2026-03-30",
+          "precision": "day",
+          "kind": "reported",
+          "actors": [
+            "google-quantum-ai",
+            "dan-boneh",
+            "justin-drake"
+          ],
+          "text": "Google Quantum AI and coauthors publish secp256k1 resource estimates (under 500,000 physical qubits, minutes) with a zero-knowledge proof instead of circuits.",
+          "sources": [
+            "babbush-ecc-cryptocurrency-whitepaper-2026"
+          ],
+          "quote": "Submitted on 30 Mar 2026 (v1), last revised 15 Apr 2026 (this version, v2)"
+        },
+        {
+          "date": "2026-04",
+          "precision": "month",
+          "kind": "reported",
+          "actors": [
+            "presidio-bitcoin"
+          ],
+          "text": "Presidio Bitcoin publishes its quantum readiness report (about 6.5 million BTC exposed at block 900,000).",
+          "sources": [
+            "presidio-bitcoin-quantum-readiness-2026"
+          ],
+          "quote": "As of block height 900,000 (June 6, 2025)"
+        },
+        {
+          "date": "2026-04-14",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "bip-editors"
+          ],
+          "text": "BIP-361 is merged into the bitcoin/bips repository as a Draft.",
+          "sources": [
+            "bitcoin-bips-commit-history-2026"
+          ],
+          "quote": "BIP361: Post Quantum Migration and Legacy Signature Sunset (#1895)"
+        },
+        {
+          "date": "2026-04-24",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "project-eleven"
+          ],
+          "text": "Project Eleven's Q-Day Prize is awarded for breaking a 15-bit elliptic curve key on quantum hardware.",
+          "sources": [
+            "coindesk-qday-prize-2026"
+          ],
+          "quote": "A 15-bit key has a search space of 32,767 possibilities, tiny by comparison."
+        },
+        {
+          "date": "2026-05-06",
+          "precision": "day",
+          "kind": "reported",
+          "actors": [
+            "project-eleven"
+          ],
+          "text": "Project Eleven puts exposed BTC at about 6.9 million and Q-Day as early as 2030.",
+          "sources": [
+            "theblock-projecteleven-qday-2026"
+          ],
+          "quote": "About 6.9 million bitcoins, now worth more than $560 billion, could be exposed to quantum risk under certain conditions."
+        },
+        {
+          "date": "2026-05-20",
+          "precision": "day",
+          "kind": "reported",
+          "actors": [
+            "glassnode"
+          ],
+          "text": "Glassnode measures 6.04 million BTC (30.2%) with public keys exposed at rest.",
+          "sources": [
+            "glassnode-quantum-exposed-supply-2026"
+          ],
+          "quote": "By that measure, 6.04M BTC, or 30.2% of the issued supply, is exposed, while the remaining 13.99M BTC, or 69.8%, shows no public-key exposure at rest."
+        },
+        {
+          "date": "2026-06-18",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "hunter-beast",
+            "ethan-heilman",
+            "isabel-foxen-duke"
+          ],
+          "text": "BIP-360 v0.12.0 makes depth-zero script trees anyone-can-spend.",
+          "sources": [
+            "bip360-p2mr"
+          ],
+          "quote": "Make depth-zero script trees anyone-can-spend."
+        },
+        {
+          "date": "2026-08-24",
+          "precision": "day",
+          "kind": "announced",
+          "actors": [
+            "us-treasury"
+          ],
+          "text": "The US Treasury announces a Quantum-Readiness Task Force (as reported in IBIT's 10-Q).",
+          "sources": [
+            "ishares-ibit-10q-q3-2026"
+          ],
+          "quote": "On August 24, 2026, the U.S. Treasury Department announced the establishment of a Quantum‑Readiness Task Force to support the financial sector’s transition to post-quantum cryptography"
+        },
+        {
+          "date": "2026-11-06",
+          "precision": "day",
+          "kind": "reported",
+          "actors": [
+            "blackrock"
+          ],
+          "text": "BlackRock's IBIT 10-Q adds that exposed-key coins could be taken even if the Trust's own were safe.",
+          "sources": [
+            "ishares-ibit-10q-q3-2026"
+          ],
+          "quote": "because a significant amount of bitcoin is held in addresses whose public keys have already been exposed, a sufficiently advanced quantum computer could be used to misappropriate that bitcoin, even if the Trust’s own bitcoin were not compromised"
+        }
+      ]
+    },
+    {
+      "id": "bitcoin-soft-fork-precedents",
+      "title": "Bitcoin soft-fork activation precedents",
+      "events": [
+        {
+          "date": "2012-01-03",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "gavin-andresen"
+          ],
+          "text": "BIP-16 (P2SH) is assigned.",
+          "sources": [
+            "bip-0016-p2sh"
+          ],
+          "quote": "Assigned: 2012-01-03"
+        },
+        {
+          "date": "2012-04-01",
+          "precision": "day",
+          "kind": "standardized",
+          "actors": [
+            "bitcoin-miners"
+          ],
+          "text": "P2SH rules apply to blocks from 1 April 2012.",
+          "sources": [
+            "bip-0016-p2sh"
+          ],
+          "quote": "These new rules should only be applied when validating transactions in blocks with timestamps >= 1333238400 (Apr 1 2012)"
+        },
+        {
+          "date": "2015-12-21",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "eric-lombrozo",
+            "johnson-lau",
+            "pieter-wuille"
+          ],
+          "text": "BIP-141 (SegWit) is assigned.",
+          "sources": [
+            "bip-0141-segwit"
+          ],
+          "quote": "Assigned: 2015-12-21"
+        },
+        {
+          "date": "2016-11-15",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "bitcoin-miners"
+          ],
+          "text": "SegWit BIP9 signalling window opens (timeout 2017-11-15).",
+          "sources": [
+            "bip-0141-segwit"
+          ],
+          "quote": "For Bitcoin mainnet, the BIP9 starttime will be midnight 15 November 2016 UTC (Epoch timestamp 1479168000) and BIP9 timeout will be midnight 15 November 2017 UTC (Epoch timestamp 1510704000)."
+        },
+        {
+          "date": "2017-08",
+          "precision": "month",
+          "kind": "standardized",
+          "actors": [
+            "bitcoin-network"
+          ],
+          "text": "SegWit activates; reaching 90% SegWit use then takes about 6 years.",
+          "sources": [
+            "chaincode-milton-shikhelman-2025"
+          ],
+          "quote": "After activating on the network in August 2017, its use in transactions has steadily grown, but it took about 6 years for 90% of transactions to consistently involve a SegWit spend"
+        },
+        {
+          "date": "2018-09-18",
+          "precision": "day",
+          "kind": "patched",
+          "actors": [
+            "bitcoin-core"
+          ],
+          "text": "Contrast: the CVE-2018-17144 inflation bug is patched within a day of report.",
+          "sources": [
+            "bitcoincore-cve-2018-17144-notice-2018"
+          ],
+          "quote": "CVE-2018-17144, a fix for which was released on September 18th in Bitcoin Core versions 0.16.3 and 0.17.0rc4"
+        },
+        {
+          "date": "2020-01-19",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "pieter-wuille",
+            "jonas-nick",
+            "anthony-towns"
+          ],
+          "text": "BIP-341 (Taproot) is assigned.",
+          "sources": [
+            "bip-0341-taproot"
+          ],
+          "quote": "Assigned: 2020-01-19"
+        },
+        {
+          "date": "2021-11",
+          "precision": "month",
+          "kind": "standardized",
+          "actors": [
+            "bitcoin-network"
+          ],
+          "text": "Taproot activates at block 709,632.",
+          "sources": [
+            "bip-0341-taproot"
+          ],
+          "quote": "The deployment did activate at height 709632 on Bitcoin mainnet."
+        }
+      ]
+    },
+    {
+      "id": "ethereum-pq",
+      "title": "Ethereum post-quantum preparation",
+      "events": [
+        {
+          "date": "2024-03-09",
+          "precision": "day",
+          "kind": "announced",
+          "actors": [
+            "vitalik-buterin"
+          ],
+          "text": "Vitalik Buterin sets out an emergency hard-fork recovery plan for a sudden quantum break.",
+          "sources": [
+            "buterin-quantum-emergency-2024"
+          ],
+          "quote": "The blockchain would have to hard fork and users would have to download new wallet software, but few users would lose their funds."
+        },
+        {
+          "date": "2025-07-31",
+          "precision": "day",
+          "kind": "announced",
+          "actors": [
+            "justin-drake",
+            "ethereum-foundation"
+          ],
+          "text": "lean Ethereum names hash-based cryptography as the foundation for post-quantum security.",
+          "sources": [
+            "ef-lean-ethereum-2025"
+          ],
+          "quote": "Hash-based cryptography is emerging as the ideal foundation for lean Ethereum."
+        },
+        {
+          "date": "2026-01",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "ethereum-foundation"
+          ],
+          "text": "The Ethereum Foundation forms a dedicated Post-Quantum Security team.",
+          "sources": [
+            "ethereum-org-future-proofing-2026"
+          ],
+          "quote": "The Ethereum Foundation formed a dedicated Post-Quantum Security team in January 2026, and its work is tracked publicly at pq.ethereum.org"
+        },
+        {
+          "date": "2026-10-23",
+          "precision": "day",
+          "kind": "announced",
+          "actors": [
+            "ethereum-foundation"
+          ],
+          "text": "EIP-8141 native account abstraction is under consideration for the Hegota upgrade.",
+          "sources": [
+            "ethereum-org-future-proofing-2026"
+          ],
+          "quote": "EIP-8141 is being considered for the Hegotá upgrade."
+        },
+        {
+          "date": "2026-11-23",
+          "precision": "day",
+          "kind": "announced",
+          "actors": [
+            "justin-drake",
+            "ethereum-foundation"
+          ],
+          "text": "December 2028 is put forward as the post-quantum target, with 2029 the EF internal deadline.",
+          "sources": [
+            "ef-pqai-0-2026"
+          ],
+          "quote": "At Devcon, Justin Drake put forward December 2028 as a target, with 2029 still the EF's internal deadline with a timeline review planned for January."
+        },
+        {
+          "date": "2026-11-24",
+          "precision": "day",
+          "kind": "announced",
+          "actors": [
+            "ethereum-foundation"
+          ],
+          "text": "The EF recommends Keccak-256 as Ethereum's single post-quantum hash.",
+          "sources": [
+            "ef-pqai-1-keccak-2026"
+          ],
+          "quote": "We recommend Keccak-256 as the hash function for Ethereum's hash-based cryptography."
+        }
+      ]
+    },
+    {
+      "id": "wallet-key-incidents",
+      "title": "Wallet randomness, nonce and custody incidents",
+      "events": [
+        {
+          "date": "2013-08-11",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "bitcoin-org",
+            "android"
+          ],
+          "text": "Android SecureRandom weakness found to make Android-generated Bitcoin wallets vulnerable.",
+          "sources": [
+            "bitcoin-org-android-alert-2013"
+          ],
+          "quote": "We recently learned that a component of Android responsible for generating secure random numbers contains critical weaknesses, that render all Android wallets generated to date vulnerable to theft."
+        },
+        {
+          "date": "2019-01-09",
+          "precision": "approx",
+          "kind": "reported",
+          "actors": [
+            "joachim-breitner",
+            "nadia-heninger"
+          ],
+          "text": "Lattice analysis of biased nonces recovers hundreds of Bitcoin private keys.",
+          "sources": [
+            "breitner-heninger-biased-nonce-2019"
+          ],
+          "quote": "In this paper, we compute hundreds of Bitcoin private keys and dozens of Ethereum, Ripple, SSH, and HTTPS private keys by carrying out cryptanalytic attacks against digital signatures contained in public blockchains and Internet-wide scans."
+        },
+        {
+          "date": "2020-01-31",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "kraken-security-labs",
+            "trezor"
+          ],
+          "text": "Kraken discloses seed extraction from Trezor devices with brief physical access.",
+          "sources": [
+            "kraken-trezor-flaw-2020"
+          ],
+          "quote": "The attack requires just 15 minutes of physical access to the device."
+        },
+        {
+          "date": "2022-09-15",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "1inch",
+            "profanity"
+          ],
+          "text": "1inch discloses that the Profanity vanity-address generator used too little entropy.",
+          "sources": [
+            "oneinch-profanity-2022"
+          ],
+          "quote": "In early 2022, some of the 1inch contributors noticed that Profanity used a random 32-bit vector to seed 256-bit private keys and suspected it could be unsafe."
+        },
+        {
+          "date": "2022-11-17",
+          "precision": "day",
+          "kind": "reported",
+          "actors": [
+            "ledger-donjon",
+            "trust-wallet",
+            "binance"
+          ],
+          "text": "Ledger Donjon privately reports Trust Wallet's weak-entropy flaw.",
+          "sources": [
+            "milksad-disclosure-2023"
+          ],
+          "quote": "2022-11-17 Ledger Donjon discloses Trust Wallet vulnerability to Binance"
+        },
+        {
+          "date": "2023-03-01",
+          "precision": "approx",
+          "kind": "reported",
+          "actors": [
+            "kudelski-security",
+            "marco-macchetti"
+          ],
+          "text": "Polynonce related-nonce analysis of ECDSA signatures is published.",
+          "sources": [
+            "macchetti-related-nonce-ecdsa-2023"
+          ],
+          "quote": "We describe a new related nonce attack able to extract the original signing key from a small collection of ECDSA signatures generated with weak PRNGs."
+        },
+        {
+          "date": "2023-04-22",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "trust-wallet"
+          ],
+          "text": "Trust Wallet publicly discloses the flaw after about US$170,000 of losses.",
+          "sources": [
+            "milksad-disclosure-2023"
+          ],
+          "quote": "2023-04-22 Trust Wallet publicly discloses Trust Wallet vulnerability"
+        },
+        {
+          "date": "2023-07-12",
+          "precision": "day",
+          "kind": "exploited",
+          "actors": [
+            "unknown-actor"
+          ],
+          "text": "About 29.65 BTC is stolen from wallets generated with Libbitcoin Explorer 3.x.",
+          "sources": [
+            "milksad-disclosure-2023"
+          ],
+          "quote": "2023-07-12 Main exploitation of bx wallets"
+        },
+        {
+          "date": "2023-08-08",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "milk-sad-team"
+          ],
+          "text": "Milk Sad (CVE-2023-39910) is published days after discovery.",
+          "sources": [
+            "milksad-disclosure-2023"
+          ],
+          "quote": "2023-08-08 Publication of this article"
+        },
+        {
+          "date": "2023-08-09",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "fireblocks"
+          ],
+          "text": "BitForge: flaws in GG18, GG20 and Lindell17 MPC implementations at over 15 providers.",
+          "sources": [
+            "fireblocks-bitforge-2023"
+          ],
+          "quote": "the team uncovered zero-day vulnerabilities in implementations used by more than 15 digital asset wallet providers, blockchains, and open-source pro"
+        },
+        {
+          "date": "2025-02-21",
+          "precision": "day",
+          "kind": "exploited",
+          "actors": [
+            "lazarus-tradertraitor",
+            "bybit",
+            "safe-wallet"
+          ],
+          "text": "About US$1.5 billion is stolen from Bybit through a tampered multisig signing interface.",
+          "sources": [
+            "fbi-ic3-bybit-2025"
+          ],
+          "quote": "was responsible for the theft of approximately $1.5 billion USD in virtual assets from cryptocurrency exchange, Bybit, on or about February 21, 2025."
+        },
+        {
+          "date": "2026-09-06",
+          "precision": "day",
+          "kind": "exploited",
+          "actors": [
+            "liquid-network"
+          ],
+          "text": "A Liquid Network software flaw is exploited to withdraw about 4,000 BTC (per IBIT's 10-Q).",
+          "sources": [
+            "ishares-ibit-10q-q3-2026"
+          ],
+          "quote": "on September 6, 2026, a vulnerability in the software underlying the Liquid Network, a Bitcoin sidechain, was exploited to withdraw approximately 4,000 bitcoin from the network’s reserves."
+        }
+      ]
+    },
+    {
+      "id": "crypto-disclosure-cases",
+      "title": "How critical cryptocurrency flaws were disclosed",
+      "events": [
+        {
+          "date": "2018-03-01",
+          "precision": "day",
+          "kind": "discovered",
+          "actors": [
+            "zcash-company"
+          ],
+          "text": "Zcash counterfeiting flaw discovered by a company cryptographer.",
+          "sources": [
+            "ecc-zcash-counterfeiting-remediated-2019"
+          ],
+          "quote": "The counterfeiting vulnerability was discovered by a cryptographer employed by the Zerocoin Electric Coin Company (aka The Zcash Company) on March 1st, 2018."
+        },
+        {
+          "date": "2018-09-17",
+          "precision": "day",
+          "kind": "reported",
+          "actors": [
+            "anonymous-reporter",
+            "bitcoin-core",
+            "bitcoin-abc",
+            "bitcoin-unlimited"
+          ],
+          "text": "CVE-2018-17144 reported as a denial-of-service bug; developers find it is also an inflation bug.",
+          "sources": [
+            "bitcoincore-cve-2018-17144-notice-2018"
+          ],
+          "quote": "including ABC and Unlimited on September 17th as a Denial of Service bug only, however we quickly determined that the issue was also an inflation vulnerability with the same root cause and fix."
+        },
+        {
+          "date": "2018-09-18",
+          "precision": "day",
+          "kind": "patched",
+          "actors": [
+            "bitcoin-core"
+          ],
+          "text": "Bitcoin Core 0.16.3 ships, disclosing only the denial-of-service component.",
+          "sources": [
+            "bitcoincore-cve-2018-17144-notice-2018"
+          ],
+          "quote": "CVE-2018-17144, a fix for which was released on September 18th in Bitcoin Core versions 0.16.3 and 0.17.0rc4"
+        },
+        {
+          "date": "2018-09-20",
+          "precision": "day",
+          "kind": "leaked",
+          "actors": [
+            "public-forum"
+          ],
+          "text": "A public forum post reveals the full impact; Bitcoin Core publishes full disclosure the same day.",
+          "sources": [
+            "bitcoincore-cve-2018-17144-notice-2018"
+          ],
+          "quote": "On September 20th a post in a public forum reported the full impact and although it was quickly retracted the claim was further circulated."
+        },
+        {
+          "date": "2018-10-28",
+          "precision": "day",
+          "kind": "patched",
+          "actors": [
+            "zcash-company"
+          ],
+          "text": "Zcash's Sapling upgrade covertly removes the counterfeiting flaw.",
+          "sources": [
+            "ecc-zcash-counterfeiting-remediated-2019"
+          ],
+          "quote": "The counterfeiting vulnerability was fixed by the Sapling network upgrade that activated on October 28th, 2018."
+        },
+        {
+          "date": "2019-02-05",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "electric-coin-company",
+            "horizen",
+            "komodo"
+          ],
+          "text": "Zcash discloses the flaw about eleven months after discovery, after private notice to two affected projects.",
+          "sources": [
+            "ecc-zcash-counterfeiting-remediated-2019"
+          ],
+          "quote": "Eleven months ago we discovered a counterfeiting vulnerability in the cryptography underlying some kinds of zero-knowledge proofs."
+        },
+        {
+          "date": "2026-03-30",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "google-quantum-ai"
+          ],
+          "text": "Google withholds its quantum circuits for secp256k1 and publishes a zero-knowledge proof of their cost instead.",
+          "sources": [
+            "babbush-ecc-cryptocurrency-whitepaper-2026"
+          ],
+          "quote": "Consequently, we believe it is consistent with the principles of responsible disclosure to withhold the quantum circuits necessary to launch quantum attacks."
+        },
+        {
+          "date": "2026-04-15",
+          "precision": "day",
+          "kind": "patched",
+          "actors": [
+            "google-quantum-ai"
+          ],
+          "text": "Version 2 fixes a software bug that undermined the soundness of the zero-knowledge proof.",
+          "sources": [
+            "babbush-ecc-cryptocurrency-whitepaper-2026"
+          ],
+          "quote": "v2 patches software bug enabling exploit against ZKP soundness"
+        }
+      ]
+    }
+  ]
+}
