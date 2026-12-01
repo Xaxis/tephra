@@ -275,7 +275,7 @@ A compact dependency map: what each protocol rests on. Deployment shares are cov
 | Let's Encrypt | | Parallel RSA and ECDSA intermediates (four in rotation, November 2026) [@letsencrypt-chain-of-trust-2026] | | |
 | SSH / OpenSSH | Curve25519 [@rfc8731-ssh-curve25519-2020], default since 2014; ML-KEM-768 + X25519 hybrid default since April 2025 [@openssh-release-notes] | Ed25519 [@rfc8709-ssh-ed25519-2020], default key type since 2023; RSA/SHA-1 disabled by default since 2021 [@openssh-release-notes] | | |
 | WireGuard | Curve25519 [@wireguard-protocol] | | ChaCha20-Poly1305 only [@wireguard-protocol] | BLAKE2s [@wireguard-protocol] |
-| Signal | X25519 or X448 (X3DH) [@signal-x3dh-2016]; PQXDH adds a post-quantum KEM but still relies on discrete log for authentication [@signal-pqxdh-2023] | XEdDSA [@signal-x3dh-2016] | | SHA-256 or SHA-512 [@signal-x3dh-2016] |
+| Signal | X25519 or X448 (X3DH) [@signal-x3dh-2016]; PQXDH adds a post-quantum KEM but still relies on discrete log for authentication [@signal-pqxdh-spec-2023] | XEdDSA [@signal-x3dh-2016] | | SHA-256 or SHA-512 [@signal-x3dh-2016] |
 | IPsec / IKEv2 | 2048-bit MODP FFDH (MUST), P-256 ECDH (SHOULD), 1024-bit MODP (SHOULD NOT) [@rfc8247-ikev2-algorithms-2017]; fixed shared groups from RFC 3526 [@rfc3526-modp-2003] | RSA signatures (MUST) [@rfc8247-ikev2-algorithms-2017] | AES-GCM (MUST), ChaCha20-Poly1305 (SHOULD), 3DES (SHOULD NOT) [@rfc8221-esp-algorithms-2017] | |
 | TLS 1.2 FFDHE | Named finite-field DH groups [@rfc7919-ffdhe-2016] | | | |
 | DNSSEC | | RSA/SHA-256 and ECDSA P-256 (MUST implement), Ed25519 (RECOMMENDED) [@rfc9904-dnssec-algorithms-2025]; RSA/SHA-1 deprecated November 2025 [@rfc9905-dnssec-sha1-2025] | | SHA-256 [@rfc9904-dnssec-algorithms-2025] |

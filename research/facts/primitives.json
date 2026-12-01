@@ -4596,7 +4596,7 @@
       "kind": "documented",
       "confidence": "high",
       "sources": [
-        "signal-pqxdh-2023"
+        "signal-pqxdh-spec-2023"
       ],
       "quote": "PQXDH provides post-quantum forward secrecy and a form of cryptographic deniability but still relies on the hardness of the discrete log problem for mutual authentication in this revision of the protocol.",
       "notes": ""
