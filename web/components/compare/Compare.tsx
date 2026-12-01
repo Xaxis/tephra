@@ -45,6 +45,8 @@ export function Compare({ data }: { data: ExplorerData }) {
   const [b, setB] = useState<Side>(() => defaults(data, ids[1] ?? ids[0] ?? ""));
   const [month, setMonth] = useState(36);
   const [ring, setRing] = useState(5);
+  // Set once the scenarios read from the URL have rendered; the URL is written only after that.
+  const [restored, setRestored] = useState(false);
 
   useEffect(() => {
     const known = data.model.scenarios.map((s) => s.id);
@@ -53,10 +55,12 @@ export function Compare({ data }: { data: ExplorerData }) {
     const qb = q.get("b");
     if (qa && known.includes(qa)) setA(defaults(data, qa));
     if (qb && known.includes(qb)) setB(defaults(data, qb));
+    setRestored(true);
   }, [data]);
   useEffect(() => {
+    if (!restored) return;
     history.replaceState(history.state, "", `/compare?a=${a.scenario}&b=${b.scenario}`);
-  }, [a.scenario, b.scenario]);
+  }, [restored, a.scenario, b.scenario]);
 
   const A = useSide(data, a);
   const B = useSide(data, b);

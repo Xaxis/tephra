@@ -162,6 +162,8 @@ function ChannelsView({ data, initialPath }: { data: ChannelsData; initialPath: 
   const [playing, setPlaying] = useState(false);
   const [hoverRun, setHoverRun] = useState<number | null>(null);
   const reduced = useRef(false);
+  // Set once the path read from the URL has rendered; the URL is written only after that.
+  const [restored, setRestored] = useState(false);
 
   useEffect(() => {
     const q = new URLSearchParams(location.search);
@@ -170,12 +172,14 @@ function ChannelsView({ data, initialPath }: { data: ChannelsData; initialPath: 
     reduced.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced.current) setU(1);
     else setPlaying(true);
+    setRestored(true);
   }, [data.paths]);
   useEffect(() => {
+    if (!restored) return;
     const q = new URLSearchParams(location.search);
     q.set("path", pathId);
     history.replaceState(history.state, "", `/channels?${q}`);
-  }, [pathId]);
+  }, [restored, pathId]);
 
   const path = data.paths.find((p) => p.id === pathId) ?? data.paths[0];
   const actors = useMemo(() => new Map(data.actors.map((a) => [a.id, a])), [data.actors]);

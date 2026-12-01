@@ -8,7 +8,7 @@ import { baseRings, MONTHS } from "@tephra/core/fallout";
 import { DOMAIN_NAMES } from "@tephra/core/names";
 import type { Assumption } from "@tephra/core/schema";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ExplorerData } from "../../lib/explorer-data";
 import {
   cssPct,
@@ -90,7 +90,8 @@ function ExplorerView({ data, initialScenario }: { data: ExplorerData; initialSc
   const [selected, setSelected] = useState<number | null>(null);
   const [mode, setMode] = useState<"auto" | "2d">("auto");
   const [live, setLive] = useState<"3d" | "2d" | null>(null);
-  const restored = useRef(false);
+  // Set once the state read from the URL has rendered; the URL is written only after that.
+  const [restored, setRestored] = useState(false);
 
   // Restore from the URL once, then keep the URL in step so any view can be shared.
   useEffect(() => {
@@ -127,11 +128,11 @@ function ExplorerView({ data, initialScenario }: { data: ExplorerData; initialSc
       setMonth(0);
       setPlaying(true);
     } else setMonth(36);
-    restored.current = true;
+    setRestored(true);
   }, [defaults, graph, initialScenario, model, scenarioOf]);
 
   useEffect(() => {
-    if (!restored.current) return;
+    if (!restored) return;
     const d = defaults(state.scenario);
     const q = new URLSearchParams();
     if (state.scope !== d.scope) q.set("scope", state.scope);
@@ -143,7 +144,7 @@ function ExplorerView({ data, initialScenario }: { data: ExplorerData; initialSc
     if (mode === "2d") q.set("view", "2d");
     const url = `/field/${state.scenario}${q.size ? `?${q}` : ""}`;
     if (url !== location.pathname + location.search) history.replaceState(history.state, "", url);
-  }, [state, selected, month, playing, mode, defaults, graph]);
+  }, [restored, state, selected, month, playing, mode, defaults, graph]);
 
   const scenario = scenarioOf(state.scenario);
   const notes = data.scenarios.find((s) => s.id === state.scenario);
