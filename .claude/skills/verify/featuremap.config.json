@@ -1,0 +1,17 @@
+{
+  "manual": [
+    { "kind": "command", "label": "cli check", "entry": "core/cli.ts", "reach": "node core/cli.ts check", "area": "cli" },
+    { "kind": "command", "label": "cli schema", "entry": "core/cli.ts", "reach": "node core/cli.ts schema [--check]", "area": "cli" },
+    { "kind": "command", "label": "cli model", "entry": "core/cli.ts", "reach": "node core/cli.ts model crqc [--scope S] [--path P] [--year Y] [--set id=value]", "area": "cli" },
+    { "kind": "command", "label": "cli channels", "entry": "core/cli.ts", "reach": "node core/cli.ts channels allied-held [--runs N]", "area": "cli" },
+    { "kind": "command", "label": "corpus merge", "entry": "tools/corpus.ts", "reach": "node tools/corpus.ts [--check]", "area": "tools" },
+    { "kind": "command", "label": "style check", "entry": "tools/style.ts", "reach": "node tools/style.ts", "area": "tools" },
+    { "kind": "command", "label": "screenshot", "entry": "tools/shot.ts", "reach": "heavy node tools/shot.ts URL OUT.png", "area": "tools" },
+    { "kind": "command", "label": "icons", "entry": "tools/icons.ts", "reach": "node tools/icons.ts", "area": "tools" },
+    { "kind": "command", "label": "deploy", "entry": "tools/deploy.sh", "reach": "tools/deploy.sh [--check [SHA]]", "area": "deploy" },
+    { "kind": "scene", "label": "field 3D engine", "entry": "web/components/field/engine.ts", "reach": "http://localhost:$PORT/field/crqc (canvas.field-canvas)", "area": "field" },
+    { "kind": "scene", "label": "field 2D map", "entry": "web/components/field/FieldSVG.tsx", "reach": "http://localhost:$PORT/field/crqc?view=2d", "area": "field" },
+    { "kind": "asset", "label": "icons", "entry": "web/app/icon.svg", "reach": "GET http://localhost:$PORT/icon.svg, /favicon.ico, /apple-icon.png", "area": "manifest" }
+  ],
+  "url": "http://localhost:4731"
+}

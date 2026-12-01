@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "generated_by": "featuremap (claude-core) - regenerate with `featuremap generate --write`; do not edit by hand",
+  "checks": [
+    {
+      "id": "check:lint",
+      "kind": "lint",
+      "run": "pnpm lint",
+      "script": "biome check . && pnpm -r run typecheck && node core/cli.ts check && node tools/style.ts"
+    },
+    {
+      "id": "check:test",
+      "kind": "test",
+      "run": "pnpm test",
+      "script": "pnpm -r run test"
+    },
+    {
+      "id": "check:build",
+      "kind": "build",
+      "run": "pnpm build",
+      "script": "pnpm --filter @tephra/web build"
+    },
+    {
+      "id": "check:verify",
+      "kind": "verify",
+      "run": "pnpm check",
+      "script": "node core/cli.ts check"
+    }
+  ],
+  "launch": [
+    {
+      "id": "launch:dev",
+      "run": "pnpm dev",
+      "script": "pnpm --filter @tephra/web dev"
+    },
+    {
+      "id": "launch:dev:web",
+      "run": "cd web && pnpm dev",
+      "script": "next dev --port 4731"
+    }
+  ],
+  "features": [
+    {
+      "id": "api:GET /data/[file]",
+      "kind": "api",
+      "entry": "web/app/data/[file]/route.ts",
+      "reach": "GET http://localhost:4731/data/[file]",
+      "area": "data",
+      "tests": []
+    },
+    {
+      "id": "api:GET /manifest.webmanifest",
+      "kind": "api",
+      "entry": "web/app/manifest.ts",
+      "reach": "GET http://localhost:4731/manifest.webmanifest",
+      "area": "manifest",
+      "tests": []
+    },
+    {
+      "id": "api:GET /robots.txt",
+      "kind": "api",
+      "entry": "web/app/robots.ts",
+      "reach": "GET http://localhost:4731/robots.txt",
+      "area": "robots",
+      "tests": []
+    },
+    {
+      "id": "api:GET /schema/[file]",
+      "kind": "api",
+      "entry": "web/app/schema/[file]/route.ts",
+      "reach": "GET http://localhost:4731/schema/[file]",
+      "area": "schema",
+      "tests": [
+        "web/test/prose.test.ts"
+      ]
+    },
+    {
+      "id": "api:GET /sitemap.xml",
+      "kind": "api",
+      "entry": "web/app/sitemap.ts",
+      "reach": "GET http://localhost:4731/sitemap.xml",
+      "area": "sitemap",
+      "tests": []
+    },
+    {
+      "id": "asset:icons",
+      "kind": "asset",
+      "entry": "web/app/icon.svg",
+      "reach": "GET http://localhost:$PORT/icon.svg, /favicon.ico, /apple-icon.png",
+      "area": "manifest",
+      "tests": []
+    },
+    {
+      "id": "command:cli channels",
+      "kind": "command",
+      "entry": "core/cli.ts",
+      "reach": "node core/cli.ts channels allied-held [--runs N]",
+      "area": "cli",
+      "tests": []
+    },
+    {
+      "id": "command:cli check",
+      "kind": "command",
+      "entry": "core/cli.ts",
+      "reach": "node core/cli.ts check",
+      "area": "cli",
+      "tests": []
+    },
+    {
+      "id": "command:cli model",
+      "kind": "command",
+      "entry": "core/cli.ts",
+      "reach": "node core/cli.ts model crqc [--scope S] [--path P] [--year Y] [--set id=value]",
+      "area": "cli",
+      "tests": []
+    },
+    {
+      "id": "command:cli schema",
+      "kind": "command",
+      "entry": "core/cli.ts",
+      "reach": "node core/cli.ts schema [--check]",
+      "area": "cli",
+      "tests": []
+    },
+    {
+      "id": "command:corpus merge",
+      "kind": "command",
+      "entry": "tools/corpus.ts",
+      "reach": "node tools/corpus.ts [--check]",
+      "area": "tools",
+      "tests": []
+    },
+    {
+      "id": "command:deploy",
+      "kind": "command",
+      "entry": "tools/deploy.sh",
+      "reach": "tools/deploy.sh [--check [SHA]]",
+      "area": "deploy",
+      "tests": []
+    },
+    {
+      "id": "command:icons",
+      "kind": "command",
+      "entry": "tools/icons.ts",
+      "reach": "node tools/icons.ts",
+      "area": "tools",
+      "tests": []
+    },
+    {
+      "id": "command:screenshot",
+      "kind": "command",
+      "entry": "tools/shot.ts",
+      "reach": "heavy node tools/shot.ts URL OUT.png",
+      "area": "tools",
+      "tests": []
+    },
+    {
+      "id": "command:style check",
+      "kind": "command",
+      "entry": "tools/style.ts",
+      "reach": "node tools/style.ts",
+      "area": "tools",
+      "tests": []
+    },
+    {
+      "id": "export:@tephra/core",
+      "kind": "export",
+      "entry": "core/src/index.ts",
+      "reach": "import from '@tephra/core'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@tephra/core/*",
+      "kind": "export",
+      "entry": "core/src/*.ts",
+      "reach": "import from '@tephra/core/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@tephra/core/load",
+      "kind": "export",
+      "entry": "core/src/load.ts",
+      "reach": "import from '@tephra/core/load'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "page:/",
+      "kind": "page",
+      "entry": "web/app/page.tsx",
+      "reach": "http://localhost:4731/",
+      "area": "home",
+      "tests": []
+    },
+    {
+      "id": "page:/assets",
+      "kind": "page",
+      "entry": "web/app/assets/page.tsx",
+      "reach": "http://localhost:4731/assets",
+      "area": "assets",
+      "tests": []
+    },
+    {
+      "id": "page:/atlas",
+      "kind": "page",
+      "entry": "web/app/atlas/page.tsx",
+      "reach": "http://localhost:4731/atlas",
+      "area": "atlas",
+      "tests": []
+    },
+    {
+      "id": "page:/atlas/[node]",
+      "kind": "page",
+      "entry": "web/app/atlas/[node]/page.tsx",
+      "reach": "http://localhost:4731/atlas/[node]",
+      "area": "atlas",
+      "tests": []
+    },
+    {
+      "id": "page:/channels",
+      "kind": "page",
+      "entry": "web/app/channels/page.tsx",
+      "reach": "http://localhost:4731/channels",
+      "area": "channels",
+      "tests": []
+    },
+    {
+      "id": "page:/compare",
+      "kind": "page",
+      "entry": "web/app/compare/page.tsx",
+      "reach": "http://localhost:4731/compare",
+      "area": "compare",
+      "tests": []
+    },
+    {
+      "id": "page:/data",
+      "kind": "page",
+      "entry": "web/app/data/page.tsx",
+      "reach": "http://localhost:4731/data",
+      "area": "data",
+      "tests": []
+    },
+    {
+      "id": "page:/field",
+      "kind": "page",
+      "entry": "web/app/field/page.tsx",
+      "reach": "http://localhost:4731/field",
+      "area": "field",
+      "tests": []
+    },
+    {
+      "id": "page:/field/[scenario]",
+      "kind": "page",
+      "entry": "web/app/field/[scenario]/page.tsx",
+      "reach": "http://localhost:4731/field/[scenario]",
+      "area": "field",
+      "tests": []
+    },
+    {
+      "id": "page:/method",
+      "kind": "page",
+      "entry": "web/app/method/page.tsx",
+      "reach": "http://localhost:4731/method",
+      "area": "method",
+      "tests": []
+    },
+    {
+      "id": "page:/record",
+      "kind": "page",
+      "entry": "web/app/record/page.tsx",
+      "reach": "http://localhost:4731/record",
+      "area": "record",
+      "tests": [
+        "core/test/check.test.ts"
+      ]
+    },
+    {
+      "id": "page:/record/[case]",
+      "kind": "page",
+      "entry": "web/app/record/[case]/page.tsx",
+      "reach": "http://localhost:4731/record/[case]",
+      "area": "record",
+      "tests": [
+        "core/test/check.test.ts"
+      ]
+    },
+    {
+      "id": "page:/sources",
+      "kind": "page",
+      "entry": "web/app/sources/page.tsx",
+      "reach": "http://localhost:4731/sources",
+      "area": "sources",
+      "tests": []
+    },
+    {
+      "id": "scene:field 2D map",
+      "kind": "scene",
+      "entry": "web/components/field/FieldSVG.tsx",
+      "reach": "http://localhost:$PORT/field/crqc?view=2d",
+      "area": "field",
+      "tests": []
+    },
+    {
+      "id": "scene:field 3D engine",
+      "kind": "scene",
+      "entry": "web/components/field/engine.ts",
+      "reach": "http://localhost:$PORT/field/crqc (canvas.field-canvas)",
+      "area": "field",
+      "tests": []
+    }
+  ]
+}
