@@ -1,0 +1,4262 @@
+[
+  {
+    "id": "ablon-bogart-rand-zero-days-2017",
+    "title": "Zero Days, Thousands of Nights: The Life and Times of Zero-Day Vulnerabilities and Their Exploits",
+    "authors": "Lillian Ablon, Andy Bogart",
+    "publisher": "RAND Corporation (RR-1751)",
+    "date": "2017-03",
+    "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RR1700/RR1751/RAND_RR1751.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We found a median value of 5.76 percent overlap (6.79 percent standard deviation) given a 365-day time interval, and a median value of 0.87 percent overlap (5.3 percent standard deviation) given a 90-day time interval.",
+        "supports": "Collision (rediscovery) rate per 365-day and 90-day interval"
+      },
+      {
+        "text": "A 14-year interval (i.e., all of our data in one time interval) yielded a 40 percent overlap.",
+        "supports": "Collision over the whole 14-year dataset"
+      },
+      {
+        "text": "After initial discovery by a vulnerability researcher, exploits have an average life expectancy of 6.9 years (specifically, 2,521 days), and any given exploit is likely to live between 5.39 and 8.84 years.",
+        "supports": "Mean life expectancy of a privately held exploit"
+      },
+      {
+        "text": "We found that exploits are expected to live 6.9 years on average and have a median survival time of 5.07 years.",
+        "supports": "Median survival time"
+      },
+      {
+        "text": "Only 25 percent of vulnerabilities do not survive to 1.51 years, and only 25 percent live more than 9.5 years.",
+        "supports": "Quartiles of the survival distribution"
+      },
+      {
+        "text": "The majority of exploits in our dataset took between 6 and 37 days to become fully functional (with a median of 22 days, minimum of 1 day, and maximum of 955 days).",
+        "supports": "Exploit development time"
+      },
+      {
+        "text": "In our analysis, collision rates changed significantly depending on the interval time used (from 40 percent to less than 1 percent), and so the timing of",
+        "supports": "Sensitivity of collision rate to interval choice"
+      },
+      {
+        "text": "The dataset spans 14 years (2002–2016) and contains information about more than 200 zero-day",
+        "supports": "Dataset size and span"
+      },
+      {
+        "text": "The data came from a vulnerability research group (which we will call BUSBY to protect its anonymity).",
+        "supports": "Single private source of data"
+      },
+      {
+        "text": "Some BUSBY researchers have worked for nation-states (so their skill level and methodology rival that of nation-state teams), and many of BUSBY’s products are used by nation-states.",
+        "supports": "Representativeness for state stockpiles"
+      },
+      {
+        "text": "we reduced our dataset from the full set (n = 207) to just those exploits that were alive (living) or dead (security patch or public disclosure) and that had a date of birth (n = 127).",
+        "supports": "Usable sample for survival analysis"
+      }
+    ]
+  },
+  {
+    "id": "apple-security-bounty-2025",
+    "title": "A major evolution of Apple Security Bounty, with the industry's top awards for the most advanced research",
+    "authors": "Apple Security Engineering and Architecture",
+    "publisher": "Apple",
+    "date": "2025-10-10",
+    "url": "https://security.apple.com/blog/apple-security-bounty-evolved/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We’re doubling our top award to $2 million for exploit chains that can achieve similar goals as sophisticated mercenary spyware attacks.",
+        "supports": "Top award $2M"
+      },
+      {
+        "text": "and our bonus system, providing additional rewards for Lockdown Mode bypasses and vulnerabilities discovered in beta software, can more than double this reward, with a maximum payout in excess of $5 million.",
+        "supports": "Maximum over $5M"
+      },
+      {
+        "text": "Since we launched the public Apple Security Bounty program in 2020, we’re proud to have awarded over $35 million to more than 800 security researchers",
+        "supports": "Cumulative payouts"
+      },
+      {
+        "text": "Researchers who submit reports with Target Flags will qualify for accelerated awards, which are processed immediately after the research is received and verified, even before a fix becomes available.",
+        "supports": "Payment before fix"
+      }
+    ]
+  },
+  {
+    "id": "ars-shadow-brokers-april-2017",
+    "title": "NSA-leaking Shadow Brokers just dumped its most damaging release yet",
+    "authors": "Dan Goodin",
+    "publisher": "Ars Technica",
+    "date": "2017-04-14",
+    "url": "https://arstechnica.com/information-technology/2017/04/nsa-leaking-shadow-brokers-just-dumped-its-most-damaging-release-yet/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "None of the exploits reported below are, in fact, zerodays that work against supported Microsoft products.",
+        "supports": "Exploits already patched on supported Windows"
+      }
+    ]
+  },
+  {
+    "id": "beullens-rainbow-eprint-2022",
+    "title": "Breaking Rainbow Takes a Weekend on a Laptop",
+    "authors": "Ward Beullens",
+    "publisher": "IACR Cryptology ePrint Archive 2022/214",
+    "date": "2022-02-25",
+    "url": "https://eprint.iacr.org/2022/214",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "our attack returns the corresponding secret key after on average 53 hours (one weekend) of computation time on a standard laptop.",
+        "supports": "impact of the Rainbow break"
+      },
+      {
+        "text": "2022-02-25: received",
+        "supports": "ePrint date"
+      }
+    ]
+  },
+  {
+    "id": "bilge-dumitras-zero-day-2012",
+    "title": "Before We Knew It: An Empirical Study of Zero-Day Attacks In The Real World",
+    "authors": "Leyla Bilge, Tudor Dumitras",
+    "publisher": "ACM CCS 2012",
+    "date": "2012-10",
+    "url": "https://users.umiacs.umd.edu/~tdumitra/papers/CCS-2012.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The zero-day attacks we identify lasted between 19 days (CVE-2010-0480) and 30 months (CVE-2010-2568), and the average duration of a zero-day attack is 312 days.",
+        "supports": "Zero-day attack duration before disclosure"
+      },
+      {
+        "text": "Zero-day attacks last between 19 days and 30 months, with a median of 8 months and an average of approximately 10 months.",
+        "supports": "Median duration"
+      },
+      {
+        "text": "After zero-day vulnerabilities are disclosed, the number of malware variants exploiting them increases 183–85,000 times and the number of attacks increases 2–100,000 times.",
+        "supports": "Post-disclosure surge in exploitation"
+      },
+      {
+        "text": "This information is available for only 4 out of the 18 vulnerabilities and in all these cases the exploit release date is within one day of the vulnerability disclosure, while working exploits existed in the wild 8–30 months before disclosure.",
+        "supports": "Exploit release timing relative to disclosure"
+      },
+      {
+        "text": "In fact, 60% of the zero-day vulnerabilities we identify in our study were not known before, which suggests that there are many more zero-day attacks than previously thought",
+        "supports": "Undercount of zero-days"
+      }
+    ]
+  },
+  {
+    "id": "blessing-specter-weitzner-crypto-libraries-2021",
+    "title": "You Really Shouldn't Roll Your Own Crypto: An Empirical Study of Vulnerabilities in Cryptographic Libraries",
+    "authors": "Jenny Blessing, Michael A. Specter, Daniel J. Weitzner",
+    "publisher": "arXiv (2107.04940)",
+    "date": "2021-07-11",
+    "url": "https://arxiv.org/abs/2107.04940",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The median exploitable lifetime of a vulnerability in a cryptographic library is 4.18 years, providing malicious actors a substantial window of exploitation.",
+        "supports": "Crypto library vulnerability lifetime"
+      },
+      {
+        "text": "We find that overall, the median lifetime of a vulnerability in cryptographic software is 1,527 days, or 4.18 years.",
+        "supports": "Lifetime in days"
+      },
+      {
+        "text": "Among our most interesting findings is that only 27.2% of vulnerabilities in cryptographic libraries are cryptographic issues while 37.2% of vulnerabilities are memory safety issues",
+        "supports": "Share of cryptographic issues"
+      }
+    ]
+  },
+  {
+    "id": "brumfield-lmi-cve-funding-2026",
+    "title": "Le financement du programme CVE finalement pérennisé",
+    "authors": "Cynthia Brumfield (CSO), adapted by Jean Elyan",
+    "publisher": "Le Monde Informatique",
+    "date": "2026-03-10",
+    "url": "https://www.lemondeinformatique.fr/actualites/lire-le-financement-du-programme-cve-finalement-perennise-99593.html",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Lors de sa réunion du 21 janvier 2026, le conseil d'administration du CVE a été informé qu'il n'y aurait « aucune interruption de financement en mars »",
+        "supports": "No funding cliff in March 2026"
+      },
+      {
+        "text": "Malgré la stabilité apparente du financement, le contrat lui-même reste largement opaque, même pour les membres du conseil d'administration du CVE.",
+        "supports": "Contract opacity"
+      },
+      {
+        "text": "Le conseil d'administration du programme CVE lui-même, qui compte désormais 24 membres, fonctionne principalement comme un organe consultatif, tandis que Mitre conserve le pouvoir décisionnel final sur le fonctionnement du programme.",
+        "supports": "Board composition and MITRE decision power"
+      }
+    ]
+  },
+  {
+    "id": "bsi-classic-mceliece-notes-2026",
+    "title": "Notes on recent developments concerning Classic McEliece",
+    "authors": "BSI",
+    "publisher": "Bundesamt für Sicherheit in der Informationstechnik",
+    "date": "2026-09-29",
+    "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/Notes_Classic_McEliece.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Classic McEliece should currently no longer be used in new developments or when planning new cryptographic applications.",
+        "supports": "BSI advisory"
+      },
+      {
+        "text": "The BSI itself has also contributed to the analysis of the McEliece scheme [HW26], [Hem26].",
+        "supports": "BSI as cryptanalyst"
+      },
+      {
+        "text": "standardized by ISO/IEC in [ISO-IEC] in June 2026",
+        "supports": "ISO standardization date"
+      },
+      {
+        "text": "This version is expected to be published in early 2027.",
+        "supports": "next TR version"
+      },
+      {
+        "text": "For key agreement, it is advised to use FrodoKEM, ML-KEM or HQC (once the corresponding standard has been published) in accordance with the recommendations of TR-02102-1.",
+        "supports": "HQC standard not yet published"
+      },
+      {
+        "text": "The current situation shows that the recommendation to use post-quantum cryptography in hybrid mode has proven its worth.",
+        "supports": "hybrid mitigation"
+      }
+    ]
+  },
+  {
+    "id": "bsi-cvd-guideline",
+    "title": "BSI CVD guideline for security researchers",
+    "authors": "BSI",
+    "publisher": "Bundesamt für Sicherheit in der Informationstechnik",
+    "date": "2026",
+    "url": "https://www.bsi.bund.de/EN/IT-Sicherheitsvorfall/IT-Schwachstellen/it-schwachstellen_node.html",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "If you found a vulnerability in an IT system or IT product that does not belong to the German Government, the vulnerability should first be reported to the owner of the system or the manufacturer.",
+        "supports": "BSI routing rule"
+      }
+    ]
+  },
+  {
+    "id": "bsi-tr-02102-page-2026",
+    "title": "BSI TR-02102 Cryptographic Mechanisms (overview page, version 2026-01)",
+    "authors": "BSI",
+    "publisher": "Bundesamt für Sicherheit in der Informationstechnik",
+    "date": "2026",
+    "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr-02102.html",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "However, the results to date do not allow for a practical attack on Classic McEliece using the parameter sets recommended in TR-02102-1.",
+        "supports": "no practical attack yet"
+      },
+      {
+        "text": "In 2026, significant progress was made in the cryptanalysis of the Classic McEliece key agreement scheme.",
+        "supports": "2026 cryptanalysis"
+      }
+    ]
+  },
+  {
+    "id": "bverfg-1-bvr-2771-18-press-2021",
+    "title": "Constitutional complaint regarding the police's handling of security vulnerabilities in IT systems is inadmissible (Press Release No. 62/2021; Order of 8 June 2021, 1 BvR 2771/18)",
+    "authors": "Federal Constitutional Court of Germany (Bundesverfassungsgericht)",
+    "publisher": "Bundesverfassungsgericht",
+    "date": "2021-07-21",
+    "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2021/bvg21-062.html",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In the circumstances under review in the present case where the authorities are aware of a vulnerability that is unknown to the developer, the state has a specific duty of protection arising from fundamental rights.",
+        "supports": "duty of protection"
+      },
+      {
+        "text": "In the present case, the duty of protection encompasses the obligation for the legislator to set out how the police are to handle such IT security vulnerabilities.",
+        "supports": "legislative framework required"
+      },
+      {
+        "text": "Furthermore, fundamental rights do not give rise to a claim that authorities must notify developers about any IT security vulnerabilities immediately and in all circumstances.",
+        "supports": "no absolute duty to notify"
+      }
+    ]
+  },
+  {
+    "id": "cary-delrosso-atlantic-council-sleight-of-hand-2023",
+    "title": "Sleight of hand: How China weaponizes software vulnerabilities",
+    "authors": "Dakota Cary, Kristin Del Rosso",
+    "publisher": "Atlantic Council",
+    "date": "2023-09-06",
+    "url": "https://www.atlanticcouncil.org/in-depth-research-reports/report/sleight-of-hand-how-china-weaponizes-software-vulnerability/",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The new rules require companies doing business in China to report software vulnerabilities in their products or products they use to the MIIT within forty-eight hours of discovery.",
+        "supports": "48-hour reporting"
+      },
+      {
+        "text": "In effect, the regulations push all software-vulnerability reports to the MIIT before a patch is available.",
+        "supports": "pre-patch state access"
+      },
+      {
+        "text": "CNVD disclosed fewer vulnerabilities after the regulation went into effect, and its publication of vulnerabilities for industrial control systems ground to a halt in 2022.",
+        "supports": "CNVD publication decline"
+      },
+      {
+        "text": "Forty-eight of the 103 companies identified on these membership lists contribute to the MSS-run CNNVD.",
+        "supports": "overlap with MSS database"
+      },
+      {
+        "text": "China’s Ministry of Public Security prohibited cybersecurity experts from traveling to foreign software security competitions in 2017",
+        "supports": "2017 competition travel ban"
+      },
+      {
+        "text": "It seems that when researchers discover vulnerabilities in other companies’ codebases, they are also required to share that information with the MIIT.",
+        "supports": "researcher scope uncertain"
+      }
+    ]
+  },
+  {
+    "id": "castryck-decru-sidh-eprint-2022",
+    "title": "An efficient key recovery attack on SIDH",
+    "authors": "Wouter Castryck, Thomas Decru",
+    "publisher": "IACR Cryptology ePrint Archive 2022/975 (EUROCRYPT 2023)",
+    "date": "2022-07-30",
+    "url": "https://eprint.iacr.org/2022/975",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Our Magma implementation breaks SIKEp434, which aims at security level 1, in about ten minutes on a single core.",
+        "supports": "impact of the SIKE break"
+      },
+      {
+        "text": "2022-07-30: received",
+        "supports": "ePrint date"
+      }
+    ]
+  },
+  {
+    "id": "ceps-software-vulnerability-disclosure-europe-2018",
+    "title": "Software Vulnerability Disclosure in Europe: Technology, Policies and Legal Challenges (Report of a CEPS Task Force)",
+    "authors": "Lorenzo Pupillo, Afonso Ferreira, Gianluca Varisco (rapporteurs)",
+    "publisher": "Centre for European Policy Studies",
+    "date": "2018-06",
+    "url": "https://www.ceps.eu/wp-content/uploads/2018/06/CEPS%20TFRonSVD%20with%20cover_0.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "It appears, however, that most member states have not yet implemented a government disclosure decision process (GDDP).",
+        "supports": "few EU GDDPs"
+      },
+      {
+        "text": "Thirteen EU member states are currently contemplating the creation of a national coordinated vulnerability disclosure policy (CVD).",
+        "supports": "EU CVD status 2018"
+      },
+      {
+        "text": "France has recently put together a clear and effective legislative framework and incorporated CVD in their Law for a Digital Republic (Art. 47).",
+        "supports": "France Art. 47"
+      },
+      {
+        "text": "In practice, the only public information available to date on this process is the vulnerabilities equities process (VEP) in the US, which therefore becomes the reference model for any discussion about these activities.",
+        "supports": "US VEP as reference model"
+      }
+    ]
+  },
+  {
+    "id": "certcc-disclosure-policy",
+    "title": "Vulnerability Disclosure Policy",
+    "authors": "CERT Coordination Center",
+    "publisher": "CERT/CC, Software Engineering Institute, Carnegie Mellon University",
+    "date": "2000-10",
+    "url": "https://certcc.github.io/certcc_disclosure_policy/",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Vulnerabilities reported to the CERT/CC will be disclosed to the public 45 days after the initial report, regardless of the existence or availability of patches or workarounds from affected vendors.",
+        "supports": "45-day default disclosure deadline"
+      },
+      {
+        "text": "Extenuating circumstances, such as active exploitation, threats of an especially serious (or trivial) nature, or situations that require changes to an established standard may result in earlier or later disclosure.",
+        "supports": "Exceptions, including changes to an established standard"
+      },
+      {
+        "text": "Vulnerabilities reported to us will be forwarded to the affected vendors as soon as practical after we receive the report.",
+        "supports": "Forwarding to vendors"
+      },
+      {
+        "text": "Vulnerability reports for U.S. Government web sites will be forwarded to CISA for coordination with the government.",
+        "supports": "Hand-off to CISA"
+      },
+      {
+        "text": "We think that 45 days can be a pretty tough deadline for a large organization to meet.",
+        "supports": "Rationale for 45 days"
+      }
+    ]
+  },
+  {
+    "id": "childs-zdi-2023-review-2024",
+    "title": "Looking Back at the ZDI Activities from 2023",
+    "authors": "Dustin Childs",
+    "publisher": "Zero Day Initiative",
+    "date": "2024-01-04",
+    "url": "https://www.zerodayinitiative.com/blog/2024/1/4/looking-back-at-the-zdi-activities-from-2023",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In 2023, the ZDI published 1,913 advisories",
+        "supports": "2023 advisories"
+      },
+      {
+        "text": "However, this year saw an increase to 198 cases",
+        "supports": "2023 0-day count"
+      }
+    ]
+  },
+  {
+    "id": "childs-zdi-2024-review-2025",
+    "title": "Looking Back at the Trend ZDI Activities from 2024",
+    "authors": "Dustin Childs",
+    "publisher": "Zero Day Initiative",
+    "date": "2025-02-07",
+    "url": "https://www.zerodayinitiative.com/blog/2025/2/7/looking-back-at-the-trend-zdi-activities-from-2024",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In 2024, Trend ZDI published 1,741 advisories, which is down slightly from last year’s record high of 1,913",
+        "supports": "2024 advisories"
+      },
+      {
+        "text": "It decreased from 10.2% of disclosures to 9.7% - so not too much of a change at all.",
+        "supports": "0-day share 2023 to 2024"
+      },
+      {
+        "text": "That means Pwn2Own awarded over $3,500,000 in 2024 for 148 unique 0-days.",
+        "supports": "Pwn2Own 2024 awards"
+      }
+    ]
+  },
+  {
+    "id": "cisa-andersen-cve-future-2025",
+    "title": "Mandate, Mission, and Momentum: Why the Lead of the CVE Program's Future Belongs to CISA",
+    "authors": "Nick Andersen",
+    "publisher": "CISA",
+    "date": "2025-09-10",
+    "url": "https://www.cisa.gov/news-events/news/mandate-mission-and-momentum-lead-cve-program-future-belongs-cisa",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The mandate, mission, and momentum to lead this program into the future belongs to this agency.",
+        "supports": "CISA claims program leadership"
+      },
+      {
+        "text": "Private entities, even with the best intentions, face conflicts of interest.",
+        "supports": "CISA rejects private stewardship"
+      }
+    ]
+  },
+  {
+    "id": "cisa-bod-22-01-2021",
+    "title": "BOD 22-01: Reducing the Significant Risk of Known Exploited Vulnerabilities",
+    "authors": "Cybersecurity and Infrastructure Security Agency",
+    "publisher": "CISA",
+    "date": "2021-11-03",
+    "url": "https://www.cisa.gov/news-events/directives/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The catalog will list exploited vulnerabilities that carry significant risk to the federal enterprise with the requirement to remediate within 6 months for vulnerabilities with a Common Vulnerabilities and Exposures (CVE) ID assigned prior to 2021 and within two weeks for all other vulnerabilities.",
+        "supports": "Remediation deadlines"
+      },
+      {
+        "text": "(1) a CVE ID; (2) clear remediation guidance, and (3) reliable evidence of exploitation in the wild.",
+        "supports": "KEV inclusion criteria"
+      }
+    ]
+  },
+  {
+    "id": "cisa-bod-26-04-2026",
+    "title": "BOD 26-04: Prioritizing Security Updates Based on Risk",
+    "authors": "Cybersecurity and Infrastructure Security Agency",
+    "publisher": "CISA",
+    "date": "2026-06-10",
+    "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This Directive supersedes and hereby revokes BOD 19-02",
+        "supports": "Revocation of earlier directives (BOD 22-01 is also listed)"
+      },
+      {
+        "text": "Remediate each vulnerability as quickly as possible and no later than the timelines set forth in Table 1",
+        "supports": "Tiered timelines"
+      }
+    ]
+  },
+  {
+    "id": "cisa-cvd-process",
+    "title": "Coordinated Vulnerability Disclosure Process",
+    "authors": "Cybersecurity and Infrastructure Security Agency",
+    "publisher": "CISA",
+    "date": "2026",
+    "url": "https://www.cisa.gov/coordinated-vulnerability-disclosure-process",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In cases where a vendor is unresponsive or will not establish a reasonable timeframe for remediation, CISA may disclose vulnerabilities as early as 45 days after the initial attempt to contact the vendor is made, regardless of the availability of a patch or update.",
+        "supports": "CISA 45-day fallback"
+      }
+    ]
+  },
+  {
+    "id": "cisa-hartman-cve-statement-2025",
+    "title": "Statement from Matt Hartman on the CVE Program",
+    "authors": "Matt Hartman",
+    "publisher": "CISA",
+    "date": "2025-04-23",
+    "url": "https://www.cisa.gov/news-events/news/statement-matt-hartman-cve-program",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "there was no funding issue, but rather a contract administration issue that was resolved prior to a contract lapse.",
+        "supports": "CISA characterisation of the April 2025 episode"
+      }
+    ]
+  },
+  {
+    "id": "cisa-kev-catalog-2026",
+    "title": "CISA Catalog of Known Exploited Vulnerabilities (JSON feed, catalog version 2026.11.30)",
+    "authors": "Cybersecurity and Infrastructure Security Agency",
+    "publisher": "CISA (mirror at github.com/cisagov/kev-data)",
+    "date": "2026-11-30",
+    "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "\"count\": 1810,",
+        "supports": "Catalog size"
+      },
+      {
+        "text": "\"catalogVersion\": \"2026.11.30\",",
+        "supports": "Catalog version date"
+      }
+    ]
+  },
+  {
+    "id": "cisa-nsa-bluekeep-alert-2019",
+    "title": "NSA Releases Advisory on BlueKeep Vulnerability",
+    "authors": "CISA",
+    "publisher": "CISA",
+    "date": "2019-06-04",
+    "url": "https://www.cisa.gov/news-events/alerts/2019/06/04/nsa-releases-advisory-bluekeep-vulnerability",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Cybersecurity and Infrastructure Security Agency (CISA) encourages users and administrators to review NSA's advisory,",
+        "supports": "existence of NSA BlueKeep advisory"
+      },
+      {
+        "text": "Although Microsoft has issued a patch, potentially millions of machines are still unpatched and remain vulnerable.",
+        "supports": "patch lag concern"
+      }
+    ]
+  },
+  {
+    "id": "cisco-cmp-vault7-advisory-2017",
+    "title": "Cisco IOS and IOS XE Software Cluster Management Protocol Remote Code Execution Vulnerability (cisco-sa-20170317-cmp)",
+    "authors": "Cisco PSIRT",
+    "publisher": "Cisco",
+    "date": "2017-03-17",
+    "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20170317-cmp",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This vulnerability was found during the analysis of documents related to the Vault 7 disclosure.",
+        "supports": "Vendor finds vulnerability in leaked agency documents"
+      },
+      {
+        "text": "2017 March 17 16:00 GMT",
+        "supports": "First published date"
+      }
+    ]
+  },
+  {
+    "id": "cisco-shadow-brokers-2016",
+    "title": "The Shadow Brokers EPICBANANA and EXTRABACON Exploits",
+    "authors": "Omar Santos (Cisco PSIRT)",
+    "publisher": "Cisco Blogs",
+    "date": "2016-08-17",
+    "url": "https://blogs.cisco.com/security/shadow-brokers",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "On August 15th, 2016, Cisco was alerted to information posted online by the “Shadow Brokers”, which claimed to possess disclosures from the Equation Group.",
+        "supports": "Vendor learns of leak"
+      },
+      {
+        "text": "The Cisco ASA SNMP Remote Code Execution vulnerability is a newly found defect",
+        "supports": "Leak contained an unpatched vulnerability"
+      },
+      {
+        "text": "We launched an investigation to analyze the new files posted on April 14th, 2017, and so far have not found any new vulnerabilities or exploits that affect Cisco products and services.",
+        "supports": "April 2017 dump date"
+      }
+    ]
+  },
+  {
+    "id": "citizenlab-forcedentry-2021",
+    "title": "FORCEDENTRY: NSO Group iMessage Zero-Click Exploit Captured in the Wild",
+    "authors": "Bill Marczak, John Scott-Railton, Bahr Abdul Razzak, Noura Aljizawi, Siena Anstis, Kristin Berdan, Ron Deibert",
+    "publisher": "Citizen Lab, University of Toronto",
+    "date": "2021-09-13",
+    "url": "https://citizenlab.ca/2021/09/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We believe that FORCEDENTRY has been in use since at least February 2021.",
+        "supports": "Zero-day in use before discovery"
+      },
+      {
+        "text": "Citizen Lab forwarded the artifacts to Apple on Tuesday, September 7.",
+        "supports": "Report date"
+      },
+      {
+        "text": "Today, September 13, 2021, Apple is releasing an update that patches CVE-2021-30860.",
+        "supports": "Patch date"
+      }
+    ]
+  },
+  {
+    "id": "citizenlab-million-dollar-dissident-2016",
+    "title": "The Million Dollar Dissident: NSO Group's iPhone Zero-Days used against a UAE Human Rights Defender",
+    "authors": "Bill Marczak, John Scott-Railton",
+    "publisher": "Citizen Lab, University of Toronto",
+    "date": "2016-08-24",
+    "url": "https://citizenlab.ca/2016/08/million-dollar-dissident-iphone-zero-day-nso-group-uae/",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Apple has been highly responsive, and has worked very quickly to develop and issue a patch in the form of iOS 9.3.5, approximately 10 days after our initial report to them.",
+        "supports": "Vendor patch time after report"
+      },
+      {
+        "text": "We are releasing this report to coincide with the availability of the iOS 9.3.5 patch, which blocks the Trident exploit chain by closing the vulnerabilities that NSO Group appears to have exploited and sold to remotely compromise iPhones.",
+        "supports": "Coordinated publication with patch"
+      }
+    ]
+  },
+  {
+    "id": "cn-rmsv-2021",
+    "title": "网络产品安全漏洞管理规定 (Regulations on the Management of Network Product Security Vulnerabilities), MIIT, CAC and MPS notice 工信部联网安〔2021〕66号",
+    "authors": "Ministry of Industry and Information Technology; Cyberspace Administration of China; Ministry of Public Security",
+    "publisher": "Cyberspace Administration of China (cac.gov.cn)",
+    "date": "2021-07-13",
+    "url": "http://www.cac.gov.cn/2021-07/13/c_1627761607640342.htm",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "（二）应当在2日内向工业和信息化部网络安全威胁和漏洞信息共享平台报送相关漏洞信息。",
+        "supports": "Art. 7(2): report to MIIT platform within 2 days"
+      },
+      {
+        "text": "（一）不得在网络产品提供者提供网络产品安全漏洞修补措施之前发布漏洞信息；认为有必要提前发布的，应当与相关网络产品提供者共同评估协商，并向工业和信息化部、公安部报告，由工业和信息化部、公安部组织评估后进行发布。",
+        "supports": "Art. 9(1): no publication before the fix"
+      },
+      {
+        "text": "（七）不得将未公开的网络产品安全漏洞信息向网络产品提供者之外的境外组织或者个人提供。",
+        "supports": "Art. 9(7): no undisclosed vulnerability information to foreign parties other than the product provider"
+      },
+      {
+        "text": "（六）在国家举办重大活动期间，未经公安部同意，不得擅自发布网络产品安全漏洞信息。",
+        "supports": "Art. 9(6): major national events"
+      },
+      {
+        "text": "工业和信息化部网络安全威胁和漏洞信息共享平台同步向国家网络与信息安全信息通报中心、国家计算机网络应急技术处理协调中心通报相关漏洞信息。",
+        "supports": "onward sharing to MPS centre and CNCERT"
+      },
+      {
+        "text": "第十六条 本规定自2021年9月1日起施行。",
+        "supports": "effective 1 September 2021"
+      }
+    ]
+  },
+  {
+    "id": "corrigan-defenseone-nsa-csd-2019",
+    "title": "NSA Launches Cybersecurity Directorate",
+    "authors": "Jack Corrigan",
+    "publisher": "Defense One",
+    "date": "2019-07-24",
+    "url": "https://www.defenseone.com/politics/2019/07/nsa-launches-cybersecurity-directorate/158657/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The group, which NSA Director Gen. Paul Nakasone officially made public at the International Conference on Cybersecurity, is scheduled to be up and running by Oct. 1.",
+        "supports": "CSD launch timing"
+      },
+      {
+        "text": "The newly minted Cybersecurity Directorate will bring the agency’s foreign intelligence and cyber operations together under the same roof",
+        "supports": "CSD unifies missions"
+      }
+    ]
+  },
+  {
+    "id": "crowdfense-exploit-acquisition-program",
+    "title": "Exploit Acquisition Program",
+    "authors": "Crowdfense",
+    "publisher": "Crowdfense",
+    "date": "2025-11-19",
+    "url": "https://www.crowdfense.com/exploit-acquisition-program/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Today, the program has expanded to USD 30 million, with a broader scope that now includes enterprise software, mobile components, and messaging technologies.",
+        "supports": "Program size"
+      },
+      {
+        "text": "We offer rewards ranging from USD 10,000 to USD 7 million for full exploit chains or previously unreported capabilities.",
+        "supports": "Price range"
+      },
+      {
+        "text": "iOS Zero Click Full Chain (e.g. iMessage): from 5 to 7 M USD",
+        "supports": "iOS chain price"
+      },
+      {
+        "text": "Chrome One Click Full Chain (RCE + v8 SBX + SBX + LPE): from 2 to 3 M USD",
+        "supports": "Chrome chain price"
+      }
+    ]
+  },
+  {
+    "id": "cse-equities-management-framework",
+    "title": "CSE's Equities Management Framework",
+    "authors": "Communications Security Establishment Canada",
+    "publisher": "Communications Security Establishment Canada",
+    "date": "2024-06-25",
+    "url": "https://www.cse-cst.gc.ca/en/information-and-resources/announcements/cses-equities-management-framework",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Decisions to retain individual vulnerabilities shall be reviewed at minimum every twelve (12) months from the date the original equity management decision was approved under the Framework.",
+        "supports": "12-month review"
+      },
+      {
+        "text": "In select cases, CSE may choose to postpone acting on the disclosure of a vulnerability if an environmental scan assesses an elevated risk to Canada and Canadians if released.",
+        "supports": "postponement"
+      },
+      {
+        "text": "Vulnerabilities that are public knowledge will not be subject to an equity assessment under this Framework.",
+        "supports": "public vulnerabilities excluded"
+      },
+      {
+        "text": "When a decision is made to disclose a vulnerability, CSE will do so responsibly with impacted vendors to ensure that system owners and operators are able to apply mitigation measures prior to public notification.",
+        "supports": "coordinated disclosure"
+      },
+      {
+        "text": "All CSE activities, including equities management decisions made under the Framework, are subject to CSE’s robust system of independent oversight, including the National Security and Intelligence Review Agency (NSIRA) and the National Security and Intelligence Committee of Parliamentarians (NSICOP).",
+        "supports": "oversight"
+      }
+    ]
+  },
+  {
+    "id": "cve-25-years-report-2024",
+    "title": "CVE: 25 Years of Progress",
+    "authors": "CVE Program",
+    "publisher": "CVE Program (MITRE)",
+    "date": "2024-10",
+    "url": "https://www.cve.org/Resources/Media/Cve25YearsAnniversaryReport.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In 2016, the CVE Program had just 24 CVE Numbering Authorities (CNAs).",
+        "supports": "CNA count 2016"
+      },
+      {
+        "text": "321 CVE Records produced",
+        "supports": "Records in 1999"
+      }
+    ]
+  },
+  {
+    "id": "cve-foundation-site",
+    "title": "CVE Foundation",
+    "authors": "CVE Foundation",
+    "publisher": "CVE Foundation",
+    "date": "2025",
+    "url": "https://www.thecvefoundation.org/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Support the transition of the CVE Program from a single funding stream to a diversified and stable funding model.",
+        "supports": "CVE Foundation aim"
+      }
+    ]
+  },
+  {
+    "id": "daniel-whitehouse-vep-blog-2014",
+    "title": "Heartbleed: Understanding When We Disclose Cyber Vulnerabilities",
+    "authors": "Michael Daniel",
+    "publisher": "The White House (Obama administration archive)",
+    "date": "2014-04-28",
+    "url": "https://obamawhitehouse.archives.gov/blog/2014/04/28/heartbleed-understanding-when-we-disclose-cyber-vulnerabilities",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This spring, we re-invigorated our efforts to implement existing policy with respect to disclosing vulnerabilities",
+        "supports": "2014 reinvigoration"
+      },
+      {
+        "text": "We weigh these considerations through a deliberate process that is biased toward responsibly disclosing the vulnerability, and by sharing this list we want everyone to understand what is at stake.",
+        "supports": "disclosure bias"
+      },
+      {
+        "text": "How likely is it that someone else will discover the vulnerability?",
+        "supports": "rediscovery as a criterion"
+      },
+      {
+        "text": "Building up a huge stockpile of undisclosed vulnerabilities while leaving the Internet vulnerable and the American people unprotected would not be in our national security interest.",
+        "supports": "stated policy against stockpiling"
+      }
+    ]
+  },
+  {
+    "id": "de-koalitionsvertrag-2021",
+    "title": "Mehr Fortschritt wagen: Koalitionsvertrag 2021 bis 2025 zwischen SPD, Bündnis 90/Die Grünen und FDP",
+    "authors": "SPD, Bündnis 90/Die Grünen, FDP",
+    "publisher": "SPD",
+    "date": "2021-12",
+    "url": "https://www.spd.de/fileadmin/Dokumente/Koalitionsvertrag/Koalitionsvertrag_2021-2025.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Wir verpflichten alle staatlichen Stellen, ihnen bekannte Sicherheitslücken beim BSI zu melden und sich regelmäßig einer externen Überprüfung ihrer IT-Systeme zu unterziehen.",
+        "supports": "duty to report known vulnerabilities to BSI"
+      },
+      {
+        "text": "Der Staat wird daher keine Sicherheitslücken ankaufen oder offenhalten, sondern sich in einem Schwachstellenmanagement unter Federführung eines unabhängigeren Bundesamtes für Sicherheit in der Informationstechnik immer um die schnellstmögliche Schließung bemühen.",
+        "supports": "no purchase or retention; BSI-led vulnerability management"
+      }
+    ]
+  },
+  {
+    "id": "de-koalitionsvertrag-2025",
+    "title": "Verantwortung für Deutschland: Koalitionsvertrag zwischen CDU, CSU und SPD, 21. Legislaturperiode",
+    "authors": "CDU, CSU, SPD",
+    "publisher": "koalitionsvertrag2025.de",
+    "date": "2025-04",
+    "url": "https://www.koalitionsvertrag2025.de/sites/www.koalitionsvertrag2025.de/files/koav_2025.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "schwerer Straftaten die Quellen-TKÜ ohne Zugriff auf retrograd gespeicherte Daten.",
+        "supports": "source telecommunications surveillance for Federal Police"
+      }
+    ]
+  },
+  {
+    "id": "ec-cra-policy",
+    "title": "Cyber Resilience Act",
+    "authors": "European Commission",
+    "publisher": "European Commission, Shaping Europe’s digital future",
+    "date": "2026-11-23",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The CRA entered into force on 10 December 2024.",
+        "supports": "Entry into force"
+      },
+      {
+        "text": "The main obligations introduced by the Act will apply from 11 December 2027, with reporting obligations to apply as of 11 September 2026.",
+        "supports": "Application dates"
+      }
+    ]
+  },
+  {
+    "id": "ec-cra-reporting-obligations",
+    "title": "Cyber Resilience Act: Reporting obligations",
+    "authors": "European Commission",
+    "publisher": "European Commission, Shaping Europe’s digital future",
+    "date": "2026-11-23",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-reporting",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "They need to submit an early warning within 24 hours of becoming aware, and a full notification within 72 hours.",
+        "supports": "24 h and 72 h deadlines"
+      },
+      {
+        "text": "The CRA requires manufacturers to notify actively exploited vulnerabilities and severe incidents having an impact on the security of their product with digital elements.",
+        "supports": "Trigger is active exploitation"
+      },
+      {
+        "text": "A final report needs to be submitted no later than 14 days after a corrective measure is available for actively exploited vulnerabilities and within a month from the 72-hour notification for severe incidents.",
+        "supports": "Final report deadline"
+      },
+      {
+        "text": "The notification is addressed to the Computer Security Incident Response Team (CSIRT) where they have their main establishment and, unless particularly exceptional circumstances apply, the information is made available simultaneously to ENISA.",
+        "supports": "Recipients"
+      },
+      {
+        "text": "In exceptional circumstances and based on justified cybersecurity-related grounds, the CSIRT may decide to delay dissemination to other CSIRTs: on 11 December 2025, the Commission adopted a delegated act further specifying the terms and conditions for applying such cybersecurity-related grounds.",
+        "supports": "CSIRT holdback"
+      },
+      {
+        "text": "Pursuant to Article 16 of the CRA, and in close cooperation with the CSIRT Network, ENISA has established the CRA Single Reporting Platform (SRP), operational as of 11 September 2026.",
+        "supports": "SRP"
+      },
+      {
+        "text": "In accordance with Article 71(2) of the CRA, open-source software stewards are subject to reporting obligations (Article 24(3)) from 11 December 2027.",
+        "supports": "Open-source stewards"
+      }
+    ]
+  },
+  {
+    "id": "eff-nsa-91-percent-2015",
+    "title": "It's No Secret that the Government Uses Zero Days for Offense",
+    "authors": "Andrew Crocker (EFF)",
+    "publisher": "Electronic Frontier Foundation",
+    "date": "2015-11-09",
+    "url": "https://www.eff.org/deeplinks/2015/11/its-no-secret-government-uses-zero-days-offense",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Last month, the NSA disclosed that it has historically “released more than 91% of vulnerabilities discovered in products that have gone through our internal review process and that are made and used in the United States.”",
+        "supports": "NSA 91% statement, October 2015"
+      },
+      {
+        "text": "By its terms, the vulnerabilities included in the 91% had to reach some unspecified threshold of entering the NSA’s “internal review process.” Some were thus not reviewed at all and are uncounted.",
+        "supports": "scope caveat"
+      },
+      {
+        "text": "Most obviously, there’s no explanation of whether the vulnerabilities in the 91% were exploited first and only then disclosed for patching.",
+        "supports": "timing unknown"
+      }
+    ]
+  },
+  {
+    "id": "eff-vep-foia-case",
+    "title": "EFF v. NSA, ODNI: Vulnerabilities FOIA",
+    "authors": "Electronic Frontier Foundation",
+    "publisher": "Electronic Frontier Foundation",
+    "date": "2016",
+    "url": "https://www.eff.org/cases/eff-v-nsa-odni-vulnerabilities-foia",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In response to EFF's lawsuit, the government released the VEP to the public in January 2016.",
+        "supports": "2016 FOIA release"
+      },
+      {
+        "text": "EFF filed a FOIA request for records related to these processes on May 6, 2014, and then filed suit against ODNI and NSA on July 1, 2014 to force disclosure of relevant documents.",
+        "supports": "FOIA dates"
+      },
+      {
+        "text": "In March 2016, a federal court in San Francisco upheld the few remaining redactions.",
+        "supports": "redactions upheld"
+      }
+    ]
+  },
+  {
+    "id": "eggert-cfrg-cochair-response-2014",
+    "title": "[Cfrg] Response to the request to remove CFRG co-chair",
+    "authors": "Lars Eggert (IRTF Chair)",
+    "publisher": "IRTF CFRG mailing list",
+    "date": "2014-01-05",
+    "url": "https://mailarchive.ietf.org/arch/msg/cfrg/Aqe9HaZQ4JStGeXeWujt6hLS6uU/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "However, while unfortunate, the mistakes made were not of a severity that would warrant an immediate dismissal of Kevin Igoe as co-chair.",
+        "supports": "decision"
+      },
+      {
+        "text": "So unlike the title \"co-chair\" might imply, and unlike in many other organizations, IRTF co-chairs are little more than group secretaries.",
+        "supports": "role of co-chairs"
+      }
+    ]
+  },
+  {
+    "id": "enisa-cna-cvd-2024",
+    "title": "Another Step Forward Towards Responsible Vulnerability Disclosure In Europe",
+    "authors": "ENISA",
+    "publisher": "European Union Agency for Cybersecurity",
+    "date": "2024-06-12",
+    "url": "https://www.enisa.europa.eu/news/another-step-forward-towards-responsible-vulnerability-disclosure-in-europe",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "After onboarding as a CVE Numbering Authority (CNA), the Agency is now authorised to assign CVE Identifiers (CVE IDs) and publish CVE Records for vulnerabilities discovered by or reported to EU CSIRTs, in line with their dedicated coordinator roles.",
+        "supports": "ENISA CNA"
+      },
+      {
+        "text": "Multiple EU Member States have now successfully implemented CVD policies.",
+        "supports": "National CVD policies"
+      }
+    ]
+  },
+  {
+    "id": "enisa-cve-role-2026",
+    "title": "ENISA scales up its role in the CVE Program",
+    "authors": "ENISA",
+    "publisher": "European Union Agency for Cybersecurity",
+    "date": "2026-08-06",
+    "url": "https://www.enisa.europa.eu/news/enisa-scales-up-its-role-in-the-cve-program",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Currently, there are 20 CNAs under ENISA Root, with 12 onboarded directly by ENISA and 8 transferred from MITRE Root to ENISA Root.",
+        "supports": "CNAs under ENISA Root"
+      },
+      {
+        "text": "In November 2025, ENISA became a CVE Root for European entities, serving as the central point of contact within the CVE Program for EU Member States’ and EU authorities alike, as well as for EU CSIRTs Network members, and cooperative partners under ENISA mandate.",
+        "supports": "ENISA Root since Nov 2025"
+      }
+    ]
+  },
+  {
+    "id": "enisa-euvd-launch-2025",
+    "title": "Consult the European Vulnerability Database to enhance your digital security!",
+    "authors": "ENISA",
+    "publisher": "European Union Agency for Cybersecurity",
+    "date": "2025-05-13",
+    "url": "https://www.enisa.europa.eu/news/consult-the-european-vulnerability-database-to-enhance-your-digital-security",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The European Union Agency for Cybersecurity (ENISA) has developed the European Vulnerability Database - EUVD as provided for by the NIS2 Directive.",
+        "supports": "EUVD basis"
+      },
+      {
+        "text": "The EUVD service, to be maintained by ENISA, is now operational.",
+        "supports": "EUVD launch"
+      },
+      {
+        "text": "The EUVD offers three dashboard views: for critical vulnerabilities, for exploited ones, and for EU coordinated ones.",
+        "supports": "EUVD views"
+      },
+      {
+        "text": "This will also be achieved with the support of Member States who established national Coordinated Vulnerability Disclosure (CVD) policies and who designated one of their CSIRTs as the coordinator, ultimately making the EUVD a trusted source for enhanced situational awareness in the EU.",
+        "supports": "NIS2 CSIRT coordinators"
+      },
+      {
+        "text": "CVE data, data provided by ICT vendors disclosing vulnerability information via advisories, and relevant information such as CISA’s Known Exploited Vulnerability Catalogue are automatically transferred into the EUVD.",
+        "supports": "EUVD inputs"
+      }
+    ]
+  },
+  {
+    "id": "enisa-new-cnas-2026",
+    "title": "New CVE Numbering Authorities Under ENISA Root",
+    "authors": "ENISA",
+    "publisher": "European Union Agency for Cybersecurity",
+    "date": "2026-05-06",
+    "url": "https://www.enisa.europa.eu/news/new-cve-numbering-authorities-under-enisa-root",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "There are currently over 90 CNAs in Europe that can transfer voluntarily under ENISA Root, out of a total of 510 CNAs from 42 countries and 1 CNA with no country affiliation, actively participating in the CVE Program.",
+        "supports": "Total CNA count 2026"
+      },
+      {
+        "text": "At a time when frontier AI models are accelerating vulnerability discovery and exploitation, Europe’s vulnerability management capacity must keep pace and provide trusted operational support to the wider cybersecurity community.",
+        "supports": "AI-driven discovery pressure"
+      }
+    ]
+  },
+  {
+    "id": "enisa-srp-launch-2026",
+    "title": "The CRA Single Reporting Platform is launched",
+    "authors": "ENISA",
+    "publisher": "European Union Agency for Cybersecurity",
+    "date": "2026-09-11",
+    "url": "https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Once a notification is submitted, the Computer Security Incident Response Team (CSIRT) designated as a coordinator that initially receives it, disseminates the information to other relevant CSIRTs in Member States where the affected product is also available, while the notification is simultaneously made available to ENISA.",
+        "supports": "SRP dissemination path"
+      }
+    ]
+  },
+  {
+    "id": "ethereum-foundation-bug-bounty",
+    "title": "Ethereum Bug Bounty Program",
+    "authors": "Ethereum Foundation",
+    "publisher": "ethereum.org",
+    "date": "2026",
+    "url": "https://ethereum.org/en/bug-bounty/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Earn up to 1,000,000 USD and a place on the leaderboard by finding protocol, client and language compiler bugs affecting the Ethereum network.",
+        "supports": "Maximum reward"
+      },
+      {
+        "text": "Classical client security as well as security of cryptographic primitives are also part of the program.",
+        "supports": "Cryptographic primitives in scope"
+      }
+    ]
+  },
+  {
+    "id": "finifter-akhawe-wagner-vrp-2013",
+    "title": "An Empirical Study of Vulnerability Rewards Programs",
+    "authors": "Matthew Finifter, Devdatta Akhawe, David Wagner",
+    "publisher": "22nd USENIX Security Symposium",
+    "date": "2013-08",
+    "url": "https://www.usenix.org/system/files/conference/usenixsecurity13/sec13-paper_finifter.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Of the 668 vulnerabilities in our Chrome VRP dataset, fifteen (2.25\\%) of them had at least two independent discoveries, and two of these had three independent discoveries.",
+        "supports": "Chrome independent rediscovery in VRP data"
+      },
+      {
+        "text": "The Chrome VRP has cost approximately $580,000 over 3 years and has resulted in 501 bounties paid for the identification of security vulnerabilities.",
+        "supports": "Chrome VRP cost"
+      },
+      {
+        "text": "28% of Chrome’s patched vulnerabilities appearing in security advisories over this period, and 24% of Firefox’s, are the result of VRP contributions.",
+        "supports": "Share of patched vulnerabilities from VRPs"
+      }
+    ]
+  },
+  {
+    "id": "first-about",
+    "title": "About FIRST",
+    "authors": "FIRST",
+    "publisher": "FIRST",
+    "date": "2026",
+    "url": "https://www.first.org/about/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Since 1990, when FIRST was founded, its members have resolved an almost continuous stream of security-related attacks and incidents including handling thousands of security vulnerabilities affecting nearly all of the millions of computer systems and networks throughout the world connected by the ever growing Internet.",
+        "supports": "FIRST founded 1990"
+      }
+    ]
+  },
+  {
+    "id": "first-cvss-sig",
+    "title": "Common Vulnerability Scoring System SIG",
+    "authors": "FIRST CVSS SIG",
+    "publisher": "FIRST",
+    "date": "2026",
+    "url": "https://www.first.org/cvss/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "CVSS is currently at version 4.0.",
+        "supports": "Current CVSS version"
+      }
+    ]
+  },
+  {
+    "id": "first-epss",
+    "title": "Exploit Prediction Scoring System (EPSS)",
+    "authors": "FIRST EPSS SIG",
+    "publisher": "FIRST",
+    "date": "2026",
+    "url": "https://www.first.org/epss/",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Exploit Prediction Scoring System (EPSS) is a data-driven machine-learning model that estimates the probability that a published CVE will be exploited in the wild in the next 30 days.",
+        "supports": "EPSS definition and horizon"
+      },
+      {
+        "text": "EPSS is maintained by the EPSS Special Interest Group at FIRST.",
+        "supports": "FIRST stewardship of EPSS"
+      }
+    ]
+  },
+  {
+    "id": "first-multiparty-guidelines-2020",
+    "title": "Guidelines and Practices for Multi-Party Vulnerability Coordination and Disclosure, Version 1.1",
+    "authors": "FIRST Vulnerability Coordination SIG",
+    "publisher": "FIRST",
+    "date": "2020",
+    "url": "https://www.first.org/global/sigs/vulnerability-coordination/multiparty/guidelines-v1.1",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In the absence of clear evidence of prior public disclosure (including active exploitation), stakeholders should provide a reasonable embargo period to vendors to investigate and develop fixes.",
+        "supports": "Embargo norm in multiparty coordination"
+      },
+      {
+        "text": "Prevention Sharing communities could institute penalties for trust violations (e.g., a sharing community member leak could lead to expulsion from that sharing community).",
+        "supports": "Sanction for leaks"
+      }
+    ]
+  },
+  {
+    "id": "first-psirt-services-framework-2020",
+    "title": "PSIRT Services Framework, Version 1.1",
+    "authors": "FIRST PSIRT SIG",
+    "publisher": "Forum of Incident Response and Security Teams (FIRST)",
+    "date": "2020",
+    "url": "https://www.first.org/standards/frameworks/psirts/psirt_services_framework_v1.1",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Services Frameworks are high level documents detailing possible services that computer incident response teams (CSIRTs) and product incident response teams (PSIRTs) may provide.",
+        "supports": "Purpose of PSIRT framework"
+      }
+    ]
+  },
+  {
+    "id": "franceschi-bicchierai-operation-zero-2023",
+    "title": "Russian zero-day seller offers $20M for hacking Android and iPhones",
+    "authors": "Lorenzo Franceschi-Bicchierai",
+    "publisher": "TechCrunch",
+    "date": "2023-09-27",
+    "url": "https://techcrunch.com/2023/09/27/russian-zero-day-seller-offers-20m-for-hacking-android-and-iphones/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "it was increasing payments for zero-days in those platforms from $200,000 to $20 million.",
+        "supports": "Operation Zero price"
+      },
+      {
+        "text": "Operation Zero, which is based in Russia and launched in 2021, also added that “as always, the end user is a non-NATO country.”",
+        "supports": "Operation Zero customers"
+      },
+      {
+        "text": "Zerodium, a company that was launched in 2015, offers up to $2.5 million for a chain of bugs that allows customers to hack an Android device with no interaction from the target",
+        "supports": "Zerodium Android price"
+      },
+      {
+        "text": "For the same type of chain on iOS, Zerodium offers up to $2 million, according to its website.",
+        "supports": "Zerodium iOS price"
+      },
+      {
+        "text": "Unlike traditional bug bounty platforms like Hacker One or Bugcrowd, companies like Operation Zero don’t alert the vendors whose products are vulnerable, but instead sell them to government customers.",
+        "supports": "Brokers do not notify vendors"
+      }
+    ]
+  },
+  {
+    "id": "franceschi-bicchierai-zero-day-prices-2024",
+    "title": "Price of zero-day exploits rises as companies harden products against hackers",
+    "authors": "Lorenzo Franceschi-Bicchierai",
+    "publisher": "TechCrunch",
+    "date": "2024-04-06",
+    "url": "https://techcrunch.com/2024/04/06/price-of-zero-day-exploits-rises-as-companies-harden-products-against-hackers/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Crowdfense is now offering between $5 million and $7 million for zero-days to break into iPhones; up to $5 million for zero-days to break into Android phones;",
+        "supports": "Crowdfense 2024 prices"
+      },
+      {
+        "text": "In its previous price list, published in 2019, the highest payouts that Crowdfense was offering were $3 million for Android and iOS zero-days.",
+        "supports": "Crowdfense 2019 prices"
+      },
+      {
+        "text": "Crowdfense currently offers the highest publicly known prices to date outside of Russia, where a company called Operation Zero announced last year that it was willing to pay up to $20 million for tools to hack iPhones and Android devices.",
+        "supports": "Operation Zero comparison"
+      },
+      {
+        "text": "claim to acquire these zero-days with the goal of reselling them to other organizations, usually government agencies or government contractors",
+        "supports": "Broker buyers"
+      },
+      {
+        "text": "The prices Crowdfense is offering researchers for individual Chrome [Remote Code Execution] and [Sandbox Escape] exploits are below market rate from what I have seen in the zero-day industry",
+        "supports": "Public price lists may understate market"
+      }
+    ]
+  },
+  {
+    "id": "gallagher-bloomberg-mapp-china-2025",
+    "title": "Microsoft Curbs Early Access for Chinese Firms to Notifications About Cybersecurity Flaws",
+    "authors": "Ryan Gallagher (Bloomberg)",
+    "publisher": "Claims Journal (Bloomberg syndication)",
+    "date": "2025-08-20",
+    "url": "https://www.claimsjournal.com/news/national/2025/08/20/332512.htm",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The change, which occurred last month, will limit access for program participants in “countries where they’re required to report vulnerabilities to their governments,” which would include China, according to David Cuddy, a Microsoft spokesperson.",
+        "supports": "July 2025 change"
+      },
+      {
+        "text": "Instead, it will issue them “a more general written description” of the vulnerabilities, which it would send at the same time as patches to fix the weaknesses are released, the company spokesperson said.",
+        "supports": "No advance notice for affected members"
+      },
+      {
+        "text": "Now, Microsoft will no longer provide MAPP participants affected by the change with “proof of concept” code demonstrating flaws.",
+        "supports": "No PoC"
+      },
+      {
+        "text": "The MAPP group includes at least a dozen Chinese technology and cybersecurity companies, according to Microsoft.",
+        "supports": "Chinese members 2025"
+      },
+      {
+        "text": "More than 400 government agencies and corporations were breached in the SharePoint attacks, including the US’s National Nuclear Security Administration, responsible for designing and maintaining the country’s nuclear weapons.",
+        "supports": "SharePoint 2025 context"
+      },
+      {
+        "text": "Following the attacks, however, Microsoft investigated whether details about the flaws may have leaked from its MAPP partners, Bloomberg News previously reported.",
+        "supports": "2025 leak investigation"
+      }
+    ]
+  },
+  {
+    "id": "gchq-dealing-with-vulnerabilities-2018",
+    "title": "Dealing with vulnerabilities",
+    "authors": "GCHQ",
+    "publisher": "GCHQ",
+    "date": "2018-11-29",
+    "url": "https://www.gchq.gov.uk/news-article/dealing-vulnerabilities",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We've discovered vulnerabilities and informed the vendors of every major mobile and desktop platform for over twenty years.",
+        "supports": "GCHQ disclosure history"
+      },
+      {
+        "text": "However, we do not disclose every vulnerability we find.",
+        "supports": "not all disclosed"
+      },
+      {
+        "text": "When this happens, the companies involved sometimes publicly credit us, as Microsoft did in the first quarter of 2018, when the NCSC was named as one of the top five bounty hunters.",
+        "supports": "Microsoft credit Q1 2018"
+      },
+      {
+        "text": "Even when (as in the vast majority of cases) no credit is given, these disclosures are an important element of that work.",
+        "supports": "most disclosures uncredited"
+      }
+    ]
+  },
+  {
+    "id": "gchq-equities-process-2018",
+    "title": "The Equities Process",
+    "authors": "GCHQ and the National Cyber Security Centre",
+    "publisher": "GCHQ",
+    "date": "2018-11-29",
+    "url": "https://www.gchq.gov.uk/information/equities-process",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The starting position is always that disclosing a vulnerability will be in the national interest.",
+        "supports": "default disclose"
+      },
+      {
+        "text": "In all cases when a vulnerability is retained, this decision is regularly reviewed at a period appropriate to the security risk and at least every twelve months.",
+        "supports": "12-month review"
+      },
+      {
+        "text": "These include vulnerabilities that have already been subjected to similar considerations by a partner and shared with us.",
+        "supports": "partner exception"
+      },
+      {
+        "text": "GCHQ will not publicly disclose a vulnerability prior to a mitigation being made available.",
+        "supports": "no public disclosure before mitigation"
+      },
+      {
+        "text": "GCHQ does not define a set time frame in which a fix must be made available and GCHQ will be ready to discuss the circumstances of any particular disclosure with the vendor.",
+        "supports": "no fixed deadline"
+      },
+      {
+        "text": "GCHQ has adopted the ISO 29147 approach to vulnerability disclosure, and as such follows a co-ordinated disclosure approach with affected parties.",
+        "supports": "ISO 29147"
+      },
+      {
+        "text": "In exceptional cases, the CEO of the NCSC may decide that further escalation via submissions to Director GCHQ and, if required, the Foreign Secretary should be invoked.",
+        "supports": "escalation path"
+      },
+      {
+        "text": "The Equities Technical Panel (ETP), made up of a panel of subject matter experts from across the UK Intelligence Community including the NCSC.",
+        "supports": "bodies"
+      },
+      {
+        "text": "Published 29 November 2018",
+        "supports": "publication date"
+      }
+    ]
+  },
+  {
+    "id": "go-security-policy",
+    "title": "Go Security Policy",
+    "authors": "The Go Authors",
+    "publisher": "Google / go.dev",
+    "date": "2026",
+    "url": "https://go.dev/doc/security/policy",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Your issue will be fixed or made public within 90 days after our initial acknowledgement.",
+        "supports": "90-day fix or disclose"
+      },
+      {
+        "text": "Three to seven days before the release, a pre-announcement is sent to golang-announce, announcing the presence of one or more security fixes in the upcoming releases, and whether the issues affect the standard library, the toolchain, or both, as well as reserved CVE IDs for each of the fixes.",
+        "supports": "Pre-announcement window"
+      },
+      {
+        "text": "URGENT track issues are fixed in private, and trigger an immediate dedicated security release, possibly with no pre-announcement.",
+        "supports": "Urgent track"
+      },
+      {
+        "text": "#43786: crypto/elliptic: incorrect operations on the P-224 curve",
+        "supports": "Crypto bug handled in PUBLIC track"
+      }
+    ]
+  },
+  {
+    "id": "google-project-zero-disclosure-faq",
+    "title": "Vulnerability Disclosure FAQ",
+    "authors": "Google Project Zero",
+    "publisher": "Google",
+    "date": "2026-11",
+    "url": "https://projectzero.google/vulnerability-disclosure-faq.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Yes, in 10 out of 2219 cases the disclosure deadlines for Project Zero’s issues were extended by Google",
+        "supports": "Deadline extensions count"
+      }
+    ]
+  },
+  {
+    "id": "google-project-zero-disclosure-policy",
+    "title": "Vulnerability Disclosure Policy",
+    "authors": "Google Project Zero",
+    "publisher": "Google",
+    "date": "2026-11",
+    "url": "https://projectzero.google/vulnerability-disclosure-policy.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "X is currently 90.",
+        "supports": "Current Full X deadline is 90 days"
+      },
+      {
+        "text": "On February 2, 2027, we plan to move to a “Full 60” policy where vulnerabilities are disclosed after 60 days.",
+        "supports": "Planned 60-day deadline"
+      },
+      {
+        "text": "if Project Zero finds evidence that a vulnerability is being actively exploited against real users “in the wild”, vulnerabilities will be disclosed after 7 days.",
+        "supports": "7-day deadline for in-the-wild bugs"
+      },
+      {
+        "text": "Exceptions to our policy are rare and publicly recorded. Over the last 12 years, exceptions have been granted five times.",
+        "supports": "Exceptions count per policy page"
+      },
+      {
+        "text": "Project Zero will release details of a vulnerability immediately if these details are made public by another party.",
+        "supports": "Immediate release if already public"
+      }
+    ]
+  },
+  {
+    "id": "google-vrp-2024-review-2025",
+    "title": "Vulnerability Reward Program: 2024 in Review",
+    "authors": "Google Security",
+    "publisher": "Google",
+    "date": "2025-03-07",
+    "url": "https://security.googleblog.com/2025/03/vulnerability-reward-program-2024-in.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This was evident as we awarded just shy of $12 million to over 600 researchers based in countries around the globe across all of our programs.",
+        "supports": "2024 VRP total"
+      },
+      {
+        "text": "we increased our maximum reward for a single issue to $250,000 for demonstrating RCE in the browser or other non-sandboxed process",
+        "supports": "Chrome max reward"
+      },
+      {
+        "text": "We received 337 reports of unique, valid security bugs in Chrome during 2024, and awarded 137 Chrome VRP researchers $3.4 million in total.",
+        "supports": "Chrome VRP 2024"
+      }
+    ]
+  },
+  {
+    "id": "google-vrp-2025-review-2026",
+    "title": "VRP 2025 Year in Review",
+    "authors": "Google Security",
+    "publisher": "Google",
+    "date": "2026-03-31",
+    "url": "https://blog.google/security/vrp-2025-year-in-review/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we awarded over $17 million (an all-time high and more than 40% increase compared to 2024!) to over 700 researchers",
+        "supports": "2025 VRP total"
+      }
+    ]
+  },
+  {
+    "id": "google-vrp-disclosure-update-2026",
+    "title": "Expanding Transparency: Google & Alphabet VRP Disclosure Policy Update",
+    "authors": "Google Security",
+    "publisher": "Google",
+    "date": "2026-11-19",
+    "url": "https://blog.google/security/expanding-transparency-google-alphabet-vrp-disclosure-policy-update/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Reports submitted after December 1st, 2026 and rewarded $10,000 or more by the Google & Alphabet VRP will be automatically disclosed on bughunters.google.com/report/reports",
+        "supports": "Automatic disclosure"
+      },
+      {
+        "text": "A minimum of 30 days have passed since the report was fixed, and at least 7 days since the reward was issued and the researcher was notified",
+        "supports": "Disclosure timing criteria"
+      },
+      {
+        "text": "we ask for a reasonable advance notice when reporters intend to publicly disclose a vulnerability they have discovered.",
+        "supports": "Coordinated disclosure stance"
+      }
+    ]
+  },
+  {
+    "id": "google-zero-day-review-2023",
+    "title": "We're All in this Together: A Year in Review of Zero-Days Exploited In-the-Wild in 2023",
+    "authors": "Maddie Stone, Jared Semrau, James Sadowski (Google TAG and Mandiant)",
+    "publisher": "Google",
+    "date": "2024-03",
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/Year_in_Review_of_ZeroDays.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In 2023, Google’s threat intelligence teams tracked 97 unique zero-day vulnerabilities exploited in-the-wild",
+        "supports": "Zero-day count 2023"
+      },
+      {
+        "text": "In 2023, we attributed to commercial surveillance vendors (CSVs) and government espionage actors a combined 48 of 58 zero-days for which we could attribute motivation and only 10 vulnerabilities to financially motivated actors.",
+        "supports": "Attribution 2023"
+      },
+      {
+        "text": "Ultimately, CSVs, and their government customers using these capabilities, conducted half of attributed zero-day exploitation by government actors in 2023 (24 of 48 vulnerabilities).",
+        "supports": "CSV share of government exploitation"
+      },
+      {
+        "text": "PRC cyber espionage groups exploited 12 zero-day vulnerabilities in 2023, up from seven in 2022, more than we were able to attribute to any other state and continuing a trend we’ve observed for multiple years.",
+        "supports": "PRC zero-days 2023"
+      },
+      {
+        "text": "CSVs were behind 75% of known zero-day exploits targeting Google products as well as Android ecosystem devices in 2023 (13 of 17 vulnerabilities).",
+        "supports": "CSV share of Google/Android zero-days"
+      }
+    ]
+  },
+  {
+    "id": "gorenc-zdi-2021-review-2022",
+    "title": "Looking Back at the Zero Day Initiative in 2021",
+    "authors": "Brian Gorenc",
+    "publisher": "Zero Day Initiative",
+    "date": "2022-01-20",
+    "url": "https://www.zerodayinitiative.com/blog/2022/1/20/looking-back-at-the-zero-day-initiative-in-2021",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In 2021, the ZDI has published 1,604 advisories",
+        "supports": "2021 advisories"
+      },
+      {
+        "text": "The 137 0-day disclosures this past year represents 8.5% of our total disclosures",
+        "supports": "2021 0-day share"
+      },
+      {
+        "text": "down from 18.6% the year before.",
+        "supports": "2020 0-day share"
+      }
+    ]
+  },
+  {
+    "id": "gorenc-zdi-faulty-patches-2022",
+    "title": "New Disclosure Timelines for Bugs Resulting from Incomplete Patches",
+    "authors": "Brian Gorenc",
+    "publisher": "Zero Day Initiative",
+    "date": "2022-08-11",
+    "url": "https://www.zerodayinitiative.com/blog/2022/8/11/new-disclosure-timelines-for-bugs-from-faulty-patches",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The first tier will be a 30-day timeframe for most Critical-rated cases where exploitation is detected or expected.",
+        "supports": "30-day tier"
+      },
+      {
+        "text": "The second level will be a 60-day interval for Critical- and High-severity bugs where the patch offers some protections.",
+        "supports": "60-day tier"
+      },
+      {
+        "text": "Finally, there will be a 90-day period for other severities where no imminent exploitation is expected.",
+        "supports": "90-day tier"
+      },
+      {
+        "text": "For example, our disclosure timeline used to be 180 days.",
+        "supports": "Earlier 180-day deadline"
+      },
+      {
+        "text": "Since 2005, the ZDI has disclosed more than 10,000 vulnerabilities to countless vendors.",
+        "supports": "Program volume"
+      }
+    ]
+  },
+  {
+    "id": "greig-record-cve-extension-2025",
+    "title": "CISA extends CVE program contract with MITRE for 11 months amid alarm over potential lapse",
+    "authors": "Jonathan Greig",
+    "publisher": "The Record from Recorded Future News",
+    "date": "2025-04-16",
+    "url": "https://therecord.media/cisa-extends-cve-program-contract-with-mitre",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Federal contract documents show that CISA’s $57.8 million contract with MITRE expired on Wednesday but had an option to continue until March 16, 2026.",
+        "supports": "Contract value and option end"
+      },
+      {
+        "text": "CISA confirmed that the extension was for 11 months but did not respond to questions about what will happen after that date.",
+        "supports": "11-month extension"
+      }
+    ]
+  },
+  {
+    "id": "gtig-zero-day-review-2024",
+    "title": "Hello 0-Days, My Old Friend: A 2024 Zero-Day Exploitation Analysis",
+    "authors": "Google Threat Intelligence Group",
+    "publisher": "Google Cloud Blog",
+    "date": "2025-04-29",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/2024-zero-day-trends",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We attributed the exploitation of 34 zero-day vulnerabilities in 2024, just under half of the total 75 we identified in 2024.",
+        "supports": "Zero-day count and attribution 2024"
+      },
+      {
+        "text": "Consistent with trends observed in previous years, we attributed the highest volume of zero-day exploitation to traditional espionage actors, nearly 53% (18 vulnerabilities) of total attributed exploitation.",
+        "supports": "Espionage share 2024"
+      },
+      {
+        "text": "Of these 18, we attributed the exploitation of 10 zero-days to likely nation-state-sponsored threat groups and eight to CSVs.",
+        "supports": "State vs CSV split 2024"
+      },
+      {
+        "text": "For the first time since we began tracking zero-day exploitation in 2012, in 2024, North Korean state actors tied for the highest total number of attributed zero-days exploited (five vulnerabilities) with PRC-backed groups.",
+        "supports": "North Korea and PRC 2024"
+      },
+      {
+        "text": "In 2024, we linked almost 15% (five vulnerabilities) of attributed zero-days to non-state financially motivated groups",
+        "supports": "Financially motivated share 2024"
+      }
+    ]
+  },
+  {
+    "id": "gtig-zero-day-review-2025",
+    "title": "Look What You Made Us Patch: 2025 Zero-Days in Review",
+    "authors": "Google Threat Intelligence Group",
+    "publisher": "Google Cloud Blog",
+    "date": "2026-03-05",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "GTIG tracked 90 vulnerabilities that were disclosed in 2025 and exploited as zero-days.",
+        "supports": "Zero-day count 2025"
+      },
+      {
+        "text": "Although that volume of zero-days is lower than the record high observed in 2023 (100), it is higher than 2024’s count (78) and remained within the 60–100 range established over the previous four years, indicating a trend toward stabilization at these levels.",
+        "supports": "Revised counts for 2023 and 2024"
+      },
+      {
+        "text": "For the first time since we began tracking zero-day exploitation, we attributed more zero-days to CSVs than to traditional state-sponsored cyber espionage groups.",
+        "supports": "CSVs exceed state espionage 2025"
+      },
+      {
+        "text": "We attributed the use of at least 10 zero-days to assessed PRC-nexus cyber espionage groups.",
+        "supports": "PRC 2025"
+      },
+      {
+        "text": "In 2025, we attributed the exploitation of 9 zero-days to confirmed or likely financially motivated threat groups.",
+        "supports": "Financially motivated 2025"
+      },
+      {
+        "text": "We identified 43 (48%) zero-days in enterprise software and appliances in 2025, up from 36 (46%) in 2024.",
+        "supports": "Enterprise share 2025"
+      }
+    ]
+  },
+  {
+    "id": "hackerone-report-press-2025",
+    "title": "HackerOne Report Finds 210% Spike in AI Vulnerability Reports Amid Rise of AI Autonomy",
+    "authors": "HackerOne",
+    "publisher": "HackerOne",
+    "date": "2025-10-01",
+    "url": "https://www.hackerone.com/press-release/hackerone-report-finds-210-spike-ai-vulnerability-reports-amid-rise-ai-autonomy",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "HackerOne bug bounty programs collectively paid out $81 million, an increase of 13% from last year.",
+        "supports": "Bounty totals 2025 report"
+      }
+    ]
+  },
+  {
+    "id": "hackerone-security-research-report-2026",
+    "title": "HackerOne Security Research Report 2026 (10th Edition)",
+    "authors": "HackerOne",
+    "publisher": "HackerOne",
+    "date": "2026",
+    "url": "https://www.hackerone.com/report",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This year's edition draws on 92,194 valid vulnerability reports, $89.1M in bounty payouts, and survey data from 111 security leaders and 408 active researchers.",
+        "supports": "Valid reports and payouts"
+      },
+      {
+        "text": "Bounty payouts to researchers, July 2025–June 2026.",
+        "supports": "Payout period"
+      },
+      {
+        "text": "Across all severities, average resolution time improved from 135 days to 62 days.",
+        "supports": "Average resolution time"
+      },
+      {
+        "text": "Open valid reports increased 131% from 2024 to 2026.",
+        "supports": "Backlog growth"
+      }
+    ]
+  },
+  {
+    "id": "healey-daniel-lawfare-after-flood-2026",
+    "title": "After the Flood: Moving Beyond the U.S. Vulnerabilities Equities Process",
+    "authors": "Jason Healey, Michael Daniel",
+    "publisher": "Lawfare",
+    "date": "2026-09-21",
+    "url": "https://www.lawfaremedia.org/article/after-the-flood--moving-beyond-the-u.s.-vulnerabilities-equities-process",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "But it is time to reform, and possibly put on hold, the VEP.",
+        "supports": "call to reform or pause"
+      },
+      {
+        "text": "The process cannot scale to review the flood of potential vulnerabilities the government discovers in a timely manner.",
+        "supports": "throughput limit"
+      },
+      {
+        "text": "Trend Micro’s Zero Day Initiative reported a 490 percent year-over-year increase in monthly vulnerability submissions, from 287 in April 2025 to 990 in March 2026 and another 1,691 in April.",
+        "supports": "ZDI submission growth"
+      },
+      {
+        "text": "A decade ago, Microsoft typically patched 50 to 60 vulnerabilities per month; in July 2026, this surged to 570, nearly triple the previous record.",
+        "supports": "Microsoft monthly patch volume"
+      },
+      {
+        "text": "The VEP should not use any exploits AI labs have submitted to the government, as requested in President Trump’s Executive Order 14409, or else the labs will cease cooperation.",
+        "supports": "AI lab submissions under EO 14409"
+      },
+      {
+        "text": "Finding bugs in cryptography libraries normally requires months of painstaking manual analysis by elite security researchers.",
+        "supports": "crypto library bug-finding cost"
+      },
+      {
+        "text": "But a research team at OpenSSL recently used AI to discover 12 zero-day vulnerabilities.",
+        "supports": "AI-found OpenSSL bugs"
+      },
+      {
+        "text": "Specifically, the VEP was developed (in 2010 originally, with updates in 2014 and 2017) to handle a key decision",
+        "supports": "VEP versions"
+      }
+    ]
+  },
+  {
+    "id": "herpig-schwartz-lawfare-veps-world-2019",
+    "title": "The Future of Vulnerabilities Equities Processes Around the World",
+    "authors": "Sven Herpig, Ari Schwartz",
+    "publisher": "Lawfare",
+    "date": "2019-01-04",
+    "url": "https://www.lawfaremedia.org/article/future-vulnerabilities-equities-processes-around-world",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "At that same time, many countries, including the Netherlands, Australia and the United Kingdom confirmed they have a VEP-like process in place.",
+        "supports": "Netherlands, Australia, UK"
+      },
+      {
+        "text": "In Germany, government representatives have confirmed that they do not have such a process in place but are currently developing one.",
+        "supports": "Germany status 2019"
+      }
+    ]
+  },
+  {
+    "id": "herr-schneier-morris-taking-stock-2017",
+    "title": "Taking Stock: Estimating Vulnerability Rediscovery (revised October 2017)",
+    "authors": "Trey Herr, Bruce Schneier, Christopher Morris",
+    "publisher": "Belfer Center for Science and International Affairs, Harvard Kennedy School",
+    "date": "2017-10",
+    "url": "https://www.schneier.com/wp-content/uploads/2017/03/Vulnerability_Rediscovery.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The aggregate rediscovery rate for our dataset is 12.7%, ranging between 10.8% for Chrome between 2009 and 2017, to 21.9% for Android between 2016 and 2017.",
+        "supports": "Aggregate and per-codebase rediscovery rates"
+      },
+      {
+        "text": "This revised dataset yields total rediscovery rates of 10.8% for Chrome and 14% for Firefox.",
+        "supports": "Chrome and Firefox rates"
+      },
+      {
+        "text": "OpenSSL is the outlier, with 57 bugs and 2 duplicates, this library’s rediscovery rate is 3.4%.",
+        "supports": "OpenSSL rediscovery rate (crypto library)"
+      },
+      {
+        "text": "For Android and Chrome, more than 60% of all rediscovery takes place in the first month after the original vulnerability’s disclosure.",
+        "supports": "Timing of rediscovery"
+      },
+      {
+        "text": "This would produce a rediscovery rate of 20% but should be treated skeptically as there is no indication what proportion of the total NSA stock of vulnerabilities this leak constitutes or what the rate of this larger population might be.",
+        "supports": "Shadow Brokers thought experiment"
+      },
+      {
+        "text": "we disagree with their conclusion that the rediscovery rate is as low as 6% over a year and especially that it remains below 1% within 90 days of initial discovery.",
+        "supports": "Disagreement with RAND"
+      },
+      {
+        "text": "Bugcrowd, a firm that helps integrate companies with a labor market for vulnerability discovery, found that rediscovery happened least often with their highest-severity bugs, 16.9% of the time.",
+        "supports": "Bugcrowd severity-dependent rediscovery"
+      }
+    ]
+  },
+  {
+    "id": "householder-cert-guide-cvd-2017",
+    "title": "The CERT Guide to Coordinated Vulnerability Disclosure (CMU/SEI-2017-SR-022)",
+    "authors": "Allen D. Householder, Garret Wassermann, Art Manion, Chris King",
+    "publisher": "Software Engineering Institute, Carnegie Mellon University",
+    "date": "2017-08",
+    "url": "https://resources.sei.cmu.edu/asset_files/SpecialReport/2017_003_001_503340.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Coordinated Vulnerability Disclosure (CVD) is the process of gathering information from vulnerability finders, coordinating the sharing of that information between relevant stakeholders, and disclosing the existence of software vulnerabilities and their mitigations to various stakeholders including the public.",
+        "supports": "Definition of CVD"
+      },
+      {
+        "text": "An acknowledgement timeframe of 24-48 hours is common for vendors and coordinators, while 45-90 days seems to be the normal range for disclosures these days.",
+        "supports": "Typical acknowledgement and disclosure windows"
+      },
+      {
+        "text": "Simple probability theory tells us that even if the probability of any given party leaking is very low, the cumulative probability of a leak increases exponentially with the number of parties involved [100].",
+        "supports": "Leak probability grows with number of parties"
+      },
+      {
+        "text": "At some point, the complexity of who knows what gets high enough that the likelihood of a leak goes to 1, and you might as well go public.",
+        "supports": "Leak likelihood approaches certainty in large coordinations"
+      },
+      {
+        "text": "ISO/IEC 29147 describes an outward-facing CVD process [17].",
+        "supports": "ISO/IEC 29147 scope"
+      },
+      {
+        "text": "ISO/IEC 30111 addresses the internal processes associated with vendor vulnerability response [45].",
+        "supports": "ISO/IEC 30111 scope"
+      },
+      {
+        "text": "Active exploitation is indicative of either independent discovery or an information leak from the CVD process (whether intentional or accidental), with the added concern that not only does an adversary know about the vulnerability but is already using it.",
+        "supports": "Exploitation signals rediscovery or leak"
+      }
+    ]
+  },
+  {
+    "id": "hpsci-snowden-review-2016",
+    "title": "Executive Summary of Review of the Unauthorized Disclosures of Former National Security Agency Contractor Edward Snowden",
+    "authors": "House Permanent Select Committee on Intelligence",
+    "publisher": "U.S. House of Representatives",
+    "date": "2016-09-15",
+    "url": "https://intelligence.house.gov/uploadedfiles/hpsci_snowden_review_-_unclass_summary_-_final.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In June 2013, fiormer National Security Agency O\\TSA) contractor Edward Snowden perpetrated the largest and most damaging Public release ofclassified information in U.S. intelligence history.",
+        "supports": "Leak date (OCR text of the declassified PDF)"
+      },
+      {
+        "text": "Out ofan abundance ofcaution, DOD reviewed all 1.5 million documents Snowden removed.",
+        "supports": "Volume of documents (OCR text)"
+      }
+    ]
+  },
+  {
+    "id": "huber-tenable-bod-26-04-2026",
+    "title": "CISA BOD 26-04: Frequently asked questions about the new risk-based patching directive",
+    "authors": "Robert Huber",
+    "publisher": "Tenable",
+    "date": "2026-06-11",
+    "url": "https://www.tenable.com/blog/cisa-bod-26-04-FAQ-vulnerability-remediation-impact",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Three days with forensic triage - Required when a vulnerability is in the KEV and yields total system control (regardless of whether the asset is publicly exposed or the exploit is automatable).",
+        "supports": "Top tier"
+      },
+      {
+        "text": "14 days - The standard accelerated timeline for most KEV-listed vulnerabilities and several high-risk non-KEV combinations.",
+        "supports": "14-day tier"
+      },
+      {
+        "text": "60 days - Applied to lower-risk combinations, such as non-exposed assets with automatable but partial-control vulnerabilities.",
+        "supports": "60-day tier"
+      },
+      {
+        "text": "In an initial analysis at one large civilian agency, CISA found that only 1% of vulnerability instances fell into the three-day category, while over 60% qualified for deferral to the next system upgrade.",
+        "supports": "Distribution across tiers"
+      },
+      {
+        "text": "Citing the 2026 Verizon Data Breach Investigations Report, CISA’s blog post accompanying the directive notes that only 26% of KEV-listed vulnerabilities were fully remediated by organizations in 2025, a decline from 38% the previous year.",
+        "supports": "KEV remediation rate (secondary)"
+      },
+      {
+        "text": "Meanwhile, the median time to fully resolve vulnerabilities rose to 43 days.",
+        "supports": "Median time to resolve (secondary)"
+      },
+      {
+        "text": "BOD 22-01 applied a flat remediation timeline to every vulnerability in the KEV catalog (14 days for CVEs assigned after 2021, six months for older CVEs).",
+        "supports": "BOD 22-01 summary"
+      }
+    ]
+  },
+  {
+    "id": "iacr-eprint-about",
+    "title": "About the Cryptology ePrint Archive",
+    "authors": "IACR",
+    "publisher": "International Association for Cryptologic Research",
+    "date": "2026",
+    "url": "https://eprint.iacr.org/about.html",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Papers have been placed here by the authors and did not undergo any refereeing process other than verifying that the work seems to be within the scope of cryptology and meets some minimal acceptance criteria.",
+        "supports": "no refereeing"
+      },
+      {
+        "text": "electronically distributed, rapidly published, recent work, and immediately accessible.",
+        "supports": "immediate publication"
+      }
+    ]
+  },
+  {
+    "id": "iacr-eprint-operations",
+    "title": "Operations of the Cryptology ePrint Archive",
+    "authors": "IACR",
+    "publisher": "International Association for Cryptologic Research",
+    "date": "2026",
+    "url": "https://eprint.iacr.org/operations.html",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the authors are aware that publications cannot be completely removed once accepted;",
+        "supports": "permanence"
+      },
+      {
+        "text": "If a paper is accepted, this does not mean that the editors have verified any claims or arguments.",
+        "supports": "no verification"
+      }
+    ]
+  },
+  {
+    "id": "ieee-sp-2026-cfp",
+    "title": "IEEE Symposium on Security and Privacy 2026: Call for Papers",
+    "authors": "IEEE Computer Society Technical Community on Security and Privacy",
+    "publisher": "IEEE",
+    "date": "2025",
+    "url": "https://sp2026.ieee-security.org/cfpapers.html",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Authors are required to disclose vulnerabilities no later than the rebuttal deadline.",
+        "supports": "disclosure deadline"
+      },
+      {
+        "text": "Longer disclosure windows are at the discretion of the PC chairs and will only be considered in exceptional situations.",
+        "supports": "exceptions"
+      },
+      {
+        "text": "Within one month of acceptance, all accepted papers must submit a camera-ready copy incorporating reviewer feedback. The papers will immediately be published, open access, in the Computer Society’s Digital Library",
+        "supports": "immediate publication"
+      },
+      {
+        "text": "Rebuttal text due: August 25, 2025 Acceptance notification: September 9, 2025 Camera-ready deadline: October 17, 2025",
+        "supports": "cycle 1 dates"
+      },
+      {
+        "text": "In nearly every case, disclosing the vulnerability to vendors of affected systems, and other stakeholders, will help protect users.",
+        "supports": "disclosure norm"
+      },
+      {
+        "text": "The REC will review flagged papers and may suggest to the PC Chairs rejection of a paper on ethical grounds.",
+        "supports": "research ethics committee"
+      }
+    ]
+  },
+  {
+    "id": "ietf-cfrg-charter",
+    "title": "Crypto Forum (cfrg): About",
+    "authors": "IRTF Crypto Forum Research Group",
+    "publisher": "IETF Datatracker",
+    "date": "2026",
+    "url": "https://datatracker.ietf.org/rg/cfrg/about/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The CFRG meetings, membership, and mailing list are open to all who wish to participate.",
+        "supports": "open participation"
+      },
+      {
+        "text": "IETF working groups developing protocols that include cryptographic elements are welcome to bring questions concerning the protocols to the CFRG for advice.",
+        "supports": "advisory role to IETF"
+      }
+    ]
+  },
+  {
+    "id": "ietf-cfrg-crypto-review-panel",
+    "title": "Crypto Review Panel",
+    "authors": "CFRG chairs",
+    "publisher": "IETF Community Wiki",
+    "date": "2025",
+    "url": "https://wiki.ietf.org/group/cfrg/CryptoPanel",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "When CFRG chairs decide that a document would benefit from a panel review, they will select one or more reviewers and request a review within a given time period (typically 2 to 4 weeks).",
+        "supports": "panel review time"
+      },
+      {
+        "text": "The recommendations coming out of panel reviews will not be binding on CFRG, but are intended to provide high-quality input to augment the usual development process for CFRG drafts.",
+        "supports": "nonbinding reviews"
+      }
+    ]
+  },
+  {
+    "id": "ietf-cfrg-process-wiki",
+    "title": "Crypto Forum Research Group (CFRG) Process",
+    "authors": "CFRG chairs",
+    "publisher": "IETF Community Wiki",
+    "date": "2025",
+    "url": "https://wiki.ietf.org/group/cfrg/CFRG-Process",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "During RGLC, an announcement is sent to the mailing list (typically with a subject like “RGLC for draft-irtf-cfrg-foo” and a time period, often two or more weeks).",
+        "supports": "RGLC length"
+      },
+      {
+        "text": "IRSG Poll (typically <1 month) IRSG members vote on the publication and may provide additional reviews.",
+        "supports": "IRSG poll length"
+      },
+      {
+        "text": "If the problem or proposed solution is too early",
+        "supports": "maturity requirement"
+      }
+    ]
+  },
+  {
+    "id": "immunefi-critical-bugs-2026",
+    "title": "Nearly Every Long-Running Bug Bounty Program on Immunefi Has Found a Critical Bug",
+    "authors": "Immunefi",
+    "publisher": "Immunefi",
+    "date": "2026-04-20",
+    "url": "https://immunefi.com/blog/research/nearly-every-long-running-bug-bounty-program-on-immunefi-has-found-a-critical-bug/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "To date, Immunefi bug bounty programs have paid out $107.3 million in awards for confirmed critical vulnerabilities alone.",
+        "supports": "Critical payouts total"
+      },
+      {
+        "text": "93.9% of bug bounty programs active five years or longer on Immunefi have logged at least one confirmed, paid critical severity disclosure.",
+        "supports": "Critical find rate"
+      },
+      {
+        "text": "This analysis draws on confirmed and paid vulnerability reports across 593 bug bounty programs on Immunefi, covering January 2021 through February 2026.",
+        "supports": "Dataset scope"
+      },
+      {
+        "text": "The mean sits at $114,355",
+        "supports": "Mean critical payout"
+      },
+      {
+        "text": "the median onchain hack in 2024-2025 produced $2.2 million in stolen funds, with the average reaching $24.5 million.",
+        "supports": "Theft per hack"
+      }
+    ]
+  },
+  {
+    "id": "immunefi-hackers-page",
+    "title": "Welcome to Web3, cybersecurity's most rewarding frontier",
+    "authors": "Immunefi",
+    "publisher": "Immunefi",
+    "date": "2026",
+    "url": "https://immunefi.com/how-it-works/hackers",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Whitehat satya0x was paid $10 million for a critical bug found in Wormhole.",
+        "supports": "Largest payout"
+      },
+      {
+        "text": "Since we started, we’ve already paid out +$110,000,000 in bounties",
+        "supports": "Cumulative payouts"
+      }
+    ]
+  },
+  {
+    "id": "joyce-whitehouse-vep-blog-2017",
+    "title": "Improving and Making the Vulnerability Equities Process Transparent is the Right Thing to Do",
+    "authors": "Rob Joyce",
+    "publisher": "The White House (Trump administration archive)",
+    "date": "2017-11-15",
+    "url": "https://trumpwhitehouse.archives.gov/articles/improving-making-vulnerability-equities-process-transparent-right-thing/",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "There are still important reasons to keep many of the specific vulnerabilities evaluated in the process classified, but we will release an annual report that provides metrics about the process to further inform the public about the VEP and its outcomes.",
+        "supports": "promise of public metrics"
+      },
+      {
+        "text": "I also know of no nation that has chosen to disclose every vulnerability it discovers.",
+        "supports": "no state discloses everything"
+      }
+    ]
+  },
+  {
+    "id": "kenna-cyentia-p2p-v3-2019",
+    "title": "Prioritization to Prediction, Volume 3: Winning the Remediation Race",
+    "authors": "Cyentia Institute for Kenna Security",
+    "publisher": "Kenna Security and Cyentia Institute",
+    "date": "2019",
+    "url": "https://www.cyentia.com/wp-content/uploads/2026/05/Kenna-Prioritization_to_Prediction-v3.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Another two months get them over the halfway mark, pegging the median lifespan of a vulnerability at 100 days.",
+        "supports": "Median remediation time"
+      },
+      {
+        "text": "Beyond that, there’s clearly a long tail challenge for remediation programs that results in 25% of vulnerabilities remaining open after one year.",
+        "supports": "Long tail"
+      },
+      {
+        "text": "Any given organization, regardless of size, can address about one out of every 10 vulnerabilities in its environment.",
+        "supports": "Remediation capacity"
+      }
+    ]
+  },
+  {
+    "id": "krebs-curveball-rumblings-2020",
+    "title": "Cryptic Rumblings Ahead of First 2020 Patch Tuesday",
+    "authors": "Brian Krebs",
+    "publisher": "KrebsOnSecurity",
+    "date": "2020-01-13",
+    "url": "https://krebsonsecurity.com/2020/01/cryptic-rumblings-ahead-of-first-2020-patch-tuesday/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Those sources say Microsoft has quietly shipped a patch for the bug to branches of the U.S. military and to other high-value customers/targets that manage key Internet infrastructure",
+        "supports": "reported early patch distribution"
+      },
+      {
+        "text": "those organizations have been asked to sign agreements preventing them from disclosing details of the flaw prior to Jan. 14, the first Patch Tuesday of 2020.",
+        "supports": "reported NDAs"
+      },
+      {
+        "text": "Through our Security Update Validation Program (SUVP), we release advance versions of our updates for the purpose of validation and interoperability testing in lab environments",
+        "supports": "Microsoft SUVP advance sharing"
+      },
+      {
+        "text": "Participants in this program are contractually disallowed from applying the fix to any system outside of this purpose and may not apply it to production infrastructure.",
+        "supports": "SUVP restrictions"
+      },
+      {
+        "text": "The NSA’s Neuberger said in a media call this morning that the agency did indeed report this vulnerability to Microsoft, and that this was the first time Microsoft will have credited NSA for reporting a security flaw.",
+        "supports": "first public NSA credit"
+      },
+      {
+        "text": "Neuberger said NSA researchers discovered the bug in their own research, and that Microsoft’s advisory later today will state that Microsoft has seen no active exploitation of it yet.",
+        "supports": "NSA own research; no exploitation seen"
+      },
+      {
+        "text": "The agency declined to say when it discovered the flaw",
+        "supports": "discovery date not disclosed"
+      }
+    ]
+  },
+  {
+    "id": "krebs-cve-funding-2025",
+    "title": "Funding Expires for Key Cyber Vulnerability Database",
+    "authors": "Brian Krebs",
+    "publisher": "KrebsOnSecurity",
+    "date": "2025-04-15",
+    "url": "https://krebsonsecurity.com/2025/04/funding-expires-for-key-cyber-vulnerability-database/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "A letter from MITRE vice president Yosry Barsoum, warning that the funding for the CVE program will expire on April 16, 2025.",
+        "supports": "MITRE warning letter"
+      },
+      {
+        "text": "MITRE told KrebsOnSecurity the CVE website listing vulnerabilities will remain up after the funding expires, but that new CVEs won’t be added after April 16.",
+        "supports": "Consequence of lapse"
+      },
+      {
+        "text": "The CVE contract available at USAspending.gov says the project was awarded approximately $40 million last year.",
+        "supports": "Contract size"
+      },
+      {
+        "text": "The CVE board today announced the creation of non-profit entity called The CVE Foundation that will continue the program’s work under a new, unspecified funding mechanism and organizational structure.",
+        "supports": "CVE Foundation creation"
+      }
+    ]
+  },
+  {
+    "id": "krebs-hacking-team-flash-2015",
+    "title": "Adobe to Patch Hacking Team's Flash Zero-Day",
+    "authors": "Brian Krebs",
+    "publisher": "Krebs on Security",
+    "date": "2015-07-07",
+    "url": "https://krebsonsecurity.com/2015/07/adobe-to-patch-hacking-teams-flash-zero-day/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The flaw was disclosed publicly over the weekend after hackers broke into and posted online hundreds of gigabytes of data from Hacking Team",
+        "supports": "Leak date"
+      },
+      {
+        "text": "According to new research from security firm Trend Micro, there is evidence that the Flash bug is being exploited in active attacks.",
+        "supports": "Exploitation within days of leak"
+      },
+      {
+        "text": "Update, July 8, 12:13 p.m. ET: The patch is now available in Flash Player 18.0.0.203 for Windows and Mac systems.",
+        "supports": "Patch date"
+      }
+    ]
+  },
+  {
+    "id": "krebs-patch-tuesday-apr-2021",
+    "title": "Microsoft Patch Tuesday, April 2021 Edition",
+    "authors": "Brian Krebs",
+    "publisher": "KrebsOnSecurity",
+    "date": "2021-04-13",
+    "url": "https://krebsonsecurity.com/2021/04/microsoft-patch-tuesday-april-2021-edition/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Interestingly, all four were reported by the U.S. National Security Agency, although Microsoft says it also found two of the bugs internally.",
+        "supports": "NSA reported four Exchange flaws"
+      }
+    ]
+  },
+  {
+    "id": "leurent-peyrin-sha-mbles-eprint-2020",
+    "title": "SHA-1 is a Shambles: First Chosen-Prefix Collision on SHA-1 and Application to the PGP Web of Trust",
+    "authors": "Gaëtan Leurent, Thomas Peyrin",
+    "publisher": "IACR Cryptology ePrint Archive 2020/014",
+    "date": "2020-01-07",
+    "url": "https://eprint.iacr.org/2020/014",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "A theoretical collision attack was first proposed in 2004 [WYY05], but due to its high complexity it was only implemented in practice in 2017, using a large GPU cluster [SBK+17].",
+        "supports": "theory to practice lag"
+      },
+      {
+        "text": "2020-01-07: received",
+        "supports": "ePrint date"
+      }
+    ]
+  },
+  {
+    "id": "leurent-peyrin-sha-mbles-site-2020",
+    "title": "SHA-1 is a Shambles (project site)",
+    "authors": "Gaëtan Leurent, Thomas Peyrin",
+    "publisher": "sha-mbles.github.io",
+    "date": "2020-01",
+    "url": "https://sha-mbles.github.io/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We have tried to contact the authors of affected software before announcing this attack, but due to limited resources, we could not notify everyone.",
+        "supports": "limited notification"
+      },
+      {
+        "text": "We have first discussed this attack with the GnuPG developers the 9th of May 2019 and eventually informed them of the newly found chosen-prefix collision the 1st of October 2019.",
+        "supports": "GnuPG notification dates"
+      },
+      {
+        "text": "A countermeasure has been implemented in commit edc36f5, included in GnuPG version 2.2.18 (released on the 25th of November 2019): SHA-1-based identity signatures created after 2019-01-19 are now considered invalid.",
+        "supports": "GnuPG fix date"
+      },
+      {
+        "text": "We have first contacted the OpenSSL developers on December 14th.",
+        "supports": "OpenSSL notification"
+      },
+      {
+        "text": "We have first contacted them by email on December 14th, and got an answer on January 6th acknowledging this issue.",
+        "supports": "CAcert notification"
+      }
+    ]
+  },
+  {
+    "id": "mandiant-m-trends-2026",
+    "title": "M-Trends 2026: Data, Insights, and Strategies From the Frontlines",
+    "authors": "Mandiant (Google Cloud)",
+    "publisher": "Google Cloud Blog",
+    "date": "2026-03-23",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "M-Trends 2026 reveals that the mean time to exploit vulnerabilities dropped to an estimated -7 days, meaning exploitation is routinely occurring before a patch is even released.",
+        "supports": "Estimated mean TTE for 2025"
+      }
+    ]
+  },
+  {
+    "id": "mandiant-time-to-exploit-2023-2024",
+    "title": "An Analysis of 2023 Time-to-Exploit Trends",
+    "authors": "Casey Charrier, Robert Weiner (Mandiant)",
+    "publisher": "Google Cloud Blog (Mandiant)",
+    "date": "2024-10-15",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/time-to-exploit-trends-2023",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Through 2018 to 2019, we observed an average TTE of 63 days.",
+        "supports": "TTE 2018 to 2019"
+      },
+      {
+        "text": "From 2020 to the start of 2021, that number decreased to 44 days.",
+        "supports": "TTE 2020 to 2021"
+      },
+      {
+        "text": "Then, across all of 2021 and 2022, the average observed TTE dropped further to 32 days, already half of our first tracked TTE starting in 2018.",
+        "supports": "TTE 2021 to 2022"
+      },
+      {
+        "text": "In 2023, we observed the largest drop in TTE thus far, with an average of just five days.",
+        "supports": "TTE 2023"
+      },
+      {
+        "text": "Without the removal of these outlier TTEs, the average grows from five to 47.",
+        "supports": "TTE 2023 with outliers"
+      },
+      {
+        "text": "However, in 2023, this ratio shifted to 30:70, a notable departure from what we had observed previously.",
+        "supports": "n-day to zero-day ratio 2023"
+      },
+      {
+        "text": "Prior to 2023, we had observed steady ratios of n-days to zero-days, being 38:62 across 2021–2022 and 39:61 across 2020 into part of 2021.",
+        "supports": "n-day to zero-day ratio 2020 to 2022"
+      },
+      {
+        "text": "Twelve percent (5) of n-days were exploited within one day, 29% (12) were exploited within one week, and over half (56%) were exploited within one month.",
+        "supports": "n-day exploitation speed"
+      },
+      {
+        "text": "The median time from disclosure to exploitation of these vulnerabilities was 43 days.",
+        "supports": "Median disclosure to exploitation when exploit public first"
+      },
+      {
+        "text": "For vulnerabilities with exploits first made available after exploitation, we observed a median time of 15 days from disclosure to exploitation.",
+        "supports": "Median disclosure to exploitation when exploitation first"
+      },
+      {
+        "text": "Time-to-exploit (TTE) is our metric for defining the average time taken to exploit a vulnerability before or after a patch is released.",
+        "supports": "Definition of TTE"
+      },
+      {
+        "text": "Therefore, actual times to exploit are almost certainly earlier than this data suggests.",
+        "supports": "Measurement bias caveat"
+      }
+    ]
+  },
+  {
+    "id": "mehrotra-bloomberg-mapp-2021",
+    "title": "Microsoft Weighs Revamping Flaw Disclosures After Suspected Leak",
+    "authors": "Kartikay Mehrotra (Bloomberg)",
+    "publisher": "Data Center Knowledge (Bloomberg syndication)",
+    "date": "2021-04-27",
+    "url": "https://www.datacenterknowledge.com/regulations/microsoft-weighs-revamping-flaw-disclosures-after-suspected-leak",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "MAPP grants some customers information about vulnerabilities in Microsoft’s products and services days or weeks ahead of public disclosure.",
+        "supports": "Advance-notice window"
+      },
+      {
+        "text": "the company shared a critical vulnerability with its top tier of members around Feb. 18, according to four people familiar with Microsoft’s investigation into the cause of the attack. Microsoft publicly released software updates to patch the problem on March 2.",
+        "supports": "Exchange 2021 timing"
+      },
+      {
+        "text": "The company’s inquiry has focused on at least two Chinese companies as possible sources of the leak, according to the people familiar with the probe.",
+        "supports": "Suspected sources"
+      },
+      {
+        "text": "Microsoft has blamed state-sponsored Chinese hackers, dubbed Hafnium, for the attack which compromised more than 60,000 government, corporate and private email systems around the world, much of which occurred over the last weekend in February.",
+        "supports": "Scale"
+      },
+      {
+        "text": "MAPP was started in 2008 to give some of Microsoft’s biggest customers a head start against the criminals.",
+        "supports": "MAPP start"
+      },
+      {
+        "text": "At least 13 Chinese companies have participated.",
+        "supports": "Chinese participation"
+      },
+      {
+        "text": "MAPP is organized into three tiers: entry-level, advance notification and validation.",
+        "supports": "Tiers"
+      }
+    ]
+  },
+  {
+    "id": "menke-gcn-cert-45-day-2000",
+    "title": "CERT will publicize all new security vulnerabilities within 45 days",
+    "authors": "Susan M. Menke",
+    "publisher": "Government Computer News (republished by Route Fifty)",
+    "date": "2000-10-10",
+    "url": "https://www.route-fifty.com/digital-government/2000/10/cert-will-publicize-all-new-security-vulnerabilities-within-45-days/275603/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Starting around Nov. 20, the Defense Department-funded center at Carnegie Mellon University in Pittsburgh will begin making public all vulnerability reports within 45 days, regardless of whether the affected software products have patches or workarounds ready.",
+        "supports": "Origin and start date of the 45-day policy"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-digital-defense-report-2022",
+    "title": "Microsoft Digital Defense Report 2022",
+    "authors": "Microsoft",
+    "publisher": "Microsoft",
+    "date": "2022-11",
+    "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/microsoft-digital-defense-report-2022.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "China’s vulnerability reporting regulation went into effect September 2021, marking a first in the world for a government to require the reporting of vulnerabilities into a government authority for review prior to the vulnerability being shared with the product or service owner.",
+        "supports": "Microsoft characterization of RMSV"
+      },
+      {
+        "text": "This new regulation might enable elements in the Chinese government to stockpile reported vulnerabilities toward weaponizing them.",
+        "supports": "stockpiling concern"
+      },
+      {
+        "text": "The increased use of zero days over the last year from China-based actors likely reflects the first full year of China’s vulnerability disclosure requirements for the Chinese security community and a major step in the use of zero-day exploits as a state priority.",
+        "supports": "attributed effect"
+      },
+      {
+        "text": "Security researchers at Microsoft observed the exploit for the Exchange vulnerability used in the wild on October 21, only three days after the vulnerability was revealed.",
+        "supports": "Tianfu Cup to in-the-wild in 3 days"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-smith-wannacrypt-2017",
+    "title": "The need for urgent collective action to keep people safe online: Lessons from last week's cyberattack",
+    "authors": "Brad Smith",
+    "publisher": "Microsoft On the Issues",
+    "date": "2017-05-14",
+    "url": "https://blogs.microsoft.com/on-the-issues/2017/05/14/need-urgent-collective-action-keep-people-safe-online-lessons-last-weeks-cyberattack/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The WannaCrypt exploits used in the attack were drawn from the exploits stolen from the National Security Agency, or NSA, in the United States.",
+        "supports": "Origin of WannaCrypt exploit"
+      },
+      {
+        "text": "A month prior, on March 14, Microsoft had released a security update to patch this vulnerability and protect our customers.",
+        "supports": "Patch date relative to leak"
+      },
+      {
+        "text": "The fact that so many computers remained vulnerable two months after the release of a patch illustrates this aspect.",
+        "supports": "Patch lag"
+      },
+      {
+        "text": "We take every single cyberattack on a Windows system seriously, and we’ve been working around the clock since Friday to help all our customers who have been affected by this incident.",
+        "supports": "Attack start (Friday 12 May 2017)"
+      },
+      {
+        "text": "We have seen vulnerabilities stored by the CIA show up on WikiLeaks, and now this vulnerability stolen from the NSA has affected customers around the world.",
+        "supports": "CIA and NSA leak link"
+      }
+    ]
+  },
+  {
+    "id": "mozilla-vep-history-2017",
+    "title": "The Vulnerabilities Equities Process: A brief history",
+    "authors": "Mozilla (Heather West)",
+    "publisher": "Mozilla",
+    "date": "2017-05",
+    "url": "https://blog.mozilla.org/press/files/2017/05/VEP-History.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The VEP is not codified in law or executive order, as such there is no current legal requirement for Federal agencies to submit vulnerabilities that they learn about to the VEP.",
+        "supports": "no legal mandate as of 2017"
+      },
+      {
+        "text": "The VEP Document is dated February 16, 2010.",
+        "supports": "2010 date"
+      },
+      {
+        "text": "The FBI released a statement saying the Bureau will not submit the iOS vulnerability in question for review by the VEP, saying it did not possess enough information about how it worked.",
+        "supports": "FBI iPhone case 2016"
+      },
+      {
+        "text": "The joint plan recommended the development of a “Vulnerabilities Equities Process,” but the tasks assigned to the VEP in the joint plan remain classified.",
+        "supports": "2008 origin"
+      }
+    ]
+  },
+  {
+    "id": "ms-learn-windows-release-cycle",
+    "title": "Windows monthly updates explained (release cycle)",
+    "authors": "Microsoft",
+    "publisher": "Microsoft Learn",
+    "date": "2026",
+    "url": "https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The monthly security update is published on the second Tuesday of each month, typically at 10:00 AM Pacific Time (PST/PDT).",
+        "supports": "Patch Tuesday cadence"
+      },
+      {
+        "text": "Out-of-band (OOB) updates are provided outside of the monthly schedule when there's an exceptional need.",
+        "supports": "Out-of-band updates"
+      }
+    ]
+  },
+  {
+    "id": "msrc-cvrf-api-2016-2026",
+    "title": "Microsoft Security Response Center CVRF API: monthly Security Update documents (acknowledgments), 2016-01 to 2026-11",
+    "authors": "Microsoft Security Response Center",
+    "publisher": "Microsoft",
+    "date": "2026-12-01",
+    "url": "https://api.msrc.microsoft.com/cvrf/v2.0/updates",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The UK's National Cyber Security Centre (NCSC)",
+        "supports": "acknowledgment string for UK NCSC (e.g. CVE-2019-0708, May 2019)"
+      },
+      {
+        "text": "National Security Agency",
+        "supports": "acknowledgment string for NSA (e.g. CVE-2020-0601, CVE-2021-28480 to 28483)"
+      },
+      {
+        "text": "UK National Cyber Security Centre (NCSC) and the National Security Agency (NSA)",
+        "supports": "joint credit on CVE-2022-34689 Windows CryptoAPI Spoofing, October 2022"
+      },
+      {
+        "text": "Windows CryptoAPI Spoofing Vulnerability",
+        "supports": "title of CVE-2020-0601 and CVE-2022-34689"
+      },
+      {
+        "text": "Communications Security Establishment",
+        "supports": "acknowledgment string for Canada CSE"
+      },
+      {
+        "text": "Jean-Baptiste Galet working with",
+        "supports": "acknowledgment for ANSSI (CVE-2021-41337)"
+      },
+      {
+        "text": "Sandia National Laboratories",
+        "supports": "acknowledgment for Sandia (CVE-2017-8629)"
+      }
+    ]
+  },
+  {
+    "id": "msrc-mapp-page",
+    "title": "Microsoft Active Protections Program",
+    "authors": "Microsoft Security Response Center",
+    "publisher": "Microsoft",
+    "date": "2026",
+    "url": "https://www.microsoft.com/en-us/msrc/mapp",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "By sharing detection guidance ahead of Microsoft’s Update Tuesday, MAPP enables partners to proactively develop protections against vulnerabilities and deploy those to endpoint security agents, intrusion prevention systems, and managed services before threats can be exploited in the wild.",
+        "supports": "MAPP purpose"
+      },
+      {
+        "text": "Actionable Guidance: This guidance includes technical details and supporting system artifacts, and occasionally proof-of-concept tools.",
+        "supports": "What is shared"
+      }
+    ]
+  },
+  {
+    "id": "msrc-mapp-update-2012",
+    "title": "MAPP Update: Taking Action to Decrease Risk of Information Disclosure",
+    "authors": "Yunsun Wee",
+    "publisher": "Microsoft Security Response Center",
+    "date": "2012-05-03",
+    "url": "https://www.microsoft.com/en-us/msrc/blog/2012/05/mapp-update-taking-action-to-decrease-risk-of-information-disclosure/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "During our investigation into the disclosure of confidential data shared with our Microsoft Active Protections Program (MAPP) partners, we determined that a member of the MAPP program, Hangzhou DPTech Technologies Co., Ltd., had breached our non-disclosure agreement (NDA).",
+        "supports": "DPTech breach"
+      },
+      {
+        "text": "Microsoft takes breaches of our NDAs very seriously and has removed this partner from the MAPP Program.",
+        "supports": "Removal"
+      }
+    ]
+  },
+  {
+    "id": "msrc-ms12-020-poc-2012",
+    "title": "Proof-of-Concept Code available for MS12-020",
+    "authors": "Yunsun Wee",
+    "publisher": "Microsoft Security Response Center",
+    "date": "2012-03-16",
+    "url": "https://www.microsoft.com/en-us/msrc/blog/2012/03/proof-of-concept-code-available-for-ms12-020/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The details of the proof-of-concept code appear to match the vulnerability information shared with Microsoft Active Protections Program (MAPP) partners.",
+        "supports": "Leak via MAPP"
+      },
+      {
+        "text": "Consistent with the charter of the MAPP program, we released details related to the vulnerabilities addressed in MS12-020 to MAPP partners under a strict Non-Disclosure Agreement in advance of releasing the security bulletin.",
+        "supports": "Advance sharing under NDA"
+      }
+    ]
+  },
+  {
+    "id": "ncsc-vulnerability-research-initiative-2025",
+    "title": "Engaging the Vulnerability Research community through the Vulnerability Research Initiative",
+    "authors": "NCSC",
+    "publisher": "UK National Cyber Security Centre",
+    "date": "2025-07-14",
+    "url": "https://www.ncsc.gov.uk/information/engaging-the-vulnerability-research-community-through-the-vulnerability-research-initiative",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Vulnerability Research Initiative (VRI) is NCSC’s programme of research with external partners on VR.",
+        "supports": "VRI definition"
+      },
+      {
+        "text": "The NCSC has a team of internal researchers who are experts in common technologies who conduct Vulnerability Research (VR) on a range of technologies and products.",
+        "supports": "NCSC internal VR team"
+      }
+    ]
+  },
+  {
+    "id": "nextgov-nsa-91-percent-2015",
+    "title": "NSA chief says agency discloses '91 percent' of zero day bugs",
+    "authors": "Nextgov",
+    "publisher": "Nextgov/FCW",
+    "date": "2015-11",
+    "url": "https://www.nextgov.com/cybersecurity/2015/11/nsa-chief-says-agency-discloses-91-percent-of-zero-day-bugs/207923/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The other 9 percent were either already fixed by vendors or kept \"for national security reasons,\" the statement added.",
+        "supports": "composition of the remaining 9%"
+      },
+      {
+        "text": "The zero-day disclosure process was once internal to the NSA but is now overseen by the National Security Council, according to an NSA statement.",
+        "supports": "NSC oversight"
+      }
+    ]
+  },
+  {
+    "id": "nist-crypto-standards-statement-2013",
+    "title": "Cryptographic Standards Statement",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2013-09-10",
+    "url": "https://www.nist.gov/news-events/news/2013/09/cryptographic-standards-statement",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST would not deliberately weaken a cryptographic standard.",
+        "supports": "NIST public position"
+      },
+      {
+        "text": "NIST is also required by statute to consult with the NSA.",
+        "supports": "statutory consultation with NSA"
+      },
+      {
+        "text": "Recognizing community concern regarding some specific standards, we reopened the public comment period for Special Publication 800-90A and draft Special Publications 800-90B and 800-90C to give the public a second opportunity to view and comment on the standards.",
+        "supports": "reopened comment period"
+      }
+    ]
+  },
+  {
+    "id": "nist-dual-ec-removal-2014",
+    "title": "NIST Removes Cryptography Algorithm from Random Number Generator Recommendations",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2014-04-21",
+    "url": "https://www.nist.gov/news-events/news/2014/04/nist-removes-cryptography-algorithm-random-number-generator-recommendations",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In September 2013, news reports prompted public concern about the trustworthiness of Dual_EC_DRBG. As a result, NIST immediately recommended against the use of the algorithm and reissued SP 800-90A for public comment.",
+        "supports": "September 2013 NIST response"
+      },
+      {
+        "text": "Based on its own evaluation, and in response to the lack of public confidence in the algorithm, NIST removed Dual_EC_DRBG from the Rev. 1 document.",
+        "supports": "April 2014 removal from draft"
+      },
+      {
+        "text": "The public comment period closes on May 23, 2014.",
+        "supports": "comment period on Rev. 1 draft"
+      },
+      {
+        "text": "In February 2014, NIST released NIST IR7977: DRAFT NIST Cryptographic Standards and Guidelines Development Process for public comment.",
+        "supports": "IR 7977 draft date"
+      }
+    ]
+  },
+  {
+    "id": "nist-fips-203-205-drafts-2023",
+    "title": "NIST to Standardize Encryption Algorithms That Can Resist Attack by Quantum Computers",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2023-08-24",
+    "url": "https://www.nist.gov/news-events/news/2023/08/nist-standardize-encryption-algorithms-can-resist-attack-quantum-computers",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST is accepting feedback from the public on the FIPS 203, 204 and 205 draft standards until Nov. 22, 2023.",
+        "supports": "comment window"
+      }
+    ]
+  },
+  {
+    "id": "nist-fips-203-205-final-2024",
+    "title": "NIST Releases First 3 Finalized Post-Quantum Encryption Standards",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2024-08-13",
+    "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "After assessing 82 algorithms from 25 countries, the top 15 were identified with global cryptographers' assistance.",
+        "supports": "submission count"
+      },
+      {
+        "text": "are the result of an eight-year effort managed by NIST, which has a long history of developing encryption.",
+        "supports": "duration of process"
+      }
+    ]
+  },
+  {
+    "id": "nist-hqc-selection-2025",
+    "title": "NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2025-03-11",
+    "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST plans to release a draft standard built around HQC for public comment in about a year.",
+        "supports": "HQC draft plan"
+      },
+      {
+        "text": "Following a 90-day comment period, NIST will address the comments and finalize the standard for release in 2027.",
+        "supports": "90-day comment period and 2027 final"
+      }
+    ]
+  },
+  {
+    "id": "nist-ir-7977-2016",
+    "title": "NISTIR 7977: NIST Cryptographic Standards and Guidelines Development Process",
+    "authors": "NIST Cryptographic Technology Group",
+    "publisher": "NIST",
+    "date": "2016-03",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.7977.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Comment periods depend on the size and complexity of the drafts, as well as prior history of public exposure and commentary, but typically run from 30 to 90 days.",
+        "supports": "typical public comment period length"
+      },
+      {
+        "text": "Comments from federal agencies received during the public comment period will be posted and adjudicated in the same way as those submitted by the public.",
+        "supports": "NSA and other agency comments treated like public comments"
+      },
+      {
+        "text": "If a NIST standard or guideline contains an algorithm that was designed by another agency’s employees, NIST will acknowledge that agency as the designer, even though NIST may not be able to list specific individuals.",
+        "supports": "attribution of agency-designed algorithms"
+      },
+      {
+        "text": "NIST encourages and informally receives valuable informal information, often based on independent cryptanalysis, from researchers.",
+        "supports": "informal channel from researchers to NIST"
+      },
+      {
+        "text": "It will be reviewed and updated every five years, or more frequently if a need arises, to help ensure that NIST fulfills its role and responsibilities for producing robust, effective cryptographic standards and guidelines.",
+        "supports": "five-year review cycle of the process document"
+      },
+      {
+        "text": "Withdrawal may be immediate, or it may be a phased withdrawal (“sunsetting”).",
+        "supports": "withdrawal options for broken standards"
+      },
+      {
+        "text": "Though NIST works closely with other agencies, it makes independent decisions, and remains committed to strong cryptography due to its vital role in protecting information and information systems.",
+        "supports": "NIST independence principle"
+      },
+      {
+        "text": "Research that shows vulnerabilities of a widely used cryptographic standard can be a motivation for a new or revised standard or guideline.",
+        "supports": "cryptanalysis as trigger for revision"
+      }
+    ]
+  },
+  {
+    "id": "nist-ir-8413-upd1-2022",
+    "title": "NIST IR 8413-upd1: Status Report on the Third Round of the NIST Post-Quantum Cryptography Standardization Process",
+    "authors": "Gorjan Alagic et al.",
+    "publisher": "NIST",
+    "date": "2022-07",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Lacking confidence in its security, NIST did not select Rainbow for standardization.",
+        "supports": "Rainbow not selected"
+      },
+      {
+        "text": "SIKE remains an attractive candidate for standardization because of its small key and ciphertext sizes.",
+        "supports": "SIKE advanced in July 2022"
+      },
+      {
+        "text": "Rainbow also suffered significant attacks during the third round [11, 13].",
+        "supports": "attacks during the round"
+      }
+    ]
+  },
+  {
+    "id": "nist-ir-8545-2025",
+    "title": "NIST IR 8545: Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process",
+    "authors": "Gorjan Alagic et al.",
+    "publisher": "NIST",
+    "date": "2025-03",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "During this time, the submitters of SIKE acknowledged its insecurity and recommended against its further use.",
+        "supports": "SIKE submitter acknowledgment"
+      },
+      {
+        "text": "SIKE, the sole isogeny-based candidate, was broken and thus does not satisfy IND-CCA2 security [17].",
+        "supports": "SIKE broken"
+      },
+      {
+        "text": "The only key-establishment algorithm that will be standardized is HQC, and NIST will develop a standard based on HQC to augment its key-establishment portfolio.",
+        "supports": "HQC selection"
+      },
+      {
+        "text": "However, Classic McEliece is no longer under consideration for standardization as part of the current NIST PQC Standardization Process.",
+        "supports": "Classic McEliece not standardized by NIST"
+      },
+      {
+        "text": "December 2016 Federal Register Notice",
+        "supports": "call for proposals"
+      },
+      {
+        "text": "November 30, 2017 Submission Deadline for NIST PQC Standardization Process",
+        "supports": "submission deadline"
+      },
+      {
+        "text": "August 2023 Draft versions of FIPS 203 [14], FIPS 204 [4], and FIPS 205 [5] posted for public comment",
+        "supports": "draft FIPS"
+      }
+    ]
+  },
+  {
+    "id": "nist-mitre-ffrdc-award-2014",
+    "title": "NIST Awards Contract to MITRE to Support Cybersecurity Center of Excellence",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2014-09-24",
+    "url": "https://www.nist.gov/news-events/news/2014/09/nist-awards-contract-mitre-support-cybersecurity-center-excellence",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Indefinite Delivery, Indefinite Quantity (IDIQ) contract was awarded to The MITRE Corporation, a not-for-profit organization that operates six other FFRDCs.",
+        "supports": "MITRE FFRDCs"
+      },
+      {
+        "text": "This FFRDC is the first solely dedicated to enhancing the security of the nation's information systems.",
+        "supports": "first cybersecurity FFRDC"
+      },
+      {
+        "text": "FFRDCs operate in the public interest and are required to be free from organizational conflicts of interest as well as bias toward any particular company, technology or product",
+        "supports": "FFRDC conflict rules"
+      }
+    ]
+  },
+  {
+    "id": "nist-nvd-news-2026",
+    "title": "NVD News (program announcements, including \"NIST Updates NVD Operations to Address Record CVE Growth\", 15 April 2026, and \"NVD General Announcement\", 2 April 2025)",
+    "authors": "National Institute of Standards and Technology",
+    "publisher": "NIST National Vulnerability Database",
+    "date": "2026-04-15",
+    "url": "https://nvd.nist.gov/general/news",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This change is driven by a surge in CVE submissions, which increased 263% between 2020 and 2025.",
+        "supports": "Submission growth 2020 to 2025"
+      },
+      {
+        "text": "Starting in early 2024, the NVD developed a significant backlog of unenriched CVEs. Unfortunately, we have been unable to clear that backlog, in part due to the increasing rate of submissions.",
+        "supports": "Backlog since early 2024"
+      },
+      {
+        "text": "Therefore, when we implement the new prioritization criteria described above, we will move all backlogged CVEs with an NVD publish date earlier than March 1, 2026, into the “Not Scheduled” category.",
+        "supports": "Backlog moved to Not Scheduled"
+      },
+      {
+        "text": "Our goal is to enrich these within one business day of receipt",
+        "supports": "KEV enrichment goal"
+      },
+      {
+        "text": "All CVEs with a published date prior to 01/01/2018 that are awaiting further enrichment will be marked as Deferred within the NVD dataset.",
+        "supports": "Deferred status April 2025"
+      },
+      {
+        "text": "However, CVE submissions increased 32 percent in 2024, and that prior processing rate is no longer sufficient to keep up with incoming submissions. As a result, the backlog is still growing.",
+        "supports": "Submission growth 2024"
+      },
+      {
+        "text": "Submissions during the first three months of 2026 are nearly one-third higher than the same period last year.",
+        "supports": "Q1 2026 growth"
+      },
+      {
+        "text": "(Note that the backlog does not include any CVEs in the KEV Catalog, as we have always prioritized those for enrichment, in keeping with our long-standing risk management approach.)",
+        "supports": "NIST says KEV always prioritized"
+      }
+    ]
+  },
+  {
+    "id": "nist-pqc-project-page",
+    "title": "Post-Quantum Cryptography (CSRC project page)",
+    "authors": "NIST Computer Security Resource Center",
+    "publisher": "NIST",
+    "date": "2026-10-27",
+    "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In addition to the three algorithms specified in the initial FIPS standards, the Falcon digital signature algorithm and HQC key encapsulation mechanism were selected for ongoing standardization; that process is underway.",
+        "supports": "status of FN-DSA and HQC as of 2026-10-27"
+      }
+    ]
+  },
+  {
+    "id": "nist-sha1-retirement-2022",
+    "title": "NIST Retires SHA-1 Cryptographic Algorithm",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2022-12-15",
+    "url": "https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "As today’s increasingly powerful computers are able to attack the algorithm, NIST is announcing that SHA-1 should be phased out by Dec. 31, 2030, in favor of the more secure SHA-2 and SHA-3 groups of algorithms.",
+        "supports": "SHA-1 phase-out date"
+      },
+      {
+        "text": "Companies have eight years to submit updated modules that no longer use SHA-1.",
+        "supports": "module transition window"
+      }
+    ]
+  },
+  {
+    "id": "nist-sp-800-90a-r1-2015",
+    "title": "NIST SP 800-90A Rev. 1: Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+    "authors": "Elaine Barker, John Kelsey",
+    "publisher": "NIST",
+    "date": "2015-06",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-90Ar1.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Dual_EC_DRBG has been removed, and section numbers adjusted accordingly.",
+        "supports": "final removal of Dual_EC in June 2015"
+      }
+    ]
+  },
+  {
+    "id": "nist-vcat-report-2014",
+    "title": "NIST Cryptographic Standards and Guidelines Development Process: Report and Recommendations of the Visiting Committee on Advanced Technology of the National Institute of Standards and Technology",
+    "authors": "NIST Visiting Committee on Advanced Technology (VCAT); Committee of Visitors including Vint Cerf and Edward Felten",
+    "publisher": "NIST",
+    "date": "2014-07",
+    "url": "https://www.nist.gov/system/files/documents/2017/05/09/VCAT-Report-on-NIST-Cryptographic-Standards-and-Guidelines-Process.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The VCAT met to consider and adopt the recommendations and finalize the report on July 14th, 2014.",
+        "supports": "date the VCAT report was finalized"
+      },
+      {
+        "text": "The bottom line is that NIST failed to exercise independent judgment but instead deferred extensively to NSA with regard to DUAL_EC.",
+        "supports": "Felten's finding on NIST deference to NSA"
+      },
+      {
+        "text": "Based on information available now, it appears highly likely that DUAL_EC contained a trapdoor created by NSA, allowing NSA to predict the output of a DUAL_EC-based generator.",
+        "supports": "CoV member assessment of the Dual_EC trapdoor"
+      },
+      {
+        "text": "In 2005, researchers discovered a potential trapdoor in DUAL_EC.",
+        "supports": "date of first public trapdoor concern"
+      },
+      {
+        "text": "In 2006, researchers showed that the output of DUAL_EC was biased so that DUAL_EC failed to pass statistical tests for randomness.",
+        "supports": "second red flag in 2006"
+      },
+      {
+        "text": "At the urging of NSA, NIST agreed to include DUAL_EC in the standard despite the bias issue.",
+        "supports": "NSA influence on SP 800-90"
+      },
+      {
+        "text": "NIST took these actions a few days after the public disclosure of NSA's “SIGINT Enabling” program, which caused many commentators to conclude that NSA probably had a trapdoor to DUAL_EC.",
+        "supports": "lag between press disclosure and NIST action"
+      },
+      {
+        "text": "NIST said over 50 cryptographic modules validated by CMVP implemented Dual_EC_DRBG, but explained that does not mean the algorithm was widely used by security products.",
+        "supports": "deployment footprint of Dual_EC in validated modules"
+      },
+      {
+        "text": "The relationship between NIST and NSA is guided by a Memorandum of Understanding, written in 1989 and revised in 2010, which creates a Technical Working Group (TWG) whose members are chosen equally by both agencies, and defines practices for the operation of the TWG.",
+        "supports": "NIST/NSA MOU"
+      },
+      {
+        "text": "In order to be better positioned to exercise independent judgment on critical technical questions regarding cryptographic and security standards, NIST should strive to increase the number of technical staff with such expertise.",
+        "supports": "VCAT recommendation on NIST staff"
+      },
+      {
+        "text": "The VCAT recommends that NIST senior management reviews the current requirement for interaction with the NSA and requests changes where it hinders its ability to independently develop the best cryptographic standards to serve not only the United States Government but the broader community.",
+        "supports": "VCAT recommendation on the NSA relationship"
+      },
+      {
+        "text": "2013: NIST recommends against use of DUAL_EC, reopens SP 800-90A",
+        "supports": "timeline of SP 800-90 and Dual_EC"
+      },
+      {
+        "text": "2006: NIST publishes SP 800-90",
+        "supports": "timeline of SP 800-90"
+      },
+      {
+        "text": "2008: NIST publishes SP 800-90A",
+        "supports": "timeline of SP 800-90A"
+      }
+    ]
+  },
+  {
+    "id": "odni-vep-fy23-unclassified-appendix",
+    "title": "FY23 VEP Annual Report Unclassified Appendix",
+    "authors": "Office of the Director of National Intelligence",
+    "publisher": "Office of the Director of National Intelligence (copy hosted by the office of Senator Ron Wyden)",
+    "date": "2025-01",
+    "url": "https://www.wyden.senate.gov/imo/media/doc/fy23_unclassified_vep_annual_reportpdf.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "For Fiscal Year 2023, the aggregate number of vulnerabilities disclosed to vendors or the public pursuant to the Vulnerabilities Equities Process was 39.",
+        "supports": "39 disclosed in FY2023"
+      },
+      {
+        "text": "Of those disclosed, 29 of them were initial submissions, and 10 of them were reconsiderations that originated in prior years.",
+        "supports": "split initial vs reconsidered"
+      },
+      {
+        "text": "This information is not collected by the Intelligence Community and cannot be reported.",
+        "supports": "patch status not tracked"
+      }
+    ]
+  },
+  {
+    "id": "openssl-security-policy",
+    "title": "Security Policy",
+    "authors": "OpenSSL Library",
+    "publisher": "OpenSSL Foundation and OpenSSL Corporation",
+    "date": "2026",
+    "url": "https://openssl-library.org/policies/general/security-policy/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We will attempt to keep the time these issues are private to a minimum; our aim would be no longer than a month where this is something under our control.",
+        "supports": "High severity embargo aim"
+      },
+      {
+        "text": "Where we are planning an update that includes Critical, High, or Moderate severity issues we will also prenotify certain organisations with more details and patches. We usually do that two weeks before the actual release.",
+        "supports": "Two-week prenotification"
+      },
+      {
+        "text": "No further information about embargoed issues will be given. This is usually done one week before the actual release.",
+        "supports": "Public one-week pre-announcement"
+      },
+      {
+        "text": "OpenSSL embargoes should be measured in days and weeks, not months or years.",
+        "supports": "Embargo principle"
+      },
+      {
+        "text": "We may withdraw notifying certain organisations from future prenotifications if they leak issues before they are public or over time do not add value.",
+        "supports": "Leak sanction"
+      },
+      {
+        "text": "We may also include organisations with which we have a commercial relationship.",
+        "supports": "Commercial prenotification"
+      },
+      {
+        "text": "Accordingly, we do not consider OpenSSL secure against the following classes of attacks:\nsame physical system side channel",
+        "supports": "Threat model excludes local side channels"
+      },
+      {
+        "text": "These will in general be kept private until the next scheduled patch release, as defined in the Release Policy.",
+        "supports": "Moderate severity handling"
+      }
+    ]
+  },
+  {
+    "id": "openwall-distros-policy",
+    "title": "Operating system distribution security contact lists (distros and linux-distros list policy)",
+    "authors": "Openwall (Alexander Peslyak and list maintainers)",
+    "publisher": "oss-security wiki, Openwall",
+    "date": "2025-07-02",
+    "url": "https://oss-security.openwall.org/wiki/mailing-lists/distros",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The maximum acceptable embargo period for issues disclosed to these lists is 14 days.",
+        "supports": "Maximum embargo"
+      },
+      {
+        "text": "In fact, embargo periods shorter than 7 days are preferable.",
+        "supports": "Preferred embargo"
+      },
+      {
+        "text": "Please do not ask for a longer embargo.",
+        "supports": "No extensions"
+      },
+      {
+        "text": "For Linux kernel issues, you must notify the kernel security team first, wait for the fix, and only then notify linux-distros or oss-security (depending on whether the information is still private or already public, as well as on issue severity).",
+        "supports": "Kernel ordering rule"
+      },
+      {
+        "text": "In case the fix is already in a publicly accessible repository, we generally consider the issue public (and thus you should post to oss-security right away, not report the issue to (linux-)distros).",
+        "supports": "Public-fix rule"
+      }
+    ]
+  },
+  {
+    "id": "openwall-distros-stats-2024",
+    "title": "Distros list statistics and data for 2024",
+    "authors": "Openwall",
+    "publisher": "oss-security wiki, Openwall",
+    "date": "2024",
+    "url": "https://oss-security.openwall.org/wiki/mailing-lists/distros/stats/2024",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Total 57 56 6.95 7.41 0.44 14.75",
+        "supports": "2024 totals: reports, embargoed, average, median, min, max days"
+      },
+      {
+        "text": "Tue Aug 20 07:18:05 2024 Tue Sep 03 16:15:38 2024 14.37 3rd September 2024 CVE-2024-6119",
+        "supports": "OpenSSL embargo example 2024"
+      }
+    ]
+  },
+  {
+    "id": "openwall-distros-stats-2025",
+    "title": "Distros list statistics and data for 2025",
+    "authors": "Openwall",
+    "publisher": "oss-security wiki, Openwall",
+    "date": "2025",
+    "url": "https://oss-security.openwall.org/wiki/mailing-lists/distros/stats/2025",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Total 79 79 6.95 6.99 0.63 20.16",
+        "supports": "2025 totals"
+      },
+      {
+        "text": "Tue Sep 16 16:32:28 2025 Tue Sep 30 13:49:20 2025 13.89 30th September 2025 CVE-2025-9230",
+        "supports": "OpenSSL embargo example 2025"
+      }
+    ]
+  },
+  {
+    "id": "openwall-distros-stats-2026",
+    "title": "Distros list statistics and data for 2026",
+    "authors": "Openwall",
+    "publisher": "oss-security wiki, Openwall",
+    "date": "2026-11-09",
+    "url": "https://oss-security.openwall.org/wiki/mailing-lists/distros/stats/2026",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Total 139 139 8.62 6.73 0.07 57.65",
+        "supports": "2026 totals through October"
+      },
+      {
+        "text": "Tue Jan 13 13:44:01 2026 Tue Jan 27 17:19:21 2026 14.15 27th January 2026",
+        "supports": "OpenSSL embargo example 2026"
+      },
+      {
+        "text": "eMudhra Intermediates Compromise Mon Oct 19 19:47:16 2026 Tue Oct 20 16:04:42 2026 0.85",
+        "supports": "CA intermediate compromise embargo"
+      }
+    ]
+  },
+  {
+    "id": "ozment-vuln-rediscovery-2005",
+    "title": "The Likelihood of Vulnerability Rediscovery and the Social Utility of Vulnerability Hunting",
+    "authors": "Andy Ozment",
+    "publisher": "Workshop on the Economics of Information Security (WEIS 2005)",
+    "date": "2005-06",
+    "url": "https://www.cl.cam.ac.uk/~jo262/papers/weis05-ozment-vulnrediscovery.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "For the three years between 2002–2004, at least 6.58%, 8.51%, and 8.47% of credited vulnerabilities were found to have been independently rediscovered during the relatively short time frame in which Microsoft worked on a patch.",
+        "supports": "Microsoft bulletin rediscovery rates"
+      }
+    ]
+  },
+  {
+    "id": "perlroth-larson-shane-bullrun-2013",
+    "title": "Revealed: The NSA's Secret Campaign to Crack, Undermine Internet Security",
+    "authors": "Nicole Perlroth, Jeff Larson, Scott Shane",
+    "publisher": "ProPublica (with The New York Times and The Guardian)",
+    "date": "2013-09-05",
+    "url": "https://www.propublica.org/article/the-nsas-secret-campaign-to-crack-undermine-internet-encryption",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The NSA has deliberately weakened the international encryption standards adopted by developers around the globe.",
+        "supports": "BULLRUN standards weakening"
+      },
+      {
+        "text": "According to an intelligence budget document leaked by Mr. Snowden, the N.S.A. spends more than $250 million a year on its Sigint Enabling Project",
+        "supports": "SIGINT Enabling budget"
+      },
+      {
+        "text": "These capabilities are among the Sigint community’s most fragile, and the inadvertent disclosure of the simple ‘fact of’ could alert the adversary and result in immediate loss of the capability,",
+        "supports": "fragility of cryptanalytic capabilities to disclosure"
+      },
+      {
+        "text": "Only a small cadre of trusted contractors were allowed to join Bullrun.",
+        "supports": "contractor access"
+      },
+      {
+        "text": "Cryptographers have long suspected that the agency planted vulnerabilities in a standard adopted in 2006 by the National Institute of Standards and Technology, the United States’ encryption standards body, and later by the International Organization for Standardization, which has 163 countries as members.",
+        "supports": "link to the 2006 NIST standard"
+      }
+    ]
+  },
+  {
+    "id": "perrin-cfrg-cochair-request-2013",
+    "title": "[Cfrg] Requesting removal of CFRG co-chair",
+    "authors": "Trevor Perrin",
+    "publisher": "IRTF CFRG mailing list",
+    "date": "2013-12-20",
+    "url": "https://mailarchive.ietf.org/arch/msg/cfrg/scLoq7DvtXzo9Jl9AG9fQOcSGsM/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "4) Kevin's NSA affiliation raises unpleasant but unavoidable questions regarding these actions.",
+        "supports": "NSA affiliation concern"
+      }
+    ]
+  },
+  {
+    "id": "poireault-infosec-nvd-2025",
+    "title": "NVD Revamps Operations as Vulnerability Reporting Surges",
+    "authors": "Kevin Poireault",
+    "publisher": "Infosecurity Magazine",
+    "date": "2025-04-11",
+    "url": "https://www.infosecurity-magazine.com/news/nvd-revamps-operations-cve-surge",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The chart previously mentioned also showed that in March 2025 the NVD reached 25,000 unprocessed CVEs, up from around 17,000 in August 2024.",
+        "supports": "Backlog size"
+      }
+    ]
+  },
+  {
+    "id": "recordedfuture-cnnvd-altered-2018",
+    "title": "China Altered Public Vulnerability Data to Conceal MSS Influence",
+    "authors": "Recorded Future (Insikt Group)",
+    "publisher": "Recorded Future",
+    "date": "2018",
+    "url": "https://www.recordedfuture.com/blog/chinese-vulnerability-data-altered",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "CNNVD altered the original publication dates in its public database for at least 267 vulnerabilities we identified as statistical outliers in our research published in November 2017.",
+        "supports": "date alteration"
+      }
+    ]
+  },
+  {
+    "id": "recordedfuture-cnnvd-mss-influence-2017",
+    "title": "China's Ministry of State Security Likely Influences National Network Vulnerability Publications",
+    "authors": "Recorded Future (Insikt Group)",
+    "publisher": "Recorded Future",
+    "date": "2017-11",
+    "url": "https://www.recordedfuture.com/blog/chinese-mss-vulnerability-influence",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "On average, it takes the U.S. NVD 33 days after public disclosure to make a vulnerability available in its database, while it takes CNNVD only 13 days.",
+        "supports": "CNNVD vs NVD speed"
+      },
+      {
+        "text": "Among groups of vulnerabilities that were released together, High-threat vulnerabilities were consistently published substantially later (anywhere from 21 to 156 days later) than Low-threat vulnerabilities.",
+        "supports": "selective delay"
+      },
+      {
+        "text": "Even though CNNVD beats NVD to publication 43 percent of the time, for vulnerabilities exploited by malware linked to Chinese APT groups, CNNVD was first to publish for only three percent of those.",
+        "supports": "APT-linked delays"
+      },
+      {
+        "text": "In one instance, a Chinese APT group was actively exploiting the Microsoft Office vulnerability (CVE-2017-0199) during the publication lag of 57 days after NVD published.",
+        "supports": "exploitation during lag"
+      }
+    ]
+  },
+  {
+    "id": "recordedfuture-russia-bdu-2018",
+    "title": "Russia's Vulnerability Database (BDU) analysis",
+    "authors": "Recorded Future (Insikt Group)",
+    "publisher": "Recorded Future",
+    "date": "2018",
+    "url": "https://www.recordedfuture.com/research/russian-vulnerability-analysis",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The BDU has published only 11,036 vulnerabilities of the 107,901 CVEs reported by NVD (approximately 10 percent).",
+        "supports": "coverage ~10%"
+      },
+      {
+        "text": "Generally, Russia publishes only 10 percent of known vulnerabilities, is on average 83 days slower than China’s National Vulnerability Database (NVD), 50 days slower than the U.S. NVD, and incomplete in the few technologies it does cover.",
+        "supports": "lag"
+      },
+      {
+        "text": "FSTEC has published 61 percent of vulnerabilities exploited by Russian state-sponsored threat groups.",
+        "supports": "state-exploited coverage"
+      },
+      {
+        "text": "The Federal Service for Technical and Export Control of Russia (FSTEC) was established in 2004 and is subordinate to the Ministry of Defense (MOD).",
+        "supports": "FSTEC under MOD"
+      },
+      {
+        "text": "The data analyzed for this report was compiled on March 30, 2018.",
+        "supports": "as-of date"
+      }
+    ]
+  },
+  {
+    "id": "schoen-project-zero-metrics-2022",
+    "title": "A walk through Project Zero metrics",
+    "authors": "Ryan Schoen",
+    "publisher": "Google Project Zero",
+    "date": "2022-02-10",
+    "url": "https://googleprojectzero.blogspot.com/2022/02/a-walk-through-project-zero-metrics.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In 2021, vendors took an average of 52 days to fix security vulnerabilities reported from Project Zero. This is a significant acceleration from an average of about 80 days 3 years ago.",
+        "supports": "Average vendor time to fix"
+      },
+      {
+        "text": "In 2021, only one bug exceeded its fix deadline, though 14% of bugs required the grace period.",
+        "supports": "Grace period use 2021"
+      },
+      {
+        "text": "Between 2019 and 2021, Project Zero reported 376 issues to vendors under our standard 90-day deadline. 351 (93.4%) of these bugs have been fixed, while 14 (3.7%) have been marked as WontFix by the vendors.",
+        "supports": "Fix and WontFix shares"
+      },
+      {
+        "text": "TOTAL\n346\n294 (84%)\n34 (10%)\n18 (5%)\n61",
+        "supports": "Deadline adherence totals 2019-2021"
+      },
+      {
+        "text": "Microsoft\n80\n61 (76%)\n15 (19%)\n4 (5%)\n83",
+        "supports": "Microsoft deadline adherence and fix time"
+      },
+      {
+        "text": "Apple\n84\n73 (87%)\n7 (8%)\n4 (5%)\n69",
+        "supports": "Apple deadline adherence and fix time"
+      },
+      {
+        "text": "Linux\n25\n24 (96%)\n0 (0%)\n1 (4%)\n25",
+        "supports": "Linux deadline adherence and fix time"
+      },
+      {
+        "text": "Chrome is currently the fastest of the three browsers, with time from bug report to releasing a fix in the stable channel in 30 days.",
+        "supports": "Chrome report to release"
+      },
+      {
+        "text": "WebKit is the outlier in this analysis, with the longest number of days to release a patch at 73 days.",
+        "supports": "WebKit report to release"
+      },
+      {
+        "text": "Firefox releases a fix on average in 38 days.",
+        "supports": "Firefox report to release"
+      },
+      {
+        "text": "we are aware that reports from Project Zero may be outliers compared to other bug reports, in that they may receive faster action as there is a tangible risk of public disclosure",
+        "supports": "Selection caveat"
+      }
+    ]
+  },
+  {
+    "id": "schwartz-knake-belfer-vep-2016",
+    "title": "Government's Role in Vulnerability Disclosure: Creating a Permanent and Accountable Vulnerability Equities Process",
+    "authors": "Ari Schwartz, Rob Knake",
+    "publisher": "Belfer Center for Science and International Affairs, Harvard Kennedy School (Discussion Paper 2016-04)",
+    "date": "2016-06",
+    "url": "https://www.belfercenter.org/sites/default/files/pantheon_files/files/publication/Vulnerability%20Disclosure%20Web-Final4.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the fact that the process fell into disuse from when it went into effect in 2010 until the Intelligence Review Group made its recommendations in 2014 is troubling.",
+        "supports": "VEP dormant 2010 to 2014"
+      },
+      {
+        "text": "stated that “by orders of magnitude, the greatest number of vulnerabilities we find, we share.”",
+        "supports": "Rogers November 2014 remark"
+      },
+      {
+        "text": "Under the current publicly available version of the VEP, the Information Assurance Directorate (IAD) within the NSA serves as the Executive Secretary for the process.",
+        "supports": "NSA IAD secretariat"
+      },
+      {
+        "text": "Thus, the executive order should require agencies to obtain the ability to disclose any vulnerability they purchase.",
+        "supports": "purchased vulnerabilities and NDAs"
+      }
+    ]
+  },
+  {
+    "id": "securityweek-asd-release-principles-2019",
+    "title": "Australia's Intelligence Agency Publishes its Vulnerability Disclosure Process",
+    "authors": "Kevin Townsend",
+    "publisher": "SecurityWeek",
+    "date": "2019-03-18",
+    "url": "https://www.securityweek.com/australias-intelligence-agency-publishes-its-vulnerability-disclosure-process/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Australia’s process starts with the assertion that its default position is to disclose all vulnerabilities it discovers, so that vendors can develop and issue patches.",
+        "supports": "ASD default disclose"
+      },
+      {
+        "text": "ASD submits an annual report covering all vulnerability decisions to the Inspector-General. A copy of this report is also provided to the Minister for Defence.",
+        "supports": "ASD annual report to IGIS"
+      },
+      {
+        "text": "The ASD reporting is seen only by the Inspector-General of Intelligence and Security and the Minister for Defence.",
+        "supports": "no public reporting"
+      },
+      {
+        "text": "Both the NSA and GCHQ say they will not even consider disclosing a vulnerability that has been shared with them by a foreign partner",
+        "supports": "Five Eyes partner exception"
+      }
+    ]
+  },
+  {
+    "id": "sike-team-status-page",
+    "title": "SIKE: Supersingular Isogeny Key Encapsulation (submission status)",
+    "authors": "SIKE submission team",
+    "publisher": "sike.org",
+    "date": "2022",
+    "url": "https://sike.org/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "SIKE and SIDH are insecure and should not be used.",
+        "supports": "submitters' statement"
+      }
+    ]
+  },
+  {
+    "id": "silvanovich-project-zero-policy-2026",
+    "title": "Policy and Disclosure: 2026 Edition",
+    "authors": "Natalie Silvanovich",
+    "publisher": "Google Project Zero",
+    "date": "2026-11-13",
+    "url": "https://projectzero.google/2026/11/disclosure-policy.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Starting today, our policy is “Full 90”, i.e. vulnerabilities will be disclosed 90 days after they are reported to the vendor.",
+        "supports": "Full 90 from 2026-11-13"
+      },
+      {
+        "text": "On January 3, 2028, we will move to a “Full 30” policy where vulnerabilities are disclosed after 30 days.",
+        "supports": "Full 30 from 2028"
+      },
+      {
+        "text": "On February 2, 2027, we will move to a “Full 60” policy where vulnerabilities are disclosed after 60 days.",
+        "supports": "Full 60 from 2027"
+      },
+      {
+        "text": "We are also removing most ‘special cases’ from our disclosure policy, including grace period and variant policy.",
+        "supports": "Grace period removed"
+      },
+      {
+        "text": "LLMs have also decreased the time it takes for attackers to reverse engineer and exploit a vulnerability based on a patch, to the extent that zero patch-to-exploitation time is a reasonable, though imperfect, model of attacker behavior.",
+        "supports": "Zero patch-to-exploit model"
+      },
+      {
+        "text": "We are finding several vulnerabilities a week in targets where we once found a few vulnerabilities a year.",
+        "supports": "LLM-driven report volume"
+      },
+      {
+        "text": "While the benefits of delaying disclosure are declining due to the increased probability that attackers will discover a vulnerability during the embargo period, we still feel there are benefits in the short term.",
+        "supports": "Rediscovery during embargo rationale"
+      },
+      {
+        "text": "That said, Project Zero has occasionally granted exceptions to our policy on rare occasions, including Spectre and Meltdown, and will continue to do so in the future.",
+        "supports": "Hardware exceptions"
+      }
+    ]
+  },
+  {
+    "id": "ssci-iaa-fy2027-2026",
+    "title": "Intelligence Authorization Act for Fiscal Year 2027 (S. 4615), as reported on May 20, 2026",
+    "authors": "Senate Select Committee on Intelligence",
+    "publisher": "US Senate Select Committee on Intelligence",
+    "date": "2026-05-20",
+    "url": "https://www.intelligence.senate.gov/?p=16630",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Review of artificial intelligence security vulnerabilities under Vulnerabilities Equities Process.",
+        "supports": "Sec. 710 title"
+      },
+      {
+        "text": "Not later than 90 days after the date of the enactment of this Act, the Director of the National Security Agency shall– (1) evaluate whether the existing Vulnerabilities Equities Process sufficiently accommodates the submission and review of artificial intelligence security vulnerabilities",
+        "supports": "90-day NSA evaluation"
+      },
+      {
+        "text": "(1) the volume of vulnerabilities of information systems identified by artificial intelligence systems; (2) the impact of any change in such volume on the functioning of the",
+        "supports": "briefing on AI-found vulnerability volume"
+      }
+    ]
+  },
+  {
+    "id": "thompson-lawfare-vep-three-years-2021",
+    "title": "Assessing the Vulnerabilities Equities Process, Three Years After the VEP Charter",
+    "authors": "Andi Wilson Thompson",
+    "publisher": "Lawfare",
+    "date": "2021-01-13",
+    "url": "https://www.lawfaremedia.org/article/assessing-vulnerabilities-equities-process-three-years-after-vep-charter",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "However, the public has yet to see a single annual report during the past three years and still have no understanding of how the process is working, or if the charter has ever been more than an aspirational document.",
+        "supports": "no public annual reports 2017 to 2020"
+      },
+      {
+        "text": "The position of White House cybersecurity coordinator, which is named in the charter as the official responsible for the process, has been abolished by the Trump administration.",
+        "supports": "VEP Director post abolished"
+      },
+      {
+        "text": "Both bills were introduced in 2017 and sought to codify VEP reform and reporting requirements.",
+        "supports": "PATCH Act and Cyber Vulnerability Disclosure Reporting Act"
+      },
+      {
+        "text": "Neither has been passed into law, nor has Congress held any public hearings.",
+        "supports": "bills not enacted"
+      }
+    ]
+  },
+  {
+    "id": "us-eo-14409-2026",
+    "title": "Executive Order 14409: Promoting Advanced Artificial Intelligence Innovation and Security",
+    "authors": "President of the United States",
+    "publisher": "Federal Register, Vol. 91, No. 108 (via govinfo.gov)",
+    "date": "2026-06-05",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-06-05/html/2026-11415.htm",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Executive Order 14409 of June 2, 2026",
+        "supports": "signing date"
+      },
+      {
+        "text": "shall form an AI cybersecurity clearinghouse, in voluntary collaboration with the AI industry and operators of critical infrastructure, that coordinates and deconflicts scanning for software vulnerabilities, discovers and validates such vulnerabilities, and coordinates and prioritizes remediation",
+        "supports": "AI clearinghouse"
+      },
+      {
+        "text": "(d) Within 30 days of the date of this order, the Secretary of the Treasury, in consultation with the National Cyber Director",
+        "supports": "30-day deadline"
+      }
+    ]
+  },
+  {
+    "id": "usc-50-3316a",
+    "title": "50 U.S. Code § 3316a: Reports on vulnerabilities equities policy and process",
+    "authors": "US Congress (Pub. L. 116-92, § 6270, as amended)",
+    "publisher": "Legal Information Institute, Cornell Law School",
+    "date": "2019-12-20",
+    "url": "https://www.law.cornell.edu/uscode/text/50/3316a",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Not less frequently than once each calendar year, the Director of National Intelligence shall submit to the congressional intelligence committees a classified report containing, with respect to the previous year",
+        "supports": "annual classified report"
+      },
+      {
+        "text": "(A) the aggregate number of vulnerabilities disclosed to vendors or the public pursuant to the Vulnerabilities Equities Process; and (B) the aggregate number of vulnerabilities disclosed to vendors or the public pursuant to the Vulnerabilities Equities Process known to have been patched.",
+        "supports": "unclassified appendix contents"
+      },
+      {
+        "text": "The Director of National Intelligence shall make available to the public each unclassified appendix submitted with a report under paragraph (1) pursuant to paragraph (2).",
+        "supports": "publication requirement"
+      }
+    ]
+  },
+  {
+    "id": "usenix-security-2026-cfp",
+    "title": "USENIX Security '26 Call for Papers (including Ethics Guidelines)",
+    "authors": "USENIX Association",
+    "publisher": "USENIX",
+    "date": "2025",
+    "url": "https://www.usenix.org/conference/usenixsecurity26/call-for-papers",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Specifically, absent strong and convincing reasons otherwise, we expect researchers to disclose vulnerabilities as soon as they are discovered.",
+        "supports": "disclose on discovery"
+      },
+      {
+        "text": "Submissions that fail to disclose prior to submission and that do not present convincing ethical arguments for delaying disclosure may be rejected.",
+        "supports": "rejection for nondisclosure"
+      },
+      {
+        "text": "the most ethical course of action may be to leverage organizations that coordinate vulnerability disclosure, such as the CISA in the United States, rather than or in addition to disclosing to affected parties directly.",
+        "supports": "use of coordinators"
+      },
+      {
+        "text": "All embargoed papers will be released on the first day of the conference, Wednesday, August 12, 2026.",
+        "supports": "paper embargo release"
+      },
+      {
+        "text": "All papers MUST have a discussion of research ethics.",
+        "supports": "mandatory ethics section"
+      },
+      {
+        "text": "Adversaries or others can also independently discover vulnerabilities.",
+        "supports": "rediscovery rationale"
+      }
+    ]
+  },
+  {
+    "id": "usg-vep-document-2010",
+    "title": "Commercial and Government Information Technology and Industrial Control Product or System Vulnerabilities Equities Policy and Process (released under FOIA as EFF v. NSA, ODNI, No. 3:14-cv-03010, Doc. 37-3)",
+    "authors": "Office of the Director of National Intelligence interagency working group",
+    "publisher": "US Government, released by court filing in EFF FOIA litigation",
+    "date": "2010-02-16",
+    "url": "https://www.eff.org/files/2016/01/18/37-3_vep_2016.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document establishes policy and responsibilities for disseminating information about vulnerabilities discovered by the United States Government (USG) or its contractors, or disclosed to the USG by the private sector or foreign allies",
+        "supports": "2010 scope includes contractors and allied reports"
+      },
+      {
+        "text": "The National Security Agency/Information Assurance Directorate will serve as the Executive Secretariat for the process.",
+        "supports": "NSA/IAD secretariat in 2010"
+      },
+      {
+        "text": "The Executive Secretariat will distribute the vulnerability information to participants no later than the close of business on the work day following its receipt of notification from the originating participant.",
+        "supports": "next-business-day notification in 2010"
+      },
+      {
+        "text": "SECRET//REL TO USA, AUS, CAN, GBR, NZL",
+        "supports": "process flowchart releasable to Five Eyes"
+      }
+    ]
+  },
+  {
+    "id": "verizon-dbir-2024",
+    "title": "2024 Data Breach Investigations Report",
+    "authors": "Verizon Business",
+    "publisher": "Verizon",
+    "date": "2024-05",
+    "url": "https://www.verizon.com/business/resources/Tcd/reports/2024-dbir-data-breach-investigations-report.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we found that it takes around 55 days to remediate 50% of those critical vulnerabilities once their patches are available.",
+        "supports": "KEV 50% remediation time"
+      },
+      {
+        "text": "In fact, if you look at the distribution of when vulnerabilities have their first scan seen in internet honeypots on Figure 20, the median time for that to happen for a Common Vulnerabilities and Exposures (CVE) registered vulnerability in the CISA KEV is five days.",
+        "supports": "Time to first scan for KEV CVEs"
+      },
+      {
+        "text": "On the other hand, the median time for non-CISA KEV vulnerabilities sits at 68 days.",
+        "supports": "Time to first scan for non-KEV CVEs"
+      }
+    ]
+  },
+  {
+    "id": "verizon-dbir-2025",
+    "title": "2025 Data Breach Investigations Report",
+    "authors": "Verizon Business",
+    "publisher": "Verizon",
+    "date": "2025-04",
+    "url": "https://www.verizon.com/business/resources/Te3/reports/2025-dbir-data-breach-investigations-report.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Organizations worked very hard to patch those edge device vulnerabilities, but our analysis showed only about 54% of those were fully remediated throughout the year, and it took a median of 32 days to accomplish.",
+        "supports": "Edge device remediation"
+      },
+      {
+        "text": "There is a clear indication of organizations fully remediating those edge vulnerabilities more often (54%) over this past year when compared with all vulnerabilities listed on the CISA KEV list (38%) or even all vulnerabilities identified in their scans (a measly 9%).",
+        "supports": "Full remediation shares"
+      }
+    ]
+  },
+  {
+    "id": "verizon-dbir-2026-executive-summary",
+    "title": "2026 Data Breach Investigations Report: Executive Summary",
+    "authors": "Verizon Business",
+    "publisher": "Verizon",
+    "date": "2026-05",
+    "url": "https://www.verizon.com/business/resources/executivebriefs/2026-dbir-executive-summary.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "were fully remediated by organizations in 2025, a drop from the previous year’s 38%.",
+        "supports": "KEV full remediation share 2025"
+      },
+      {
+        "text": "The median time for full resolution went up to 43 days, almost two weeks more than the previous year’s 32 days.",
+        "supports": "Median time to full resolution"
+      },
+      {
+        "text": "It has risen to 31% in this year’s reporting dataset, while credential abuse",
+        "supports": "Exploitation share of initial access"
+      }
+    ]
+  },
+  {
+    "id": "vulncheck-nvd-backlog-2024",
+    "title": "NVD Backlog: Exploitation Lurking",
+    "authors": "VulnCheck",
+    "publisher": "VulnCheck",
+    "date": "2024-09-30",
+    "url": "https://www.vulncheck.com/blog/nvd-backlog-exploitation-lurking",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "On February 12, 2024, the NVD began slowing its processing and enrichment of new vulnerabilities, resulting in a backlog of over 18,000 vulnerabilities.",
+        "supports": "Start of slowdown"
+      },
+      {
+        "text": "It showed that 93.4% of new vulnerabilities had not been analyzed by the National Vulnerability Database (NVD) between February 12 and May 19, 2024.",
+        "supports": "Unanalyzed share May 2024"
+      },
+      {
+        "text": "As of September 21, 2024, 72.4% of CVEs (18,358 CVEs) in the NVD have yet to be analyzed (compared to 93.4% as of May 19, 2024).",
+        "supports": "Unanalyzed share Sept 2024"
+      },
+      {
+        "text": "As of September 21st, 46.7% of Known Exploited Vulnerabilities (KEVs) remain unanalyzed by the NVD (compared to 50.8% as of May 19, 2024).",
+        "supports": "KEV unanalyzed share"
+      }
+    ]
+  },
+  {
+    "id": "vulncheck-state-of-exploitation-2026",
+    "title": "VulnCheck State of Exploitation 2026",
+    "authors": "Patrick Garrity (VulnCheck)",
+    "publisher": "VulnCheck",
+    "date": "2026-01-21",
+    "url": "https://www.vulncheck.com/blog/state-of-exploitation-2026",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Our analysis shows that 28.96% of KEVs in 2025 were exploited on or before the day their CVE was published, an increase from the 23.6% observed in our 2024 trends in exploitation report, highlighting the continued prevalence of both zero-day[1] and n-day exploitation.",
+        "supports": "Share exploited on or before CVE publication"
+      },
+      {
+        "text": "In 2025, VulnCheck identified 884 Known Exploited Vulnerabilities (KEVs) for which evidence of exploitation was observed for the first time.",
+        "supports": "Volume of newly exploited CVEs"
+      }
+    ]
+  },
+  {
+    "id": "whitehouse-review-group-2013",
+    "title": "Liberty and Security in a Changing World: Report and Recommendations of The President's Review Group on Intelligence and Communications Technologies",
+    "authors": "Richard A. Clarke, Michael J. Morell, Geoffrey R. Stone, Cass R. Sunstein, Peter Swire",
+    "publisher": "The White House",
+    "date": "2013-12-12",
+    "url": "https://obamawhitehouse.archives.gov/sites/default/files/docs/2013-12-12_rg_final_report.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We recommend that, regarding encryption, the US Government should: (1) fully support and not undermine efforts to create encryption standards; (2) not in any way subvert, undermine, weaken, or make vulnerable generally available commercial software;",
+        "supports": "Recommendation 29"
+      },
+      {
+        "text": "US policy should generally move to ensure that Zero Days are quickly blocked, so that the underlying vulnerabilities are patched on US Government and other networks.",
+        "supports": "Recommendation 30"
+      }
+    ]
+  },
+  {
+    "id": "whitehouse-vep-charter-2017",
+    "title": "Vulnerabilities Equities Policy and Process for the United States Government",
+    "authors": "The White House",
+    "publisher": "The White House",
+    "date": "2017-11-15",
+    "url": "https://trumpwhitehouse.archives.gov/sites/whitehouse.gov/files/images/External%20-%20Unclassified%20VEP%20Charter%20FINAL.PDF",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The ERB will consist of representatives from the following agencies who are authorized to represent the views of their respective agency head:",
+        "supports": "ERB membership list (OMB, ODNI, Treasury, State, Justice, DHS, Energy, Defense incl. NSA, Commerce, CIA)"
+      },
+      {
+        "text": "The ERB will meet monthly, but may also be convened sooner if an immediate need arises.",
+        "supports": "ERB cadence"
+      },
+      {
+        "text": "The VEP Executive Secretariat will notify all VEP POCs within one business day of acknowledging the submission and request that participants respond if they have an equity at stake.",
+        "supports": "notification within one business day"
+      },
+      {
+        "text": "An agency that claims an equity must indicate whether it concurs with the recommendation to disseminate or restrict within 5 business days.",
+        "supports": "equity claim within 5 business days"
+      },
+      {
+        "text": "one or more SMEs from the submitting agency will hold discussions with the non-concurring agency or agencies and the VEP Executive Secretariat within 7 business days to reach consensus.",
+        "supports": "discussion within 7 business days"
+      },
+      {
+        "text": "If vulnerability information is released, dissemination will be made in the most expeditious manner and when possible within 7 business days.",
+        "supports": "release within 7 business days"
+      },
+      {
+        "text": "If vulnerability information will be restricted, the submission will be reassessed annually by the ERB until dissemination is accomplished, the vulnerability is publicly known, or the vulnerability is otherwise mitigated.",
+        "supports": "annual reassessment of restricted vulnerabilities"
+      },
+      {
+        "text": "within 5 business days of the ERB’s preliminary determination.",
+        "supports": "contest window"
+      },
+      {
+        "text": "could be subject to restrictions by foreign or private sector partners of the USG, such as Non-Disclosure Agreements, Memoranda of Understanding, or other agreements that constrain USG options for disclosing vulnerability information.",
+        "supports": "NDA and partner restrictions"
+      },
+      {
+        "text": "Vulnerabilities that fall within these categories will be cataloged by the originating Department/Agency internally and reported directly to the Chair of the ERB.",
+        "supports": "excepted categories handled outside review"
+      },
+      {
+        "text": "The details of these categories are outlined in Annex C, which is classified.",
+        "supports": "classified exception annex"
+      },
+      {
+        "text": "If a vulnerability is found in GOTS equipment or systems that were certified by NSA, or in any cryptographic function, whether in hardware or software, certified or approved by NSA, then the vulnerability will be reported to NSA as soon as practical.",
+        "supports": "cryptographic vulnerabilities route through NSA"
+      },
+      {
+        "text": "Vulnerabilities identified through security researcher activity and incident response that are intended to be disclosed in a rapid fashion will not be subject to adjudication by the VEP.",
+        "supports": "rapid-disclosure research excluded"
+      },
+      {
+        "text": "To enter the process, a vulnerability must be both newly discovered and not publicly known in accordance with the definitions in Annex A.",
+        "supports": "threshold"
+      },
+      {
+        "text": "After February 16, 2010, the effective date of the initial Vulnerabilities Equities Process",
+        "supports": "2010 origin date"
+      },
+      {
+        "text": "The annual report will include statistical data as deemed appropriate by the VEP Director for the reporting period beginning on October 1 and ending on September 30.",
+        "supports": "annual reporting period"
+      },
+      {
+        "text": "As part of a commitment to transparency, annual reporting may be provided to the Congress.",
+        "supports": "reporting to Congress optional"
+      },
+      {
+        "text": "In such circumstances, the vulnerabilities equities discussion will begin no later than the business day following notification to the VEP Executive Secretariat",
+        "supports": "exploited restricted vulnerability triggers next-day review"
+      },
+      {
+        "text": "Other options that can be considered include disseminating mitigation information to certain entities without disclosing the particular vulnerability, limiting use of the vulnerability by the USG in some way, informing U.S. and allied government entities of the vulnerability at a classified level",
+        "supports": "non-binary options"
+      },
+      {
+        "text": "If no consensus is reached, the participants will provide options for the ERB.",
+        "supports": "escalation to ERB"
+      },
+      {
+        "text": "If the ERB members cannot reach consensus, they will vote on a preliminary determination.",
+        "supports": "ERB vote"
+      },
+      {
+        "text": "A weakness in an information system or its components (e.g., system security procedures, hardware design, internal controls) that could be exploited or impact confidentiality, integrity, or availability of information.",
+        "supports": "definition of vulnerability"
+      },
+      {
+        "text": "The NSA will support VEP governance by serving as the Executive Secretariat for the VEP, acting at all times under the authority, direction, and control of the Secretary of Defense.",
+        "supports": "NSA role as VEP Executive Secretariat"
+      },
+      {
+        "text": "This policy applies to all USG components and personnel (i.e., civilian, military, and contractors)",
+        "supports": "scope covers contractors"
+      },
+      {
+        "text": "Department of Energy",
+        "supports": "DOE listed among Equities Review Board agencies"
+      },
+      {
+        "text": "Department of Commerce",
+        "supports": "Commerce (NIST's parent) listed among Equities Review Board agencies"
+      }
+    ]
+  },
+  {
+    "id": "wikileaks-vault7-press-2017",
+    "title": "Vault 7: CIA Hacking Tools Revealed (press release)",
+    "authors": "WikiLeaks",
+    "publisher": "WikiLeaks",
+    "date": "2017-03-07",
+    "url": "https://wikileaks.org/ciav7p1/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Today, Tuesday 7 March 2017, WikiLeaks begins its new series of leaks on the U.S.",
+        "supports": "Publication date"
+      },
+      {
+        "text": "\"Year Zero\" shows that as of 2016 the CIA had 24 \"weaponized\" Android \"zero days\" which it has developed itself and obtained from GCHQ, NSA and cyber arms contractors.",
+        "supports": "Claimed stockpile size (publisher claim)"
+      }
+    ]
+  },
+  {
+    "id": "willis-project-zero-policy-2021",
+    "title": "Policy and Disclosure: 2021 Edition",
+    "authors": "Tim Willis",
+    "publisher": "Google Project Zero",
+    "date": "2021-04-15",
+    "url": "https://googleprojectzero.blogspot.com/2021/04/policy-and-disclosure-2021-edition.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The short version: Project Zero won't share technical details of a vulnerability for 30 days if a vendor patches it before the 90-day or 7-day deadline. The 30-day period is intended for user patch adoption.",
+        "supports": "90+30 policy"
+      },
+      {
+        "text": "The grace period is an additional 14 days that a vendor can request if they do not expect that a reported vulnerability will be fixed within 90 days, but do expect it to be fixed within 104 days.",
+        "supports": "14-day grace period"
+      },
+      {
+        "text": "For vulnerabilities that are being actively exploited and reported under the 7 day deadline, the grace period is an additional 3 days",
+        "supports": "3-day grace for in-the-wild bugs"
+      },
+      {
+        "text": "demonstrating this commitment at the beginning of last year with our 2020 Policy and Disclosure Trial.",
+        "supports": "2020 trial date"
+      },
+      {
+        "text": "In practice however, we didn't observe a significant shift in patch development timelines",
+        "supports": "Full 90 trial did not shift patch timelines"
+      }
+    ]
+  },
+  {
+    "id": "willis-project-zero-reporting-transparency-2025",
+    "title": "Policy and Disclosure: 2025 Edition",
+    "authors": "Tim Willis",
+    "publisher": "Google Project Zero",
+    "date": "2025-07-29",
+    "url": "https://googleprojectzero.blogspot.com/2025/07/reporting-transparency.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Beginning today, within approximately one week of reporting a vulnerability to a vendor, we will publicly share that a vulnerability was discovered.",
+        "supports": "Reporting Transparency trial"
+      },
+      {
+        "text": "This is the period where an upstream vendor has a fix available, but downstream dependents, who are ultimately responsible for shipping fixes to users, haven’t yet integrated it into their end product.",
+        "supports": "Upstream patch gap definition"
+      },
+      {
+        "text": "We want to be clear: no technical details, proof-of-concept code, or information that we believe would materially assist discovery will be released until the deadline.",
+        "supports": "No details before deadline"
+      }
+    ]
+  },
+  {
+    "id": "zdi-disclosure-policy",
+    "title": "Disclosure Policy",
+    "authors": "TrendAI Zero Day Initiative",
+    "publisher": "Trend Micro (TrendAI)",
+    "date": "2026",
+    "url": "https://www.zerodayinitiative.com/advisories/disclosure_policy/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "If a vendor response is received within the timeframe outlined above, TrendAI™ ZDI will allow the vendor four months (120 days) to address the vulnerability with a security patch or other corrective measure as appropriate.",
+        "supports": "120-day deadline"
+      },
+      {
+        "text": "Simultaneous to the vendor notification, protection filters may be distributed to TrendAI™ customers through approved channels.",
+        "supports": "Customer protection filters at notification"
+      },
+      {
+        "text": "If TrendAI™ ZDI exhausts all reasonable means in order to contact a vendor, then TrendAI™ ZDI may issue a public advisory disclosing its findings fifteen business days after the initial contact.",
+        "supports": "Unresponsive vendor rule"
+      },
+      {
+        "text": "For critical-rated bugs where active exploitation is detected or imminent, the vendor will have 30 days to produce a new security patch or other corrective measure.",
+        "supports": "Faulty patch 30-day tier"
+      },
+      {
+        "text": "In no cases will an acquired vulnerability be \"kept quiet\" because a product vendor does not wish to address it.",
+        "supports": "No suppression"
+      }
+    ]
+  },
+  {
+    "id": "zerodium-faq-2024",
+    "title": "Zerodium FAQ (archived 2024-12-12)",
+    "authors": "Zerodium",
+    "publisher": "Zerodium (via Internet Archive)",
+    "date": "2024-12-12",
+    "url": "https://web.archive.org/web/20241212101933/https://zerodium.com/faq.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Zerodium customers are government institutions (mainly from Europe and North America) in need of advanced zero-day exploits and cybersecurity capabilities.",
+        "supports": "Customers"
+      },
+      {
+        "text": "meaning that the research becomes the exclusive property of Zerodium and you are not allowed to re-sell, share, publish, or report the research to any other person or entity at any time.",
+        "supports": "Exclusivity, no vendor report"
+      },
+      {
+        "text": "Access to acquired zero-day research is highly restricted and is limited to a very small number of institutional clients.",
+        "supports": "Restricted access"
+      }
+    ]
+  },
+  {
+    "id": "zerodium-home-2025",
+    "title": "Zerodium homepage (archived 2025-06-19)",
+    "authors": "Zerodium",
+    "publisher": "Zerodium (via Internet Archive)",
+    "date": "2025-06-19",
+    "url": "https://web.archive.org/web/20250619230437/https://zerodium.com/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "ZERODIUM - The Premium Exploit Acquisition Platform\n\n info@\n PGP",
+        "supports": "Entire visible text of the archived homepage"
+      }
+    ]
+  },
+  {
+    "id": "zerodium-program-2024",
+    "title": "Zerodium Exploit Acquisition Program (archived 2024-11-01)",
+    "authors": "Zerodium",
+    "publisher": "Zerodium (via Internet Archive)",
+    "date": "2024-11-01",
+    "url": "https://web.archive.org/web/20241101113505/https://zerodium.com/program.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Bounties for eligible zero-day exploits range from $2,500 to $2,500,000 per submission.",
+        "supports": "Price range"
+      },
+      {
+        "text": "PHP / ASP\n- OpenSSL / mod_ssl",
+        "supports": "OpenSSL in acquisition scope"
+      },
+      {
+        "text": "Zerodium reviews and validates all submissions within one week or less.",
+        "supports": "Broker review speed"
+      }
+    ]
+  }
+]
