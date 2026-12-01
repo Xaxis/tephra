@@ -14,6 +14,13 @@ running dev server; rerun it after changing the hero.
 - sitemap: every page, every scenario, case and node page, on `TEPHRA_SITE` (default https://tephra.space).
 - manifest: name, colors, icons.
 - icons: `web/app/icon.svg` (source), `favicon.ico` and `apple-icon.png` rendered from it by `node tools/icons.ts`.
+- Visit counts: every page loads overlook.technology's `s.js` with the site's public key
+  (`ANALYTICS`, `web/lib/site.ts`, loaded in `web/app/layout.tsx`), and the policy allows that origin
+  in `script-src` and `connect-src` (`web/next.config.ts`); the footer says what is counted and how to
+  opt out (`?ov_ignore=1`). Overlook (its slug `tephra`) probes the home page for the h2 "Assume this
+  breaks": renaming that heading breaks its uptime check. Check: the live home page has
+  `data-site="ws_` and a visit reads back in Overlook (its `.claude/skills/verify/scripts/site-check.mjs
+  tephra`, run from that repo).
 
 ## How to reach it
 

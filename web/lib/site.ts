@@ -4,6 +4,9 @@
  * its DNS answers, else the project's vercel.app address. */
 export const SITE = process.env.TEPHRA_SITE ?? "https://tephra.space";
 export const REPO = "https://github.com/Xaxis/tephra";
+/** The site's public key for its visit counts (overlook.technology): no cookies, nothing stored on
+ *  the device but an opt-out, and the IP used only for a daily anonymous count. */
+export const ANALYTICS = "ws_fzs53uofhl";
 export const NAME = "Tephra";
 export const TAGLINE = "what falls when cryptography fails";
 export const DESCRIPTION =

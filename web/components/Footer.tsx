@@ -17,6 +17,12 @@ export function Footer() {
           <span className="chip chip-model">Model</span> projected, with its assumptions and
           confidence.
         </p>
+        <p className="footer-privacy">
+          Visits are counted with privacy-friendly analytics: no cookies, nothing stored on your
+          device unless you opt out, and your IP address used only for a daily anonymous count,
+          never stored. To opt out, open any page with <a href="/?ov_ignore=1">?ov_ignore=1</a>,
+          which this browser then remembers.
+        </p>
         <p className="mono" style={{ fontSize: 12 }}>
           data v{d.manifest.version} · {d.sources.length} sources · {d.facts.length} facts · updated{" "}
           {d.manifest.updated}

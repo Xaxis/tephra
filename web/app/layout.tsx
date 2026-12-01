@@ -8,7 +8,7 @@ import "./channels.css";
 import "./pages.css";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
-import { DESCRIPTION, NAME, SITE, TAGLINE } from "../lib/site";
+import { ANALYTICS, DESCRIPTION, NAME, SITE, TAGLINE } from "../lib/site";
 import { THEME_SCRIPT } from "../lib/theme-script";
 
 // A display serif with the sharpness of cut stone for titles, a quiet grotesque for reading and
@@ -70,6 +70,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Script
+          src="https://overlook.technology/s.js"
+          data-site={ANALYTICS}
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

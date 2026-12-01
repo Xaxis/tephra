@@ -6,12 +6,13 @@ const workspaceRoot = path.join(import.meta.dirname, "..");
 
 const CSP = [
   "default-src 'self'",
-  // Next's inline bootstrap and the theme script run inline.
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  // Next's inline bootstrap and the theme script run inline. Visits are counted by
+  // overlook.technology's script, which posts to its own origin.
+  `script-src 'self' 'unsafe-inline' https://overlook.technology${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://overlook.technology",
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
