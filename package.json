@@ -1,0 +1,28 @@
+{
+  "name": "tephra",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Tephra: what happens to the world when cryptography fails, and how a break travels after it is found. The research corpus, its data and models, and the site at tephra.space.",
+  "packageManager": "pnpm@10.30.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node core/cli.ts check",
+    "schema": "node core/cli.ts schema",
+    "model": "node core/cli.ts model",
+    "dev": "pnpm --filter @tephra/web dev",
+    "build": "pnpm --filter @tephra/web build",
+    "lint": "biome check . && pnpm -r run typecheck && node core/cli.ts check && node tools/style.ts",
+    "format": "biome check --write .",
+    "test": "pnpm -r run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@tephra/core": "workspace:*",
+    "@types/node": "24.19.0",
+    "playwright-core": "1.65.1",
+    "typescript": "7.0.2"
+  }
+}

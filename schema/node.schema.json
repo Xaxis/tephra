@@ -1,0 +1,973 @@
+{
+  "$id": "https://tephra.space/schema/node.schema.json",
+  "title": "Tephra node",
+  "x-tephra-schema-version": "1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 22
+    },
+    "ring": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "domain": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "internet",
+            "finance",
+            "government",
+            "industry",
+            "people"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "primitive",
+        "randomness",
+        "library",
+        "trust",
+        "hardware",
+        "protocol",
+        "system",
+        "sector",
+        "society"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "detail": {
+      "type": "string",
+      "minLength": 1
+    },
+    "criticality": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "record"
+            },
+            "value": {
+              "type": "number"
+            },
+            "fact": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9.-]*$"
+            },
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value",
+            "fact"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "assumption"
+            },
+            "value": {
+              "type": "number"
+            },
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9.-]*$"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "value",
+            "low",
+            "high",
+            "confidence",
+            "basis"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "ref"
+            },
+            "ref": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9.-]*$"
+            },
+            "scale": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "ref"
+          ]
+        }
+      ]
+    },
+    "replacementMonths": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "record"
+            },
+            "value": {
+              "type": "number"
+            },
+            "fact": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9.-]*$"
+            },
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value",
+            "fact"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "assumption"
+            },
+            "value": {
+              "type": "number"
+            },
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9.-]*$"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "value",
+            "low",
+            "high",
+            "confidence",
+            "basis"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "ref"
+            },
+            "ref": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9.-]*$"
+            },
+            "scale": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "ref"
+          ]
+        }
+      ]
+    },
+    "secrecyYears": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "record"
+            },
+            "value": {
+              "type": "number"
+            },
+            "fact": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9.-]*$"
+            },
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value",
+            "fact"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "assumption"
+            },
+            "value": {
+              "type": "number"
+            },
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9.-]*$"
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "value",
+            "low",
+            "high",
+            "confidence",
+            "basis"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "ref"
+            },
+            "ref": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9.-]*$"
+            },
+            "scale": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "ref"
+          ]
+        }
+      ]
+    },
+    "flags": {
+      "default": {
+        "hardwareBound": false,
+        "irreversible": false
+      },
+      "type": "object",
+      "properties": {
+        "hardwareBound": {
+          "default": false,
+          "type": "boolean"
+        },
+        "irreversible": {
+          "default": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "facets": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "C": {
+          "type": "object",
+          "properties": {
+            "protects": {
+              "type": "string",
+              "minLength": 1
+            },
+            "configs": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "share": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "record"
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "fact": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                          },
+                          "low": {
+                            "type": "number"
+                          },
+                          "high": {
+                            "type": "number"
+                          },
+                          "note": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "value",
+                          "fact"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "assumption"
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "low": {
+                            "type": "number"
+                          },
+                          "high": {
+                            "type": "number"
+                          },
+                          "confidence": {
+                            "type": "string",
+                            "enum": [
+                              "high",
+                              "medium",
+                              "low"
+                            ]
+                          },
+                          "basis": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "facts": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                            }
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "value",
+                          "low",
+                          "high",
+                          "confidence",
+                          "basis"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "ref"
+                          },
+                          "ref": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                          },
+                          "scale": {
+                            "default": 1,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "ref"
+                        ]
+                      }
+                    ]
+                  },
+                  "asOf": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "projection": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "share": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "record"
+                                },
+                                "value": {
+                                  "type": "number"
+                                },
+                                "fact": {
+                                  "type": "string",
+                                  "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                                },
+                                "low": {
+                                  "type": "number"
+                                },
+                                "high": {
+                                  "type": "number"
+                                },
+                                "note": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "value",
+                                "fact"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "assumption"
+                                },
+                                "value": {
+                                  "type": "number"
+                                },
+                                "low": {
+                                  "type": "number"
+                                },
+                                "high": {
+                                  "type": "number"
+                                },
+                                "confidence": {
+                                  "type": "string",
+                                  "enum": [
+                                    "high",
+                                    "medium",
+                                    "low"
+                                  ]
+                                },
+                                "basis": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "facts": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "value",
+                                "low",
+                                "high",
+                                "confidence",
+                                "basis"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "ref"
+                                },
+                                "ref": {
+                                  "type": "string",
+                                  "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                                },
+                                "scale": {
+                                  "default": 1,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "ref"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "share"
+                      ]
+                    }
+                  },
+                  "needs": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                    }
+                  },
+                  "rule": {
+                    "default": "any",
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "any"
+                    ]
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "share",
+                  "asOf",
+                  "needs"
+                ]
+              }
+            }
+          },
+          "required": [
+            "protects",
+            "configs"
+          ]
+        },
+        "A": {
+          "type": "object",
+          "properties": {
+            "protects": {
+              "type": "string",
+              "minLength": 1
+            },
+            "configs": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "share": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "record"
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "fact": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                          },
+                          "low": {
+                            "type": "number"
+                          },
+                          "high": {
+                            "type": "number"
+                          },
+                          "note": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "value",
+                          "fact"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "assumption"
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "low": {
+                            "type": "number"
+                          },
+                          "high": {
+                            "type": "number"
+                          },
+                          "confidence": {
+                            "type": "string",
+                            "enum": [
+                              "high",
+                              "medium",
+                              "low"
+                            ]
+                          },
+                          "basis": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "facts": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                            }
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "value",
+                          "low",
+                          "high",
+                          "confidence",
+                          "basis"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "ref"
+                          },
+                          "ref": {
+                            "type": "string",
+                            "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                          },
+                          "scale": {
+                            "default": 1,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "ref"
+                        ]
+                      }
+                    ]
+                  },
+                  "asOf": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "projection": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "share": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "record"
+                                },
+                                "value": {
+                                  "type": "number"
+                                },
+                                "fact": {
+                                  "type": "string",
+                                  "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                                },
+                                "low": {
+                                  "type": "number"
+                                },
+                                "high": {
+                                  "type": "number"
+                                },
+                                "note": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "value",
+                                "fact"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "assumption"
+                                },
+                                "value": {
+                                  "type": "number"
+                                },
+                                "low": {
+                                  "type": "number"
+                                },
+                                "high": {
+                                  "type": "number"
+                                },
+                                "confidence": {
+                                  "type": "string",
+                                  "enum": [
+                                    "high",
+                                    "medium",
+                                    "low"
+                                  ]
+                                },
+                                "basis": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "facts": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "value",
+                                "low",
+                                "high",
+                                "confidence",
+                                "basis"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "ref"
+                                },
+                                "ref": {
+                                  "type": "string",
+                                  "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                                },
+                                "scale": {
+                                  "default": 1,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "ref"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "share"
+                      ]
+                    }
+                  },
+                  "needs": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+                    }
+                  },
+                  "rule": {
+                    "default": "any",
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "any"
+                    ]
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "share",
+                  "asOf",
+                  "needs"
+                ]
+              }
+            }
+          },
+          "required": [
+            "protects",
+            "configs"
+          ]
+        }
+      }
+    },
+    "facts": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      }
+    },
+    "sources": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "label",
+    "ring",
+    "domain",
+    "kind",
+    "summary",
+    "criticality"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "$id": "https://tephra.space/schema/actor.schema.json",
+  "title": "Tephra actor",
+  "x-tephra-schema-version": "1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 22
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "discoverers",
+        "gatekeepers",
+        "builders",
+        "world"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "agency",
+        "lab",
+        "academia",
+        "researcher",
+        "vendor",
+        "standards",
+        "coordinator",
+        "government",
+        "adversary",
+        "criminal",
+        "public",
+        "operator",
+        "state"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "detail": {
+      "type": "string",
+      "minLength": 1
+    },
+    "isPublic": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hostile": {
+      "default": false,
+      "type": "boolean"
+    },
+    "isFix": {
+      "default": false,
+      "type": "boolean"
+    },
+    "seed": {
+      "default": false,
+      "type": "boolean"
+    },
+    "facts": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      }
+    },
+    "sources": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "label",
+    "group",
+    "kind",
+    "summary"
+  ]
+}

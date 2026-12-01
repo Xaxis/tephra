@@ -1,0 +1,82 @@
+{
+  "$id": "https://tephra.space/schema/assumption.schema.json",
+  "title": "Tephra assumption",
+  "x-tephra-schema-version": "1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "assumption"
+    },
+    "value": {
+      "type": "number"
+    },
+    "low": {
+      "type": "number"
+    },
+    "high": {
+      "type": "number"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9.-]*$"
+      }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "capacity",
+        "exploitation",
+        "remediation",
+        "dissemination",
+        "migration",
+        "model"
+      ]
+    },
+    "slider": {
+      "default": false,
+      "type": "boolean"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "value",
+    "low",
+    "high",
+    "confidence",
+    "basis",
+    "id",
+    "label",
+    "unit",
+    "group"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@tephra/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tephra's schemas, checks and models: the fallout propagation through the dependency graph and the dissemination simulation. Pure TypeScript; only src/load.ts reads files.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./load": "./src/load.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.0",
+    "typescript": "7.0.2"
+  }
+}
