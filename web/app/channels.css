@@ -1,0 +1,389 @@
+/* The Channels page: the actor network, its log clock, and the many-histories views. */
+
+.page-wide {
+  max-width: 1440px;
+}
+.channels {
+  display: grid;
+  gap: 40px;
+}
+.ch-paths {
+  display: grid;
+  gap: 10px;
+}
+.paths-row {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+.ch-desc {
+  max-width: 80ch;
+}
+.ch-stage {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 50% 40%, var(--bg-2), var(--bg) 75%);
+  padding: 18px 20px 16px;
+  display: grid;
+  gap: 8px;
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+.ch-stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ch-outcome {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+.ch-outcome b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+}
+.ch-actions {
+  display: flex;
+  gap: 8px;
+}
+.ch-actions .button {
+  height: 34px;
+  font-size: 13px;
+}
+.ch-net {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ch-col {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--ink-3);
+}
+.ch-link {
+  fill: none;
+  stroke: var(--line-2);
+  transition: stroke 0.25s;
+}
+.ch-link.on {
+  stroke: var(--ink-2);
+}
+.ch-link.on.t-hostile {
+  stroke: var(--magma);
+}
+.ch-link.on.t-public {
+  stroke: var(--bone);
+}
+.ch-link.on.t-fix {
+  stroke: var(--lichen);
+}
+.ch-pulse {
+  fill: var(--ink);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.ch-pulse.t-hostile {
+  fill: var(--magma);
+}
+.ch-pulse.t-public {
+  fill: var(--bone);
+}
+.ch-pulse.t-fix {
+  fill: var(--lichen);
+}
+.ch-node circle {
+  fill: var(--bg);
+  stroke: var(--line-3);
+  stroke-width: 1.5;
+  transition:
+    fill 0.25s,
+    stroke 0.25s;
+}
+.ch-node.known circle {
+  fill: var(--ink-2);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.ch-node.known.t-hostile circle {
+  fill: var(--magma);
+}
+.ch-node.known.t-public circle {
+  fill: var(--bone);
+}
+.ch-node.known.t-fix circle {
+  fill: var(--lichen);
+}
+.ch-node .ch-start {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.ch-node.known .ch-start {
+  fill: none;
+  stroke: var(--ember);
+}
+.ch-node text {
+  font-size: 13px;
+  fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.ch-node.known text {
+  fill: var(--ink);
+}
+.ch-node .ch-when {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink-3);
+}
+.ch-clock {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 14px;
+}
+.ch-day {
+  min-width: 96px;
+}
+.ch-axis {
+  position: relative;
+  padding-bottom: 18px;
+}
+.ch-marks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22px;
+  pointer-events: none;
+}
+.ch-marks .hop {
+  position: absolute;
+  top: 2px;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink-3);
+}
+.ch-marks .hop.t-hostile {
+  background: var(--magma);
+}
+.ch-marks .hop.t-public {
+  background: var(--bone);
+}
+.ch-marks .hop.t-fix {
+  background: var(--lichen);
+}
+.ch-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  font-size: 10px;
+  color: var(--ink-3);
+}
+.ch-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.ch-legend .sw.t-plain,
+.sw.t-plain {
+  background: var(--ink-2);
+}
+.sw.t-hostile {
+  background: var(--magma);
+}
+.sw.t-public {
+  background: var(--bone);
+}
+.sw.t-fix {
+  background: var(--lichen);
+}
+
+.ch-many-head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.ch-many-head h2 {
+  font-size: clamp(30px, 3.6vw, 44px);
+}
+.ch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 40px;
+}
+@media (max-width: 960px) {
+  .ch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.branchbar {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.branchbar i {
+  display: block;
+  min-width: 2px;
+}
+.branchlegend {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+}
+.branchlegend li {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.branchlegend li[data-zero="true"] {
+  color: var(--ink-4);
+}
+.branchlegend b {
+  font-weight: 500;
+}
+.rain {
+  width: 100%;
+  height: auto;
+}
+.rain-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.rain-tick {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink-3);
+}
+.rain-hit {
+  fill: transparent;
+}
+.rain-row {
+  cursor: pointer;
+}
+.rain-row.hover .rain-hit {
+  fill: var(--line);
+}
+.rain-line {
+  stroke: var(--line-3);
+  stroke-width: 1.2;
+}
+.rain-line.secret {
+  stroke-dasharray: 2 3;
+}
+.rain circle {
+  stroke: var(--bg);
+  stroke-width: 1;
+}
+.rain .t-hostile {
+  fill: var(--magma);
+}
+.rain .t-public {
+  fill: var(--bone);
+}
+.rain .t-fix {
+  fill: var(--lichen);
+}
+.rain-note {
+  min-height: 3em;
+}
+.rain-note .sw {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.ch-lower {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .ch-lower {
+    grid-template-columns: 1fr;
+  }
+}
+.ch-sliders {
+  position: sticky;
+  top: calc(var(--header-h) + 16px);
+}
+@media (max-width: 960px) {
+  .ch-sliders {
+    position: static;
+  }
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.table-wrap th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-2);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+}
+.table-wrap td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--ink-2);
+}
+.table-wrap td b {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+}
+.table-wrap td .muted {
+  font-size: 12px;
+}
+.table-wrap tr:last-child td {
+  border-bottom: 0;
+}
+.calib {
+  display: block;
+  margin-bottom: 4px;
+}
+.dot-assumption,
+.dot-record {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.dot-assumption {
+  border-radius: 50%;
+  border: 1px dotted var(--ink-2);
+}
+.dot-record {
+  background: var(--bone);
+  transform: rotate(45deg);
+}
