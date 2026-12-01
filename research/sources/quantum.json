@@ -1,0 +1,4166 @@
+[
+  {
+    "id": "nist-pqc-fips-release-2024",
+    "title": "NIST Releases First 3 Finalized Post-Quantum Encryption Standards",
+    "authors": "NIST (Chad Boutin, media contact)",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2024-08-13",
+    "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "After assessing 82 algorithms from 25 countries, the top 15 were identified with global cryptographers' assistance.",
+        "supports": "Size of the original NIST PQC competition field."
+      },
+      {
+        "text": "some experts predict that a device with the capability to break current encryption methods could appear within a decade",
+        "supports": "NIST's 2024 framing of CRQC timing."
+      },
+      {
+        "text": "The standard is based on a different math approach than ML-DSA, and it is intended as a backup method in case ML-DSA proves vulnerable.",
+        "supports": "FIPS 205 (SLH-DSA) role as a backup to ML-DSA."
+      },
+      {
+        "text": "are the result of an eight-year effort managed by NIST",
+        "supports": "Duration of the NIST PQC effort to 2024."
+      },
+      {
+        "text": "“There is no need to wait for future standards,” he said. “Go ahead and start using these three.",
+        "supports": "NIST guidance to adopt FIPS 203/204/205 immediately."
+      },
+      {
+        "text": "We need to be prepared in case of an attack that defeats the algorithms in these three standards, and we will continue working on backup plans to keep our data safe.",
+        "supports": "NIST backup posture."
+      },
+      {
+        "text": "We encourage system administrators to start integrating them into their systems immediately, because full integration will take time.",
+        "supports": "NIST urges immediate integration."
+      }
+    ]
+  },
+  {
+    "id": "nist-hqc-selection-2025",
+    "title": "NIST Selects HQC as Fifth Algorithm for Post-Quantum Encryption",
+    "authors": "NIST (Chad Boutin, media contact)",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2025-03-11",
+    "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST has chosen a new algorithm for post-quantum encryption called HQC, which will serve as a backup for ML-KEM, the main algorithm for general encryption.",
+        "supports": "HQC selected as ML-KEM backup."
+      },
+      {
+        "text": "NIST plans to issue a draft standard incorporating the HQC algorithm in about a year, with a finalized standard expected in 2027.",
+        "supports": "HQC draft and final standard plan."
+      },
+      {
+        "text": "Following a 90-day comment period, NIST will address the comments and finalize the standard for release in 2027.",
+        "supports": "HQC 90-day comment period."
+      },
+      {
+        "text": "HQC is not intended to take the place of ML-KEM, which will remain the recommended choice for general encryption",
+        "supports": "ML-KEM remains primary."
+      },
+      {
+        "text": "HQC is based on different math than ML-KEM, which could be important if a weakness were discovered in ML-KEM.",
+        "supports": "Backup rationale."
+      },
+      {
+        "text": "The new algorithm, called HQC, will serve as a backup defense in case quantum computers are someday able to crack ML-KEM.",
+        "supports": "Backup role."
+      }
+    ]
+  },
+  {
+    "id": "nist-pqc-news-2026",
+    "title": "Post-Quantum Cryptography: News and Updates",
+    "authors": "NIST Computer Security Resource Center",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2026-10-27",
+    "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/news",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Secretary of Commerce has approved three Federal Information Processing Standards (FIPS) for post-quantum cryptography: FIPS 203, 204 and 205.",
+        "supports": "FIPS 203/204/205 approval (August 13, 2024)."
+      },
+      {
+        "text": "NIST publishes Internal Report (NIST IR) 8547, \"Transition to Post-Quantum Cryptography Standards.\"",
+        "supports": "IR 8547 final publication (October 27, 2026)."
+      },
+      {
+        "text": "NIST Internal Report (IR) 8610 announces nine candidates advancing to the third round of the Additional Digital Signatures for the Post-Quantum Cryptography (PQC) Standardization Process.",
+        "supports": "Additional signatures round 3 (May 14, 2026)."
+      },
+      {
+        "text": "This publication describes the basic definitions, properties, and applications of KEMs and provides recommendations for implementing and using KEMs securely.",
+        "supports": "SP 800-227 final (September 18, 2025)."
+      },
+      {
+        "text": "NIST releases the initial public draft of SP 800-230, Additional SLH-DSA Parameter Sets for Limited Signature Use Cases. The comment period closes on June 12, 2026.",
+        "supports": "SP 800-230 draft (April 13, 2026)."
+      },
+      {
+        "text": "The initial public draft of NIST Internal Report (IR) 8547, Transition to Post-Quantum Cryptography Standards, is now available for public comment. The public comment period is open through January 10, 2025.",
+        "supports": "IR 8547 draft (November 12, 2024)."
+      },
+      {
+        "text": "NIST is announcing four Post-Quantum Cryptography candidates for standardization, plus candidates for a fourth round of analysis.",
+        "supports": "2022 selections (July 5, 2022)."
+      },
+      {
+        "text": "NIST requests comments on the initial public drafts of three Federal Information Processing Standards (FIPS) - FIPS 203, 204 and 205.",
+        "supports": "Draft FIPS (August 24, 2023)."
+      },
+      {
+        "text": "NIST solicits nominations for candidate algorithms to be considered for public-key post-quantum standards.",
+        "supports": "Call for nominations (December 20, 2016)."
+      }
+    ]
+  },
+  {
+    "id": "nist-ir-8547-ipd-2024",
+    "title": "Transition to Post-Quantum Cryptography Standards (NIST IR 8547 initial public draft)",
+    "authors": "Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2024-11-12",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "112 bits of security strength Transition Deprecated after 2030 Disallowed after 2035 ≥ 128 bits of security strength Disallowed after 2035",
+        "supports": "Draft schedule: only 112-bit strength had a 2030 deprecation step."
+      },
+      {
+        "text": "maintaining the overall goal of achieving widespread PQC adoption by 2035",
+        "supports": "Draft restated the 2035 goal."
+      },
+      {
+        "text": "NIST does not expect to need to transition away from these standards as part of the PQC migration.",
+        "supports": "draft: no symmetric transition expected"
+      },
+      {
+        "text": "NIST IR 8547 ipd (Initial Public Draft) November 2024",
+        "supports": "draft date"
+      }
+    ]
+  },
+  {
+    "id": "nist-ir-8547-2026",
+    "title": "Transition to Post-Quantum Cryptography Standards (NIST IR 8547, final)",
+    "authors": "Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2026-10",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035.",
+        "supports": "Final deprecation and disallowance dates."
+      },
+      {
+        "text": "ECDSA [FIPS186] ≥ 112 bits of classical security strength Deprecated after 2030 Disallowed after 2035",
+        "supports": "Final table: all strengths deprecated after 2030."
+      },
+      {
+        "text": "Measured against the 10 to 20 years that previous cryptographic transitions have taken, these deadlines leave little margin",
+        "supports": "Historic migration durations."
+      },
+      {
+        "text": "A FIPS that specifies HQC-KEM is under development.",
+        "supports": "HQC standard not yet published as of October 2026."
+      },
+      {
+        "text": "NIST is developing a FIPS that specifies a digital signature algorithm derived from FALCON as an additional alternative to these standards.",
+        "supports": "FN-DSA not yet published as of October 2026."
+      },
+      {
+        "text": "NIST has no current plans to select any additional KEMs for standardization, although that could change in the future.",
+        "supports": "No further KEM selections planned."
+      },
+      {
+        "text": "These systems must adopt post-quantum cryptography for key establishment by December 31, 2030, and for digital signatures by December 31, 2031.",
+        "supports": "Federal HVA and high impact deadlines restated."
+      },
+      {
+        "text": "Past cryptographic migrations have taken over a decade, and this more complex migration will likely take at least that long.",
+        "supports": "Migration duration expectation."
+      },
+      {
+        "text": "all NIST-approved symmetric primitives that provide at least 128 bits of classical security are believed to meet the requirements of at least Category 1 security",
+        "supports": "symmetric >=128-bit meets Category 1"
+      },
+      {
+        "text": "NIST does not expect to need to transition away from these standards as part of the PQC migration.",
+        "supports": "no symmetric transition expected"
+      },
+      {
+        "text": "NIST has a few symmetric cryptography standards at the 112-bit security level, which will be disallowed in 2030.",
+        "supports": "112-bit symmetric disallowed 2030"
+      },
+      {
+        "text": "Systems that protect data with long-term confidentiality needs warrant the earliest transitions",
+        "supports": "long-lived confidentiality first"
+      },
+      {
+        "text": "Key search on a block cipher with a 128-bit key AES-128",
+        "supports": "Category 1 reference"
+      },
+      {
+        "text": "NIST IR 8547 October 2026",
+        "supports": "final date"
+      }
+    ]
+  },
+  {
+    "id": "nist-ir-8610-2026",
+    "title": "Status Report on the Second Round of the Additional Digital Signature Schemes for the NIST Post-Quantum Cryptography Standardization Process (NIST IR 8610)",
+    "authors": "Gorjan Alagic, Maxime Bros, Pierre Ciadoux, Quynh Dang, Thinh Dang, John Kelsey, Jacob Lichtinger, Yi-Kai Liu, Carl Miller, Dustin Moody, Rene Peralta, Ray Perlner, Angela Robinson, Hamilton Silberg, Daniel Smith-Tone, Noah Waller",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2026-05",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8610.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "received 50 submission packages in June 2023. Of those, NIST accepted 40 as first-round candidates",
+        "supports": "Round 1 size."
+      },
+      {
+        "text": "October 2024 NIST announced 14 second-round candidates.",
+        "supports": "Round 2 size and date."
+      },
+      {
+        "text": "NIST has selected nine candidate algorithms to move forward to the third round of evaluation: FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign, and UOV.",
+        "supports": "Round 3 candidates."
+      }
+    ]
+  },
+  {
+    "id": "nist-sp-800-227-2025",
+    "title": "Recommendations for Key-Encapsulation Mechanisms (NIST SP 800-227)",
+    "authors": "Gorjan Alagic, Elaine Barker, Lily Chen, Dustin Moody, Angela Robinson, Hamilton Silberg, Noah Waller",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2025-09",
+    "url": "https://csrc.nist.gov/pubs/sp/800/227/final",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Date Published: September 2025",
+        "supports": "SP 800-227 final publication month."
+      }
+    ]
+  },
+  {
+    "id": "nist-sp-800-230-ipd-2026",
+    "title": "Additional SLH-DSA Parameter Sets for Limited-Signature Use Cases (NIST SP 800-230 initial public draft)",
+    "authors": "Dustin Moody, Quynh Dang",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2026-04-13",
+    "url": "https://csrc.nist.gov/pubs/sp/800/230/ipd",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document serves as a technical extension to FIPS 205 by specifying six additional parameter sets for security levels 1, 3, and 5.",
+        "supports": "Six extra SLH-DSA parameter sets."
+      },
+      {
+        "text": "These optimizations are achieved by establishing a strict limit of 2^24 signatures per signing key; therefore, these sets are not approved for general-purpose use.",
+        "supports": "Signature limit per key."
+      },
+      {
+        "text": "While standard SLHsig parameter sets are designed to maintain full security for up to 2^64 signatures",
+        "supports": "Standard SLH-DSA signature bound."
+      }
+    ]
+  },
+  {
+    "id": "nist-ir-8545-2025",
+    "title": "Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process (NIST IR 8545)",
+    "authors": "NIST",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2025-03",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8545.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In the fourth round of the Post-Quantum Cryptography Standardization Process, NIST selected four candidate algorithms for key establishment to be studied: BIKE, Classic McEliece, HQC, and SIKE.",
+        "supports": "Fourth-round field."
+      }
+    ]
+  },
+  {
+    "id": "nist-pqc-standardization-page-2026",
+    "title": "Post-Quantum Cryptography Standardization (project page)",
+    "authors": "NIST Computer Security Resource Center",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2026-10-27",
+    "url": "https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "FALCON was also selected and will be published in FIPS 206 (in development).",
+        "supports": "FIPS 206 status as of the page update."
+      },
+      {
+        "text": "Created January 03, 2017, Updated October 27, 2026",
+        "supports": "Page update date."
+      },
+      {
+        "text": "HQC was selected for standardization on March 11, 2025.",
+        "supports": "HQC selection date."
+      }
+    ]
+  },
+  {
+    "id": "perlner-fips-206-status-2025",
+    "title": "FIPS 206 Status Update (FN-DSA / FALCON)",
+    "authors": "Ray Perlner (NIST)",
+    "publisher": "NIST, Sixth PQC Standardization Conference",
+    "date": "2025-09",
+    "url": "https://csrc.nist.gov/csrc/media/presentations/2025/fips-206-fn-dsa-%28falcon%29/images-media/fips_206-perlner_2.1.pdf",
+    "kind": "talk",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We expect to release an Initial Public Draft soon",
+        "supports": "FN-DSA draft still pending in 2025."
+      },
+      {
+        "text": "basically written, awaiting approval",
+        "supports": "FN-DSA draft status in 2025."
+      }
+    ]
+  },
+  {
+    "id": "whitehouse-eo-14412-2026",
+    "title": "Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks",
+    "authors": "The White House (President Donald J. Trump)",
+    "publisher": "Daily Compilation of Presidential Documents DCPD-202600417",
+    "date": "2026-06-22",
+    "url": "https://www.govinfo.gov/content/pkg/DCPD-202600417/pdf/DCPD-202600417.pdf",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Ongoing cyber activity against our Nation also presents the risk of adversaries collecting United States information now, and decrypting it later once large-scale quantum computers are operational.",
+        "supports": "Harvest-now-decrypt-later framing."
+      },
+      {
+        "text": "transition all HVAs and high impact systems to use PQC for key establishment by December 31, 2030",
+        "supports": "Key establishment deadline."
+      },
+      {
+        "text": "transition all HVAs and high impact systems to use PQC for digital signatures by December 31, 2031",
+        "supports": "Signature deadline."
+      },
+      {
+        "text": "shall initiate a pilot project for PQC migration on an appropriate subset of information systems owned or operated by NIST, to be completed no later than December 31, 2027",
+        "supports": "NIST pilot."
+      },
+      {
+        "text": "to require covered contractors to comply by December 31, 2030, with NIST's FIPS, including all applicable FIPS incorporating PQC compliant algorithms",
+        "supports": "Contractor FAR requirement."
+      },
+      {
+        "text": "Within 270 days of the date of this order, the Secretary of Homeland Security, through the Director of CISA, and in coordination with the Director of NIST, shall release public guidance describing the agencies' considered view as to the minimum elements for a cryptographic bill of materials.",
+        "supports": "CBOM guidance."
+      },
+      {
+        "text": "Within 30 days of the date of this order, each agency head shall identify its PQC migration lead",
+        "supports": "Migration lead within 30 days."
+      },
+      {
+        "text": "revise the processes used by the Cryptographic Module Validation Program to accelerate validations of cryptographic modules",
+        "supports": "CMVP acceleration."
+      }
+    ]
+  },
+  {
+    "id": "omb-m-26-15-2026",
+    "title": "M-26-15: Execution of the Migration to Post-Quantum Cryptography",
+    "authors": "Russell T. Vought, Director, Office of Management and Budget",
+    "publisher": "Executive Office of the President, OMB",
+    "date": "2026-06-24",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "A CRQC is not yet known to exist, but steady advancements in the quantum computing field may yield a CRQC in the coming decade.",
+        "supports": "OMB timing statement."
+      },
+      {
+        "text": "Agencies must execute a prioritized migration of cryptographic systems used in information systems that they own or operate with the objective of mitigating as much quantum risk as feasible by December 31, 2030.",
+        "supports": "Action One deadline."
+      },
+      {
+        "text": "Agencies must develop and submit a PQC Migration Plan to OMB and the Office of the National Cyber Director (ONCD), no later than 120 days from the date of this memorandum.",
+        "supports": "Plan due in 120 days."
+      },
+      {
+        "text": "Contain data expected to remain mission-sensitive in 2030.",
+        "supports": "Long-lived data prioritized."
+      },
+      {
+        "text": "Phase 1 (Strategy, Planning, and Discovery – 2026 - 2027)",
+        "supports": "Phase 1 dates."
+      },
+      {
+        "text": "Phase 3 (Prioritized Migration – 2028 - 2030)",
+        "supports": "Phase 3 dates."
+      },
+      {
+        "text": "Phase 4 (Signature Migration – 2031)",
+        "supports": "Phase 4 date."
+      },
+      {
+        "text": "Phase 5 (Full Migration – 2035)",
+        "supports": "Phase 5 date."
+      },
+      {
+        "text": "Systems incapable of supporting PQC or hybrid cryptography must be identified and given priority for replacement or decommissioning.",
+        "supports": "Replacement of incapable systems."
+      },
+      {
+        "text": "It also fulfills the Office of Management and Budget's (OMB ' s) responsibility under the Quantum Computing Cybersecurity Preparedness Act",
+        "supports": "Link to the 2022 Act."
+      }
+    ]
+  },
+  {
+    "id": "whitehouse-eo-14306-2025",
+    "title": "Executive Order 14306: Sustaining Select Efforts To Strengthen the Nation's Cybersecurity and Amending Executive Order 13694 and Executive Order 14144",
+    "authors": "The White House (President Donald J. Trump)",
+    "publisher": "Daily Compilation of Presidential Documents DCPD-202500669",
+    "date": "2025-06-06",
+    "url": "https://www.govinfo.gov/content/pkg/DCPD-202500669/pdf/DCPD-202500669.pdf",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "By December 1, 2025, the Secretary of Homeland Security, acting through the Director of the Cybersecurity and Infrastructure Security Agency (CISA), and in consultation with the Director of the National Security Agency, shall release and thereafter regularly update a list of product categories",
+        "supports": "Product category list deadline."
+      },
+      {
+        "text": "but not later than January 2, 2030, Transport Layer Security protocol version 1.3 or a successor version.",
+        "supports": "TLS 1.3 deadline."
+      }
+    ]
+  },
+  {
+    "id": "whitehouse-eo-14144-2025",
+    "title": "Executive Order 14144: Strengthening and Promoting Innovation in the Nation's Cybersecurity",
+    "authors": "The White House (President Joseph R. Biden Jr.)",
+    "publisher": "Federal Register Vol. 90, No. 11",
+    "date": "2025-01-16",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/pdf/2025-01470.pdf",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Within 180 days of the date of this order, the Secretary of Homeland Security, acting through the Director of CISA, shall release and thereafter regularly update a list of product categories in which products that support post-quantum cryptography (PQC) are widely available.",
+        "supports": "Original product list deadline."
+      },
+      {
+        "text": "Within 90 days of a product category being placed on the list described in subsection (f)(i) of this section, agencies shall take steps to include in any solicitations for products in that category a requirement that products support PQC.",
+        "supports": "Procurement requirement."
+      },
+      {
+        "text": "Agencies shall implement PQC key establishment or hybrid key establishment including a PQC algorithm as soon as practicable upon support being provided by network security products and services already deployed in their network architectures.",
+        "supports": "Hybrid key establishment as soon as practicable."
+      },
+      {
+        "text": "Executive Order 14144 of January 16, 2025 Strengthening and Promoting Innovation in the Nation’s Cybersecurity",
+        "supports": "Signing date."
+      }
+    ]
+  },
+  {
+    "id": "whitehouse-nsm-10-2022",
+    "title": "National Security Memorandum on Promoting United States Leadership in Quantum Computing While Mitigating Risks to Vulnerable Cryptographic Systems (NSM-10)",
+    "authors": "The White House (President Joseph R. Biden Jr.)",
+    "publisher": "The White House",
+    "date": "2022-05-04",
+    "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "with the goal of mitigating as much of the quantum risk as is feasible by 2035",
+        "supports": "2035 federal goal."
+      }
+    ]
+  },
+  {
+    "id": "omb-m-23-02-2022",
+    "title": "M-23-02: Migrating to Post-Quantum Cryptography",
+    "authors": "Shalanda D. Young, Director, Office of Management and Budget",
+    "publisher": "Executive Office of the President, OMB",
+    "date": "2022-11-18",
+    "url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "By May 4, 2023, and annually thereafter until 2035, or as directed by superseding guidance, agencies are directed to submit a prioritized inventory of information systems and assets, excluding national security systems",
+        "supports": "Annual inventory requirement."
+      }
+    ]
+  },
+  {
+    "id": "congress-qccpa-2022",
+    "title": "Quantum Computing Cybersecurity Preparedness Act (Public Law 117-260)",
+    "authors": "117th United States Congress",
+    "publisher": "U.S. Government Publishing Office",
+    "date": "2022-12-21",
+    "url": "https://www.congress.gov/117/plaws/publ260/PLAW-117publ260.pdf",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "An Act To encourage the migration of Federal Government information technology systems to quantum-resistant cryptography, and for other purposes. Dec. 21, 2022 [H.R. 7535]",
+        "supports": "Enactment date."
+      },
+      {
+        "text": "Not later than 1 year after the date on which the Director of NIST has issued post-quantum cryptography standards, the Director of OMB shall issue guidance requiring each agency to",
+        "supports": "OMB guidance deadline after NIST standards."
+      }
+    ]
+  },
+  {
+    "id": "oncd-pqc-report-2024",
+    "title": "Report on Post-Quantum Cryptography (as required by the Quantum Computing Cybersecurity Preparedness Act)",
+    "authors": "Office of the National Cyber Director",
+    "publisher": "Executive Office of the President",
+    "date": "2024-07",
+    "url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2024/07/REF_PQC-Report_FINAL_Send.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "ONCD projects that that the total government-wide cost required to perform a migration of prioritized information systems to PQC between 2025 and 2035 will be approximately $7.1 billion in 2024 dollars.",
+        "supports": "Federal migration cost estimate."
+      },
+      {
+        "text": "the Department of Defense, the Office of the Director of National Intelligence, and the National Manager for NSS are developing separate funding estimates for the migration of NSS to PQC",
+        "supports": "NSS excluded from the estimate."
+      }
+    ]
+  },
+  {
+    "id": "cisa-pqc-product-categories-2026",
+    "title": "Product Categories for Technologies That Use Post-Quantum Cryptography Standards",
+    "authors": "Cybersecurity and Infrastructure Security Agency",
+    "publisher": "CISA",
+    "date": "2026-01-23",
+    "url": "https://www.cisa.gov/resources-tools/resources/product-categories-technologies-use-post-quantum-cryptography-standards",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Publish Date: January 23, 2026",
+        "supports": "Publication date (read via WebFetch, site blocks curl)."
+      },
+      {
+        "text": "In response to the June 6, 2025, Executive Order (EO) 14306",
+        "supports": "Legal basis."
+      },
+      {
+        "text": "Widely Available Hardware and Software Product Categories That Use PQC Standards",
+        "supports": "Table of widely available categories."
+      }
+    ]
+  },
+  {
+    "id": "nsa-cnsa-2-faq-2024",
+    "title": "The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (Ver. 2.1)",
+    "authors": "National Security Agency",
+    "publisher": "National Security Agency",
+    "date": "2024-12",
+    "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NSA intends that all NSS will be quantum-resistant by 2035",
+        "supports": "2035 NSS goal."
+      },
+      {
+        "text": "CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be required to be CNSA 2.0 compliant unless otherwise noted.",
+        "supports": "2027 acquisition gate."
+      },
+      {
+        "text": "By December 31, 2030, all equipment and services that cannot support CNSA 2.0 must be phased out unless otherwise noted, and by December 31, 2031, CNSA 2.0 algorithms are mandated for use unless otherwise noted.",
+        "supports": "2030 phase-out and 2031 mandate."
+      },
+      {
+        "text": "no requirement to transition will be enforced prior to December 31, 2025",
+        "supports": "No enforcement before end-2025."
+      },
+      {
+        "text": "NSA has confidence in CNSA 2.0 algorithms and will not require NSS developers to use hybrid certified products for security purposes.",
+        "supports": "NSA position on hybrids."
+      },
+      {
+        "text": "While SLH-DSA is hash-based, it is not part of CNSA and is not approved for any use in NSS.",
+        "supports": "SLH-DSA excluded from CNSA 2.0."
+      },
+      {
+        "text": "FIPS PUB 203 ML-KEM-1024 for all classification levels. FIPS PUB 204 ML-DSA-87 for all classification levels. FIPS PUB 180-4 Use SHA-384 or SHA-512 for all classification levels.",
+        "supports": "CNSA 2.0 parameter choices."
+      },
+      {
+        "text": "U/OO/194427-22 | PP-24-4014 | December 2024 Ver. 2.1",
+        "supports": "Version and date."
+      }
+    ]
+  },
+  {
+    "id": "fedscoop-cnsa-2-2022",
+    "title": "NSA sets 2035 deadline for adoption of post-quantum cryptography across national security systems",
+    "authors": "John Hewitt Jones",
+    "publisher": "FedScoop",
+    "date": "2022-09-07",
+    "url": "https://fedscoop.com/nsa-sets-2035-deadline-for-adoption-of-post-quantum-cryptography-across-natsec-systems/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NSA expects that software and firmware signing for national security systems will exclusively use Commercial National Security Algorithm Suite 2.0 by 2030.",
+        "supports": "Software/firmware signing date."
+      },
+      {
+        "text": "The agency expects also that traditional networking equipment such as virtual private networks and routers adopt the new standards by 2030, and that web browsers, servers and cloud services exclusively use the new algorithms by 2033.",
+        "supports": "Networking and browser/cloud dates."
+      }
+    ]
+  },
+  {
+    "id": "fcw-cnsa-2-2022",
+    "title": "How NSA plans to shield high-impact systems against quantum threats",
+    "authors": "Chris Riotta",
+    "publisher": "Nextgov/FCW",
+    "date": "2022-09-08",
+    "url": "https://fcw.com/security/2022/09/how-nsa-plans-shield-high-impact-systems-against-quantum-threats/376918/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Web browsers and cloud services should support CSNA 2.0 by 2025 and exclusively use the new algorithm suite by 2033.",
+        "supports": "Browser/cloud support and exclusive dates (article misspells CNSA as CSNA)."
+      }
+    ]
+  },
+  {
+    "id": "eu-recommendation-2024-1101",
+    "title": "Commission Recommendation (EU) 2024/1101 of 11 April 2024 on a Coordinated Implementation Roadmap for the transition to Post-Quantum Cryptography",
+    "authors": "European Commission",
+    "publisher": "Official Journal of the European Union",
+    "date": "2024-04-11",
+    "url": "https://eur-lex.europa.eu/eli/reco/2024/1101/oj",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Commission Recommendation (EU) 2024/1101 of 11 April 2024 on a Coordinated Implementation Roadmap for the transition to Post-Quantum Cryptography",
+        "supports": "Title and date."
+      },
+      {
+        "text": "Member States should cooperate with the Commission to assess the effects of this Recommendation maximum three years after its publication",
+        "supports": "Review window."
+      },
+      {
+        "text": "Member States should consider migrating their current digital infrastructures and services for public administrations and other critical infrastructures to Post-Quantum Cryptography as soon as possible",
+        "supports": "Core recommendation."
+      }
+    ]
+  },
+  {
+    "id": "eu-nis-cg-pqc-roadmap-2025",
+    "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1, Version 1.1",
+    "authors": "EU PQC Workstream of the NIS Cooperation Group",
+    "publisher": "European Commission / NIS Cooperation Group",
+    "date": "2025-06-11",
+    "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "all Member States initiate a national PQC transition strategy following First Steps by the end of 2026",
+        "supports": "End-2026 start milestone."
+      },
+      {
+        "text": "high-risk use cases should be transitioned to PQC as soon as possible, no later than the end of 2030",
+        "supports": "2030 high-risk milestone."
+      },
+      {
+        "text": "By 2035, the transition should be completed for as many systems as practically feasible.",
+        "supports": "2035 milestone."
+      },
+      {
+        "text": "For high-risk use cases, quantum-vulnerable public-key mechanisms shall not be used stand-alone after the end of 2030, analogously after the end of 2035 for medium-risk use cases.",
+        "supports": "Stand-alone use cut-offs."
+      }
+    ]
+  },
+  {
+    "id": "eu-nis-cg-pqc-roadmap-faq-2026",
+    "title": "EU Roadmap on PQC: Frequently Asked Questions",
+    "authors": "NIS Cooperation Group",
+    "publisher": "European Commission / NIS Cooperation Group",
+    "date": "2026-04-15",
+    "url": "https://ec.europa.eu/newsroom/dae/redirection/document/132120",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The EU Roadmap on PQC indicates that all high-risk use cases should be transitioned to PQC by the end of 2030.",
+        "supports": "FAQ restates 2030."
+      },
+      {
+        "text": "Currently, there is no clear guidance on whether hybrid cryptographic schemes are considered a long-term or short-term strategy.",
+        "supports": "Hybrid duration unresolved."
+      }
+    ]
+  },
+  {
+    "id": "ec-pqc-policy-page-2026",
+    "title": "Post-Quantum Cryptography (policy page)",
+    "authors": "European Commission, DG CONNECT",
+    "publisher": "Shaping Europe's digital future",
+    "date": "2026-11-25",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the EU Member States, supported by the Commission, adopted the Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography in June 2025",
+        "supports": "Adoption month."
+      },
+      {
+        "text": "From 11 August to 29 September 2025, the NIS Cooperation Group ran a survey to seek feedback on the EU Roadmap",
+        "supports": "Survey window."
+      },
+      {
+        "text": "The Quantum Act proposal, announced in the Quantum Europe Strategy, was adopted in November 2026.",
+        "supports": "Quantum Act proposal adoption."
+      },
+      {
+        "text": "co-chaired by Germany, France and the Netherlands",
+        "supports": "Work stream chairs."
+      }
+    ]
+  },
+  {
+    "id": "bsi-bmi-bmds-pqc-guideline-2026",
+    "title": "Leitlinie zur Umstellung auf PQC: Nationale Umsetzung der EU-Roadmap zur Umstellung auf Post-Quanten-Kryptografie",
+    "authors": "BMDS, BMI and BSI (joint guideline)",
+    "publisher": "Bundesamt für Sicherheit in der Informationstechnik",
+    "date": "2026-09-11",
+    "url": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Krypto/Leitlinie-Umstellung-PQC.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Anwendungsfälle mit hohem Risiko sollten bis Ende 2030 quantensicher sein. Analog sollte dies für Anwendungsfälle mit mittlerem Risiko bis Ende 2035 umgesetzt sein.",
+        "supports": "German 2030/2035 milestones (high-risk by end 2030, medium-risk by end 2035)."
+      },
+      {
+        "text": "Bis Ende 2026 sollte die initiale Vorbereitungs- und Planungsphase zur Umstellung auf Post-Quanten-Kryptografie abgeschlossen sein (PQC-Readiness)",
+        "supports": "End-2026 readiness."
+      },
+      {
+        "text": "Im Hochsicherheitsbereich agiert die Bundesregierung unter der Arbeitshypothese, dass zu Beginn der 2030er Jahre kryptografisch relevante Quantencomputer zur Verfügung stehen",
+        "supports": "Federal working hypothesis: CRQC in the early 2030s (high-security domain)."
+      }
+    ]
+  },
+  {
+    "id": "eu-joint-statement-pqc-2025",
+    "title": "Securing Tomorrow, Today: Transitioning to Post-Quantum Cryptography (joint statement)",
+    "authors": "Cybersecurity agencies of 21 European states (incl. ANSSI, BSI, NLNCSA)",
+    "publisher": "Bundesamt für Sicherheit in der Informationstechnik (host)",
+    "date": "2025-06-27",
+    "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/PQC-joint-statement-2025.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "A joint statement from partners from 21 European states",
+        "supports": "Signatory count."
+      },
+      {
+        "text": "we currently strongly recommend to deploy PQC in hybrid solutions for most use-cases",
+        "supports": "Hybrid recommendation."
+      },
+      {
+        "text": "we recommend that these should be protected against ‘store now, decrypt later’ attacks as soon as possible, latest by the end of 2030",
+        "supports": "2030 for most sensitive use cases."
+      }
+    ]
+  },
+  {
+    "id": "ncsc-uk-pqc-timelines-2025",
+    "title": "Timelines for migration to post-quantum cryptography",
+    "authors": "National Cyber Security Centre (UK)",
+    "publisher": "NCSC",
+    "date": "2025-03-20",
+    "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "By 2028 Define your migration goals",
+        "supports": "2028 milestone."
+      },
+      {
+        "text": "By 2031 Carry out your early, highest-priority PQC migration activities",
+        "supports": "2031 milestone."
+      },
+      {
+        "text": "By 2035 Complete migration to PQC of all your systems, services and products",
+        "supports": "2035 milestone."
+      },
+      {
+        "text": "Published 20 March 2025",
+        "supports": "Publication date."
+      },
+      {
+        "text": "The NCSC believes that 10 years is a sufficient period for a rich set of PQC standards to appear, for an ecosystem of products that uses them to be developed, and for uptake to become widespread",
+        "supports": "rationale for 2035"
+      },
+      {
+        "text": "forming a record of the data you hold (including its expected lifetime and its value to an adversary)",
+        "supports": "data lifetime inventory"
+      }
+    ]
+  },
+  {
+    "id": "cccs-pqc-roadmap-2025",
+    "title": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (ITSM.40.001)",
+    "authors": "Canadian Centre for Cyber Security",
+    "publisher": "Communications Security Establishment Canada",
+    "date": "2025-06",
+    "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "April 2026: Develop an initial departmental PQC migration plan",
+        "supports": "Plan date."
+      },
+      {
+        "text": "End of 2031: Completion of PQC migration of high priority systems",
+        "supports": "2031 milestone."
+      },
+      {
+        "text": "End of 2035: Completion of PQC migration of remaining systems",
+        "supports": "2035 milestone."
+      }
+    ]
+  },
+  {
+    "id": "iccs-ngcc-launch-2025",
+    "title": "Announcement on Launching the Next-generation Commercial Cryptographic Algorithms Program (NGCC)",
+    "authors": "Institute of Commercial Cryptography Standards",
+    "publisher": "ICCS (China)",
+    "date": "2025-02-05",
+    "url": "https://www.niccs.org.cn/niccs/home/content/1937426388645056512/content_1937426388645056512.html",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In response to the threat of quantum computing and to promote the standardization of the next-generation commercial cryptographic algorithms, the Institute of Commercial Cryptography Standards (ICCS) is launching a global program to call for proposals",
+        "supports": "NGCC launch."
+      }
+    ]
+  },
+  {
+    "id": "iccs-ngcc-notices-2026",
+    "title": "ICCS notices: NGCC first-round candidates (public-key and hash)",
+    "authors": "Institute of Commercial Cryptography Standards",
+    "publisher": "ICCS (China)",
+    "date": "2026-09-20",
+    "url": "https://www.niccs.org.cn/niccs/index.html",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "hereby announces the list of 84 candidates that will be moving on to the first-round evaluation. The first-round evaluation is expected to be completed by June 2027.",
+        "supports": "84 public-key candidates."
+      },
+      {
+        "text": "hereby announces the list of 35 candidates that will be moving on to the first-round evaluation.",
+        "supports": "35 hash candidates."
+      }
+    ]
+  },
+  {
+    "id": "kpqc-algorithms-2026",
+    "title": "KpqC Algorithms (final specifications)",
+    "authors": "KpqC research team",
+    "publisher": "Korean Post-Quantum Cryptography (KpqC) project",
+    "date": "2026-01-30",
+    "url": "https://kpqc.or.kr/contents/03_exhibit/sub_03.html",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "(January 30, 2026) The final specification documents for the KpqC algorithms are provided below.",
+        "supports": "Final specs date."
+      },
+      {
+        "text": "Signature AIMer Document Implementation package Website HAETAE",
+        "supports": "Signature algorithms."
+      },
+      {
+        "text": "KEM NTRU+ Document Implementation package Website SMAUG-T",
+        "supports": "KEM algorithms."
+      }
+    ]
+  },
+  {
+    "id": "g7-ceg-pqc-roadmap-2026",
+    "title": "G7 Cyber Expert Group Statement on Advancing a Coordinated Roadmap for the Transition to Post-Quantum Cryptography in the Financial Sector",
+    "authors": "G7 Cyber Expert Group",
+    "publisher": "U.S. Department of the Treasury",
+    "date": "2026-01",
+    "url": "https://home.treasury.gov/system/files/136/G7-CEG-Quantum-Roadmap.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Current guidance from several jurisdictions, standards-setting bodies, and multilateral bodies often points to 2035 as an overall target date for quantum-resistant cryptography migration",
+        "supports": "2035 as common target."
+      },
+      {
+        "text": "The period 2030-32 is reflective of the variety of envisaged approaches taken across G7 jurisdictions on the migration of critical systems.",
+        "supports": "Critical systems 2030-32."
+      },
+      {
+        "text": "This statement does not set guidance or regulatory expectations.",
+        "supports": "Non-binding status."
+      }
+    ]
+  },
+  {
+    "id": "treasury-g7-ceg-quantum-2024",
+    "title": "G7 Cyber Expert Group Recommends Action to Combat Financial Sector Risks from Quantum Computing",
+    "authors": "U.S. Department of the Treasury",
+    "publisher": "U.S. Department of the Treasury",
+    "date": "2024-09-25",
+    "url": "https://home.treasury.gov/news/press-releases/jy2609",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "released a public statement today highlighting the potential cybersecurity risks associated with developments in quantum computing and recommending steps for financial authorities and institutions to take to address those risks",
+        "supports": "2024 G7 CEG statement."
+      }
+    ]
+  },
+  {
+    "id": "jfsa-pqc-study-report-2024",
+    "title": "預金取扱金融機関の耐量子計算機暗号への対応に関する検討会報告書 (Report of the study group on PQC for deposit-taking institutions)",
+    "authors": "Financial Services Agency of Japan study group",
+    "publisher": "Financial Services Agency (Japan)",
+    "date": "2024-11-26",
+    "url": "https://www.fsa.go.jp/singi/pqc/houkokusyo.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "2030年代半ばを目安に耐量子計算機暗号のアルゴリズムを利用可能な状態にすることが望ましい",
+        "supports": "Mid-2030s target for high-priority systems."
+      }
+    ]
+  },
+  {
+    "id": "bis-paper-158-2025",
+    "title": "Quantum-readiness for the financial system: a roadmap (BIS Paper 158)",
+    "authors": "Raphael Auer, Donna Dodson, Angela Dupont, Maryam Haghighi, Nicolas Margaine, Danica Marsden, Sarah McCarthy, Andras Valko",
+    "publisher": "Bank for International Settlements",
+    "date": "2025-07-07",
+    "url": "https://www.bis.org/publ/bppdf/bispap158.htm",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Date Published 07 July 2025",
+        "supports": "Publication date."
+      },
+      {
+        "text": "It emphasises the need to start the transition today",
+        "supports": "Urgency."
+      },
+      {
+        "text": "We caution against regarding this change as simple algorithm replacement.",
+        "supports": "Migration complexity."
+      }
+    ]
+  },
+  {
+    "id": "mas-quantum-advisory-2024",
+    "title": "MAS/TCRS/2024/01: Advisory on Addressing the Cybersecurity Risks Associated with Quantum",
+    "authors": "Monetary Authority of Singapore",
+    "publisher": "Monetary Authority of Singapore",
+    "date": "2024-02-20",
+    "url": "https://www.mas.gov.sg/regulation/circulars/advisory-on-addressing-the-cybersecurity-risks-associated-with-quantum",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Published Date: 20 February 2024 MAS/TCRS/2024/01 : Advisory on Addressing the Cybersecurity Risks Associated with Quantum",
+        "supports": "Date and identifier."
+      },
+      {
+        "text": "This advisory outlines cybersecurity risks arising from developments in quantum computing, and highlights mitigating measures that financial institutions should consider.",
+        "supports": "Scope."
+      }
+    ]
+  },
+  {
+    "id": "google-willow-blog-2024",
+    "title": "Meet Willow, our state-of-the-art quantum chip",
+    "authors": "Hartmut Neven",
+    "publisher": "Google (The Keyword blog)",
+    "date": "2024-12-09",
+    "url": "https://blog.google/technology/research/google-willow-quantum-chip/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "With 105 qubits, Willow now has best-in-class performance across the two system benchmarks discussed above: quantum error correction and random circuit sampling.",
+        "supports": "Willow has 105 qubits"
+      },
+      {
+        "text": "each time, using our latest advances in quantum error correction, we were able to cut the error rate in half. In other words, we achieved an exponential reduction in the error rate.",
+        "supports": "error rate halved at each code-size step (3x3, 5x5, 7x7)"
+      },
+      {
+        "text": "Willow performed a benchmark computation in under five minutes that would take a supercomputer 10 septillion years.",
+        "supports": "random circuit sampling benchmark claim"
+      }
+    ]
+  },
+  {
+    "id": "google-willow-nature-2024",
+    "title": "Quantum error correction below the surface code threshold",
+    "authors": "Google Quantum AI and Collaborators",
+    "publisher": "Nature",
+    "date": "2024-12-09",
+    "url": "https://www.nature.com/articles/s41586-024-08449-y",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The logical error rate of our larger quantum memory is suppressed by a factor of Λ = 2.14 ± 0.02 when increasing the code distance by 2, culminating in a 101-qubit distance-7 code with 0.143% ± 0.003 per cent error per cycle of error correction.",
+        "supports": "below-threshold error suppression factor, distance-7 logical error per cycle, 101 physical qubits"
+      },
+      {
+        "text": "This logical memory is also beyond breakeven, exceeding the lifetime of its best physical qubit by a factor of 2.4 ± 0.3.",
+        "supports": "beyond-breakeven logical memory"
+      },
+      {
+        "text": "Despite realizing below-threshold surface codes, orders of magnitude remain between present logical error rates and the requirements for practical quantum computation.",
+        "supports": "remaining gap to practical fault tolerance"
+      },
+      {
+        "text": "Published: 09 December 2024",
+        "supports": "publication date"
+      }
+    ]
+  },
+  {
+    "id": "google-quantum-echoes-2025",
+    "title": "The Quantum Echoes algorithm breakthrough",
+    "authors": "Hartmut Neven, Vadim Smelyanskiy",
+    "publisher": "Google (The Keyword blog)",
+    "date": "2025-10-22",
+    "url": "https://blog.google/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we’ve demonstrated it runs 13,000 times faster on Willow than the best classical algorithm on one of the world’s fastest supercomputers.",
+        "supports": "13,000x verifiable advantage claim"
+      },
+      {
+        "text": "Now, we’re focused on achieving Milestone 3 on our quantum hardware roadmap, a long-lived logical qubit.",
+        "supports": "next Google roadmap milestone"
+      }
+    ]
+  },
+  {
+    "id": "google-neutral-atoms-2026",
+    "title": "Building superconducting and neutral atom quantum computers",
+    "authors": "Hartmut Neven",
+    "publisher": "Google (The Keyword blog)",
+    "date": "2026-03-24",
+    "url": "https://blog.google/innovation-and-ai/technology/research/neutral-atom-quantum-computers/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We are now increasingly confident that commercially relevant quantum computers based on superconducting technology will become available by the end of this decade.",
+        "supports": "Google expects commercially relevant superconducting machines by end of decade"
+      },
+      {
+        "text": "Neutral atoms, meanwhile, have scaled to arrays with about ten thousand qubits.",
+        "supports": "neutral-atom array scale"
+      },
+      {
+        "text": "the next task for the superconducting modality is to demonstrate computing architectures with tens of thousands of qubits.",
+        "supports": "next superconducting scaling task"
+      }
+    ]
+  },
+  {
+    "id": "google-pqc-timeline-2029-2026",
+    "title": "Quantum frontiers may be closer than they appear (Google’s timeline for PQC migration)",
+    "authors": "Heather Adkins, Sophie Schmieg",
+    "publisher": "Google (The Keyword blog)",
+    "date": "2026-03-25",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Google’s introducing a 2029 timeline to secure the quantum era with post-quantum cryptography (PQC) migration.",
+        "supports": "Google 2029 PQC migration timeline"
+      },
+      {
+        "text": "This new timeline reflects migration needs for the PQC era in light of progress on quantum computing hardware development, quantum error correction, and quantum factoring resource estimates.",
+        "supports": "reason for timeline"
+      },
+      {
+        "text": "The threat to encryption is relevant today with store-now-decrypt-later attacks, while digital signatures are a future threat that require the transition to PQC prior to a Cryptographically Relevant Quantum Computer (CRQC).",
+        "supports": "HNDL applies to encryption now, signatures later"
+      },
+      {
+        "text": "We're setting a timeline for post-quantum cryptography migration to 2029.",
+        "supports": "Google 2029 target"
+      },
+      {
+        "text": "we've adjusted our threat model to prioritize PQC migration for authentication services",
+        "supports": "Authentication priority"
+      },
+      {
+        "text": "Android 17 is integrating PQC digital signature protection using ML-DSA",
+        "supports": "Android 17 ML-DSA"
+      }
+    ]
+  },
+  {
+    "id": "google-quantum-era-call-2026",
+    "title": "The quantum era is coming. Are we ready to secure it?",
+    "authors": "Kent Walker, Hartmut Neven",
+    "publisher": "Google (The Keyword blog)",
+    "date": "2026-02-06",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/the-quantum-era-is-coming-are-we-ready-to-secure-it/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "They are likely already carrying out “store now, decrypt later” attacks and collecting encrypted data, just waiting for the day when a quantum computer can unlock it.",
+        "supports": "Google assessment that SNDL is likely under way"
+      },
+      {
+        "text": "A CRQC is not \"forever a decade away.”",
+        "supports": "Google warning on CRQC timing"
+      },
+      {
+        "text": "Over the last decade, quantum computing research has reduced by orders of magnitude the estimated resources required to solve problems like breaking 2048-bit RSA encryption",
+        "supports": "resource estimates fell by orders of magnitude"
+      }
+    ]
+  },
+  {
+    "id": "ibm-starling-roadmap-2025",
+    "title": "IBM Sets the Course to Build World’s First Large-Scale, Fault-Tolerant Quantum Computer at New IBM Quantum Data Center",
+    "authors": "IBM",
+    "publisher": "IBM Newsroom",
+    "date": "2025-06-10",
+    "url": "https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Starling will be able to access the computational power required for these problems by running 100 million quantum operations using 200 logical qubits. It will be the foundation for IBM Quantum Blue Jay, which will be capable of executing 1 billion quantum operations over 2,000 logical qubits.",
+        "supports": "Starling and Blue Jay logical qubit and operation targets"
+      },
+      {
+        "text": "Delivered by 2029, IBM Quantum Starling will be built in a new IBM Quantum Data Center in Poughkeepsie, New York and is expected to perform 20,000 times more operations than today's quantum computers.",
+        "supports": "Starling delivery date and scale"
+      },
+      {
+        "text": "IBM Quantum Loon, expected in 2025, is designed to test architecture components for the qLDPC code",
+        "supports": "Loon 2025"
+      },
+      {
+        "text": "IBM Quantum Kookaburra, expected in 2026, will be IBM's first modular processor designed to store and process encoded information.",
+        "supports": "Kookaburra 2026"
+      },
+      {
+        "text": "IBM Quantum Cockatoo, expected in 2027, will entangle two Kookaburra modules using \"L-couplers.\"",
+        "supports": "Cockatoo 2027"
+      }
+    ]
+  },
+  {
+    "id": "ibm-loon-nighthawk-2025",
+    "title": "IBM Delivers New Quantum Processors, Software, and Algorithm Breakthroughs on Path to Advantage and Fault Tolerance",
+    "authors": "IBM",
+    "publisher": "IBM Newsroom",
+    "date": "2025-11-12",
+    "url": "https://newsroom.ibm.com/2025-11-12-ibm-delivers-new-quantum-processors,-software,-and-algorithm-breakthroughs-on-path-to-advantage-and-fault-tolerance",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "IBM (NYSE: IBM) today unveiled fundamental progress on its path to delivering both quantum advantage by the end of 2026 and fault-tolerant quantum computing by 2029.",
+        "supports": "IBM targets as of Nov 2025"
+      },
+      {
+        "text": "120 qubits linked together with 218 next-generation tunable couplers to their four nearest neighbors in a square lattice",
+        "supports": "Nighthawk qubit count"
+      },
+      {
+        "text": "IBM Quantum Loon demonstrates all hardware elements of fault-tolerant quantum computing",
+        "supports": "Loon milestone"
+      },
+      {
+        "text": "IBM has proven it is possible to use classical computing hardware to accurately decode errors in real-time (less than 480 nanoseconds) using qLDPC codes.",
+        "supports": "real-time decoding latency"
+      }
+    ]
+  },
+  {
+    "id": "ibm-qdc-2026",
+    "title": "The year of advantage, and what comes next (IBM Quantum Developer Conference 2026)",
+    "authors": "IBM Quantum",
+    "publisher": "IBM Quantum Computing Blog",
+    "date": "2026-11-11",
+    "url": "https://www.ibm.com/quantum/blog/qdc-2026",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The research community reached quantum advantage in 2026, running computations beyond classical methods with results that can be rigorously verified.",
+        "supports": "IBM claims quantum advantage reached in 2026"
+      },
+      {
+        "text": "The updated IBM Quantum Roadmap is led by IBM Quantum Nighthawk r3, our next processor designed to run 10,000 quantum operations on 520 programmable qubits.",
+        "supports": "Nighthawk r3 plan"
+      },
+      {
+        "text": "In 2027, leveraging the same strategies that enabled our recent l-coupler demonstration, we plan to link two Nighthawk r3 processors into a single 1,040-qubit system.",
+        "supports": "2027 linked system plan"
+      },
+      {
+        "text": "This work aligns with the broader goals of the U.S. Department of Energy's Genesis Mission, which aims to reach 100 logical qubits running 100,000 hard operations by late 2028.",
+        "supports": "DOE Genesis Mission logical-qubit goal"
+      }
+    ]
+  },
+  {
+    "id": "ibm-path-to-starling-2026",
+    "title": "Tracking progress on the path to IBM Quantum Starling",
+    "authors": "IBM Quantum",
+    "publisher": "IBM Quantum Computing Blog",
+    "date": "2026-11-11",
+    "url": "https://www.ibm.com/quantum/blog/path-to-ibm-quantum-starling",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "IBM will deliver IBM Quantum Starling, capable of running 100 million hard operations on 200 qubits, in 2029.",
+        "supports": "Starling 2029 reaffirmed in Nov 2026"
+      },
+      {
+        "text": "For the same logical error rate, Starling’s qLDPC architecture requires about 10x fewer physical qubits.",
+        "supports": "qLDPC overhead claim"
+      },
+      {
+        "text": "Its gates had median error rates near 0.3%. The ultimate aim for Starling is to have T1 in the millisecond range and gate errors in the low 0.01% range.",
+        "supports": "Loon measured gate error versus Starling target"
+      }
+    ]
+  },
+  {
+    "id": "ibm-l-couplers-2026",
+    "title": "Modular quantum computing takes shape with l-couplers",
+    "authors": "IBM Quantum",
+    "publisher": "IBM Quantum Computing Blog",
+    "date": "2026-10-27",
+    "url": "https://www.ibm.com/quantum/blog/connecting-quantum-processors-with-l-couplers",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "IBM researchers connected two IBM Quantum Nighthawk processors using four meter-scale l-couplers.",
+        "supports": "first linked-processor demonstration"
+      }
+    ]
+  },
+  {
+    "id": "quantinuum-helios-launch-2025",
+    "title": "Quantinuum Announces Commercial Launch of New Helios Quantum Computer that Offers Unprecedented Accuracy to Enable Generative Quantum AI (GenQAI)",
+    "authors": "Quantinuum",
+    "publisher": "PR Newswire (via AAP)",
+    "date": "2025-11",
+    "url": "https://www.aap.com.au/aapreleases/cision20251106ae16875",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Physical qubits (PQ): 98 PQ at 99.921% 2-qubit gate fidelity, and 99.9975% 1-qubit gate fidelity.",
+        "supports": "Helios physical qubits and gate fidelities"
+      },
+      {
+        "text": "94 LQ (error detected) globally entangled with better than physical performance;",
+        "supports": "error-detected logical qubits"
+      },
+      {
+        "text": "48 LQ (error corrected) with better than physical performance (99.99% state prep and measurement fidelity).",
+        "supports": "error-corrected logical qubits"
+      }
+    ]
+  },
+  {
+    "id": "ransford-helios-arxiv-2025",
+    "title": "Helios: A 98-qubit trapped-ion quantum computer",
+    "authors": "Anthony Ransford and 185 other authors",
+    "publisher": "arXiv:2511.05465",
+    "date": "2025-11-07",
+    "url": "https://arxiv.org/abs/2511.05465",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We report on Quantinuum Helios, a 98-qubit trapped-ion quantum processor based on the quantum charge-coupled device (QCCD) architecture.",
+        "supports": "Helios 98 qubits"
+      },
+      {
+        "text": "we achieve average infidelities of $2.5(1)\\times10^{-5}$ for single-qubit gates, $7.9(2)\\times10^{-4}$ for two-qubit gates",
+        "supports": "average gate infidelities"
+      }
+    ]
+  },
+  {
+    "id": "quantinuum-qec-record-2026",
+    "title": "Quantinuum Breaks Error-Correction World Record by 10x, Validating its Leading Path to Fault-Tolerant Quantum Computing by 2029",
+    "authors": "Quantinuum",
+    "publisher": "Quantinuum",
+    "date": "2026-10-19",
+    "url": "https://www.quantinuum.com/press-releases/quantinuum-breaks-error-correction-world-record-by-10x-validating-its-leading-path-to-fault-tolerant-quantum-computing-by-2029",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The achievement reinforces Quantinuum’s error-correction leadership and validates that its accuracy performance is now within the target range for Apollo, the company's planned universal fault-tolerant quantum computer expected to be available by 2029.",
+        "supports": "Apollo by 2029"
+      },
+      {
+        "text": "In the latest study, Quantinuum used a well-known “color code” within this architecture to achieve the world-record logical fidelity result, which is equivalent to just five errors per million operations.",
+        "supports": "99.9995% logical fidelity, five errors per million"
+      },
+      {
+        "text": "Each tested increase reduced the remaining logical errors by a record factor of 12, demonstrating increasingly effective error suppression as the code grows",
+        "supports": "suppression factor 12 per distance step"
+      },
+      {
+        "text": "On Helios, Helix used 10 physical qubits per logical qubit, compared with up to 37 for the color code, while the color code delivered lower logical error rates.",
+        "supports": "physical-per-logical overheads"
+      },
+      {
+        "text": "In September 2026, Quantinuum used the same error-correction architecture with its Helix code to demonstrate record-setting logical memory and computation.",
+        "supports": "September 2026 Helix result"
+      },
+      {
+        "text": "A scaled-up version of this system could reach the reliability required for useful fault-tolerant computation at a feasible size",
+        "supports": "outside expert (Sandia) assessment"
+      }
+    ]
+  },
+  {
+    "id": "tqi-microsoft-quantinuum-qec-2026",
+    "title": "Microsoft And Quantinuum Report on Major Gains in Quantum Error Correction",
+    "authors": "Matt Swayne",
+    "publisher": "The Quantum Insider",
+    "date": "2026-06-13",
+    "url": "https://thequantuminsider.com/2026/06/13/microsoft-and-quantinuum-report-on-major-gains-in-quantum-error-correction/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "A Nature study from Microsoft Quantum and Quantinuum found that quantum error-correction techniques reduced computational errors by factors ranging from 11-fold to 800-fold compared with equivalent calculations performed directly on physical qubits.",
+        "supports": "11x to 800x error reduction"
+      },
+      {
+        "text": "the researchers demonstrated repeated mid-computation error correction and lower logical error rates across experiments involving up to 12 logical qubits.",
+        "supports": "up to 12 logical qubits"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-majorana1-2025",
+    "title": "Microsoft’s Majorana 1 chip carves new path for quantum computing",
+    "authors": "Catherine Bolgar",
+    "publisher": "Microsoft Source",
+    "date": "2025-02-19",
+    "url": "https://news.microsoft.com/source/features/innovation/microsofts-majorana-1-chip-carves-new-path-for-quantum-computing/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Microsoft today introduced Majorana 1, the world’s first quantum chip powered by a new Topological Core architecture that it expects will realize quantum computers capable of solving meaningful, industrial-scale problems in years, not decades.",
+        "supports": "Majorana 1 claim and timeline"
+      },
+      {
+        "text": "Today, the company has placed eight topological qubits on a chip designed to scale to one million.",
+        "supports": "eight qubits on chip designed for one million"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-nature-parity-2025",
+    "title": "Interferometric single-shot parity measurement in InAs–Al hybrid devices",
+    "authors": "Microsoft Azure Quantum",
+    "publisher": "Nature",
+    "date": "2025-02-19",
+    "url": "https://www.nature.com/articles/s41586-024-08445-2",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "These measurements do not, by themselves, determine whether the low-energy states detected by interferometry are topological.",
+        "supports": "paper itself does not establish topological qubits"
+      },
+      {
+        "text": "The large capacitance shift and long poisoning time enable a parity measurement with an assignment error probability of 1%.",
+        "supports": "parity readout error 1%"
+      }
+    ]
+  },
+  {
+    "id": "sciencenews-majorana-skeptics-2025",
+    "title": "Physicists are mostly unconvinced by Microsoft’s new topological quantum chip",
+    "authors": "Emily Conover",
+    "publisher": "Science News",
+    "date": "2025-03-27",
+    "url": "https://www.sciencenews.org/article/microsoft-topological-quantum-majorana",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The discovery was announced by press release, without publicly shared data backing it up. A concurrent paper in Nature fell short of demonstrating a topological qubit.",
+        "supports": "reception: no public data, Nature paper short of claim"
+      },
+      {
+        "text": "Any company claiming to have a topological qubit in 2025 is essentially selling a fairytale, and I think it’s a dangerous fairytale,",
+        "supports": "critic Henry Legg"
+      },
+      {
+        "text": "“We stand behind the results in these papers.”",
+        "supports": "Microsoft rebuttal (Roman Lutchyn)"
+      },
+      {
+        "text": "H.F. Legg. Comment on \"Interferometric single-shot parity measurement in InAs-Al hybrid devices\", Microsoft Quantum, Nature 638, 651-655 (2025). arXiv:2503.08944. Submitted March 11, 2025.",
+        "supports": "date of Legg comment"
+      },
+      {
+        "text": "C. Nayak. Towards topological quantum computing using InAs-Al hybrid devices. Global Physics Summit, Anaheim, Calif., March 18, 2025.",
+        "supports": "date of Nayak APS talk"
+      }
+    ]
+  },
+  {
+    "id": "register-majorana-2025",
+    "title": "Microsoft quantum breakthrough claims labeled ‘unreliable’ and ‘essentially fraudulent’",
+    "authors": "Thomas Claburn",
+    "publisher": "The Register",
+    "date": "2025-03-12",
+    "url": "https://www.theregister.com/2025/03/12/microsoft_majorana_quantum_claims_overshadowed/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "recently published a pre-print critique that argues the software giant’s work “is not reliable and must be revisited.”",
+        "supports": "Legg critique"
+      }
+    ]
+  },
+  {
+    "id": "ionq-roadmap-2026",
+    "title": "IonQ technology roadmap",
+    "authors": "IonQ",
+    "publisher": "IonQ",
+    "date": "2026",
+    "url": "https://ionq.com/roadmap",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "IonQ is delivering the world’s most powerful quantum computers with 2 million physical qubits and 80,000 logical qubits by 2030 to solve the world’s most complex problems.",
+        "supports": "2030 target"
+      },
+      {
+        "text": "2026 100-256+ physical qubits 99.99% Physical qubit fidelity 12 Logical qubits",
+        "supports": "2026 row"
+      },
+      {
+        "text": "2027 10,000 physical qubits 99.99% Physical qubit fidelity 800 Logical qubits",
+        "supports": "2027 row"
+      },
+      {
+        "text": "1,600 Logical qubits",
+        "supports": "2028 row (logical)"
+      },
+      {
+        "text": "2029 200,000 physical qubits 99.99% Physical qubit fidelity 8,000 Logical qubits",
+        "supports": "2029 row"
+      }
+    ]
+  },
+  {
+    "id": "ionq-accelerated-roadmap-2025",
+    "title": "IonQ’s Accelerated Roadmap: Turning Quantum Ambition into Reality",
+    "authors": "IonQ",
+    "publisher": "IonQ blog",
+    "date": "2025-06-13",
+    "url": "https://www.ionq.com/blog/ionqs-accelerated-roadmap-turning-quantum-ambition-into-reality",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "By 2030: Our rapidly scalable architecture will enable a system with over 2,000,000 physical qubits. These will translate to between 40,000 and 80,000 logical qubits.",
+        "supports": "2030 physical and logical range"
+      },
+      {
+        "text": "2028: Two interconnected chips for a total of 20,000 physical qubits in one system, with networking capabilities coming online.",
+        "supports": "2028 plan"
+      },
+      {
+        "text": "By 2030, we expect these logical qubits to achieve incredibly accurate logical error rates of less than 1E-12 (<1 part in a trillion) for shallow memory schemes",
+        "supports": "logical error target"
+      }
+    ]
+  },
+  {
+    "id": "optics-psiquantum-series-e-2025",
+    "title": "PsiQuantum closes $1BN equity round",
+    "authors": "optics.org",
+    "publisher": "optics.org",
+    "date": "2025-09-10",
+    "url": "https://optics.org/news/16/9/17",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "PsiQuantum, the Palo Alto startup at the forefront of photonics-based quantum computer development, says it will break ground on two manufacturing sites after closing a series E venture round that raised $1 billion.",
+        "supports": "$1B series E"
+      },
+      {
+        "text": "the latest round is said to value PsiQuantum at $7 billion",
+        "supports": "$7B valuation"
+      },
+      {
+        "text": "Only building the real thing - million-qubit scale, fault-tolerant machines - will unlock the promise of quantum computing.",
+        "supports": "million-qubit target"
+      }
+    ]
+  },
+  {
+    "id": "pm-australia-psiquantum-2024",
+    "title": "Delivering a Future Made in Australia with 400 new technology jobs in Brisbane",
+    "authors": "Prime Minister of Australia",
+    "publisher": "Australian Government",
+    "date": "2024-04-30",
+    "url": "https://www.pm.gov.au/media/delivering-future-made-australia-400-new-technology-jobs-brisbane",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Australian and Queensland Governments will invest almost $1 billion into frontier technology company PsiQuantum to build the world’s first fault tolerant quantum computer in Brisbane.",
+        "supports": "government investment"
+      },
+      {
+        "text": "The joint Commonwealth-Queensland investment includes approximately $470 million in equity and loans from each government.",
+        "supports": "split per government"
+      }
+    ]
+  },
+  {
+    "id": "caltech-6100-qubit-array-2025",
+    "title": "Caltech Team Sets Record with 6,100-Qubit Array",
+    "authors": "Caltech",
+    "publisher": "California Institute of Technology",
+    "date": "2025-09-24",
+    "url": "https://www.caltech.edu/about/news/caltech-team-sets-record-with-6100-qubit-array",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Caltech physicists have created the largest qubit array ever assembled: 6,100 neutral-atom qubits trapped in a grid by lasers.",
+        "supports": "6,100-atom array"
+      },
+      {
+        "text": "the team kept them in superposition for about 13 seconds",
+        "supports": "coherence time"
+      },
+      {
+        "text": "while manipulating individual qubits with 99.98 percent accuracy",
+        "supports": "single-qubit accuracy"
+      }
+    ]
+  },
+  {
+    "id": "cisa-nsa-nist-quantum-readiness-2023",
+    "title": "Quantum-Readiness: Migration to Post-Quantum Cryptography",
+    "authors": "CISA, NSA, NIST",
+    "publisher": "Cybersecurity and Infrastructure Security Agency",
+    "date": "2023-08",
+    "url": "https://www.cisa.gov/sites/default/files/2023-08/Quantum%20Readiness_Final_CLEAR_508c%20%283%29.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Early planning is necessary as cyber threat actors could be targeting data today that would still require protection in the future (or in other words, has a long secrecy lifetime), using a catch now, break later or harvest now, decrypt later operation.",
+        "supports": "joint US HNDL statement"
+      },
+      {
+        "text": "Prioritization should be given to high impact systems, industrial control systems (ICSs), and systems with long",
+        "supports": "priority systems"
+      },
+      {
+        "text": "As of August 17, 2023",
+        "supports": "document date"
+      }
+    ]
+  },
+  {
+    "id": "ncsc-next-steps-pqc-2023",
+    "title": "Next steps in preparing for post-quantum cryptography",
+    "authors": "UK National Cyber Security Centre",
+    "publisher": "NCSC",
+    "date": "2023-11",
+    "url": "https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "For key establishment and encryption, there is a risk from an attacker collecting and storing data today and decrypting it at some point in the future. Given the cost of storing vast amounts of old data for decades, such an attack is only likely to be worthwhile for very high-value information.",
+        "supports": "NCSC HNDL statement"
+      },
+      {
+        "text": "This attack should be considered before a CRQC exists, particularly when deploying keys for high-value trust anchors that are intended to have a long operational lifetime.",
+        "supports": "long-lived signature trust anchors"
+      },
+      {
+        "text": "In contrast with PKC, the security of symmetric cryptography is not significantly impacted by quantum computers, and existing symmetric algorithms with at least 128-bit keys (such as AES) can continue to be used.",
+        "supports": "AES-128 acceptable"
+      },
+      {
+        "text": "The security of hash functions such as SHA-256 is also not significantly affected, and secure hash functions can also continue to be used.",
+        "supports": "SHA-256 acceptable"
+      },
+      {
+        "text": "Originally published in November 2023",
+        "supports": "publication date"
+      }
+    ]
+  },
+  {
+    "id": "anssi-pqc-position-2022",
+    "title": "ANSSI views on the Post-Quantum Cryptography transition",
+    "authors": "ANSSI",
+    "publisher": "Agence nationale de la sécurité des systèmes d’information",
+    "date": "2022-03-30",
+    "url": "https://messervices.cyber.gouv.fr/documents-guides/EN_Position.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "with the purpose of eventually decrypting these messages once a CRQC becomes available. This threat could be relevant in certain scenarios involving very sensitive information, e.g. classified information.",
+        "supports": "ANSSI SNDL statement"
+      },
+      {
+        "text": "they could be mitigated by adjusting the sizes of the hash outputs and keys (using 256 bits keys instead of 128 for the AES symmetric encryption mechanism and using 384 bits hash outputs for SHA-2 and SHA-3 for instance).",
+        "supports": "ANSSI Grover mitigation: AES-256, 384-bit hashes"
+      },
+      {
+        "text": "March 30, 2022",
+        "supports": "document date"
+      },
+      {
+        "text": "ANSSI emphasizes that the role of hybridation in the cryptographic security is crucial and will be mandatory for phases 1 and 2",
+        "supports": "Hybridation mandatory in ANSSI phases 1 and 2."
+      }
+    ]
+  },
+  {
+    "id": "anssi-pqc-followup-2023",
+    "title": "ANSSI views on the Post-Quantum Cryptography transition (2023 follow up)",
+    "authors": "ANSSI",
+    "publisher": "Agence nationale de la sécurité des systèmes d’information",
+    "date": "2023-12-21",
+    "url": "https://messervices.cyber.gouv.fr/documents-guides/follow_up_position_paper_on_post_quantum_cryptography.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "First French security visas for products implementing hybrid post-quantum cryptography are expected to be delivered around 2024-2025.",
+        "supports": "ANSSI accelerated agenda"
+      },
+      {
+        "text": "or that will potentially be used after 2030 without updates.",
+        "supports": "products used after 2030"
+      },
+      {
+        "text": "December 21, 2023",
+        "supports": "document date"
+      }
+    ]
+  },
+  {
+    "id": "eu-pqc-joint-statement-2024",
+    "title": "Securing Tomorrow, Today: Transitioning to Post-Quantum Cryptography",
+    "authors": "Cybersecurity authorities of 18 EU member states (initiated by France, Germany, Netherlands)",
+    "publisher": "BSI (hosting)",
+    "date": "2024-11-27",
+    "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Crypto/PQC-joint-statement.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the 'store-now, decrypt-later' scenario, where adversaries store encrypted data for decryption once a CRQC emerges. This is a threat when the confidentiality of data needs to be protected for a long time period (for instance sensitive personal data or commercial secrets);",
+        "supports": "HNDL and data at risk"
+      },
+      {
+        "text": "we recommend that these should be protected against ‘store now, decrypt later’ attacks as soon as possible, latest by the end of 2030.",
+        "supports": "end-2030 target"
+      },
+      {
+        "text": "we currently strongly recommend to deploy PQC in hybrid solutions for most use-cases",
+        "supports": "hybrid recommendation"
+      }
+    ]
+  },
+  {
+    "id": "bsi-pqc-joint-statement-press-2024",
+    "title": "BSI and partners from 17 other EU member states demand transition to Post-Quantum Cryptography",
+    "authors": "BSI",
+    "publisher": "Bundesamt für Sicherheit in der Informationstechnik",
+    "date": "2024-11-27",
+    "url": "https://www.bsi.bund.de/EN/Service-Navi/Presse/Pressemitteilungen/Presse2024/241127_Post-Quantum_Cryptography.html",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The most imminent threat is posed by so-called \"store now, decrypt later\" attacks in which an adversary stores encrypted data now in order to decrypt it in the future when a powerful enough quantum computer becomes available.",
+        "supports": "BSI HNDL"
+      },
+      {
+        "text": "Leading experts estimate that quantum computer might be able to break currently used public-key-schemes (like RSA and ECC) in the 2030s, which is used in many common applications.",
+        "supports": "BSI 2030s estimate"
+      },
+      {
+        "text": "BSI and partners from 17 other EU member states demand transition to Post-Quantum Cryptography",
+        "supports": "signatory count"
+      },
+      {
+        "text": "date 27.11.2024",
+        "supports": "date"
+      }
+    ]
+  },
+  {
+    "id": "reuters-europol-qsff-2025",
+    "title": "Europol body: Banks should prepare for quantum computer risk now",
+    "authors": "Reuters",
+    "publisher": "Reuters (via The Star)",
+    "date": "2025-02-07",
+    "url": "https://www.thestar.com.my/tech/tech-news/2025/02/07/europol-body-banks-should-prepare-for-quantum-computer-risk-now",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Europe's financial sector should start preparing now for quantum computers to be able to break some forms of encryption widely used to protect sensitive data, a Europol-led body set up to address the issue said on Friday.",
+        "supports": "Europol QSFF call"
+      },
+      {
+        "text": "it warned that banks and businesses should consider that criminals might already be storing sensitive data in hopes of decrypting it in the future.",
+        "supports": "HNDL warning to finance"
+      }
+    ]
+  },
+  {
+    "id": "infosecurity-europol-qsff-2025",
+    "title": "Europol Warns Financial Sector of “Imminent” Quantum Threat",
+    "authors": "Phil Muncaster",
+    "publisher": "Infosecurity Magazine",
+    "date": "2025-02-10",
+    "url": "https://www.infosecurity-magazine.com/news/europol-warns-financial-sector/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Although those machines are still thought to be at least a decade away, SNDL attacks compress this timeline if threat actors are already stealing sensitive data with a view to decrypting it later when quantum capabilities are available.",
+        "supports": "decade-away framing and SNDL compression"
+      }
+    ]
+  },
+  {
+    "id": "enisa-pqc-mitigation-2021",
+    "title": "Post-Quantum Cryptography: Current state and quantum mitigation (v2)",
+    "authors": "Ward Beullens, Jan-Pieter D’Anvers, Andreas Hülsing, Tanja Lange, Lorenz Panny, Cyprien de Saint Guilhem, Nigel P. Smart",
+    "publisher": "ENISA",
+    "date": "2021-05",
+    "url": "https://www.enisa.europa.eu/sites/default/files/publications/ENISA%20Report%20-%20Post-Quantum%20Cryptography%20Current%20state%20and%20quantum%20mitigation-V2.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "If you encrypt data that needs to be kept confidential for more than 10 years and an attacker could gain access to the ciphertext you need to take action now to protect your data.",
+        "supports": "10-year confidentiality threshold"
+      },
+      {
+        "text": "threat actors can and are casually recording all Internet traffic in their datacentres and that they select encrypted traffic as interesting and worth storing.",
+        "supports": "recording of traffic"
+      }
+    ]
+  },
+  {
+    "id": "fed-hndl-distributed-ledger-2025",
+    "title": "“Harvest Now Decrypt Later”: Examining Post-Quantum Cryptography and the Data Privacy Risks for Distributed Ledger Networks",
+    "authors": "Jillian Mascelli, Megan Rodden",
+    "publisher": "Board of Governors of the Federal Reserve System (FEDS 2025-093)",
+    "date": "2025-09",
+    "url": "https://www.federalreserve.gov/econres/feds/harvest-now-decrypt-later-examining-post-quantum-cryptography-and-the-data-privacy-risks-for-distributed-ledger-networks.htm",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "data privacy of the network’s previously recorded transactions remains vulnerable against a future-state quantum computer due to HNDL.",
+        "supports": "ledger privacy exposure"
+      }
+    ]
+  },
+  {
+    "id": "nist-pqc-faq",
+    "title": "Post-Quantum Cryptography: Frequently Asked Questions",
+    "authors": "NIST Computer Security Resource Center",
+    "publisher": "NIST",
+    "date": "2018-11-18",
+    "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/faqs",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "it is quite likely that Grover’s algorithm will provide little or no advantage in attacking AES, and AES 128 will remain secure for decades to come.",
+        "supports": "AES-128 secure for decades"
+      },
+      {
+        "text": "the known difficulty of parallelizing Grover’s algorithm suggests that both AES 192 and AES 256 will still be safe for a very long time.",
+        "supports": "AES-192/256 safe"
+      },
+      {
+        "text": "it was proven by Zalka in 1997 that in order to obtain the full quadratic speedup, all the steps of Grover’s algorithm must be performed in series.",
+        "supports": "Grover parallelization limit"
+      },
+      {
+        "text": "if NIST were to signal that parameters in category 1 may provide insufficient security, it would do so by announcing plans to deprecate or withdraw AES128. NIST has not done this, and does not expect to do so during the evaluation process.",
+        "supports": "no plan to withdraw AES-128"
+      },
+      {
+        "text": "To protect against the threat of quantum computers, should we double the key length for AES now? (added 11/18/18)",
+        "supports": "date of FAQ entry"
+      }
+    ]
+  },
+  {
+    "id": "ietf-cnsa2-tls-profile-2026",
+    "title": "Commercial National Security Algorithm (CNSA) Suite 2.0 Profile for TLS 1.3 (draft-becker-cnsa2-tls-profile-06)",
+    "authors": "A. Becker, M. Jenkins (NSA Center for Cybersecurity Standards)",
+    "publisher": "IETF (Internet-Draft)",
+    "date": "2026-10-30",
+    "url": "https://datatracker.ietf.org/doc/html/draft-becker-cnsa2-tls-profile",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "ML-DSA-87 and ML-KEM-1024 together with SHA-384, SHA-512, AES-256, LMS, and XMSS comprise the CNSA Suite 2.0.",
+        "supports": "CNSA 2.0 algorithm list"
+      },
+      {
+        "text": "The current suite, CNSA 2.0, seeks to provide fully quantum-resistant protection",
+        "supports": "CNSA 2.0 purpose"
+      },
+      {
+        "text": "CNSA 2.0 requires the use of ML-KEM-1024 for key establishment in TLS.",
+        "supports": "ML-KEM-1024 in TLS"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pq-ga-2023",
+    "title": "Post-quantum cryptography goes GA",
+    "authors": "Wesley Evans, Bas Westerbaan, Christopher Patton, Peter Wu, Vânia Gonçalves",
+    "publisher": "Cloudflare Blog",
+    "date": "2023-09-29",
+    "url": "https://blog.cloudflare.com/post-quantum-cryptography-ga/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In October 2022 we enabled X25519+Kyber as a beta for all websites and APIs served through Cloudflare.",
+        "supports": "Cloudflare server-side PQ key agreement default since October 2022"
+      },
+      {
+        "text": "Starting August 2023, Chrome is slowly enabling X25519+Kyber by default.",
+        "supports": "Chrome began a gradual PQ rollout in August 2023"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pq-state-2024",
+    "title": "The state of the post-quantum Internet",
+    "authors": "Bas Westerbaan",
+    "publisher": "Cloudflare Blog",
+    "date": "2024-03-05",
+    "url": "https://blog.cloudflare.com/pq-2024/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Today, nearly two percent of all TLS 1.3 connections established with Cloudflare are secured with post-quantum cryptography.",
+        "supports": "PQ share of TLS 1.3 connections, March 2024"
+      },
+      {
+        "text": "At the time of writing, Chrome has enabled post-quantum key-agreement for 10% of all users. That accounts for about 1.8% of all our TLS 1.3 connections",
+        "supports": "Chrome 10% ramp equals 1.8% of Cloudflare TLS 1.3"
+      },
+      {
+        "text": "The fast method didn't fare as well, as we found that 0.34% of connections would break.",
+        "supports": "Origin breakage rate when sending PQ keyshare first, 2024"
+      },
+      {
+        "text": "We expect to add support for post-quantum certificates as soon as they arrive (probably around 2026), but not enable them by default.",
+        "supports": "2024 expectation for PQ certificates"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-radar-yir-2024",
+    "title": "Cloudflare 2024 Year in Review",
+    "authors": "David Belson",
+    "publisher": "Cloudflare Blog",
+    "date": "2024-12-09",
+    "url": "https://blog.cloudflare.com/radar-2024-year-in-review/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "13.0% of TLS 1.3 traffic is using post-quantum encryption.",
+        "supports": "PQ share at end of November 2024"
+      },
+      {
+        "text": "Google's Chrome 124 enabled it by default on April 17, and adoption grew rapidly following that release, increasing from just over 2% of requests to around 12% within a month, and ended November at 13%.",
+        "supports": "Chrome 124 default date and resulting jump"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-zero-trust-pq-2025",
+    "title": "Conventional cryptography is under threat. Upgrade to post-quantum cryptography with Cloudflare Zero Trust",
+    "authors": "Sharon Goldberg, Wesley Evans, Bas Westerbaan, John Engates",
+    "publisher": "Cloudflare Blog",
+    "date": "2025-03-17",
+    "url": "https://blog.cloudflare.com/post-quantum-zero-trust/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "As of March 2025, well over a third of the human web traffic reaching the Cloudflare network is protected against these attacks by TLS 1.3 with hybrid ML-KEM key exchange.",
+        "supports": "PQ share March 2025"
+      },
+      {
+        "text": "Over 35% of the non-bot HTTPS traffic that touches Cloudflare today is post-quantum secure.",
+        "supports": "PQ share March 2025, numeric"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pq-state-2025",
+    "title": "State of the post-quantum Internet in 2025",
+    "authors": "Bas Westerbaan",
+    "publisher": "Cloudflare Blog",
+    "date": "2025-10-28",
+    "url": "https://blog.cloudflare.com/pq-2025/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This week, the last week of October 2025, we reached a major milestone for Internet security: the majority of human-initiated traffic with Cloudflare is using post-quantum encryption mitigating the threat of harvest-now/decrypt-later.",
+        "supports": "Majority milestone, late October 2025"
+      },
+      {
+        "text": "In his September 2025 post, he reports 39% support PQ now, up from 28% only six months earlier.",
+        "supports": "Top-100k server support, cited from Schaumann"
+      },
+      {
+        "text": "Back in 2023 only 0.5% of origins supported post-quantum key agreement. Through 2024 that hasn't changed much. This year, in 2025, we see support slowly pick up with software support rolling out, and we're now at 3.7%.",
+        "supports": "Origin support trajectory 2023 to 2025"
+      },
+      {
+        "text": "The fast method didn't fare as well, as we found that 0.05% of connections would break.",
+        "supports": "Origin breakage rate 2025"
+      },
+      {
+        "text": "Apple is rolling out PQ by default with the release of iOS / iPadOS / macOS 26.",
+        "supports": "Apple default, October 2025 timeline entry"
+      },
+      {
+        "text": "March 2024 Chrome enables PQ by default on Desktop",
+        "supports": "Cloudflare's dating of Chrome desktop default"
+      },
+      {
+        "text": "November 2024 Chrome enables PQ by default on Android and Firefox on Desktop.",
+        "supports": "Chrome Android and Firefox desktop defaults"
+      },
+      {
+        "text": "August 2024 Go enables PQ by default",
+        "supports": "Go default date"
+      },
+      {
+        "text": "They report that deploying post-quantum key agreement has already incurred a 4% slowdown in TLS handshake time",
+        "supports": "Chrome-reported handshake cost of PQ key agreement"
+      },
+      {
+        "text": "Chrome is more cautious and set 10% as their target for maximum TLS handshake time regression.",
+        "supports": "Chrome performance budget for PQ authentication"
+      },
+      {
+        "text": "Although we'll see the first post-quantum certificates in 2026, it's unlikely they will be broadly available or trusted by all browsers before 2027.",
+        "supports": "PQ certificate availability expectation"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-radar-yir-2025",
+    "title": "The 2025 Cloudflare Radar Year in Review: The rise of AI, post-quantum, and record-breaking DDoS attacks",
+    "authors": "David Belson",
+    "publisher": "Cloudflare Blog",
+    "date": "2025-12-15",
+    "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "After seeing significant growth in 2024, the global share of post-quantum encrypted traffic nearly doubled throughout 2025, from 29% at the start of the year to 52% in early December.",
+        "supports": "2025 trajectory"
+      },
+      {
+        "text": "Just four days after release, the global share of requests with post-quantum support from iOS devices grew from just under 2% to 11%. By early December, more than 25% of requests from iOS devices used post-quantum encryption.",
+        "supports": "iOS 26 effect"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pq-sase-2026",
+    "title": "Cloudflare One is the first SASE offering modern post-quantum encryption across the full platform",
+    "authors": "Sharon Goldberg, Amos Paul, David Gauch",
+    "publisher": "Cloudflare Blog",
+    "date": "2026-02-23",
+    "url": "https://blog.cloudflare.com/post-quantum-sase/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Well over 60% of human-generated TLS traffic to Cloudflare's network is currently protected with hybrid ML-KEM.",
+        "supports": "PQ share February 2026"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-radar-origin-pq-2026",
+    "title": "Bringing more transparency to post-quantum usage, encrypted messaging, and routing security",
+    "authors": "David Belson, Mingwei Zhang, André Jesus, Suleman Ahmad, Sabina Zejnilovic, Thibault Meunier, Mari Galicer",
+    "publisher": "Cloudflare Blog",
+    "date": "2026-02-27",
+    "url": "https://blog.cloudflare.com/radar-origin-pq-key-transparency-aspa/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "chronicling its global growth from under 3% at the start of 2024, to over 60% in February 2026.",
+        "supports": "Client PQ trajectory 2024 to 2026"
+      },
+      {
+        "text": "approximately 10% of origins could benefit from a post-quantum-preferred key agreement today. This represents a significant jump from less than 1% at the start of 2025",
+        "supports": "Origin PQ support February 2026"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pq-roadmap-2026",
+    "title": "Cloudflare targets 2029 for full post-quantum security",
+    "authors": "Bas Westerbaan",
+    "publisher": "Cloudflare Blog",
+    "date": "2026-04-07",
+    "url": "https://blog.cloudflare.com/post-quantum-roadmap/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We now target 2029 to be fully post-quantum (PQ) secure including, crucially, post-quantum authentication.",
+        "supports": "Cloudflare 2029 target"
+      },
+      {
+        "text": "While we're excited by the fact that over 65% of human traffic to Cloudflare is post-quantum encrypted",
+        "supports": "PQ share April 2026"
+      },
+      {
+        "text": "Last week, Google announced they had drastically improved upon the quantum algorithm to break elliptic curve cryptography, which is widely used to secure the Internet. They did not reveal the algorithm, but instead provided a zero-knowledge proof that they have one.",
+        "supports": "Google ECC announcement, as reported"
+      },
+      {
+        "text": "For P-256, it only requires a shockingly low 10,000 qubits.",
+        "supports": "Oratomic P-256 estimate, as reported"
+      },
+      {
+        "text": "These independent advances prompted Google to accelerate their post-quantum migration timeline to 2029.",
+        "supports": "Link between estimates and Google timeline"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pq-eo-2026",
+    "title": "The White House's post-quantum executive order is an important milestone. It's time to get to work",
+    "authors": "Sharon Goldberg, Vincent Voci",
+    "publisher": "Cloudflare Blog",
+    "date": "2026-06-23",
+    "url": "https://blog.cloudflare.com/post-quantum-eo-2026/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "On June 22, 2026, President Trump signed Executive Order 14412",
+        "supports": "EO 14412 signing date"
+      },
+      {
+        "text": "The order sets a December 31, 2030, deadline for federal agencies to transition their most sensitive systems to post-quantum encryption, and a December 31, 2031, deadline for post-quantum authentication.",
+        "supports": "EO 14412 deadlines"
+      },
+      {
+        "text": "Today, over two-thirds of browser traffic to Cloudflare's network is protected with post-quantum encryption",
+        "supports": "PQ share June 2026"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-ml-dsa-2026",
+    "title": "Why we cannot wait for better post-quantum signature algorithms",
+    "authors": "Bas Westerbaan, Christopher Patton",
+    "publisher": "Cloudflare Blog",
+    "date": "2026-07-09",
+    "url": "https://blog.cloudflare.com/ml-dsa-will-have-to-do/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "ML-DSA is available today, and it will have to do for the first migration.",
+        "supports": "ML-DSA as the signature for the first migration"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pq-auth-origins-2026",
+    "title": "Post-quantum authentication to origins is now supported",
+    "authors": "Luke Valenta, Kevin Guthrie",
+    "publisher": "Cloudflare Blog",
+    "date": "2026-07-29",
+    "url": "https://blog.cloudflare.com/post-quantum-authentication-to-origins/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "our Authenticated Origin Pulls and Custom Origin Trust Store products now support post-quantum (PQ) authentication via Module-Lattice-Based Digital Signature Algorithm (ML-DSA) signatures",
+        "supports": "First production PQ authentication milestone"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-auto-key-exchange-2026",
+    "title": "Automatic Key Exchange: faster, post-quantum secure origin handshakes for 45 billion daily connections (and counting)",
+    "authors": "Suleman Ahmad, Yawar Jamal, Alex Krivit",
+    "publisher": "Cloudflare Blog",
+    "date": "2026-09-08",
+    "url": "https://blog.cloudflare.com/automatic-key-exchange-for-origins/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Between 2023 and today, the percentage of origins supporting post-quantum key exchange algorithms grew from 0.5% to 12.8%",
+        "supports": "Origin support September 2026"
+      },
+      {
+        "text": "post-quantum origin traffic keeps growing from roughly 25 billion connections to 45 billion per day",
+        "supports": "PQ origin connection volume"
+      },
+      {
+        "text": "HelloRetryRequests fell from roughly 52% to 3.7%",
+        "supports": "Latency fix effect"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pq-visibility-2026",
+    "title": "Is your domain using post-quantum encryption? Now you can see for yourself",
+    "authors": "Andrew Depke, Sophie Park, Sharon Goldberg",
+    "publisher": "Cloudflare Blog",
+    "date": "2026-09-29",
+    "url": "https://blog.cloudflare.com/post-quantum-visibility/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "about 70% of browser-generated traffic hitting Cloudflare's network (on the visitor-to-Cloudflare connection) is protected with post-quantum encryption using hybrid ML-KEM (FIPS 203).",
+        "supports": "PQ share September 2026"
+      },
+      {
+        "text": "just about 15% of origins that Cloudflare connects to use hybrid ML-KEM.",
+        "supports": "Origin PQ share September 2026"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pq-ca-mtc-2026",
+    "title": "Building a post-quantum certificate authority with Merkle Tree Certificates",
+    "authors": "Mari Galicer",
+    "publisher": "Cloudflare Blog",
+    "date": "2026-09-29",
+    "url": "https://blog.cloudflare.com/pq-ca-with-mtcs/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "served them to 50% of Chrome Beta 146. Over the course of the experiment we successfully served billions of MTCs.",
+        "supports": "MTC experiment scale"
+      },
+      {
+        "text": "At median, using a MTC is 9% faster using landmark MTCs over a classical signature chain",
+        "supports": "MTC performance result"
+      },
+      {
+        "text": "we began winding down the experiment last month (August 2026).",
+        "supports": "Experiment end"
+      },
+      {
+        "text": "targeting early 2027 for inclusion in Chrome's newly launched Quantum-resistant Root Store.",
+        "supports": "Cloudflare CA MTC target"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pq-still-safe-2026",
+    "title": "Post-quantum cryptography is still safe",
+    "authors": "JP Aumasson, Mari Galicer, Christopher Patton, Bas Westerbaan",
+    "publisher": "Cloudflare Blog",
+    "date": "2026-12-01",
+    "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "as of the date of this post, 73% of human traffic to Cloudflare is post-quantum encrypted.",
+        "supports": "Latest PQ share, 1 December 2026"
+      },
+      {
+        "text": "On November 30, Anthropic published four math papers about lattice-based cryptography, along with their Lean formalization.",
+        "supports": "Lattice research event"
+      },
+      {
+        "text": "This research is purely theoretical, and does not impact the security of deployed cryptosystems.",
+        "supports": "Cloudflare assessment"
+      }
+    ]
+  },
+  {
+    "id": "google-chrome-kyber-2023",
+    "title": "Protecting Chrome Traffic with Hybrid Kyber KEM",
+    "authors": "Devon O'Brien",
+    "publisher": "Chromium Blog",
+    "date": "2023-08-10",
+    "url": "https://blog.chromium.org/2023/08/protecting-chrome-traffic-with-hybrid.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Chrome will begin supporting X25519Kyber768 for establishing symmetric secrets in TLS, starting in Chrome 116, and available behind a flag in Chrome 115.",
+        "supports": "Chrome 116 support"
+      },
+      {
+        "text": "in 2022 and 2023, several leading candidates for quantum-resistant cryptographic algorithms have been broken on inexpensive and commercially available hardware.",
+        "supports": "Hybrid rationale"
+      }
+    ]
+  },
+  {
+    "id": "chromestatus-x25519kyber768",
+    "title": "X25519Kyber768 key encapsulation for TLS",
+    "authors": "Chrome Platform Status (owner dadrian@google.com)",
+    "publisher": "Google Chrome",
+    "date": "2023-04-28",
+    "url": "https://chromestatus.com/feature/5257822742249472",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Chrome 124 enabled by default on all desktop platforms a new post-quantum secure TLS key encapsulation mechanism",
+        "supports": "Chrome 124 desktop default"
+      },
+      {
+        "text": "the enterprise policy will be removed in Chrome 147.",
+        "supports": "Opt-out removal"
+      }
+    ]
+  },
+  {
+    "id": "google-chrome-mlkem-2024",
+    "title": "A new path for Kyber on the web",
+    "authors": "David Adrian, David Benjamin, Bob Beck, Devon O'Brien",
+    "publisher": "Google Online Security Blog",
+    "date": "2024-09-13",
+    "url": "https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We have implemented ML-KEM in Google's cryptography library, BoringSSL",
+        "supports": "BoringSSL ML-KEM"
+      },
+      {
+        "text": "we are waiting until Chrome 131 to make this change so that server operators have a chance to update their implementations.",
+        "supports": "Chrome 131 switch to ML-KEM"
+      }
+    ]
+  },
+  {
+    "id": "google-chrome-mtc-2026",
+    "title": "Cultivating a robust and efficient quantum-safe HTTPS",
+    "authors": "Chrome Root Program and Chrome Security teams",
+    "publisher": "Google Online Security Blog",
+    "date": "2026-02-27",
+    "url": "https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Chrome has no immediate plan to add traditional X.509 certificates containing post-quantum cryptography to the Chrome Root Store.",
+        "supports": "No PQ X.509 in Chrome Root Store"
+      },
+      {
+        "text": "Phase 3 (Q3 2027): Early in Phase 2, we will finalize the requirements for onboarding additional CAs into the new Chrome Quantum-resistant Root Store (CQRS) and corresponding Root Program that only supports MTCs.",
+        "supports": "CQRS schedule"
+      },
+      {
+        "text": "Phase 2 (Q1 2027): Once the core technology is validated, we intend to invite CT Log operators",
+        "supports": "Phase 2 schedule"
+      }
+    ]
+  },
+  {
+    "id": "google-cloud-pqc-roadmap-2026",
+    "title": "PQC in Plaintext: Google Cloud’s post-quantum cryptography roadmap",
+    "authors": "Jai Haridas, Michael Bachman",
+    "publisher": "Google Cloud Blog",
+    "date": "2026-08-11",
+    "url": "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We plan to achieve full PQC readiness by 2029",
+        "supports": "Google Cloud 2029 target"
+      },
+      {
+        "text": "These endpoints include google.com and *.googleapis.com, and both have implemented NIST-standardized ML-KEM (FIPS 203) in hybrid mode.",
+        "supports": "Google endpoints hybrid ML-KEM"
+      },
+      {
+        "text": "NIST standardized PQC algorithms (ML-KEM, ML-DSA, SLH-DSA) for your encryption and signing keys are now generally available.",
+        "supports": "Cloud KMS GA"
+      }
+    ]
+  },
+  {
+    "id": "google-cloud-kms-qs-signatures-2025",
+    "title": "Announcing quantum-safe digital signatures in Cloud KMS",
+    "authors": "Jennifer Fernick, Andrew Foster",
+    "publisher": "Google Cloud Blog",
+    "date": "2025-02-20",
+    "url": "https://cloud.google.com/blog/products/identity-security/announcing-quantum-safe-digital-signatures-in-cloud-kms",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Today, we're excited to announce quantum-safe digital signatures (FIPS 204/FIPS 205) in Google Cloud Key Management Service (Cloud KMS) for software-based keys, available in preview.",
+        "supports": "Cloud KMS preview"
+      },
+      {
+        "text": "In this release, we offer support for both ML-DSA-65 (as specified in FIPS 204, a lattice-based digital signature) and SLH-DSA-SHA2-128S",
+        "supports": "Algorithms in preview"
+      }
+    ]
+  },
+  {
+    "id": "mozilla-bug-1919097",
+    "title": "Bug 1919097: Let mlkem768x25519 support for desktop TLS connections ride the trains",
+    "authors": "Mozilla",
+    "publisher": "Mozilla Bugzilla",
+    "date": "2024-09",
+    "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1919097",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "set security.tls.enable_kyber to true by default on desktop.",
+        "supports": "Firefox desktop default"
+      },
+      {
+        "text": "Milestone: 132 Branch",
+        "supports": "Firefox 132"
+      }
+    ]
+  },
+  {
+    "id": "mozilla-firefox-132-release-notes",
+    "title": "Firefox 132.0 Release Notes",
+    "authors": "Mozilla",
+    "publisher": "Mozilla",
+    "date": "2024-10-29",
+    "url": "https://www.mozilla.org/en-US/firefox/132.0/releasenotes/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Version 132.0, first offered to Release channel users on October 29, 2024",
+        "supports": "Firefox 132 date"
+      },
+      {
+        "text": "Added support for a post-quantum key exchange mechanism for TLS 1.3 (mlkem768x25519) which secures communications against advanced / long-term threats.",
+        "supports": "Firefox 132 PQ"
+      }
+    ]
+  },
+  {
+    "id": "mozilla-policy-pqka",
+    "title": "PostQuantumKeyAgreementEnabled (Firefox enterprise policy reference)",
+    "authors": "Mozilla",
+    "publisher": "Mozilla",
+    "date": "2026",
+    "url": "https://firefox-admin-docs.mozilla.org/reference/policies/postquantumkeyagreementenabled/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Firefox offers hybrid X25519 + ML-KEM-768 key agreement by default, so most deployments do not need this policy.",
+        "supports": "Firefox default status 2026"
+      },
+      {
+        "text": "The policy covers TLS, HTTP/3 as of Firefox 128, and WebRTC.",
+        "supports": "Scope"
+      }
+    ]
+  },
+  {
+    "id": "apple-quantum-secure-tls-2026",
+    "title": "Prepare your network for quantum-secure encryption in TLS",
+    "authors": "Apple",
+    "publisher": "Apple Support",
+    "date": "2026-06-25",
+    "url": "https://support.apple.com/en-gb/122756",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26, TLS-protected connections will automatically advertise support for hybrid, quantum-secure key exchange in TLS 1.3.",
+        "supports": "Apple OS 26 default"
+      },
+      {
+        "text": "may fail to connect to some legacy servers due to an incorrect TLS implementation that fails to read large ClientHello messages.",
+        "supports": "Compatibility failures"
+      }
+    ]
+  },
+  {
+    "id": "apple-platform-security-quantum-2026",
+    "title": "Quantum-secure cryptography in Apple devices (Apple Platform Security)",
+    "authors": "Apple",
+    "publisher": "Apple",
+    "date": "2026-01-28",
+    "url": "https://support.apple.com/en-au/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Apple supports quantum-secure encryption in TLS in the developer networking APIs URLSession and Network framework in iOS 26, iPadOS 26, macOS 26, tvOS 26 and watchOS 26. These APIs enable it by default for all systems services and apps that use them.",
+        "supports": "TLS scope"
+      },
+      {
+        "text": "Apple upgraded this protocol (commonly used on Mac to log in remotely and transfer files) with a quantum-secure encryption key exchange in macOS 26.",
+        "supports": "SSH on macOS 26"
+      },
+      {
+        "text": "Apple deployed iMessage PQ3 in iOS 17.4, iPadOS 17.4, macOS 14.4 and watchOS 10.4",
+        "supports": "PQ3 deployment"
+      }
+    ]
+  },
+  {
+    "id": "apple-imessage-pq3-2024",
+    "title": "iMessage with PQ3: The new state of the art in quantum-secure messaging at scale",
+    "authors": "Apple Security Engineering and Architecture (SEAR)",
+    "publisher": "Apple Security Research",
+    "date": "2024-02-21",
+    "url": "https://security.apple.com/blog/imessage-pq3/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Support for PQ3 will start to roll out with the public releases of iOS 17.4, iPadOS 17.4, macOS 14.4, and watchOS 10.4",
+        "supports": "PQ3 rollout"
+      },
+      {
+        "text": "it will fully replace the existing protocol within all supported conversations this year.",
+        "supports": "Full replacement target 2024"
+      },
+      {
+        "text": "defeating PQ3 security requires defeating both the existing, classical ECC cryptography and the new post-quantum primitives.",
+        "supports": "Hybrid design"
+      }
+    ]
+  },
+  {
+    "id": "openssh-release-notes",
+    "title": "OpenSSH Release Notes",
+    "authors": "OpenBSD project (OpenSSH developers)",
+    "publisher": "OpenSSH",
+    "date": "2026-11-05",
+    "url": "https://www.openssh.com/releasenotes.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "OpenSSH 9.0 was released on 2022-04-08.",
+        "supports": "9.0 date"
+      },
+      {
+        "text": "use the hybrid Streamlined NTRU Prime + x25519 key exchange method by default",
+        "supports": "9.0 PQ default"
+      },
+      {
+        "text": "OpenSSH 9.9 was released on 2024-09-19.",
+        "supports": "9.9 date"
+      },
+      {
+        "text": "This algorithm \"mlkem768x25519-sha256\" is available by default.",
+        "supports": "9.9 ML-KEM hybrid"
+      },
+      {
+        "text": "OpenSSH 10.0 was released on 2025-04-09.",
+        "supports": "10.0 date"
+      },
+      {
+        "text": "the hybrid post-quantum algorithm mlkem768x25519-sha256 is now used by default for key agreement.",
+        "supports": "10.0 default"
+      },
+      {
+        "text": "OpenSSH 10.1 was released on 2025-10-06.",
+        "supports": "10.1 date"
+      },
+      {
+        "text": "add a warning when the connection negotiates a non-post quantum key agreement algorithm.",
+        "supports": "10.1 warning"
+      },
+      {
+        "text": "OpenSSH 10.4 was released on 2026-07-06.",
+        "supports": "10.4 date"
+      },
+      {
+        "text": "add experimental support for a composite post-quantum signature scheme that combines ML-DSA 44 and Ed25519",
+        "supports": "10.4 experimental PQ signature"
+      },
+      {
+        "text": "OpenSSH 10.6 was released on 2026-10-06.",
+        "supports": "10.6 date"
+      },
+      {
+        "text": "enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm.",
+        "supports": "10.6 PQ signatures"
+      }
+    ]
+  },
+  {
+    "id": "openssh-pq-page",
+    "title": "Post-Quantum Cryptography (OpenSSH)",
+    "authors": "OpenSSH developers",
+    "publisher": "OpenSSH",
+    "date": "2025",
+    "url": "https://www.openssh.com/pq.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "OpenSSH has offered post-quantum key agreement (KexAlgorithms) by default since release 9.0 (April 2022), initially via the sntrup761x25519-sha512 algorithm.",
+        "supports": "PQ default since 9.0"
+      },
+      {
+        "text": "it was made the new default scheme in OpenSSH 10.0 (April 2025).",
+        "supports": "10.0 default"
+      }
+    ]
+  },
+  {
+    "id": "openssl-news-3-5",
+    "title": "OpenSSL NEWS (3.5 branch)",
+    "authors": "OpenSSL Project",
+    "publisher": "OpenSSL Project",
+    "date": "2025-04-08",
+    "url": "https://github.com/openssl/openssl/blob/openssl-3.5/NEWS.md",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Major changes between OpenSSL 3.4 and OpenSSL 3.5.0 [8 Apr 2025]",
+        "supports": "3.5.0 date"
+      },
+      {
+        "text": "The default TLS keyshares have been changed to offer X25519MLKEM768",
+        "supports": "Default keyshare"
+      },
+      {
+        "text": "Support for PQC algorithms (ML-KEM, ML-DSA and SLH-DSA)",
+        "supports": "PQC algorithms"
+      }
+    ]
+  },
+  {
+    "id": "openssl-3-5-release-2025",
+    "title": "OpenSSL 3.5 Final Release",
+    "authors": "OpenSSL Library",
+    "publisher": "OpenSSL Library",
+    "date": "2025-04-08",
+    "url": "https://openssl-library.org/post/2025-04-08-openssl-35-final-release/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "OpenSSL 3.5 is a long term stable (LTS) release. Per OpenSSL's LTS policy, 3.5 will be supported until April 8, 2030.",
+        "supports": "LTS horizon"
+      }
+    ]
+  },
+  {
+    "id": "go-1-23-release-notes",
+    "title": "Go 1.23 Release Notes",
+    "authors": "The Go Authors",
+    "publisher": "go.dev",
+    "date": "2024-08",
+    "url": "https://go.dev/doc/go1.23",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The experimental post-quantum key exchange mechanism X25519Kyber768Draft00 is now enabled by default when Config.CurvePreferences is nil.",
+        "supports": "Go 1.23 default"
+      }
+    ]
+  },
+  {
+    "id": "go-1-24-release-notes",
+    "title": "Go 1.24 Release Notes",
+    "authors": "The Go Authors",
+    "publisher": "go.dev",
+    "date": "2025-02",
+    "url": "https://go.dev/doc/go1.24",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The latest Go release, version 1.24, arrives in February 2025",
+        "supports": "Go 1.24 date"
+      },
+      {
+        "text": "The new post-quantum X25519MLKEM768 key exchange mechanism is now supported and is enabled by default when Config.CurvePreferences is nil.",
+        "supports": "Go 1.24 default"
+      }
+    ]
+  },
+  {
+    "id": "go-1-26-release-notes",
+    "title": "Go 1.26 Release Notes",
+    "authors": "The Go Authors",
+    "publisher": "go.dev",
+    "date": "2026-02",
+    "url": "https://go.dev/doc/go1.26",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The latest Go release, version 1.26, arrives in February 2026",
+        "supports": "Go 1.26 date"
+      },
+      {
+        "text": "The hybrid SecP256r1MLKEM768 and SecP384r1MLKEM1024 post-quantum key exchanges are now enabled by default.",
+        "supports": "Go 1.26 NIST-curve hybrids"
+      }
+    ]
+  },
+  {
+    "id": "go-1-27-release-notes",
+    "title": "Go 1.27 Release Notes",
+    "authors": "The Go Authors",
+    "publisher": "go.dev",
+    "date": "2026-08",
+    "url": "https://go.dev/doc/go1.27",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The latest Go release, version 1.27, arrives in August 2026",
+        "supports": "Go 1.27 date"
+      },
+      {
+        "text": "The new crypto/mldsa package implements the post-quantum ML-DSA signature scheme specified in FIPS 204.",
+        "supports": "Go ML-DSA"
+      },
+      {
+        "text": "crypto/tls now supports ML-DSA signatures in TLS 1.3",
+        "supports": "ML-DSA in TLS"
+      }
+    ]
+  },
+  {
+    "id": "openjdk-jep-496",
+    "title": "JEP 496: Quantum-Resistant Module-Lattice-Based Key Encapsulation Mechanism",
+    "authors": "OpenJDK",
+    "publisher": "OpenJDK",
+    "date": "2025-03",
+    "url": "https://openjdk.org/jeps/496",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Status Closed / Delivered Release 24",
+        "supports": "Delivered in JDK 24"
+      }
+    ]
+  },
+  {
+    "id": "openjdk-jep-497",
+    "title": "JEP 497: Quantum-Resistant Module-Lattice-Based Digital Signature Algorithm",
+    "authors": "OpenJDK",
+    "publisher": "OpenJDK",
+    "date": "2025-03",
+    "url": "https://openjdk.org/jeps/497",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Status Closed / Delivered Release 24",
+        "supports": "Delivered in JDK 24"
+      }
+    ]
+  },
+  {
+    "id": "openjdk-jep-527",
+    "title": "JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3",
+    "authors": "OpenJDK",
+    "publisher": "OpenJDK",
+    "date": "2026-09",
+    "url": "https://openjdk.org/jeps/527",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Status Closed / Delivered Release 27",
+        "supports": "Delivered in JDK 27"
+      },
+      {
+        "text": "By default, the JDK's TLS 1.3 implementation will place the X25519MLKEM768 hybrid scheme at the front of that list, making it the most preferred.",
+        "supports": "Default preference"
+      }
+    ]
+  },
+  {
+    "id": "openjdk-jdk-24",
+    "title": "JDK 24",
+    "authors": "OpenJDK",
+    "publisher": "OpenJDK",
+    "date": "2025-03-18",
+    "url": "https://openjdk.org/projects/jdk/24/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "JDK 24 reached General Availability on 18 March 2025.",
+        "supports": "JDK 24 GA"
+      }
+    ]
+  },
+  {
+    "id": "openjdk-jdk-27",
+    "title": "JDK 27",
+    "authors": "OpenJDK",
+    "publisher": "OpenJDK",
+    "date": "2026-09-15",
+    "url": "https://openjdk.org/projects/jdk/27/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "2026/09/15 General Availability",
+        "supports": "JDK 27 GA"
+      }
+    ]
+  },
+  {
+    "id": "signal-pqxdh-2023",
+    "title": "Quantum Resistance and the Signal Protocol",
+    "authors": "Ehren Kret",
+    "publisher": "Signal",
+    "date": "2023-09-19",
+    "url": "https://signal.org/blog/pqxdh/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "any attacker must break both X25519 and CRYSTALS-Kyber to compute",
+        "supports": "Hybrid design"
+      },
+      {
+        "text": "we will disable X3DH for new chats and require PQXDH for all new chats.",
+        "supports": "Rollout plan"
+      }
+    ]
+  },
+  {
+    "id": "signal-spqr-2025",
+    "title": "Signal Protocol and Post-Quantum Ratchets",
+    "authors": "Rolfe Schmidt",
+    "publisher": "Signal",
+    "date": "2025-10-02",
+    "url": "https://signal.org/blog/spqr/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We mix the output of this new ratcheting protocol with Signal's existing Double Ratchet, in a combination we refer to as the Triple Ratchet.",
+        "supports": "Triple Ratchet"
+      },
+      {
+        "text": "Signal will eventually (once all clients support the new protocol) roll out a code change that enforces SPQR for all sessions",
+        "supports": "Enforcement plan"
+      }
+    ]
+  },
+  {
+    "id": "meta-pqc-migration-2026",
+    "title": "Post-Quantum Cryptography Migration at Meta: Framework, Lessons, and Takeaways",
+    "authors": "Rafael Misoczki, Isaac Elbaz, Forrest Mertens",
+    "publisher": "Engineering at Meta",
+    "date": "2026-04-16",
+    "url": "https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we have already begun deploying and rolling out post-quantum encryption across our internal infrastructure over a multi-year process",
+        "supports": "Meta internal deployment"
+      }
+    ]
+  },
+  {
+    "id": "feistyduck-newsletter-134-2026",
+    "title": "Messaging encryption has come a long way but falls short (Cryptography and Security Newsletter 134)",
+    "authors": "Ivan Ristić",
+    "publisher": "Feisty Duck",
+    "date": "2026-02-26",
+    "url": "https://www.feistyduck.com/newsletter/issue_134_messaging_encryption_has_come_a_long_way_but_falls_short",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "WhatsApp is also in the E2EE club, with the work on post-quantum safety still in progress.",
+        "supports": "WhatsApp status"
+      },
+      {
+        "text": "Android users also enjoy E2EE, although the protocol is yet to be upgraded with post-quantum cryptography.",
+        "supports": "Google Messages status"
+      }
+    ]
+  },
+  {
+    "id": "aws-kms-mldsa-2025",
+    "title": "AWS KMS adds support for post-quantum ML-DSA digital signatures",
+    "authors": "Amazon Web Services",
+    "publisher": "AWS What's New",
+    "date": "2025-06-13",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2025/06/aws-kms-post-quantum-ml-dsa-digital-signatures/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This new feature is generally available and you can use ML-DSA in the following AWS Regions: US West (N. California), and Europe (Milan) with the remaining commercial AWS Regions to follow in the coming days.",
+        "supports": "KMS ML-DSA GA"
+      }
+    ]
+  },
+  {
+    "id": "aws-pqc-overview-2026",
+    "title": "Post-Quantum Cryptography (AWS)",
+    "authors": "Amazon Web Services",
+    "publisher": "AWS",
+    "date": "2026",
+    "url": "https://aws.amazon.com/security/post-quantum-cryptography/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "services including Amazon CloudFront, Amazon Identity and Access Management (IAM), AWS Key Management (AWS KMS), and Amazon S3 have implemented post-quantum hybrid key establishment combining Elliptic Curve Diffie-Hellman (ECDH) with ML-KEM",
+        "supports": "AWS services with hybrid ML-KEM"
+      },
+      {
+        "text": "ML-KEM deployment is underway across all customer-facing service endpoints, and related client-side SDKs and builder tools.",
+        "supports": "Endpoint rollout status"
+      },
+      {
+        "text": "we just introduced post-quantum ML-DSA signature support in AWS Private Certificate Authority (AWS Private CA).",
+        "supports": "Private CA ML-DSA"
+      }
+    ]
+  },
+  {
+    "id": "aws-kms-pq-keys-docs",
+    "title": "Post-quantum keys in AWS KMS (developer guide)",
+    "authors": "Amazon Web Services",
+    "publisher": "AWS Documentation",
+    "date": "2026",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/pqkeys.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "ML-KEM in AWS KMS offers three distinct security levels through different key specifications, ML_KEM_512, ML_KEM_768, and ML_KEM_1024.",
+        "supports": "KMS ML-KEM"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-quantum-safe-program-2025",
+    "title": "Quantum-safe security: Progress towards next-generation cryptography",
+    "authors": "Mark Russinovich, Michal Braverman-Blumenstyk",
+    "publisher": "Microsoft Security Blog",
+    "date": "2025-08-20",
+    "url": "https://www.microsoft.com/en-us/security/blog/2025/08/20/quantum-safe-security-progress-towards-next-generation-cryptography/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Microsoft's roadmap aims to complete transition of its services and products by 2033",
+        "supports": "Microsoft 2033 target"
+      },
+      {
+        "text": "aiming to enable early adoption of quantum-safe capabilities by 2029, gradually making them default in subsequent years, or sooner where possible.",
+        "supports": "Microsoft 2029 early adoption"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-pqc-apis-ga-2025",
+    "title": "Post-Quantum Cryptography APIs Now Generally Available on Microsoft Platforms",
+    "authors": "Microsoft",
+    "publisher": "Microsoft Community Hub (Security blog)",
+    "date": "2025-11-18",
+    "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Post-Quantum Cryptography (PQC) algorithms are now generally available in Windows Server 2025 and Windows 11 clients (24H2, 25H2) and .NET 10.",
+        "supports": "Windows GA"
+      },
+      {
+        "text": "the general availability of PQC capabilities in Active Directory Certificate Services (ADCS) is targeted for early 2026.",
+        "supports": "ADCS target"
+      }
+    ]
+  },
+  {
+    "id": "schaumann-pqc-use-2025-03",
+    "title": "Sites using PQC (March 2025)",
+    "authors": "Jan Schaumann",
+    "publisher": "Signs of Triviality (netmeister.org)",
+    "date": "2025-03",
+    "url": "https://www.netmeister.org/blog/pqc-use-2025-03.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "sites (i.e., ~28%) that currently (as of early March 2025) support post-quantum cryptography in TLS 1.3.",
+        "supports": "Top 100K support March 2025"
+      }
+    ]
+  },
+  {
+    "id": "schaumann-pqc-use-2025-09",
+    "title": "Sites using PQC (September 2025)",
+    "authors": "Jan Schaumann",
+    "publisher": "Signs of Triviality (netmeister.org)",
+    "date": "2025-09-14",
+    "url": "https://www.netmeister.org/blog/pqc-use-2025-09.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Amazon added support for PQC to Cloudfront in September 2025; this is enabled by default with no apparent option to disable it",
+        "supports": "CloudFront default"
+      },
+      {
+        "text": "Akamai started offering Client-to-Edge PQC in August 2025 (albeit opt-in for the time being)",
+        "supports": "Akamai opt-in"
+      }
+    ]
+  },
+  {
+    "id": "schaumann-pqc-use-2026-02",
+    "title": "Sites using PQC (February 2026)",
+    "authors": "Jan Schaumann",
+    "publisher": "Signs of Triviality (netmeister.org)",
+    "date": "2026-02-28",
+    "url": "https://www.netmeister.org/blog/pqc-use-2026-02.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "only about 41% of sites support a PQC key exchange, compared to roughly 39% back in September.",
+        "supports": "Top 1M support February 2026"
+      }
+    ]
+  },
+  {
+    "id": "schaumann-pqc-use-2026-09",
+    "title": "Sites using PQC (September 2026)",
+    "authors": "Jan Schaumann",
+    "publisher": "Signs of Triviality (netmeister.org)",
+    "date": "2026-09-01",
+    "url": "https://www.netmeister.org/blog/pqc-use-2026-09.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Total 489,492 49.16%",
+        "supports": "Top 1M support September 2026"
+      },
+      {
+        "text": "X25519MLKEM768 489,423 99.99%",
+        "supports": "Share using X25519MLKEM768"
+      },
+      {
+        "text": "2025-09 38.93%",
+        "supports": "September 2025 data point"
+      },
+      {
+        "text": "There, 50,205 domains support a PQC key exchange, meaning we got to our desired threshold: 50.21%.",
+        "supports": "Top 100K September 2026"
+      },
+      {
+        "text": "I ended up with a total of 995,782 responsive domains.",
+        "supports": "Denominator"
+      }
+    ]
+  },
+  {
+    "id": "schaumann-smtp-pqc-2026",
+    "title": "Use of PQC in SMTP STARTTLS",
+    "authors": "Jan Schaumann",
+    "publisher": "Signs of Triviality (netmeister.org)",
+    "date": "2026-01-23",
+    "url": "https://www.netmeister.org/blog/smtp-pqc.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "only 0.26% of mail servers support PQC for STARTTLS as of January 2026.",
+        "supports": "SMTP support"
+      },
+      {
+        "text": "these 965 mail servers are responsible for almost 14% (~138K) of the top one million domains",
+        "supports": "Domain coverage"
+      }
+    ]
+  },
+  {
+    "id": "schaumann-pqc-certs-2026",
+    "title": "Post-Quantum Certificates",
+    "authors": "Jan Schaumann",
+    "publisher": "Signs of Triviality (netmeister.org)",
+    "date": "2026-06-27",
+    "url": "https://www.netmeister.org/blog/pqc-certs.html",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The CA/B Forum Baseline Requirements for the Web-PKI do not yet allow ML-DSA, but those for S/MIME do allow ML-DSA now.",
+        "supports": "CA/B Forum status"
+      },
+      {
+        "text": "Google is adding support for ML-DSA certificates for private PKI use in Chrome 150.",
+        "supports": "Chrome private PKI ML-DSA"
+      }
+    ]
+  },
+  {
+    "id": "letsencrypt-pq-certs-2026",
+    "title": "A Post-Quantum Future for Let's Encrypt",
+    "authors": "Let's Encrypt (ISRG)",
+    "publisher": "Let's Encrypt",
+    "date": "2026-06-03",
+    "url": "https://letsencrypt.org/2026/06/03/pq-certs.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We are targeting late 2026 for a staging environment that issues MTCs, and 2027 for a production-ready environment.",
+        "supports": "LE MTC timeline"
+      }
+    ]
+  },
+  {
+    "id": "letsencrypt-sta-pq-funding-2026",
+    "title": "€1M from Sovereign Tech Agency to Fuel Post-Quantum Readiness at Let's Encrypt",
+    "authors": "Let's Encrypt (ISRG)",
+    "publisher": "Let's Encrypt",
+    "date": "2026-11-05",
+    "url": "https://letsencrypt.org/2026/11/05/sta-pq-funding.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Sovereign Tech Agency is investing in the development of a Merkle Tree Certificate Authority at Let's Encrypt through the end of 2027 with a contract totaling more than €1M.",
+        "supports": "Funding"
+      }
+    ]
+  },
+  {
+    "id": "isaca-quantum-pulse-poll-2025",
+    "title": "Despite Rising Concerns, 95% of Organizations Lack a Quantum Computing Roadmap, ISACA Finds",
+    "authors": "ISACA",
+    "publisher": "ISACA",
+    "date": "2025-04-28",
+    "url": "https://www.isaca.org/about-us/newsroom/press-releases/2025/organizations-lack-a-quantum-computing-roadmap-isaca-finds",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "only 5 percent say it's a high priority for the near future, and just 5 percent say their organizations have a defined quantum computing strategy.",
+        "supports": "Strategy share"
+      },
+      {
+        "text": "While 62 percent of technology and cybersecurity professionals are worried that quantum computing will break today's internet encryption",
+        "supports": "Concern share"
+      },
+      {
+        "text": "More than half (55 percent) of enterprises have not taken steps to prepare for quantum computing",
+        "supports": "No steps"
+      },
+      {
+        "text": "only 7 percent of the poll respondents say they have a strong understanding of the new National Institute of Standards and Technology (NIST) standards",
+        "supports": "NIST awareness"
+      },
+      {
+        "text": "More than 2,600 global professionals in digital trust, cybersecurity, IT audit, governance and risk were surveyed",
+        "supports": "Sample size"
+      }
+    ]
+  },
+  {
+    "id": "ietf-rfc-10024",
+    "title": "RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
+    "authors": "K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila",
+    "publisher": "IETF / RFC Editor",
+    "date": "2026-08",
+    "url": "https://www.rfc-editor.org/info/rfc10024",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document defines three hybrid key agreement mechanisms for TLS 1.3 -- X25519MLKEM768, SecP256r1MLKEM768, and SecP384r1MLKEM1024 -- that combine the post-quantum ML-KEM (Module-Lattice-Based Key Encapsulation Mechanism) with an ECDHE (Ephemeral Elliptic Curve Diffie-Hellman) exchange.",
+        "supports": "Hybrid groups standardized"
+      }
+    ]
+  },
+  {
+    "id": "gidney-ekera-rsa-20m-qubits-2019",
+    "title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits",
+    "authors": "Craig Gidney, Martin Ekera",
+    "publisher": "arXiv:1905.09749 (published in Quantum 5, 433, 2021)",
+    "date": "2019-05-23",
+    "url": "https://arxiv.org/abs/1905.09749",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits",
+        "supports": "Headline RSA-2048 estimate: 20 million noisy qubits, 8 hours."
+      },
+      {
+        "text": "a surface code cycle time of 1 microsecond, and a reaction time of 10 microseconds",
+        "supports": "Physical assumptions of the 2019 estimate."
+      },
+      {
+        "text": "When factoring 2048 bit RSA integers, our construction's spacetime volume is a hundredfold less than comparable estimates from earlier works",
+        "supports": "Hundredfold reduction over earlier estimates."
+      }
+    ]
+  },
+  {
+    "id": "gidney-rsa-million-qubits-2025",
+    "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits",
+    "authors": "Craig Gidney",
+    "publisher": "arXiv:2505.15917 (Google Quantum AI)",
+    "date": "2025-05-21",
+    "url": "https://arxiv.org/abs/2505.15917",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "I estimate that a 2048 bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits.",
+        "supports": "Headline 2025 RSA-2048 estimate."
+      },
+      {
+        "text": "In Gidney+Ekerå 2019, I co-published an estimate stating that 2048 bit RSA integers could be factored in eight hours by a quantum computer with 20 million noisy qubits.",
+        "supports": "The 2019 baseline restated by the author."
+      },
+      {
+        "text": "a uniform gate error rate of 0.1%, a surface code cycle time of 1 microsecond, and a control system reaction time of 10 microseconds",
+        "supports": "Same physical assumptions as 2019."
+      },
+      {
+        "text": "The total number of physical qubits is 897864.",
+        "supports": "Exact physical qubit count before rounding to one million."
+      },
+      {
+        "text": "time estimate per factoring: 4.96 days. Which I round up to a week for slack.",
+        "supports": "Runtime before rounding to a week."
+      },
+      {
+        "text": "Without changing the physical assumptions made by this paper, I see no way reduce the qubit count by another order of magnitude.",
+        "supports": "Author's view on further reductions under the same assumptions."
+      },
+      {
+        "text": "vulnerable systems should be deprecated after 2030 and disallowed after 2035. Not because I expect sufficiently large quantum computers to exist by 2030, but because I prefer security to not be contingent on progress being slow.",
+        "supports": "Author endorses the NIST IR 8547 draft 2030/2035 dates."
+      }
+    ]
+  },
+  {
+    "id": "roetteler-ecc-resource-estimates-2017",
+    "title": "Quantum resource estimates for computing elliptic curve discrete logarithms",
+    "authors": "Martin Roetteler, Michael Naehrig, Krysta M. Svore, Kristin Lauter",
+    "publisher": "arXiv:1706.06752 (ASIACRYPT 2017)",
+    "date": "2017-06-21",
+    "url": "https://arxiv.org/abs/1706.06752",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST standardized curve P-256 needs 2330 logical qubits",
+        "supports": "P-256 logical qubit estimate."
+      },
+      {
+        "text": "the full Shor algorithm would need about 1.26 · 1011 Toffoli gates",
+        "supports": "P-256 Toffoli count (1.26 x 10^11; superscript lost in text extraction)."
+      },
+      {
+        "text": "Shor's factoring algorithm for a 3072-bit modulus needs 6146 qubits",
+        "supports": "Comparison with RSA-3072."
+      },
+      {
+        "text": "suggesting that indeed ECC is an easier target than RSA",
+        "supports": "ECC needs fewer qubits than RSA at comparable classical security."
+      }
+    ]
+  },
+  {
+    "id": "haner-ecc-improved-circuits-2020",
+    "title": "Improved quantum circuits for elliptic curve discrete logarithms",
+    "authors": "Thomas Haner, Samuel Jaques, Michael Naehrig, Martin Roetteler, Mathias Soeken",
+    "publisher": "arXiv:2001.09580 (PQCrypto 2020)",
+    "date": "2020-01-27",
+    "url": "https://arxiv.org/abs/2001.09580",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "for solving the ECDLP on a 256-bit elliptic curve, we reduce the number of qubits from 2338 to 2124, improve the T -count by a factor of 119 and the T -depth by a factor of 54",
+        "supports": "256-bit ECDLP logical qubit estimate of 2124."
+      }
+    ]
+  },
+  {
+    "id": "litinski-ecc-50m-toffoli-2023",
+    "title": "How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates",
+    "authors": "Daniel Litinski",
+    "publisher": "arXiv:2306.08585 (PsiQuantum)",
+    "date": "2023-06-14",
+    "url": "https://arxiv.org/abs/2306.08585",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "How to compute a 256-bit elliptic curve private key with only 50 million Toffoli gates",
+        "supports": "Toffoli count per 256-bit key."
+      },
+      {
+        "text": "one key can be generated every 10 minutes using 6000 modules with 1152 physical qubits each",
+        "supports": "Active-volume photonic architecture estimate."
+      },
+      {
+        "text": "a device with strict 2D-local connectivity requires more qubits and produces one key every 38 hours",
+        "supports": "2D-local comparison."
+      }
+    ]
+  },
+  {
+    "id": "webber-bitcoin-hardware-specs-2022",
+    "title": "The impact of hardware specifications on reaching quantum advantage in the fault tolerant regime",
+    "authors": "Mark Webber, Vincent Elfving, Sebastian Weidt, Winfried K. Hensinger",
+    "publisher": "AVS Quantum Science 4, 013801 (arXiv:2108.12371)",
+    "date": "2022-01",
+    "url": "https://arxiv.org/abs/2108.12371",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "It would require approximately 317 million physical qubits to break the encryption within one hour using the surface code",
+        "supports": "Bitcoin 256-bit ECC within one hour."
+      },
+      {
+        "text": "To break the encryption instead within one day it would require 13 million physical qubits.",
+        "supports": "Bitcoin 256-bit ECC within one day."
+      }
+    ]
+  },
+  {
+    "id": "gouzien-cat-qubit-ecdlp-2023",
+    "title": "Performance Analysis of a Repetition Cat Code Architecture: Computing 256-bit Elliptic Curve Logarithm in 9 Hours with 126133 Cat Qubits",
+    "authors": "Elie Gouzien, Diego Ruiz, Francois-Marie Le Regent, Jeremie Guillaud, Nicolas Sangouard",
+    "publisher": "arXiv:2302.06639 (Physical Review Letters 131, 2023)",
+    "date": "2023-02-13",
+    "url": "https://arxiv.org/abs/2302.06639",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "such an architecture can compute a 256-bit elliptic curve logarithm in 9 h with 126133 cat qubits",
+        "supports": "Cat-qubit architecture estimate."
+      }
+    ]
+  },
+  {
+    "id": "chevignard-fouque-schrottenloher-rsa-qubits-2024",
+    "title": "Reducing the Number of Qubits in Quantum Factoring",
+    "authors": "Clemence Chevignard, Pierre-Alain Fouque, Andre Schrottenloher",
+    "publisher": "IACR ePrint 2024/222",
+    "date": "2024-02-13",
+    "url": "https://eprint.iacr.org/2024/222",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "To factor an RSA-2048 instance, we estimate that 1730 logical qubits and $2^{36}$ Toffoli gates will suffice for a single run, and the algorithm needs on average 40 runs.",
+        "supports": "RSA-2048 logical-qubit-minimized estimate."
+      }
+    ]
+  },
+  {
+    "id": "chevignard-fouque-schrottenloher-ecdlp-qubits-2026",
+    "title": "Reducing the Number of Qubits in Quantum Discrete Logarithms on Elliptic Curves",
+    "authors": "Clemence Chevignard, Pierre-Alain Fouque, Andre Schrottenloher",
+    "publisher": "IACR ePrint 2026/280",
+    "date": "2026-02-17",
+    "url": "https://eprint.iacr.org/2026/280",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "For $n = 256$ we estimate that 1193 qubits would be necessary, with 22 independent runs, using $2^{38.98}$ Toffoli gates each.",
+        "supports": "256-bit ECDLP logical qubit estimate."
+      },
+      {
+        "text": "recent work by Gidney (arXiv 2025) estimates 2043 logical qubits for breaking 3072-bit RSA",
+        "supports": "RSA-3072 logical qubit figure as cited."
+      }
+    ]
+  },
+  {
+    "id": "gu-ecc-2d-lattice-2025",
+    "title": "Resource analysis of Shor's elliptic curve algorithm with an improved quantum adder on a two-dimensional lattice",
+    "authors": "Quan Gu, Han Ye, Junjie Chen, Xiongfeng Ma",
+    "publisher": "arXiv:2510.23212",
+    "date": "2025-10-27",
+    "url": "https://arxiv.org/abs/2510.23212",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "breaking the NIST P-256 curve, which underlies most modern public-key infrastructures and the security of Bitcoin, requires about $4300$ logical qubits and logical Toffoli fidelity about $10^{-9}$",
+        "supports": "P-256 estimate on a 2D nearest-neighbour architecture."
+      }
+    ]
+  },
+  {
+    "id": "khajeian-distributed-ecdlp-2026",
+    "title": "Resource Estimation of the Distributed Quantum Algorithm for the Elliptic Curve Logarithm Problem",
+    "authors": "MohamadAli Khajeian",
+    "publisher": "IACR ePrint 2026/1244",
+    "date": "2026-06-11",
+    "url": "https://eprint.iacr.org/2026/1244",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the zero-quantum-communication variant operates with 1094 to 1154 logical qubits per node, whereas the teleportation-based variant requires as few as 856 to 1098 logical qubits per node",
+        "supports": "Distributed ECDLP per-node estimate."
+      }
+    ]
+  },
+  {
+    "id": "dallaire-demers-ecdlp-challenges-2025",
+    "title": "Brace for impact: ECDLP challenges for quantum cryptanalysis",
+    "authors": "Pierre-Luc Dallaire-Demers, William Doyle, Timothy Foo",
+    "publisher": "arXiv:2508.14011",
+    "date": "2025-08-19",
+    "url": "https://arxiv.org/abs/2508.14011",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Under explicit and testable assumptions on physical error rates, code distances, and non-Clifford supply, our scenarios place the full 256-bit instance within a 2027--2033 window.",
+        "supports": "Scenario window for a 256-bit secp256k1 break."
+      }
+    ]
+  },
+  {
+    "id": "babbush-ecc-cryptocurrency-whitepaper-2026",
+    "title": "Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations",
+    "authors": "Ryan Babbush, Adam Zalcman, Craig Gidney, Michael Broughton, Tanuj Khattar, Hartmut Neven, Thiago Bergamaschi, Justin Drake, Dan Boneh",
+    "publisher": "arXiv:2603.28846 (Google Quantum AI, Ethereum Foundation, Stanford)",
+    "date": "2026-03-30",
+    "url": "https://arxiv.org/abs/2603.28846",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We demonstrate that Shor's algorithm for this problem can execute with either <1200 logical qubits and <90 million Toffoli gates or <1450 logical qubits and <70 million Toffoli gates.",
+        "supports": "256-bit ECDLP logical estimate."
+      },
+      {
+        "text": "On superconducting architectures with 1e-3 physical error rates and planar connectivity, those circuits can execute in minutes using fewer than half a million physical qubits.",
+        "supports": "Physical qubit estimate and runtime."
+      },
+      {
+        "text": "In the interest of responsible disclosure, we use a zero-knowledge proof to validate these results without disclosing attack vectors.",
+        "supports": "Disclosure method."
+      },
+      {
+        "text": "could be realized with fewer than half a million physical qubits (nearly a 20 fold reduction over prior estimates [44])",
+        "supports": "Reduction versus Litinski 2023."
+      },
+      {
+        "text": "then 70 or 90 million Toffoli gates can be resolved in 18 or 23 minutes on a superconducting CRQC",
+        "supports": "Wall-clock runtime."
+      },
+      {
+        "text": "we assume that first-generation fast-clock CRQCs may be able to solve ECDLP on secp256k1 and similar elliptic curves in about 9 minutes on average",
+        "supports": "Primed-state runtime."
+      },
+      {
+        "text": "The probability of success is slightly less than 41% under the idealized assumptions stated in the caption.",
+        "supports": "On-spend attack success probability against Bitcoin."
+      },
+      {
+        "text": "A little over 1.7 million bitcoin (nearly 9% of all bitcoin) is secured by P2PK locking scripts.",
+        "supports": "Exposed P2PK holdings."
+      },
+      {
+        "text": "The total amount of dormant quantumvulnerable bitcoin may reach 2.3 million BTC when all script types are considered.",
+        "supports": "Dormant vulnerable holdings."
+      },
+      {
+        "text": "Our analysis reveals that the first fast-clock CRQCs would enable on-spend attacks on public mempool transactions of some cryptocurrencies.",
+        "supports": "Fast-clock vs slow-clock distinction."
+      },
+      {
+        "text": "Similarly, the recently introduced \"Pinnacle\" architecture [118] suggests breaking 2048-bit RSA with fewer than one hundred thousand superconducting qubits, but relies on even more challenging degree-ten, non-planar connectivity",
+        "supports": "Google authors' caveat on the Pinnacle estimate."
+      },
+      {
+        "text": "and would require nearly a month of runtime",
+        "supports": "Pinnacle runtime caveat."
+      }
+    ]
+  },
+  {
+    "id": "google-research-ecc-disclosure-blog-2026",
+    "title": "Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly",
+    "authors": "Google Quantum AI (Ryan Babbush, Hartmut Neven)",
+    "publisher": "Google Research blog",
+    "date": "2026-03-31",
+    "url": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We estimate that these circuits can be executed on a superconducting qubit CRQC with fewer than 500,000 physical qubits",
+        "supports": "Physical qubit estimate."
+      },
+      {
+        "text": "This is an approximately 20-fold reduction in the number of physical qubits required to solve ECDLP-256",
+        "supports": "Size of reduction."
+      },
+      {
+        "text": "we engaged with the U.S. government",
+        "supports": "Pre-publication engagement with government."
+      },
+      {
+        "text": "which allows third parties to verify our claims without us leaking sensitive attack details",
+        "supports": "Zero-knowledge proof purpose."
+      }
+    ]
+  },
+  {
+    "id": "pcgamer-google-qday-2032-2026",
+    "title": "Google says quantum computing will crack bitcoin cryptography sooner than expected, estimating a 10% chance of 'Q-Day' by 2032",
+    "authors": "PC Gamer",
+    "publisher": "PC Gamer",
+    "date": "2026-03",
+    "url": "https://www.pcgamer.com/hardware/google-says-quantum-computing-will-crack-bitcoin-cryptography-sooner-than-expected-estimating-a-10-percent-chance-of-q-day-by-2032",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "IMO there's at least a 10% chance that by 2032 a quantum computer recovers a secp256k1 ECDSA private key from an exposed public key,\" Drake said on X.",
+        "supports": "Co-author Justin Drake's personal probability; the headline attributes it to Google."
+      }
+    ]
+  },
+  {
+    "id": "webster-pinnacle-rsa-2026",
+    "title": "The Pinnacle Architecture: Reducing the cost of breaking RSA-2048 to 100 000 physical qubits using quantum LDPC codes",
+    "authors": "Paul Webster, Lucas Berent, Omprakash Chandra, Evan T. Hockings, Nouedyn Baspin, Felix Thomsen, Samuel C. Smith, Lawrence Z. Cohen",
+    "publisher": "arXiv:2602.11457 (Iceberg Quantum)",
+    "date": "2026-02-12",
+    "url": "https://arxiv.org/abs/2602.11457",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we show that 2048-bit RSA integers can be factored with fewer than one hundred thousand physical qubits, given a physical error rate of $10^{-3}$, code cycle time of $1$ microsecond and a reaction time of $10$ microseconds",
+        "supports": "QLDPC-based RSA-2048 estimate."
+      }
+    ]
+  },
+  {
+    "id": "webster-frozen-pinnacle-2026",
+    "title": "The Pinnacle Architecture with fixed connectivity of degree eight",
+    "authors": "Paul Webster, Tom Peham, Lawrence Z. Cohen",
+    "publisher": "arXiv:2609.21249 (Iceberg Quantum)",
+    "date": "2026-09-18",
+    "url": "https://arxiv.org/abs/2609.21249",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we show that a 2048-bit RSA integer can be factored in one month with approximately 120 000 physical qubits",
+        "supports": "Fixed-connectivity (superconducting-compatible) variant."
+      }
+    ]
+  },
+  {
+    "id": "cain-oratomic-10000-atoms-2026",
+    "title": "Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits",
+    "authors": "Madelyn Cain, Qian Xu, Robbie King, Lewis R. B. Picard, Harry Levine, Manuel Endres, John Preskill, Hsin-Yuan Huang, Dolev Bluvstein",
+    "publisher": "arXiv:2603.28627 (Oratomic, Caltech)",
+    "date": "2026-03-30",
+    "url": "https://arxiv.org/abs/2603.28627",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we show that Shor's algorithm can be executed at cryptographically relevant scales with as few as 10,000 reconfigurable atomic qubits",
+        "supports": "Minimum neutral-atom count."
+      },
+      {
+        "text": "the runtime for discrete logarithms on the P-256 elliptic curve could be just a few days for a system with 26,000 physical qubits, while the runtime for factoring RSA-2048 integers is one to two orders of magnitude longer",
+        "supports": "P-256 and RSA-2048 runtimes."
+      },
+      {
+        "text": "Although substantial engineering challenges remain",
+        "supports": "Authors' caveat."
+      }
+    ]
+  },
+  {
+    "id": "tqi-three-papers-qday-2026",
+    "title": "Q-Day Just Got Closer: Three Papers in Three Months Are Rewriting the Quantum Threat Timeline",
+    "authors": "The Quantum Insider",
+    "publisher": "The Quantum Insider",
+    "date": "2026-03-31",
+    "url": "https://thequantuminsider.com/2026/03/31/q-day-just-got-closer-three-papers-in-three-months-are-rewriting-the-quantum-threat-timeline/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Bloomberg ran the story within hours.",
+        "supports": "Speed of dissemination of the Google ECC paper."
+      },
+      {
+        "text": "The architecture is validated through numerical simulation, not experimental hardware.",
+        "supports": "Pinnacle caveat."
+      }
+    ]
+  },
+  {
+    "id": "mosca-will-we-be-ready-2015",
+    "title": "Cybersecurity in an era with quantum computers: will we be ready?",
+    "authors": "Michele Mosca",
+    "publisher": "IACR ePrint 2015/1075",
+    "date": "2015",
+    "url": "https://eprint.iacr.org/2015/1075",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "For example, I estimate a $1/2$ chance of breaking RSA-2048 by $2031$.",
+        "supports": "Mosca's 2015 estimate."
+      },
+      {
+        "text": "For systems that aim to provide long-term confidentiality, this migration should happen even sooner.",
+        "supports": "Long-term confidentiality argument."
+      }
+    ]
+  },
+  {
+    "id": "gri-quantum-threat-timeline-2025",
+    "title": "Quantum Threat Timeline Report 2025",
+    "authors": "Michele Mosca, Marco Piani (evolutionQ)",
+    "publisher": "Global Risk Institute",
+    "date": "2026-03-09",
+    "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the likelihood of CRQC within 10 years is between 28% and 49%, while it is between 51% and 70% within 15 years",
+        "supports": "Headline 10- and 15-year probability ranges."
+      },
+      {
+        "text": "This year's survey was answered by 26 experts from Canada and around the world",
+        "supports": "Sample size."
+      },
+      {
+        "text": "estimate of a CRQC being developed within a decade and ~15% within 5 years",
+        "supports": "Optimistic 5-year average."
+      },
+      {
+        "text": "the average estimated probability is ~51% by the 15-year mark, and ~69% by the 20-year mark",
+        "supports": "Pessimistic 15- and 20-year averages."
+      },
+      {
+        "text": "Consensus approaches inevitability: 22/26 (85%) judge the outcome \"likely\" or better",
+        "supports": "30-year view."
+      },
+      {
+        "text": "Half of the respondents (13/26) rate the emergence of a CRQC as ≥1%.",
+        "supports": "5-year tail risk."
+      },
+      {
+        "text": "computer able to factorize a 2048-bit number in less than 24 hours",
+        "supports": "CRQC definition used in the survey."
+      },
+      {
+        "text": "The Mosca inequality (Figure 1) states that if the quantum threat time is less than the combined duration of the shelf-life and migration times, organizations may fail to shield their assets from quantum-enabled breaches.",
+        "supports": "Mosca inequality."
+      }
+    ]
+  },
+  {
+    "id": "gri-quantum-threat-timeline-2024",
+    "title": "Quantum Threat Timeline Report 2024 (Executive Summary)",
+    "authors": "Michele Mosca, Marco Piani (evolutionQ)",
+    "publisher": "Global Risk Institute",
+    "date": "2024-12-06",
+    "url": "https://globalriskinstitute.org/publication/2024-quantum-threat-timeline-report/",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "~34% estimate of a CRQC being developed within a decade (up from 31% in 2023), and ~14% within 5 years (up from 11% in 2023)",
+        "supports": "2024 optimistic averages and 2023 comparison."
+      },
+      {
+        "text": "Even a \"pessimistic\" interpretation gives a ~19% average likelihood estimate of a disruptive quantum threat in the next 10 years.",
+        "supports": "2024 pessimistic 10-year average."
+      },
+      {
+        "text": "combines insights from 32 global experts",
+        "supports": "2024 sample size."
+      }
+    ]
+  },
+  {
+    "id": "bsi-quantum-computer-status-2025",
+    "title": "Status of quantum computer development (Entwicklungsstand Quantencomputer), Version 2.2",
+    "authors": "Bundesamt fur Sicherheit in der Informationstechnik (BSI)",
+    "publisher": "BSI",
+    "date": "2025",
+    "url": "https://bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Quantentechnologien-und-Post-Quanten-Kryptografie/Entwicklungsstand-Quantencomputer/entwicklungsstand-quantencomputer.html",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Our conservative estimate is that, as of the year 2025, cryptographically relevant quantum computers are likely to be available within 15 years.",
+        "supports": "BSI timeline estimate."
+      },
+      {
+        "text": "it is now reasonable to expect the achievement of such a computer by the year 2040",
+        "supports": "BSI 2040 expectation."
+      },
+      {
+        "text": "If the qLDPC-code demonstrators that are currently being developed perform well, this could even go down to about 10 years",
+        "supports": "BSI faster scenario."
+      }
+    ]
+  },
+  {
+    "id": "bsi-pqc-forum-status-2025",
+    "title": "BSI study \"The status of quantum computer development\" (pqc-forum thread on version 2.1)",
+    "authors": "NIST pqc-forum participants including BSI staff",
+    "publisher": "NIST pqc-forum (Google Groups)",
+    "date": "2025-01",
+    "url": "https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/Kc_2F_mwxRo",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The conservative estimate is that cryptographically relevant quantum computers are likely to be available within 16 years.",
+        "supports": "Earlier (version 2.1) BSI estimate of 16 years."
+      }
+    ]
+  },
+  {
+    "id": "nist-ir-8413-third-round-2022",
+    "title": "Status Report on the Third Round of the NIST Post-Quantum Cryptography Standardization Process (NIST IR 8413-upd1)",
+    "authors": "Gorjan Alagic et al.",
+    "publisher": "NIST",
+    "date": "2022-07",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8413-upd1.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Prior to the November 2017 deadline a total of 82 candidate algorithms were submitted. Shortly thereafter, the 69 candidates that met both the submission requirements and the minimum acceptability criteria were accepted into the first round",
+        "supports": "Round 1 counts."
+      },
+      {
+        "text": "candidate algorithms will advance to a fourth round of evaluation: BIKE, Classic McEliece, HQC, and SIKE",
+        "supports": "SIKE advanced to round 4."
+      },
+      {
+        "text": "yielded private key recovery for security category 1 parameters in a little over two days of computation time on a single laptop. Lacking confidence in its security, NIST did not select Rainbow for standardization.",
+        "supports": "Rainbow break and NIST response."
+      }
+    ]
+  },
+  {
+    "id": "bernstein-qrcsp-2023",
+    "title": "Quantifying risks in cryptographic selection processes",
+    "authors": "Daniel J. Bernstein",
+    "publisher": "IACR ePrint 2023/1838",
+    "date": "2023-11-29",
+    "url": "https://eprint.iacr.org/2023/1838",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "These groups of cryptosystems turn out to have currently-known-failure rates that are strikingly high",
+        "supports": "Failure rates of round-1 submissions."
+      }
+    ]
+  },
+  {
+    "id": "bernstein-qrcsp-microblog-2023",
+    "title": "Microblog post announcing \"Quantifying risks in cryptographic selection processes\"",
+    "authors": "Daniel J. Bernstein",
+    "publisher": "microblog.cr.yp.to",
+    "date": "2023-11-23",
+    "url": "https://microblog.cr.yp.to/1700776577/index.html",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "of the 69 round-1 post-quantum submissions, 48% are broken by now (smallest parameters known easier to break than AES-128); of those unbroken in round 1, 25%; of those picked by NIST, 36%.",
+        "supports": "Share of round-1 candidates broken."
+      }
+    ]
+  },
+  {
+    "id": "castryck-decru-sidh-2022",
+    "title": "An efficient key recovery attack on SIDH",
+    "authors": "Wouter Castryck, Thomas Decru",
+    "publisher": "IACR ePrint 2022/975 (EUROCRYPT 2023)",
+    "date": "2022-07-30",
+    "url": "https://eprint.iacr.org/2022/975",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Our Magma implementation breaks SIKEp434, which aims at security level 1, in about ten minutes on a single core.",
+        "supports": "Time to break SIKE level 1 (current revision)."
+      },
+      {
+        "text": "this is the case for SIKE, the instantiation of SIDH that recently advanced to the fourth round of NIST's standardization effort for post-quantum cryptography",
+        "supports": "SIKE was a round-4 candidate."
+      },
+      {
+        "text": "2022-07-30: received",
+        "supports": "Posting date."
+      }
+    ]
+  },
+  {
+    "id": "sike-team-statement",
+    "title": "SIKE: Supersingular Isogeny Key Encapsulation (project site)",
+    "authors": "SIKE team",
+    "publisher": "sike.org",
+    "date": "2022",
+    "url": "https://sike.org/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "SIKE and SIDH are insecure and should not be used.",
+        "supports": "Submitters' own statement."
+      }
+    ]
+  },
+  {
+    "id": "beullens-rainbow-2022",
+    "title": "Breaking Rainbow Takes a Weekend on a Laptop",
+    "authors": "Ward Beullens",
+    "publisher": "IACR ePrint 2022/214 (CRYPTO 2022)",
+    "date": "2022-02-25",
+    "url": "https://eprint.iacr.org/2022/214",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "our attack returns the corresponding secret key after on average 53 hours (one weekend) of computation time on a standard laptop",
+        "supports": "Time to break Rainbow SL1."
+      },
+      {
+        "text": "which is one of the three finalist signature schemes still in the NIST Post-Quantum Cryptography standardization project",
+        "supports": "Rainbow was a finalist."
+      },
+      {
+        "text": "2022-02-25: received",
+        "supports": "Posting date."
+      }
+    ]
+  },
+  {
+    "id": "chen-quantum-lattice-2024",
+    "title": "Quantum Algorithms for Lattice Problems",
+    "authors": "Yilei Chen",
+    "publisher": "IACR ePrint 2024/555",
+    "date": "2024-04-10",
+    "url": "https://eprint.iacr.org/2024/555",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We show a polynomial time quantum algorithm for solving the learning with errors problem (LWE) with certain polynomial modulus-noise ratios.",
+        "supports": "Original claim."
+      },
+      {
+        "text": "Update on April 18: Step 9 of the algorithm contains a bug, which I don't know how to fix.",
+        "supports": "Retraction of the main claim."
+      },
+      {
+        "text": "Now the claim of showing a polynomial time quantum algorithm for solving LWE with polynomial modulus-noise ratios does not hold.",
+        "supports": "Claim withdrawn."
+      },
+      {
+        "text": "2024-04-10: received",
+        "supports": "Posting date."
+      }
+    ]
+  },
+  {
+    "id": "shmueli-chen-error-2024",
+    "title": "Note pointing to an error in Chen's quantum lattice algorithm (ePrint 2024/583)",
+    "authors": "Omri Shmueli",
+    "publisher": "IACR ePrint 2024/583",
+    "date": "2024-04-16",
+    "url": "https://eprint.iacr.org/2024/583",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In this short note we point to an error in the claims of Chen's paper.",
+        "supports": "Independent error report."
+      },
+      {
+        "text": "2024-04-16: received",
+        "supports": "Date received."
+      }
+    ]
+  },
+  {
+    "id": "green-chen-algorithm-2024",
+    "title": "A quick post on Chen's algorithm",
+    "authors": "Matthew Green",
+    "publisher": "A Few Thoughts on Cryptographic Engineering",
+    "date": "2024-04-16",
+    "url": "https://blog.cryptographyengineering.com/2024/04/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Update (April 19): Yilei Chen announced the discovery of a bug in the algorithm, which he does not know how to fix. This was independently discovered by Hongxun Wu and Thomas Vidick.",
+        "supports": "Bug announcement as relayed."
+      },
+      {
+        "text": "If Chen's result can be improved upon, then quantum algorithms could render obsolete an entire generation of \"post-quantum\" lattice-based schemes, forcing cryptographers and industry back to the drawing board.",
+        "supports": "Stakes of the claim."
+      }
+    ]
+  },
+  {
+    "id": "schneier-lattice-quantum-2024",
+    "title": "Lattice-Based Cryptosystems and Quantum Cryptanalysis",
+    "authors": "Bruce Schneier",
+    "publisher": "schneier.com (essay)",
+    "date": "2024-05",
+    "url": "https://www.schneier.com/essays/archives/2024/05/lattice-based-cryptosystems-and-quantum-cryptanalysis.html",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "On April 10, Yilei Chen from Tsinghua University in Beijing posted a paper describing a new quantum attack on that shortest-path lattice problem.",
+        "supports": "Posting date."
+      },
+      {
+        "text": "It was independently discovered by Hongxun Wu from Berkeley and Thomas Vidick from the Weizmann Institute in Israel eight days later. The attack algorithm in its current form doesn't work.",
+        "supports": "Eight days to the bug."
+      },
+      {
+        "text": "They are doing a great job in selecting new algorithms and should not delay anything because of this new research.",
+        "supports": "No change to NIST process recommended."
+      }
+    ]
+  },
+  {
+    "id": "bernstein-kyberslash-2024",
+    "title": "KyberSlash: Exploiting secret-dependent division timings in Kyber implementations",
+    "authors": "Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Paiva, Prasanna Ravi, Goutam Tamvada",
+    "publisher": "IACR ePrint 2024/1049",
+    "date": "2024-06-28",
+    "url": "https://eprint.iacr.org/2024/1049",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "two timing vulnerabilities in several implementations (including the official reference code) of the Kyber Post-Quantum Key Encapsulation Mechanism, recently standardized as ML-KEM",
+        "supports": "Scope of KyberSlash."
+      },
+      {
+        "text": "Kyber secret keys are reliably recovered within minutes for KyberSlash2 and a few hours for KyberSlash1.",
+        "supports": "Severity on embedded platforms."
+      }
+    ]
+  },
+  {
+    "id": "kyberslash-libraries-2025",
+    "title": "KyberSlash: Libraries",
+    "authors": "KyberSlash contributors (Bernstein et al.)",
+    "publisher": "kyberslash.cr.yp.to",
+    "date": "2025-08-22",
+    "url": "https://kyberslash.cr.yp.to/libraries.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "pq-crystals/kyber/ref: patched 1 December 2023 for KyberSlash1; patched 30 December 2023 for KyberSlash2",
+        "supports": "Reference implementation patch dates."
+      },
+      {
+        "text": "patched downstream in Signal on 5 January 2024",
+        "supports": "Signal downstream patch."
+      },
+      {
+        "text": "Kyber libraries that have divisions with secret inputs as of 22 August 2025",
+        "supports": "Some libraries remained unpatched in August 2025."
+      },
+      {
+        "text": "Argyle-Software/kyber: not patched yet",
+        "supports": "Unpatched library example."
+      }
+    ]
+  },
+  {
+    "id": "nvd-cve-2024-37880",
+    "title": "CVE-2024-37880 (Kyber reference implementation compiler-introduced timing leak, 'Clangover')",
+    "authors": "NIST National Vulnerability Database",
+    "publisher": "NIST NVD",
+    "date": "2024-06-10",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37880",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "has a timing side channel that allows attackers to recover an ML-KEM 512 secret key in minutes",
+        "supports": "Clangover severity."
+      },
+      {
+        "text": "2024-06-10",
+        "supports": "Publication date."
+      }
+    ]
+  },
+  {
+    "id": "karabulut-caliptra-mldsa-cpa-2025",
+    "title": "Efficient CPA Attack on Hardware Implementation of ML-DSA in Post-Quantum Root of Trust",
+    "authors": "Merve Karabulut, Reza Azarderakhsh",
+    "publisher": "IACR ePrint 2025/009",
+    "date": "2025-01-02",
+    "url": "https://eprint.iacr.org/2025/009",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Our findings reveal that an adversary can extract the secret keys using only 10,000 power traces.",
+        "supports": "Hardware ML-DSA side-channel result."
+      },
+      {
+        "text": "With access to these keys, an attacker could forge signatures for certificate generation, thereby compromising the integrity of the root of trust.",
+        "supports": "Consequence."
+      }
+    ]
+  },
+  {
+    "id": "zhao-mldsa-horizontal-fusion-2026",
+    "title": "When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation",
+    "authors": "Yuhan Zhao, Dalin He, Wei Cheng, Yuejun Liu, Jingdian Ming, Yongbin Zhou",
+    "publisher": "IACR ePrint 2026/1904",
+    "date": "2026-09-07",
+    "url": "https://eprint.iacr.org/2026/1904",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we achieve full key recovery using merely 4 traces against ML-DSA-87 (the highest security parameter set) with non-profiling correlation analysis",
+        "supports": "Unprotected implementation result."
+      },
+      {
+        "text": "On the state-of-the-art first-order masked ML-DSA implementation, our attack extracts the secret key using no more than 90 traces.",
+        "supports": "Masked implementation result."
+      }
+    ]
+  },
+  {
+    "id": "ietf-tls-hybrid-design-16",
+    "title": "Hybrid key exchange in TLS 1.3 (draft-ietf-tls-hybrid-design-16)",
+    "authors": "Douglas Stebila, Scott Fluhrer, Shay Gueron",
+    "publisher": "IETF",
+    "date": "2025-09",
+    "url": "https://datatracker.ietf.org/doc/html/draft-ietf-tls-hybrid-design",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The primary goal of a hybrid key exchange mechanism is to facilitate the establishment of a shared secret which remains secure as long as one of the component key exchange mechanisms remains unbroken.",
+        "supports": "Hybrid rationale."
+      },
+      {
+        "text": "Hybrid key exchange refers to using multiple key exchange algorithms simultaneously and combining the result with the goal of providing security even if a way is found to defeat the encryption for all but one of the component algorithms.",
+        "supports": "Hybrid definition."
+      }
+    ]
+  },
+  {
+    "id": "nist-cswp-39-crypto-agility-2025",
+    "title": "Considerations for Achieving Cryptographic Agility (NIST CSWP 39)",
+    "authors": "Elaine Barker, Lily Chen, David Cooper, Dustin Moody, Andrew Regenscheid, Murugiah Souppaya, William Newhouse, Russ Housley, Sean Turner, William Barker, Karen Kent",
+    "publisher": "NIST",
+    "date": "2025-12-19",
+    "url": "https://csrc.nist.gov/pubs/cswp/39/considerations-for-achieving-cryptographic-agility/final",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Cryptographic (crypto) agility refers to the capabilities needed to replace and adapt cryptographic algorithms in protocols, applications, software, hardware, firmware, and infrastructures while preserving security and ongoing operations.",
+        "supports": "Definition of crypto agility, the fallback mechanism if a PQC algorithm falls."
+      },
+      {
+        "text": "Date Published: December 19, 2025",
+        "supports": "Publication date."
+      }
+    ]
+  },
+  {
+    "id": "anthropic-formal-math-lattices-2026",
+    "title": "Four papers on lattices: a Lean 4 formalization (anthropics/formal-math, lattices folder README)",
+    "authors": "Anthropic",
+    "publisher": "GitHub (anthropics/formal-math)",
+    "date": "2026-11-30",
+    "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This folder holds four papers on lattice problems and lattice-based cryptography, and a Lean 4 formalization of their results.",
+        "supports": "What was published."
+      },
+      {
+        "text": "The results were discovered by an internal research Claude model. The formalization was written by AI models.",
+        "supports": "AI-discovered results."
+      },
+      {
+        "text": "The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.",
+        "supports": "Authors' own statement of practical impact."
+      },
+      {
+        "text": "Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+        "supports": "Title of the main paper."
+      }
+    ]
+  }
+]
