@@ -11,8 +11,17 @@
       "low": 0,
       "high": 0.01,
       "confidence": "medium",
-      "basis": "Nobody exploits a break before it is published by people who publish."
-    }
+      "basis": "People who publish do not exploit; before posting, the only others who know are the maintainers they warn, as SIKE's team was told 8 days ahead {c-sike-notified-to-public}.",
+      "facts": [
+        "c-sike-notified-to-public"
+      ]
+    },
+    "cases": [
+      "sike",
+      "rainbow",
+      "shattered",
+      "chen-quantum-lattice-2024"
+    ]
   },
   {
     "id": "coordinated",
@@ -26,8 +35,26 @@
       "low": 0,
       "high": 0.02,
       "confidence": "low",
-      "basis": "Leaks during an embargo are rare."
-    }
+      "basis": "None of the cryptographic cases in the record shows exploitation during the embargo. The embargo-time exploitation that is documented began before the researcher's report (ProxyLogon) {c-ms-mapp-leak-proxylogon-exploitation-to-notified} or after partners were briefed (the 2025 SharePoint flaws) {c-ms-mapp-leak-toolshell-mapp-to-exploitation}, which the model carries as rediscovery and partner-leak channels.",
+      "facts": [
+        "c-ms-mapp-leak-proxylogon-exploitation-to-notified",
+        "c-ms-mapp-leak-toolshell-mapp-to-exploitation"
+      ]
+    },
+    "cases": [
+      "heartbleed",
+      "roca",
+      "logjam",
+      "debian-openssl",
+      "psychic-signatures",
+      "zerologon",
+      "terrapin",
+      "kyberslash",
+      "bitcoin-cve-2018-17144",
+      "zcash-counterfeiting-2019",
+      "eucleak",
+      "ms-mapp-leak"
+    ]
   },
   {
     "id": "allied-held",
@@ -41,8 +68,21 @@
       "low": 0.01,
       "high": 0.12,
       "confidence": "low",
-      "basis": "Retained breaks are used against chosen targets, not broadly."
-    }
+      "basis": "Retained breaks are used against chosen targets: GCHQ treated the fact of a decryption capability as too fragile to risk {d-nsa-bullrun-fact-of-fragility}, though Flame still reached thousands of machines {c-flame-md5-victims}. No measure of breadth exists.",
+      "facts": [
+        "d-nsa-bullrun-fact-of-fragility",
+        "c-flame-md5-victims"
+      ]
+    },
+    "cases": [
+      "curveball",
+      "dual-ec-drbg",
+      "bullrun-1024-dh",
+      "gemalto-sim-keys",
+      "crypto-ag",
+      "eternalblue",
+      "flame-md5"
+    ]
   },
   {
     "id": "adversary-held",
@@ -56,8 +96,18 @@
       "low": 0.02,
       "high": 0.2,
       "confidence": "low",
-      "basis": "A state uses a held break against many targets, but discreetly."
-    }
+      "basis": "A rival state uses a held break against many targets but discreetly: the rogue DigiNotar certificate was in use for 30 days {c-diginotar-exploitation-window} and Storm-0558 read mailboxes for 31 {c-storm-0558-intrusion-to-detection} before anyone noticed. No measure of breadth exists.",
+      "facts": [
+        "c-diginotar-exploitation-window",
+        "c-storm-0558-intrusion-to-detection"
+      ]
+    },
+    "cases": [
+      "juniper-screenos",
+      "diginotar",
+      "xz-backdoor",
+      "storm-0558"
+    ]
   },
   {
     "id": "criminal",
@@ -71,7 +121,13 @@
       "low": 0.05,
       "high": 0.35,
       "confidence": "low",
-      "basis": "Monetization is broad but limited to what can be turned into money."
-    }
+      "basis": "Monetization is broad but limited to what turns into money: weak wallet generators exposed about $30 million in Trust Wallet's case {s-trust-wallet-at-risk}, while realized thefts ran to $170,000 there {s-trust-wallet-losses} and over $900,000 in Milk Sad's {s-milksad-losses}.",
+      "facts": [
+        "s-trust-wallet-at-risk",
+        "s-trust-wallet-losses",
+        "s-milksad-losses"
+      ]
+    },
+    "cases": []
   }
 ]

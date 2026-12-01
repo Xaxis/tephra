@@ -14,7 +14,13 @@
     "label": "Open researchers",
     "group": "discoverers",
     "kind": "academia",
-    "summary": "Academic and independent cryptanalysts who publish their results, usually on IACR ePrint or at conferences."
+    "summary": "Academic and independent cryptanalysts who publish their results, usually on IACR ePrint or at conferences.",
+    "sources": [
+      "iacr-eprint-about"
+    ],
+    "facts": [
+      "d-nsa-eprint-immediate"
+    ]
   },
   {
     "id": "cvd-researchers",
@@ -22,7 +28,11 @@
     "label": "Private reporters",
     "group": "discoverers",
     "kind": "researcher",
-    "summary": "Researchers and vendor security teams who report a flaw privately and agree an embargo before going public."
+    "summary": "Researchers and vendor security teams who report a flaw privately and agree an embargo before going public.",
+    "sources": [
+      "householder-cert-guide-cvd-2017",
+      "google-project-zero-disclosure-policy"
+    ]
   },
   {
     "id": "allied-agency",
@@ -30,7 +40,12 @@
     "label": "Allied agency",
     "group": "discoverers",
     "kind": "agency",
-    "summary": "NSA, GCHQ and their Five Eyes peers: agencies with both a code-making and a code-breaking mission."
+    "summary": "NSA, GCHQ and their Five Eyes peers: agencies with both a code-making and a code-breaking mission.",
+    "sources": [
+      "whitehouse-vep-charter-2017",
+      "gchq-equities-process-2018",
+      "propublica-nsa-encryption-2013"
+    ]
   },
   {
     "id": "adversary-agency",
@@ -39,7 +54,13 @@
     "group": "discoverers",
     "kind": "adversary",
     "hostile": true,
-    "summary": "A rival state's intelligence or military service that finds a break and keeps it."
+    "summary": "A rival state's intelligence or military service that finds a break and keeps it.",
+    "sources": [
+      "microsoft-digital-defense-report-2022"
+    ],
+    "facts": [
+      "d-eq-cn-rmsv-2day"
+    ]
   },
   {
     "id": "criminal-group",
@@ -48,7 +69,10 @@
     "group": "discoverers",
     "kind": "criminal",
     "hostile": true,
-    "summary": "A financially motivated group that finds or buys a break and monetizes it."
+    "summary": "A financially motivated group that finds or buys a break and monetizes it.",
+    "sources": [
+      "milksad-disclosure-2023"
+    ]
   },
   {
     "id": "equities-board",
@@ -56,7 +80,16 @@
     "label": "Equities review",
     "group": "gatekeepers",
     "kind": "government",
-    "summary": "The interagency process (the US Vulnerabilities Equities Process, GCHQ's equities process and peers) that decides whether a government-found flaw is disclosed or retained."
+    "summary": "The interagency process (the US Vulnerabilities Equities Process, GCHQ's equities process and peers) that decides whether a government-found flaw is disclosed or retained.",
+    "sources": [
+      "whitehouse-vep-charter-2017",
+      "gchq-equities-process-2018",
+      "cse-equities-management-framework"
+    ],
+    "facts": [
+      "d-eq-nsa-91pct-2015",
+      "d-eq-vep-fy23-disclosed"
+    ]
   },
   {
     "id": "retained",
@@ -64,7 +97,12 @@
     "label": "Retained",
     "group": "gatekeepers",
     "kind": "agency",
-    "summary": "A break the agency keeps for intelligence or military use, re-reviewed periodically."
+    "summary": "A break the agency keeps for intelligence or military use, re-reviewed periodically.",
+    "facts": [
+      "d-eq-vep-restrict-annual",
+      "d-eq-uk-review-12m",
+      "d-eq-ca-review-12m"
+    ]
   },
   {
     "id": "coordinators",
@@ -72,7 +110,14 @@
     "label": "Coordinators",
     "group": "gatekeepers",
     "kind": "coordinator",
-    "summary": "CERT/CC, CISA, national CERTs and the CVE program: they route reports to vendors and set disclosure dates."
+    "summary": "CERT/CC, CISA, national CERTs and the CVE program: they route reports to vendors and set disclosure dates.",
+    "sources": [
+      "certcc-disclosure-policy",
+      "cisa-cvd-process"
+    ],
+    "facts": [
+      "d-coord-certcc-45-day"
+    ]
   },
   {
     "id": "standards",
@@ -80,7 +125,11 @@
     "label": "Standards bodies",
     "group": "gatekeepers",
     "kind": "standards",
-    "summary": "NIST, the IETF and its research group CFRG, ISO and EMVCo: they withdraw, deprecate and replace algorithms."
+    "summary": "NIST, the IETF and its research group CFRG, ISO and EMVCo: they withdraw, deprecate and replace algorithms.",
+    "sources": [
+      "nist-ir-7977-2016",
+      "ietf-cfrg-charter"
+    ]
   },
   {
     "id": "vendors",
@@ -88,7 +137,10 @@
     "label": "Vendors",
     "group": "builders",
     "kind": "vendor",
-    "summary": "Companies and open-source maintainers who ship the affected code."
+    "summary": "Companies and open-source maintainers who ship the affected code.",
+    "facts": [
+      "d-norms-pz-avg-fix-2019-2021"
+    ]
   },
   {
     "id": "embargo-partners",
@@ -96,7 +148,16 @@
     "label": "Embargo partners",
     "group": "builders",
     "kind": "operator",
-    "summary": "Those told early so fixes are ready on disclosure day: Linux distributions, cloud providers, security vendors in programs like Microsoft's MAPP."
+    "summary": "Those told early so fixes are ready on disclosure day: Linux distributions, cloud providers, security vendors in programs like Microsoft's MAPP.",
+    "sources": [
+      "openwall-distros-policy",
+      "msrc-mapp-page",
+      "openssl-security-policy"
+    ],
+    "facts": [
+      "d-coord-distros-max-embargo",
+      "d-norms-openssl-prenotify"
+    ]
   },
   {
     "id": "fix-released",

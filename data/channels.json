@@ -11,7 +11,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
@@ -20,7 +20,12 @@
         "ref": "adversary-rediscovery-per-year"
       }
     },
-    "onlyIfSecret": true
+    "onlyIfSecret": true,
+    "note": "A constant hazard from day 0. Rediscovery in the record clusters soon after the first find (Heartbleed was found twice within about two weeks; a hostile group exploited the ProxyLogon flaws before the researcher reported them), which a constant hazard cannot show.",
+    "sources": [
+      "ablon-bogart-rand-zero-days-2017",
+      "herr-schneier-morris-taking-stock-2017"
+    ]
   },
   {
     "id": "world-rediscovers-open",
@@ -34,7 +39,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
@@ -43,7 +48,11 @@
         "ref": "open-rediscovery-per-year"
       }
     },
-    "onlyIfSecret": true
+    "onlyIfSecret": true,
+    "sources": [
+      "ablon-bogart-rand-zero-days-2017",
+      "herr-schneier-morris-taking-stock-2017"
+    ]
   },
   {
     "id": "open-publishes",
@@ -57,27 +66,53 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "lognormal",
       "medianDays": {
         "kind": "assumption",
-        "value": 21,
+        "value": 14,
         "low": 3,
-        "high": 60,
+        "high": 45,
         "confidence": "low",
-        "basis": "TODO: SIKE and Rainbow went straight to ePrint."
+        "basis": "Breaks of public algorithms go to ePrint with no embargo {d-nsa-eprint-immediate}; SIKE's team was told 8 days before its break was posted {c-sike-notified-to-public}. About two weeks allows for checking the result and warning maintainers.",
+        "facts": [
+          "d-nsa-eprint-immediate",
+          "c-sike-notified-to-public"
+        ]
       },
       "p90Days": {
         "kind": "assumption",
-        "value": 90,
+        "value": 100,
         "low": 30,
-        "high": 240,
+        "high": 250,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Finders who warn affected vendors first wait months: the SHA-1 chosen-prefix authors told GnuPG 98 days before posting {c-shattered-shambles-notified-to-public} and OpenSSL 24 days before {d-nsa-shambles-short-lead-others}.",
+        "facts": [
+          "c-shattered-shambles-notified-to-public",
+          "d-nsa-shambles-short-lead-others"
+        ]
       }
-    }
+    },
+    "calibration": [
+      {
+        "case": "sike",
+        "days": 8,
+        "note": "SIKE's team was told 8 days before the break was posted; the finding itself is undated, so finding to publication took at least this long.",
+        "fact": "c-sike-notified-to-public"
+      },
+      {
+        "case": "shattered",
+        "days": 98,
+        "note": "SHA-1 chosen-prefix collision (2020): GnuPG was told of the found collision 98 days before publication.",
+        "fact": "c-shattered-shambles-notified-to-public"
+      }
+    ],
+    "sources": [
+      "iacr-eprint-about",
+      "leurent-peyrin-shambles-site-2020"
+    ]
   },
   {
     "id": "open-tells-standards",
@@ -91,17 +126,20 @@
       "low": 0.4,
       "high": 0.95,
       "confidence": "low",
-      "basis": "Researchers breaking a standard usually notify its maintainers."
+      "basis": "Finders of a break in a standard usually warn its maintainers: SIKE's team was told before the posting {c-sike-notified-to-public}. Not always: the SHA-1 chosen-prefix authors said they could not notify everyone [@leurent-peyrin-shambles-site-2020], and no notice is documented before the Rainbow break.",
+      "facts": [
+        "c-sike-notified-to-public"
+      ]
     },
     "delay": {
       "dist": "lognormal",
       "medianDays": {
         "kind": "assumption",
-        "value": 7,
+        "value": 5,
         "low": 1,
-        "high": 30,
+        "high": 21,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Judgment: the warning comes before or with the posting, which Tephra puts at about two weeks. No finding-to-notice interval is published for a cryptanalytic break."
       },
       "p90Days": {
         "kind": "assumption",
@@ -109,9 +147,15 @@
         "low": 10,
         "high": 90,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Judgment, matched to the slow end of publication: the SHA-1 chosen-prefix authors reached OpenSSL 24 days before posting {d-nsa-shambles-short-lead-others}.",
+        "facts": [
+          "d-nsa-shambles-short-lead-others"
+        ]
       }
-    }
+    },
+    "sources": [
+      "leurent-peyrin-shambles-site-2020"
+    ]
   },
   {
     "id": "cvd-reports-vendor",
@@ -125,27 +169,85 @@
       "low": 0.8,
       "high": 1,
       "confidence": "medium",
-      "basis": "Coordinated disclosure starts with the vendor."
+      "basis": "Coordinated disclosure starts with the vendor; in every coordinated case in the record the finder reached the vendor or maintainer, mostly within days."
     },
     "delay": {
       "dist": "lognormal",
       "medianDays": {
         "kind": "assumption",
-        "value": 7,
-        "low": 1,
-        "high": 30,
-        "confidence": "low",
-        "basis": "TODO"
+        "value": 1,
+        "low": 0.5,
+        "high": 7,
+        "confidence": "medium",
+        "basis": "Finding to first report took a median of 1 day across seven cases: the same day for Psychic Signatures, xz and Bitcoin {c-psychic-signatures-discovered-to-notified} {c-xz-backdoor-discovered-to-notified} {c-bitcoin-cve-2018-17144-discovered-to-notified} and 1 day for ROCA {c-roca-discovered-to-notified}.",
+        "facts": [
+          "c-psychic-signatures-discovered-to-notified",
+          "c-xz-backdoor-discovered-to-notified",
+          "c-bitcoin-cve-2018-17144-discovered-to-notified",
+          "c-roca-discovered-to-notified"
+        ]
       },
       "p90Days": {
         "kind": "assumption",
-        "value": 30,
+        "value": 21,
         "low": 7,
-        "high": 90,
-        "confidence": "low",
-        "basis": "TODO"
+        "high": 45,
+        "confidence": "medium",
+        "basis": "The slow end of the same cases: Heartbleed 11 days {c-heartbleed-discovered-to-notified}, EUCLEAK 14 {c-eucleak-discovered-to-notified}, ProxyLogon 26 {c-ms-mapp-leak-proxylogon-discovered-to-notified}.",
+        "facts": [
+          "c-heartbleed-discovered-to-notified",
+          "c-eucleak-discovered-to-notified",
+          "c-ms-mapp-leak-proxylogon-discovered-to-notified"
+        ]
       }
-    }
+    },
+    "calibration": [
+      {
+        "case": "psychic-signatures",
+        "days": 0,
+        "note": "Reported to the OpenJDK security address the day it was found.",
+        "fact": "c-psychic-signatures-discovered-to-notified"
+      },
+      {
+        "case": "xz-backdoor",
+        "days": 0,
+        "note": "Reported to Debian and the distros list the day it was identified.",
+        "fact": "c-xz-backdoor-discovered-to-notified"
+      },
+      {
+        "case": "bitcoin-cve-2018-17144",
+        "days": 0,
+        "note": "Reported to maintainers the day it was found.",
+        "fact": "c-bitcoin-cve-2018-17144-discovered-to-notified"
+      },
+      {
+        "case": "roca",
+        "days": 1,
+        "note": "Infineon told about a day after the flaw was found.",
+        "fact": "c-roca-discovered-to-notified"
+      },
+      {
+        "case": "heartbleed",
+        "days": 11,
+        "note": "Google told OpenSSL team members 11 days after finding it.",
+        "fact": "c-heartbleed-discovered-to-notified"
+      },
+      {
+        "case": "eucleak",
+        "days": 14,
+        "note": "Vendors and national agencies contacted 14 days after the attack was validated.",
+        "fact": "c-eucleak-discovered-to-notified"
+      },
+      {
+        "case": "ms-mapp-leak",
+        "days": 26,
+        "note": "ProxyLogon: reported to Microsoft 26 days after the first bug was found.",
+        "fact": "c-ms-mapp-leak-proxylogon-discovered-to-notified"
+      }
+    ],
+    "sources": [
+      "householder-cert-guide-cvd-2017"
+    ]
   },
   {
     "id": "cvd-reports-coordinator",
@@ -155,59 +257,120 @@
     "label": "Reports to a coordinator",
     "p": {
       "kind": "assumption",
-      "value": 0.4,
+      "value": 0.35,
       "low": 0.1,
-      "high": 0.7,
+      "high": 0.6,
       "confidence": "low",
-      "basis": "Many reports go through CERT/CC or a national CERT."
+      "basis": "Some finders bring in a coordinator or national agency beside the vendor: xz went to the distros list the same day {c-xz-backdoor-discovered-to-notified} and EUCLEAK to ANSSI and BSI with the vendors {c-eucleak-discovered-to-notified}, but most cases in the record went to the vendor alone. No published share.",
+      "facts": [
+        "c-xz-backdoor-discovered-to-notified",
+        "c-eucleak-discovered-to-notified"
+      ]
     },
     "delay": {
       "dist": "lognormal",
       "medianDays": {
         "kind": "assumption",
-        "value": 14,
-        "low": 3,
-        "high": 45,
+        "value": 3,
+        "low": 0.5,
+        "high": 14,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Same day for xz and 14 days for EUCLEAK, the two cases in the record with a coordinator or agency told at the start."
       },
       "p90Days": {
         "kind": "assumption",
-        "value": 60,
-        "low": 20,
-        "high": 120,
+        "value": 30,
+        "low": 10,
+        "high": 60,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Judgment: a finder who turns to a coordinator only after a vendor stays silent has usually waited weeks."
       }
-    }
+    },
+    "calibration": [
+      {
+        "case": "xz-backdoor",
+        "days": 0,
+        "note": "The distros list was told the day the backdoor was identified.",
+        "fact": "c-xz-backdoor-discovered-to-notified"
+      },
+      {
+        "case": "eucleak",
+        "days": 14,
+        "note": "ANSSI and BSI were contacted with the vendors, 14 days after validation.",
+        "fact": "c-eucleak-discovered-to-notified"
+      }
+    ],
+    "sources": [
+      "certcc-disclosure-policy",
+      "cisa-cvd-process"
+    ]
   },
   {
     "id": "cvd-publishes",
     "from": "cvd-researchers",
     "to": "public",
     "kind": "advisory",
-    "label": "Coordinated disclosure date",
+    "label": "Finder's disclosure deadline",
     "p": {
       "kind": "assumption",
       "value": 1,
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "lognormal",
       "medianDays": {
         "kind": "ref",
-        "ref": "embargo-days"
+        "ref": "embargo-days",
+        "scale": 2.5
       },
       "p90Days": {
         "kind": "ref",
         "ref": "embargo-days",
-        "scale": 2.5
+        "scale": 6
       }
     },
-    "onlyIfSecret": true
+    "onlyIfSecret": true,
+    "note": "The finder's own deadline, which fires only if nothing has made the flaw public first. Set at 2.5 times the typical embargo because finders extend fixed deadlines such as Project Zero's 90 days and ZDI's 120 for hard fixes: ROCA ran 257 days and Psychic Signatures 159.",
+    "calibration": [
+      {
+        "case": "bitcoin-cve-2018-17144",
+        "days": 0,
+        "note": "Found, reported and partly disclosed with a public patch the same day.",
+        "fact": "c-bitcoin-cve-2018-17144-notified-to-public"
+      },
+      {
+        "case": "xz-backdoor",
+        "days": 1,
+        "note": "Found and reported the same day; a one-day distros embargo followed.",
+        "fact": "c-xz-backdoor-notified-to-public"
+      },
+      {
+        "case": "heartbleed",
+        "days": 17,
+        "note": "Found to public in 17 days; the embargo was cut short after a second team found it.",
+        "fact": "c-heartbleed-discovered-to-public"
+      },
+      {
+        "case": "psychic-signatures",
+        "days": 159,
+        "note": "Found and reported the same day; Oracle held it 159 days for its quarterly update.",
+        "fact": "c-psychic-signatures-notified-to-public"
+      },
+      {
+        "case": "zcash-counterfeiting-2019",
+        "days": 341,
+        "note": "Found by the vendor's own engineer and kept covert 341 days while the fix activated.",
+        "fact": "c-zcash-counterfeiting-2019-covert-period"
+      }
+    ],
+    "sources": [
+      "willis-project-zero-policy-2021",
+      "silvanovich-project-zero-policy-2026",
+      "zdi-disclosure-policy"
+    ]
   },
   {
     "id": "agency-submits",
@@ -217,11 +380,14 @@
     "label": "Submitted for equities review",
     "p": {
       "kind": "assumption",
-      "value": 0.85,
+      "value": 0.8,
       "low": 0.5,
-      "high": 1,
+      "high": 0.95,
       "confidence": "low",
-      "basis": "TODO: the VEP charter requires submission, with exceptions."
+      "basis": "The 2017 charter requires review of newly found flaws that are not public, but handles classified categories outside review and lets partner agreements constrain disclosure [@whitehouse-vep-charter-2017]; the FBI declined to submit the iPhone flaw it bought [@mozilla-vep-history-2017], and the process fell into disuse from 2010 to 2014 {d-eq-vep-dormant-2010-2014}.",
+      "facts": [
+        "d-eq-vep-dormant-2010-2014"
+      ]
     },
     "delay": {
       "dist": "lognormal",
@@ -231,7 +397,7 @@
         "low": 7,
         "high": 120,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "No published value: NSA declined to say when it found CVE-2020-0601 [@krebs-cryptic-rumblings-2020]. A month allows the agency to validate the finding before it submits."
       },
       "p90Days": {
         "kind": "assumption",
@@ -239,10 +405,14 @@
         "low": 30,
         "high": 365,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "No published value; judgment."
       }
     },
-    "group": "submit"
+    "group": "submit",
+    "sources": [
+      "whitehouse-vep-charter-2017",
+      "krebs-cryptic-rumblings-2020"
+    ]
   },
   {
     "id": "agency-keeps",
@@ -252,11 +422,11 @@
     "label": "Kept without review",
     "p": {
       "kind": "assumption",
-      "value": 0.15,
-      "low": 0,
+      "value": 0.2,
+      "low": 0.05,
       "high": 0.5,
       "confidence": "low",
-      "basis": "TODO: exceptions in the charter (partner-shared, NDA-restricted)."
+      "basis": "The weight of the exceptions: the US charter catalogs some categories outside review [@whitehouse-vep-charter-2017], the UK process excludes flaws a partner has already weighed and shared [@gchq-equities-process-2018], and as of 2017 nothing in US law required agencies to submit [@mozilla-vep-history-2017]."
     },
     "delay": {
       "dist": "lognormal",
@@ -266,7 +436,7 @@
         "low": 7,
         "high": 120,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "No published value; the same internal validation as a submission."
       },
       "p90Days": {
         "kind": "assumption",
@@ -274,10 +444,14 @@
         "low": 30,
         "high": 365,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "No published value; judgment."
       }
     },
-    "group": "submit"
+    "group": "submit",
+    "sources": [
+      "whitehouse-vep-charter-2017",
+      "gchq-equities-process-2018"
+    ]
   },
   {
     "id": "board-discloses",
@@ -301,7 +475,12 @@
         "scale": 3
       }
     },
-    "group": "decide"
+    "group": "decide",
+    "note": "CurveBall (CVE-2020-0601) is the record's example of this channel; NSA has not said when it found the flaw, so its review time is unknown.",
+    "sources": [
+      "whitehouse-vep-charter-2017",
+      "krebs-cryptic-rumblings-2020"
+    ]
   },
   {
     "id": "board-retains",
@@ -327,7 +506,11 @@
       }
     },
     "group": "decide",
-    "note": "One minus the disclosure share."
+    "note": "One minus the disclosure share.",
+    "sources": [
+      "whitehouse-vep-charter-2017",
+      "gchq-equities-process-2018"
+    ]
   },
   {
     "id": "retained-released",
@@ -341,7 +524,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
@@ -349,7 +532,12 @@
         "kind": "ref",
         "ref": "release-after-hold-per-year"
       }
-    }
+    },
+    "note": "The US charter restarts review within a business day when a retained flaw is seen exploited by others; the model cannot tie release to theft or rediscovery, so this hazard is constant.",
+    "sources": [
+      "whitehouse-vep-charter-2017",
+      "odni-vep-fy23-unclassified-appendix"
+    ]
   },
   {
     "id": "retained-quiet-guidance",
@@ -359,11 +547,15 @@
     "label": "Pushes migration without saying why",
     "p": {
       "kind": "assumption",
-      "value": 0.3,
-      "low": 0.05,
-      "high": 0.6,
+      "value": 0.05,
+      "low": 0.01,
+      "high": 0.15,
       "confidence": "low",
-      "basis": "TODO: NSA's 2015 move away from Suite B elliptic curves came without public explanation."
+      "basis": "The VEP charter lets an agency share mitigations without disclosing the flaw {d-eq-vep-options}, and an agency that approves cryptography also sets its replacement schedule, as NSA does for national security systems {q-cnsa2-nss-2035}. No case in the record shows guidance driven by a held break, so the chance is judgment and kept low.",
+      "facts": [
+        "d-eq-vep-options",
+        "q-cnsa2-nss-2035"
+      ]
     },
     "delay": {
       "dist": "lognormal",
@@ -373,7 +565,11 @@
         "low": 90,
         "high": 1095,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Judgment: guidance follows planning cycles of years, as NSA's CNSA 2.0 schedule runs from new acquisitions in 2027 {q-cnsa2-acquisitions-2027} to all national security systems by 2035 {q-cnsa2-nss-2035}.",
+        "facts": [
+          "q-cnsa2-acquisitions-2027",
+          "q-cnsa2-nss-2035"
+        ]
       },
       "p90Days": {
         "kind": "assumption",
@@ -381,9 +577,14 @@
         "low": 365,
         "high": 3000,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Judgment."
       }
-    }
+    },
+    "note": "The model treats guidance that reaches standards bodies as leading to public knowledge of the break; a deprecation without a stated reason might not.",
+    "sources": [
+      "whitehouse-vep-charter-2017",
+      "nsa-cnsa-2-faq-2024"
+    ]
   },
   {
     "id": "retained-stolen",
@@ -397,7 +598,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
@@ -405,7 +606,18 @@
         "kind": "ref",
         "ref": "agency-leak-per-year"
       }
-    }
+    },
+    "calibration": [
+      {
+        "case": "eternalblue",
+        "days": 1826,
+        "note": "Held more than five years before the Shadow Brokers took it {c-eternalblue-holding-period}; China-linked groups had Equation Group tools at least a year before the public dump."
+      }
+    ],
+    "sources": [
+      "cisco-shadow-brokers-2016",
+      "microsoft-brad-smith-wannacry-2017"
+    ]
   },
   {
     "id": "retained-leaked-public",
@@ -419,16 +631,36 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
       "perYear": {
         "kind": "ref",
         "ref": "agency-leak-per-year",
-        "scale": 0.6
+        "scale": 1
       }
-    }
+    },
+    "note": "Public leaks run at the same rate as theft: Snowden's documents went straight to the press, while EternalBlue was in hostile hands before it was dumped.",
+    "calibration": [
+      {
+        "case": "gemalto-sim-keys",
+        "days": 1906,
+        "note": "GCHQ's key harvesting stayed secret from its first trials until The Intercept published Snowden documents.",
+        "fact": "c-gemalto-sim-keys-holding-period"
+      },
+      {
+        "case": "dual-ec-drbg",
+        "days": 3383,
+        "note": "The alleged Dual EC trapdoor went undisclosed from the 2004 draft until the 2013 reporting on leaked documents.",
+        "fact": "c-dual-ec-drbg-holding-period"
+      }
+    ],
+    "sources": [
+      "hpsci-snowden-review-2016",
+      "propublica-nsa-encryption-2013",
+      "wikileaks-vault7-press-2017"
+    ]
   },
   {
     "id": "retained-detected",
@@ -442,16 +674,35 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
       "perYear": {
         "kind": "ref",
-        "ref": "secret-use-detection-per-year"
+        "ref": "secret-use-detection-per-year",
+        "scale": 0.25
       }
     },
-    "onlyIfSecret": true
+    "onlyIfSecret": true,
+    "note": "An allied agency's retained break is used against chosen targets, so its use is detected at a quarter of the rate of an adversary state's broader discreet use.",
+    "calibration": [
+      {
+        "case": "flame-md5",
+        "days": 847,
+        "note": "Flame, reported as a US and Israeli operation, ran at least 847 days before it was found.",
+        "fact": "c-flame-md5-exploitation-to-discovered"
+      },
+      {
+        "case": "flame-md5",
+        "days": 1636,
+        "note": "If CrySyS's 2007 sighting belongs to Flame, it ran about 1636 days unseen.",
+        "fact": "c-flame-md5-exploitation-to-discovered-crysys"
+      }
+    ],
+    "sources": [
+      "ablon-bogart-rand-zero-days-2017"
+    ]
   },
   {
     "id": "coordinator-to-vendor",
@@ -465,27 +716,34 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "lognormal",
       "medianDays": {
         "kind": "assumption",
-        "value": 10,
-        "low": 2,
-        "high": 30,
+        "value": 3,
+        "low": 1,
+        "high": 10,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "CERT/CC forwards reports to vendors as soon as practical [@certcc-disclosure-policy], and acknowledging a report within 24 to 48 hours is the norm {d-coord-cvd-ack-time}; finding the right contact can take longer.",
+        "facts": [
+          "d-coord-cvd-ack-time"
+        ]
       },
       "p90Days": {
         "kind": "assumption",
-        "value": 45,
-        "low": 10,
-        "high": 120,
+        "value": 14,
+        "low": 5,
+        "high": 45,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Judgment: unresponsive vendors trigger CISA's fallback at 45 days [@cisa-cvd-process], the far end of this range."
       }
-    }
+    },
+    "sources": [
+      "certcc-disclosure-policy",
+      "householder-cert-guide-cvd-2017"
+    ]
   },
   {
     "id": "standards-to-vendors",
@@ -499,7 +757,7 @@
       "low": 0.5,
       "high": 1,
       "confidence": "low",
-      "basis": "Standards bodies notify implementers of breaks."
+      "basis": "Standards bodies tell implementers of a break in what they maintain: NIST informally receives cryptanalysis from researchers and treats research showing a weakness as a reason to revise a standard [@nist-ir-7977-2016]. Not every body reaches every implementer."
     },
     "delay": {
       "dist": "lognormal",
@@ -509,7 +767,7 @@
         "low": 7,
         "high": 90,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "The IETF's crypto review panel answers in 2 to 4 weeks [@ietf-cfrg-crypto-review-panel] and NIST comment periods typically run 30 to 90 days [@nist-ir-7977-2016]; a month to reach implementers is judgment."
       },
       "p90Days": {
         "kind": "assumption",
@@ -517,9 +775,13 @@
         "low": 30,
         "high": 365,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Judgment."
       }
-    }
+    },
+    "sources": [
+      "nist-ir-7977-2016",
+      "ietf-cfrg-crypto-review-panel"
+    ]
   },
   {
     "id": "standards-deprecate",
@@ -533,28 +795,61 @@
       "low": 0.5,
       "high": 1,
       "confidence": "low",
-      "basis": "Standards processes are public."
+      "basis": "Standards processes are public, and NIST can withdraw a standard at once or in phases {d-nsa-ir7977-withdrawal-modes}.",
+      "facts": [
+        "d-nsa-ir7977-withdrawal-modes"
+      ]
     },
     "delay": {
       "dist": "lognormal",
       "medianDays": {
         "kind": "assumption",
-        "value": 90,
-        "low": 14,
+        "value": 120,
+        "low": 30,
         "high": 365,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "NIST dropped Rainbow 130 days after its public break {c-rainbow-break-to-rejection} and advised against Dual EC 5 days after the 2013 reporting {c-dual-ec-drbg-snowden-to-nist-advice}.",
+        "facts": [
+          "c-rainbow-break-to-rejection",
+          "c-dual-ec-drbg-snowden-to-nist-advice"
+        ]
       },
       "p90Days": {
         "kind": "assumption",
-        "value": 365,
-        "low": 90,
-        "high": 1095,
+        "value": 730,
+        "low": 180,
+        "high": 1460,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Standards can sit on a warning for years: NIST took 2232 days after the 2007 public warning about Dual EC to advise against it {c-dual-ec-drbg-public-to-nist-advice}.",
+        "facts": [
+          "c-dual-ec-drbg-public-to-nist-advice"
+        ]
       }
     },
-    "onlyIfSecret": true
+    "onlyIfSecret": true,
+    "calibration": [
+      {
+        "case": "dual-ec-drbg",
+        "days": 5,
+        "note": "NIST advised against Dual EC 5 days after the September 2013 reporting.",
+        "fact": "c-dual-ec-drbg-snowden-to-nist-advice"
+      },
+      {
+        "case": "rainbow",
+        "days": 130,
+        "note": "NIST announced it would not standardize Rainbow 130 days after the practical break.",
+        "fact": "c-rainbow-break-to-rejection"
+      },
+      {
+        "case": "dual-ec-drbg",
+        "days": 2232,
+        "note": "From the 2007 public warning to NIST's advice against Dual EC.",
+        "fact": "c-dual-ec-drbg-public-to-nist-advice"
+      }
+    ],
+    "sources": [
+      "nist-ir-7977-2016"
+    ]
   },
   {
     "id": "vendor-tells-partners",
@@ -568,27 +863,49 @@
       "low": 0.3,
       "high": 0.95,
       "confidence": "low",
-      "basis": "Large vendors pre-notify distributions and security partners."
+      "basis": "Large vendors pre-notify: OpenSSL sends details about two weeks before release {d-norms-openssl-prenotify}, Microsoft briefs MAPP members ahead of the patch {d-coord-mapp-2021-lead}, and Heartbleed's early-warning set included several large providers before release {c-heartbleed-early-warning-set}. Small maintainers often tell no one.",
+      "facts": [
+        "d-norms-openssl-prenotify",
+        "d-coord-mapp-2021-lead",
+        "c-heartbleed-early-warning-set"
+      ]
     },
     "delay": {
       "dist": "lognormal",
       "medianDays": {
         "kind": "assumption",
-        "value": 14,
-        "low": 3,
-        "high": 45,
+        "value": 30,
+        "low": 7,
+        "high": 60,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Partners hear shortly before the fix: about 14 days before release for OpenSSL {d-norms-openssl-prenotify} and 12 days before the patch for the 2021 Exchange flaw {d-coord-mapp-2021-lead}. With fixes taking about two months, that is about a month after the vendor learns.",
+        "facts": [
+          "d-norms-openssl-prenotify",
+          "d-coord-mapp-2021-lead"
+        ]
       },
       "p90Days": {
         "kind": "assumption",
-        "value": 45,
-        "low": 10,
-        "high": 120,
+        "value": 90,
+        "low": 30,
+        "high": 180,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Judgment: long embargoes such as ROCA's push partner briefings months out."
       }
-    }
+    },
+    "calibration": [
+      {
+        "case": "heartbleed",
+        "days": 10,
+        "note": "CloudFlare had been told and had patched within 10 days of Google's finding, before OpenSSL was told.",
+        "fact": "c-heartbleed-discovered-to-cloudflare"
+      }
+    ],
+    "sources": [
+      "openssl-security-policy",
+      "msrc-mapp-page",
+      "openwall-distros-policy"
+    ]
   },
   {
     "id": "vendor-fixes",
@@ -602,7 +919,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "lognormal",
@@ -615,7 +932,54 @@
         "ref": "vendor-fix-days",
         "scale": 4
       }
-    }
+    },
+    "calibration": [
+      {
+        "case": "bitcoin-cve-2018-17144",
+        "days": 1,
+        "note": "Release binaries a day after the private report.",
+        "fact": "c-bitcoin-cve-2018-17144-report-to-binaries"
+      },
+      {
+        "case": "heartbleed",
+        "days": 6,
+        "note": "OpenSSL's fixed release came with its advisory, 6 days after it was told.",
+        "fact": "c-heartbleed-notified-to-public"
+      },
+      {
+        "case": "storm-0558",
+        "days": 8,
+        "note": "Microsoft invalidated the stolen key 8 days after the customer's report.",
+        "fact": "c-storm-0558-notified-to-key-invalidated"
+      },
+      {
+        "case": "ms-mapp-leak",
+        "days": 56,
+        "note": "ProxyLogon patched 56 days after the researcher's report.",
+        "fact": "c-ms-mapp-leak-proxylogon-notified-to-patch"
+      },
+      {
+        "case": "terrapin",
+        "days": 78,
+        "note": "OpenSSH's fix shipped on disclosure day, about 78 days after the first vendor notice.",
+        "fact": "c-terrapin-notified-to-public"
+      },
+      {
+        "case": "psychic-signatures",
+        "days": 159,
+        "note": "Oracle fixed it in its quarterly update, 159 days after the report.",
+        "fact": "c-psychic-signatures-notified-to-public"
+      },
+      {
+        "case": "zcash-counterfeiting-2019",
+        "days": 241,
+        "note": "The covert consensus fix activated 241 days after discovery.",
+        "fact": "c-zcash-counterfeiting-2019-discovered-to-fix-activation"
+      }
+    ],
+    "sources": [
+      "schoen-project-zero-metrics-2022"
+    ]
   },
   {
     "id": "vendor-advisory",
@@ -629,7 +993,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "lognormal",
@@ -640,10 +1004,53 @@
       "p90Days": {
         "kind": "ref",
         "ref": "embargo-days",
-        "scale": 2.5
+        "scale": 3.5
       }
     },
-    "onlyIfSecret": true
+    "onlyIfSecret": true,
+    "calibration": [
+      {
+        "case": "storm-0558",
+        "days": 25,
+        "note": "Microsoft's first public disclosure, 25 days after the customer's report.",
+        "fact": "c-storm-0558-notified-to-public"
+      },
+      {
+        "case": "terrapin",
+        "days": 78,
+        "note": "Public about 78 days after the earliest vendor notice.",
+        "fact": "c-terrapin-notified-to-public"
+      },
+      {
+        "case": "logjam",
+        "days": 79,
+        "note": "At least 79 days from the earliest dated vendor record to disclosure.",
+        "fact": "c-logjam-notified-to-public"
+      },
+      {
+        "case": "zcash-counterfeiting-2019",
+        "days": 84,
+        "note": "Public 84 days after Horizen and Komodo were told, inside a 90-day maximum.",
+        "fact": "c-zcash-counterfeiting-2019-notified-to-public"
+      },
+      {
+        "case": "eucleak",
+        "days": 137,
+        "note": "Public 137 days after the first notification.",
+        "fact": "c-eucleak-notified-to-public"
+      },
+      {
+        "case": "roca",
+        "days": 257,
+        "note": "Public 257 days after Infineon was told, under an agreed eight-month embargo.",
+        "fact": "c-roca-notified-to-public"
+      }
+    ],
+    "sources": [
+      "householder-cert-guide-cvd-2017",
+      "certcc-disclosure-policy",
+      "openssl-security-policy"
+    ]
   },
   {
     "id": "partner-leak",
@@ -657,7 +1064,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
@@ -666,7 +1073,20 @@
         "ref": "partner-leak-per-year"
       }
     },
-    "onlyIfSecret": true
+    "onlyIfSecret": true,
+    "calibration": [
+      {
+        "case": "ms-mapp-leak",
+        "days": 13,
+        "note": "Exploitation of the 2025 SharePoint flaws began 13 days after Microsoft briefed MAPP partners; a leak was investigated, not proven.",
+        "fact": "c-ms-mapp-leak-toolshell-mapp-to-exploitation"
+      }
+    ],
+    "sources": [
+      "msrc-mapp-update-2012",
+      "mehrotra-bloomberg-mapp-2021",
+      "gallagher-bloomberg-mapp-china-2025"
+    ]
   },
   {
     "id": "fix-reveals",
@@ -676,32 +1096,153 @@
     "label": "The fix reveals the flaw",
     "p": {
       "kind": "assumption",
-      "value": 0.9,
-      "low": 0.6,
-      "high": 1,
+      "value": 0.6,
+      "low": 0.3,
+      "high": 0.9,
       "confidence": "low",
-      "basis": "Patches are diffed and mitigation guidance is public."
+      "basis": "In about half the cases in the record the fix and the advisory came the same day. In the rest the fix stayed quiet for days to months: 17 days for Storm-0558's key invalidation {c-storm-0558-key-invalidated-to-public}, 31 days for Zerologon's details {c-zerologon-advisory-to-details}, about 100 days for Zcash's covert fix {c-zcash-counterfeiting-2019-public-to-patch}.",
+      "facts": [
+        "c-storm-0558-key-invalidated-to-public",
+        "c-zerologon-advisory-to-details",
+        "c-zcash-counterfeiting-2019-public-to-patch"
+      ]
     },
     "delay": {
       "dist": "lognormal",
       "medianDays": {
         "kind": "assumption",
-        "value": 3,
-        "low": 0,
-        "high": 14,
+        "value": 1,
+        "low": 0.25,
+        "high": 7,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "When a fix gives the flaw away it does so fast: Project Zero now treats patch-to-exploit time as zero {d-norms-pz-zero-patch-to-exploit}.",
+        "facts": [
+          "d-norms-pz-zero-patch-to-exploit"
+        ]
       },
       "p90Days": {
         "kind": "assumption",
-        "value": 30,
-        "low": 7,
-        "high": 90,
+        "value": 60,
+        "low": 14,
+        "high": 120,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "The quiet fixes above: 17 and 31 days, and about 100 for Zcash."
       }
     },
-    "onlyIfSecret": true
+    "onlyIfSecret": true,
+    "calibration": [
+      {
+        "case": "storm-0558",
+        "days": 17,
+        "note": "Public disclosure 17 days after the key was invalidated.",
+        "fact": "c-storm-0558-key-invalidated-to-public"
+      },
+      {
+        "case": "zerologon",
+        "days": 31,
+        "note": "Technical details held 31 days after the patch.",
+        "fact": "c-zerologon-advisory-to-details"
+      }
+    ],
+    "sources": [
+      "silvanovich-project-zero-policy-2026"
+    ]
+  },
+  {
+    "id": "public-forces-fix",
+    "from": "public",
+    "to": "fix-released",
+    "kind": "fix",
+    "label": "Fix rushed out after disclosure",
+    "p": {
+      "kind": "assumption",
+      "value": 0.9,
+      "low": 0.6,
+      "high": 1,
+      "confidence": "medium",
+      "basis": "Once a flaw is public, vendors and standards bodies move in days: browsers distrusted DigiNotar the same day {c-diginotar-public-to-patch}, NIST advised against Dual EC within 5 days {c-dual-ec-drbg-snowden-to-nist-advice}, Microsoft revoked the Flame certificates in 6 {c-flame-md5-public-to-patch}, and Adobe patched the Flash flaw leaked from Hacking Team within days [@krebs-hacking-team-flash-2015]. Some products are never fixed.",
+      "facts": [
+        "c-diginotar-public-to-patch",
+        "c-dual-ec-drbg-snowden-to-nist-advice",
+        "c-flame-md5-public-to-patch"
+      ]
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 7,
+        "low": 1,
+        "high": 30,
+        "confidence": "medium",
+        "basis": "The same cases: 0, 5 and 6 days; RSA told its customers to drop Dual EC in 14 {c-dual-ec-drbg-snowden-to-rsa-advisory}.",
+        "facts": [
+          "c-dual-ec-drbg-snowden-to-rsa-advisory"
+        ]
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 90,
+        "low": 30,
+        "high": 240,
+        "confidence": "low",
+        "basis": "Answers to a mathematical break take longer: NIST dropped Rainbow 130 days after its break {c-rainbow-break-to-rejection}, OpenSSL's Logjam protection took 22 days {c-logjam-public-to-patch-openssl} and Signal's KyberSlash patch 21 {c-kyberslash-public-to-signal-patch}.",
+        "facts": [
+          "c-rainbow-break-to-rejection",
+          "c-logjam-public-to-patch-openssl",
+          "c-kyberslash-public-to-signal-patch"
+        ]
+      }
+    },
+    "note": "Disclosure itself forces a response, faster than a fix prepared under embargo. Remediation in the fallout model starts at disclosure or fix, whichever is first.",
+    "calibration": [
+      {
+        "case": "diginotar",
+        "days": 0,
+        "note": "Google and Mozilla distrusted DigiNotar on the day it became public.",
+        "fact": "c-diginotar-public-to-patch"
+      },
+      {
+        "case": "dual-ec-drbg",
+        "days": 5,
+        "note": "NIST advised against Dual EC 5 days after the reporting.",
+        "fact": "c-dual-ec-drbg-snowden-to-nist-advice"
+      },
+      {
+        "case": "flame-md5",
+        "days": 6,
+        "note": "Microsoft revoked trust in the abused certificate authorities 6 days after Flame became public.",
+        "fact": "c-flame-md5-public-to-patch"
+      },
+      {
+        "case": "dual-ec-drbg",
+        "days": 14,
+        "note": "RSA advised its toolkit customers to stop using Dual EC 14 days after the reporting.",
+        "fact": "c-dual-ec-drbg-snowden-to-rsa-advisory"
+      },
+      {
+        "case": "kyberslash",
+        "days": 21,
+        "note": "Signal shipped a downstream patch 21 days after the first announcement.",
+        "fact": "c-kyberslash-public-to-signal-patch"
+      },
+      {
+        "case": "logjam",
+        "days": 22,
+        "note": "OpenSSL's Logjam client protection 22 days after disclosure.",
+        "fact": "c-logjam-public-to-patch-openssl"
+      },
+      {
+        "case": "rainbow",
+        "days": 130,
+        "note": "NIST's decision not to standardize Rainbow, 130 days after the break.",
+        "fact": "c-rainbow-break-to-rejection"
+      }
+    ],
+    "sources": [
+      "krebs-hacking-team-flash-2015",
+      "nist-ir-7977-2016"
+    ]
   },
   {
     "id": "public-exploited",
@@ -715,7 +1256,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "lognormal",
@@ -726,9 +1267,52 @@
       "p90Days": {
         "kind": "ref",
         "ref": "exploit-after-public-days",
-        "scale": 6
+        "scale": 8
       }
-    }
+    },
+    "calibration": [
+      {
+        "case": "heartbleed",
+        "days": 1,
+        "note": "First exploitation attempt about 21 hours after disclosure.",
+        "fact": "c-heartbleed-public-to-exploitation"
+      },
+      {
+        "case": "juniper-screenos",
+        "days": 3,
+        "note": "Honeypot logins with the published backdoor password 3 days after disclosure.",
+        "fact": "c-juniper-screenos-public-to-exploitation"
+      },
+      {
+        "case": "bitcoin-cve-2018-17144",
+        "days": 7,
+        "note": "The only documented exploitation, on testnet, 7 days after full disclosure.",
+        "fact": "c-bitcoin-cve-2018-17144-public-to-exploitation"
+      },
+      {
+        "case": "zerologon",
+        "days": 12,
+        "note": "In-the-wild exploitation confirmed 12 days after the write-up.",
+        "fact": "c-zerologon-public-to-exploitation"
+      },
+      {
+        "case": "eternalblue",
+        "days": 59,
+        "note": "WannaCry, the first mass exploitation, 59 days after the patch and disclosure.",
+        "fact": "c-eternalblue-public-to-exploitation"
+      },
+      {
+        "case": "curveball",
+        "days": 659,
+        "note": "An upper bound: CISA listed the flaw as exploited 659 days after disclosure; the first exploitation is undated.",
+        "fact": "c-curveball-public-to-exploitation"
+      }
+    ],
+    "sources": [
+      "mandiant-time-to-exploit-2023-2024",
+      "mandiant-m-trends-2026",
+      "verizon-dbir-2024"
+    ]
   },
   {
     "id": "public-to-vendors",
@@ -742,27 +1326,39 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "lognormal",
       "medianDays": {
         "kind": "assumption",
-        "value": 3,
-        "low": 0,
-        "high": 14,
-        "confidence": "low",
-        "basis": "TODO"
+        "value": 2,
+        "low": 0.5,
+        "high": 7,
+        "confidence": "medium",
+        "basis": "Vendors read the same news as everyone: Gemalto published its own investigation 6 days after The Intercept's report {c-gemalto-sim-keys-public-to-vendor-response}, and browsers acted on DigiNotar the day it became public {c-diginotar-public-to-patch}.",
+        "facts": [
+          "c-gemalto-sim-keys-public-to-vendor-response",
+          "c-diginotar-public-to-patch"
+        ]
       },
       "p90Days": {
         "kind": "assumption",
-        "value": 21,
-        "low": 7,
-        "high": 60,
+        "value": 14,
+        "low": 5,
+        "high": 45,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "Judgment: smaller vendors and downstream maintainers learn later, often through a coordinator or a customer."
       }
-    }
+    },
+    "calibration": [
+      {
+        "case": "gemalto-sim-keys",
+        "days": 6,
+        "note": "Gemalto published its investigation findings 6 days after The Intercept's report.",
+        "fact": "c-gemalto-sim-keys-public-to-vendor-response"
+      }
+    ]
   },
   {
     "id": "public-to-standards",
@@ -776,7 +1372,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "lognormal",
@@ -786,17 +1382,41 @@
         "low": 2,
         "high": 60,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "NIST answered the 2013 Dual EC reporting in 5 days {c-dual-ec-drbg-snowden-to-nist-advice}, and the IETF's review panel answers in 2 to 4 weeks [@ietf-cfrg-crypto-review-panel].",
+        "facts": [
+          "c-dual-ec-drbg-snowden-to-nist-advice"
+        ]
       },
       "p90Days": {
         "kind": "assumption",
-        "value": 90,
+        "value": 120,
         "low": 30,
         "high": 240,
         "confidence": "low",
-        "basis": "TODO"
+        "basis": "For a candidate break NIST waited for its next decision point, 130 days for Rainbow {c-rainbow-break-to-rejection}.",
+        "facts": [
+          "c-rainbow-break-to-rejection"
+        ]
       }
-    }
+    },
+    "calibration": [
+      {
+        "case": "dual-ec-drbg",
+        "days": 5,
+        "note": "NIST reopened SP 800-90A and advised against Dual EC 5 days after the reporting.",
+        "fact": "c-dual-ec-drbg-snowden-to-nist-advice"
+      },
+      {
+        "case": "rainbow",
+        "days": 130,
+        "note": "NIST's decision on Rainbow came 130 days after the break.",
+        "fact": "c-rainbow-break-to-rejection"
+      }
+    ],
+    "sources": [
+      "nist-ir-7977-2016",
+      "ietf-cfrg-crypto-review-panel"
+    ]
   },
   {
     "id": "hostile-detected",
@@ -810,7 +1430,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
@@ -819,7 +1439,26 @@
         "ref": "wild-detection-per-year"
       }
     },
-    "onlyIfSecret": true
+    "onlyIfSecret": true,
+    "calibration": [
+      {
+        "case": "ms-mapp-leak",
+        "days": 58,
+        "note": "ProxyLogon was exploited in the wild 58 days before a patch made it public.",
+        "fact": "c-ms-mapp-leak-proxylogon-first-exploitation-to-patch"
+      },
+      {
+        "case": "eternalblue",
+        "days": 348,
+        "note": "Buckeye used Equation Group tools at least 348 days before the patch, unnoticed at the time.",
+        "fact": "c-eternalblue-buckeye-before-patch"
+      }
+    ],
+    "sources": [
+      "bilge-dumitras-zero-day-2012",
+      "google-zero-day-review-2023",
+      "gtig-zero-day-review-2025"
+    ]
   },
   {
     "id": "adversary-state-detected",
@@ -833,7 +1472,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
@@ -842,7 +1481,37 @@
         "ref": "secret-use-detection-per-year"
       }
     },
-    "onlyIfSecret": true
+    "onlyIfSecret": true,
+    "calibration": [
+      {
+        "case": "storm-0558",
+        "days": 31,
+        "note": "The State Department spotted the forged-token mailbox access 31 days after it began.",
+        "fact": "c-storm-0558-intrusion-to-detection"
+      },
+      {
+        "case": "diginotar",
+        "days": 32,
+        "note": "DigiNotar detected the intrusion 32 days after the first breach.",
+        "fact": "c-diginotar-introduced-to-discovered"
+      },
+      {
+        "case": "xz-backdoor",
+        "days": 33,
+        "note": "The backdoor was found 33 days after the first backdoored release.",
+        "fact": "c-xz-backdoor-introduced-to-discovered"
+      },
+      {
+        "case": "juniper-screenos",
+        "days": 1446,
+        "note": "The unauthorized change to ScreenOS's Dual EC constant stayed hidden about 1446 days.",
+        "fact": "c-juniper-screenos-introduced-to-public"
+      }
+    ],
+    "sources": [
+      "checkoway-juniper-dual-ec-2016",
+      "bilge-dumitras-zero-day-2012"
+    ]
   },
   {
     "id": "adversary-state-shares",
@@ -856,19 +1525,27 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
       "perYear": {
         "kind": "assumption",
-        "value": 0.15,
-        "low": 0.03,
-        "high": 0.5,
+        "value": 0.04,
+        "low": 0.01,
+        "high": 0.12,
         "confidence": "low",
-        "basis": "TODO: state tools spread to allies, contractors and thieves."
+        "basis": "No published value. State-held flaws do reach other hostile groups: more China-linked groups used the ProxyLogon flaws days before the patch {c-ms-mapp-leak-proxylogon-multi-actor-to-patch}, and an exploit shown at China's Tianfu Cup was used in the wild 3 days later {d-eq-cn-tianfu-3days}. Cryptanalytic capabilities are guarded more tightly than exploits {d-nsa-bullrun-fact-of-fragility}, so the rate is kept low.",
+        "facts": [
+          "c-ms-mapp-leak-proxylogon-multi-actor-to-patch",
+          "d-eq-cn-tianfu-3days",
+          "d-nsa-bullrun-fact-of-fragility"
+        ]
       }
-    }
+    },
+    "sources": [
+      "microsoft-digital-defense-report-2022"
+    ]
   },
   {
     "id": "criminal-detected",
@@ -882,7 +1559,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
@@ -891,7 +1568,11 @@
         "ref": "criminal-detection-per-year"
       }
     },
-    "onlyIfSecret": true
+    "onlyIfSecret": true,
+    "sources": [
+      "milksad-disclosure-2023",
+      "bitcoin-org-android-alert-2013"
+    ]
   },
   {
     "id": "criminal-sells",
@@ -905,7 +1586,7 @@
       "low": 1,
       "high": 1,
       "confidence": "high",
-      "basis": "Always, once the source knows."
+      "basis": "Always, once the source knows; the delay decides whether it happens within the horizon."
     },
     "delay": {
       "dist": "exponential",
@@ -915,8 +1596,12 @@
         "low": 0.3,
         "high": 4,
         "confidence": "low",
-        "basis": "Criminal tools spread through markets."
+        "basis": "No published value. Thefts through weak wallet generators were mostly one actor's work: the main Milk Sad theft is attributed to a single well-prepared actor [@milksad-disclosure-2023]. Brokers pay up to millions of dollars for working exploits [@crowdfense-exploit-acquisition-program], so a working tool has buyers and can spread within a year."
       }
-    }
+    },
+    "sources": [
+      "milksad-disclosure-2023",
+      "crowdfense-exploit-acquisition-program"
+    ]
   }
 ]

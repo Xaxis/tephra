@@ -59,8 +59,15 @@
     "low": 0.5,
     "high": 6,
     "confidence": "low",
-    "basis": "How long harm takes to cross one stratum outward from the protocols: attackers must turn a protocol break into attacks on products, and institutions feel the losses later. Heartbleed was exploited against a major institution within days of disclosure, while sector-level losses from WannaCry and NotPetya accrued over weeks to months.",
-    "description": "Each step outward past the protocols (to systems, sectors, society) adds this delay."
+    "basis": "How long harm takes to cross one stratum outward from the protocols. Heartbleed was exploited within a day {c-heartbleed-public-to-exploitation} and a tax agency announced a theft through it after 7 days {c-heartbleed-public-to-first-announced-theft}; DigiNotar went bankrupt 22 days after its breach became public {c-diginotar-public-to-bankruptcy}; WannaCry and NotPetya struck 59 and 105 days after the EternalBlue patch {c-eternalblue-public-to-exploitation} {c-eternalblue-patch-to-notpetya}. Two months a stratum sits inside that spread; no source measures it directly.",
+    "description": "Each step outward past the protocols (to systems, sectors, society) adds this delay.",
+    "facts": [
+      "c-heartbleed-public-to-exploitation",
+      "c-heartbleed-public-to-first-announced-theft",
+      "c-diginotar-public-to-bankruptcy",
+      "c-eternalblue-public-to-exploitation",
+      "c-eternalblue-patch-to-notpetya"
+    ]
   },
   {
     "id": "replacement-multiplier",
@@ -73,8 +80,14 @@
     "low": 0.6,
     "high": 1.8,
     "confidence": "low",
-    "basis": "Scales every node's replacement time. Below 1 is a faster, better-coordinated response than history suggests; above 1 is slower.",
-    "description": "Multiplies every replacement time. 0.5 means twice as fast as the calibrated baseline."
+    "basis": "Scales every node's replacement time. The range is how much patching speed moves between populations and years: half of known-exploited flaws were fixed in about 55 days {d-quant-dbir2024-kev-half-55d}, exploited edge devices in a median 32 {d-quant-dbir2025-edge-median}, KEV entries in 43 the next year {d-quant-dbir2026-median-43d}, and flaws in general in a median 100 {d-quant-p2p-median-100d}, about 0.6 to 1.8 times the 55-day figure.",
+    "description": "Multiplies every replacement time. 0.5 means twice as fast as the calibrated baseline.",
+    "facts": [
+      "d-quant-dbir2024-kev-half-55d",
+      "d-quant-dbir2025-edge-median",
+      "d-quant-dbir2026-median-43d",
+      "d-quant-p2p-median-100d"
+    ]
   },
   {
     "id": "remediation-shape",
@@ -82,11 +95,24 @@
     "unit": "",
     "group": "remediation",
     "kind": "assumption",
-    "value": 2.2,
-    "low": 1.5,
-    "high": 3.5,
-    "confidence": "low",
-    "basis": "Shape of the log-logistic remediation curve: a slow start, a steep middle and a long tail of systems nobody updates, as in the patch curves measured after Heartbleed."
+    "value": 1.2,
+    "low": 0.5,
+    "high": 3,
+    "confidence": "medium",
+    "basis": "Shape of the log-logistic remediation curve, fitted to measured curves as the ratio of time to 90% and to 50% fixed. Heartbleed fell from 24 to 55% of top sites {s-heartbleed-initial-exposure} to 11.5% in two days {s-heartbleed-day2-alexa} and 3.1% after 58 {s-heartbleed-day58-residual} (shape about 0.6); SSLv3 after POODLE went from half gone at about 2.5 months {s-sslv3-half-life} to 90% at about 47 {s-sslv3-90pct} (about 0.8); TLS 1.0 from half at 44 months {s-tls10-ssl-pulse-half} to 68% gone at 80 {s-tls10-ssl-pulse-2025} (about 1.3); RC4 from half at 2 years {s-rc4-ssl-pulse-half} to 90% at 7.3 {s-rc4-ssl-pulse-90pct} (about 1.7); only SHA-1 certificates, cut off by browser enforcement, went from half at 8 months {s-sha1-ssl-pulse-half} to 90% at 20 {s-sha1-ssl-pulse-90pct} (about 2.4). Tephra takes the middle of these curves.",
+    "facts": [
+      "s-sslv3-half-life",
+      "s-sslv3-90pct",
+      "s-rc4-ssl-pulse-half",
+      "s-rc4-ssl-pulse-90pct",
+      "s-tls10-ssl-pulse-half",
+      "s-tls10-ssl-pulse-2025",
+      "s-heartbleed-initial-exposure",
+      "s-heartbleed-day2-alexa",
+      "s-heartbleed-day58-residual",
+      "s-sha1-ssl-pulse-half",
+      "s-sha1-ssl-pulse-90pct"
+    ]
   },
   {
     "id": "migration-delay-years",
@@ -99,8 +125,14 @@
     "low": -2,
     "high": 6,
     "confidence": "low",
-    "basis": "Shifts every projected post-quantum adoption anchor later (positive) or earlier (negative). Measured shares are not moved.",
-    "description": "Moves the projected adoption of post-quantum and hybrid configurations. Measured history stays put."
+    "basis": "Shifts every projected post-quantum adoption anchor later (positive) or earlier (negative); measured shares are not moved. Zero takes the projections as published. Past transitions ran long: SHA-1 to SHA-256 took many organisations over five years [@aivd-cwi-tno-pqc-handbook-2024], TLS 1.0 was still on 23.5% of sites 6.6 years after browsers announced its removal {s-tls10-ssl-pulse-2025}, and CISA's PQC product list came out after its deadline {q-cisa-product-list-published}; only 5% of surveyed organisations had a quantum strategy in 2025 {q-isaca-strategy-2025}. Hence a long late tail; the early side allows for leaders such as Google's 2029 target {q-google-pqc-2029}.",
+    "description": "Moves the projected adoption of post-quantum and hybrid configurations. Measured history stays put.",
+    "facts": [
+      "s-tls10-ssl-pulse-2025",
+      "q-cisa-product-list-published",
+      "q-isaca-strategy-2025",
+      "q-google-pqc-2029"
+    ]
   },
   {
     "id": "public-weaponization-months",
@@ -113,7 +145,13 @@
     "low": 0.5,
     "high": 12,
     "confidence": "low",
-    "basis": "Months from public disclosure until exploitation reaches its full breadth (capacity permitting). Mass exploitation of software flaws now often begins within days of disclosure; a cryptographic break may need new tooling."
+    "basis": "Months from public disclosure until exploitation reaches full breadth, capacity permitting. For software, 12% of exploited n-days were hit within a day, 29% within a week and 56% within a month {d-quant-nday-within-month}, and scanning for known-exploited flaws starts within a median 5 days {d-quant-dbir2024-kev-first-scan}. A cryptographic break may need new tooling: turning a flaw into a working exploit took a median 22 days and up to 955 {d-quant-rand-exploit-dev-time}, and public SHA-1 collision code appeared 271 days after the announcement {c-shattered-public-to-code-repo}.",
+    "facts": [
+      "d-quant-nday-within-month",
+      "d-quant-dbir2024-kev-first-scan",
+      "d-quant-rand-exploit-dev-time",
+      "c-shattered-public-to-code-repo"
+    ]
   },
   {
     "id": "recording-window-years",
@@ -126,7 +164,10 @@
     "low": 5,
     "high": 20,
     "confidence": "low",
-    "basis": "How many years of encrypted traffic an adversary is assumed to have recorded before the break, for the harvest-now-decrypt-later exposure."
+    "basis": "Years of encrypted traffic an adversary is assumed to hold when the break lands. By 2011 NSA was acquiring about 250 million Internet communications a year under Section 702, partly from the backbone [@pclob-702-2014], and agencies treat harvest-now-decrypt-later as a present risk {q-cisa-hndl}, but no source documents how long encrypted traffic is kept. Ten years matches the confidentiality horizon that European guidance says needs action now [@enisa-pqc-mitigation-2021], with 20 for state secrets and long-lived personal data [@aivd-cwi-tno-pqc-handbook-2024].",
+    "facts": [
+      "q-cisa-hndl"
+    ]
   },
   {
     "id": "equities-disclose-share",
@@ -139,8 +180,13 @@
     "low": 0.1,
     "high": 0.7,
     "confidence": "low",
-    "basis": "TODO: NSA said in 2015 it disclosed about 91% of vulnerabilities it reviewed; Tephra assumes a strategic cryptographic break is far likelier to be retained.",
-    "description": "Chance an allied agency's equities review decides to tell the vendor or standards body."
+    "basis": "NSA said in 2015 it had released more than 91% of the flaws that went through its review {d-eq-nsa-91pct-2015}, but that count leaves out what never entered review and has no cryptographic split, and the latest public count, 39 flaws disclosed in fiscal 2023, says nothing of how many were kept {d-eq-vep-fy23-disclosed}. GCHQ's BULLRUN papers call even the fact of a decryption capability too fragile to reveal {d-nsa-bullrun-fact-of-fragility}, and the agency-held cases in the record (Dual EC, the Gemalto keys, EternalBlue) were all kept for years, so Tephra assumes a strategic break is far likelier to be retained. Judgment, not a measurement.",
+    "description": "Chance an allied agency's equities review decides to tell the vendor or standards body.",
+    "facts": [
+      "d-eq-nsa-91pct-2015",
+      "d-eq-vep-fy23-disclosed",
+      "d-nsa-bullrun-fact-of-fragility"
+    ]
   },
   {
     "id": "equities-review-days",
@@ -150,10 +196,18 @@
     "slider": true,
     "kind": "assumption",
     "value": 45,
-    "low": 10,
-    "high": 180,
+    "low": 14,
+    "high": 120,
     "confidence": "low",
-    "basis": "TODO: the 2017 VEP charter's review timelines."
+    "basis": "The 2017 charter's steps add up to about five weeks when an agency objects: notice within 1 business day {d-eq-vep-notify-1bd}, equity claims within 5 {d-eq-vep-equity-5bd}, expert discussion within 7 {d-eq-vep-discuss-7bd}, a Board that meets monthly {d-eq-vep-erb-monthly}, 5 days to contest {d-eq-vep-contest-5bd} and release to the vendor within 7 {d-eq-vep-release-7bd}. The charter sets no deadline for the Board's own decision and no decision times are published, hence the long upper end.",
+    "facts": [
+      "d-eq-vep-notify-1bd",
+      "d-eq-vep-equity-5bd",
+      "d-eq-vep-discuss-7bd",
+      "d-eq-vep-erb-monthly",
+      "d-eq-vep-contest-5bd",
+      "d-eq-vep-release-7bd"
+    ]
   },
   {
     "id": "agency-leak-per-year",
@@ -162,11 +216,18 @@
     "group": "dissemination",
     "slider": true,
     "kind": "assumption",
-    "value": 0.06,
+    "value": 0.03,
     "low": 0.01,
-    "high": 0.2,
+    "high": 0.07,
     "confidence": "low",
-    "basis": "TODO: Shadow Brokers and Vault 7 show agency tools leak; calibrated against holding periods."
+    "basis": "No leak rate for agency holdings is published, so this is judgment fitted to the record. Held capabilities that ended in a leak lasted 1906 days (the Gemalto keys) {c-gemalto-sim-keys-holding-period}, at least 3383 days (Dual EC) {c-dual-ec-drbg-holding-period} and more than five years (EternalBlue) {c-eternalblue-holding-period}, while Crypto AG ran 48 years {c-crypto-ag-holding-period}; three large US leaks (Snowden, Shadow Brokers, Vault 7) fell within about two decades [@hpsci-snowden-review-2016; @cisco-shadow-brokers-2016; @wikileaks-vault7-press-2017]. Tephra applies it twice, to theft by adversaries and to a public leak, and set it so that, with the other ways a hold ends, a retained break stays secret a median of about five years, close to RAND's 5.07 for privately held exploits {d-quant-rand-median-survival}.",
+    "facts": [
+      "c-gemalto-sim-keys-holding-period",
+      "c-dual-ec-drbg-holding-period",
+      "c-eternalblue-holding-period",
+      "c-crypto-ag-holding-period",
+      "d-quant-rand-median-survival"
+    ]
   },
   {
     "id": "adversary-rediscovery-per-year",
@@ -175,11 +236,16 @@
     "group": "dissemination",
     "slider": true,
     "kind": "assumption",
-    "value": 0.08,
-    "low": 0.02,
-    "high": 0.3,
+    "value": 0.02,
+    "low": 0.005,
+    "high": 0.06,
     "confidence": "low",
-    "basis": "TODO: RAND found about 5.7% of zero-days rediscovered per year; cryptanalytic breaks by well-resourced peers may be likelier."
+    "basis": "Nothing published measures rediscovery of a cryptanalytic result, by anyone. For software, a private stockpile lost a median 5.76% a year to others' finds {d-quant-rand-collision-365d}, a cryptographic library 3.4% {d-quant-hsm-openssl} and heavily studied products up to 12.7% {d-quant-hsm-aggregate}. Tephra uses the open researchers' rate for hostile peers, with the same wide range.",
+    "facts": [
+      "d-quant-rand-collision-365d",
+      "d-quant-hsm-openssl",
+      "d-quant-hsm-aggregate"
+    ]
   },
   {
     "id": "open-rediscovery-per-year",
@@ -187,11 +253,17 @@
     "unit": "per year",
     "group": "dissemination",
     "kind": "assumption",
-    "value": 0.06,
-    "low": 0.01,
-    "high": 0.25,
+    "value": 0.02,
+    "low": 0.005,
+    "high": 0.06,
     "confidence": "low",
-    "basis": "TODO: as for adversaries; open cryptanalysis of standards is intense."
+    "basis": "No crypto-specific rate is published. For software, a privately held stockpile lost a median 5.76% a year to others' finds {d-quant-rand-collision-365d}, the one cryptographic library measured 3.4% {d-quant-hsm-openssl}, and bounty-heavy products 12.7% {d-quant-hsm-aggregate}. Tephra sets 2% because a break of a vetted primitive takes rarer skills than a software bug, and because that rate, with the other ways a hold ends, reproduces RAND's median survival of 5.07 years {d-quant-rand-median-survival}.",
+    "facts": [
+      "d-quant-rand-collision-365d",
+      "d-quant-hsm-openssl",
+      "d-quant-hsm-aggregate",
+      "d-quant-rand-median-survival"
+    ]
   },
   {
     "id": "release-after-hold-per-year",
@@ -199,11 +271,18 @@
     "unit": "per year",
     "group": "dissemination",
     "kind": "assumption",
-    "value": 0.08,
-    "low": 0.02,
-    "high": 0.25,
+    "value": 0.01,
+    "low": 0.003,
+    "high": 0.03,
     "confidence": "low",
-    "basis": "TODO: retained vulnerabilities are re-reviewed annually; EternalBlue was released to Microsoft only after it was stolen."
+    "basis": "Retained flaws are re-reviewed at least yearly in the US, UK and Canada {d-eq-vep-restrict-annual} {d-eq-uk-review-12m} {d-eq-ca-review-12m}, and 10 of the 39 US disclosures in fiscal 2023 were flaws retained in earlier years {d-eq-vep-fy23-initial}, but the retained pool is not published, so no rate follows. EternalBlue reached Microsoft only after it was stolen, more than five years in {c-eternalblue-holding-period}; Tephra assumes re-review alone rarely releases a strategic break.",
+    "facts": [
+      "d-eq-vep-restrict-annual",
+      "d-eq-uk-review-12m",
+      "d-eq-ca-review-12m",
+      "d-eq-vep-fy23-initial",
+      "c-eternalblue-holding-period"
+    ]
   },
   {
     "id": "secret-use-detection-per-year",
@@ -212,11 +291,17 @@
     "group": "dissemination",
     "slider": true,
     "kind": "assumption",
-    "value": 0.1,
+    "value": 0.08,
     "low": 0.03,
-    "high": 0.4,
+    "high": 0.25,
     "confidence": "low",
-    "basis": "TODO: Flame and Juniper show discreet use is sometimes detected, often years later."
+    "basis": "Discreet state use was found years later: Flame after at least 847 days {c-flame-md5-exploitation-to-discovered}, the unauthorized ScreenOS change after about 1446 {c-juniper-screenos-introduced-to-public}. Noisier operations were caught in about a month (DigiNotar 32 days {c-diginotar-introduced-to-discovered}, Storm-0558 31 {c-storm-0558-intrusion-to-detection}), and passive decryption leaves nothing to find: no exploitation of the original Dual EC points has ever been documented. The base, 0.08 a year, gives a median near nine years for a state's discreet use. An allied agency's narrower use is detected at a quarter of this rate: of the allied holds in the record only Flame was found by detection, and the rest ended in leaks.",
+    "facts": [
+      "c-flame-md5-exploitation-to-discovered",
+      "c-juniper-screenos-introduced-to-public",
+      "c-diginotar-introduced-to-discovered",
+      "c-storm-0558-intrusion-to-detection"
+    ]
   },
   {
     "id": "criminal-detection-per-year",
@@ -228,7 +313,10 @@
     "low": 1,
     "high": 8,
     "confidence": "low",
-    "basis": "TODO: criminal exploitation is noticed through its losses within weeks to months."
+    "basis": "Monetized breaks show up as losses: the main Milk Sad theft on 12 July 2023 was traced to its weak key generator and published on 8 August 2023 [@milksad-disclosure-2023]. Zero-day attacks in general ran a median 8 months before disclosure {d-quant-bd-zero-day-median}, but theft is noticed faster than espionage. Three a year gives a median of about 12 weeks; no crypto-specific measurement exists.",
+    "facts": [
+      "d-quant-bd-zero-day-median"
+    ]
   },
   {
     "id": "wild-detection-per-year",
@@ -236,11 +324,17 @@
     "unit": "per year",
     "group": "dissemination",
     "kind": "assumption",
-    "value": 0.8,
-    "low": 0.3,
-    "high": 2,
+    "value": 0.3,
+    "low": 0.1,
+    "high": 0.7,
     "confidence": "low",
-    "basis": "TODO: zero-days stay unknown for about 312 days on average (Bilge and Dumitras 2012)."
+    "basis": "Zero-day attacks seen in field telemetry ran a mean 312 days and a median 8 months before disclosure {d-quant-bd-zero-day-duration} {d-quant-bd-zero-day-median}, about 1 a year, but that counts only attacks later found, and passive use of a cryptographic break leaves no host telemetry. Stolen NSA tools were used by Buckeye for at least 348 days before the patch without being caught {c-eternalblue-buckeye-before-patch}, while the noisy ProxyLogon campaign was public within 58 days {c-ms-mapp-leak-proxylogon-first-exploitation-to-patch}. Tephra puts it under a third of the software rate.",
+    "facts": [
+      "d-quant-bd-zero-day-duration",
+      "d-quant-bd-zero-day-median",
+      "c-eternalblue-buckeye-before-patch",
+      "c-ms-mapp-leak-proxylogon-first-exploitation-to-patch"
+    ]
   },
   {
     "id": "embargo-days",
@@ -250,10 +344,22 @@
     "slider": true,
     "kind": "assumption",
     "value": 90,
-    "low": 14,
+    "low": 45,
     "high": 240,
     "confidence": "medium",
-    "basis": "TODO: 90 days is the common default (Project Zero); crypto cases like ROCA ran about eight months."
+    "basis": "Cryptographic cases in the record went from private report to public in a median of about 80 days: Terrapin 78 {c-terrapin-notified-to-public}, Logjam at least 79 {c-logjam-notified-to-public}, Zcash 84 {c-zcash-counterfeiting-2019-notified-to-public}, with hardware flaws far longer (EUCLEAK 137 {c-eucleak-notified-to-public}, Psychic Signatures 159 {c-psychic-signatures-notified-to-public}, ROCA 257 {c-roca-notified-to-public}). Policies bracket it: CERT/CC 45 days {d-coord-certcc-45-day}, Project Zero 90 {d-norms-pz-full90-2026} falling to 30 in 2028 {d-norms-pz-full30-2028}, ZDI 120 {d-norms-zdi-deadline}. Tephra sets 90 because the simulated date is the earliest of several routes to public, which together land near the observed 80.",
+    "facts": [
+      "c-terrapin-notified-to-public",
+      "c-logjam-notified-to-public",
+      "c-zcash-counterfeiting-2019-notified-to-public",
+      "c-eucleak-notified-to-public",
+      "c-psychic-signatures-notified-to-public",
+      "c-roca-notified-to-public",
+      "d-coord-certcc-45-day",
+      "d-norms-pz-full90-2026",
+      "d-norms-pz-full30-2028",
+      "d-norms-zdi-deadline"
+    ]
   },
   {
     "id": "vendor-fix-days",
@@ -262,11 +368,22 @@
     "group": "dissemination",
     "slider": true,
     "kind": "assumption",
-    "value": 60,
-    "low": 10,
-    "high": 365,
-    "confidence": "low",
-    "basis": "TODO: software fixes ship within the embargo; for a mathematical break the mitigation is migration guidance."
+    "value": 50,
+    "low": 25,
+    "high": 120,
+    "confidence": "medium",
+    "basis": "Vendors fixed Project Zero's reports in a mean 61 days {d-norms-pz-avg-fix-2019-2021} (52 in 2021 {d-norms-pz-avg-fix-2021}), 84% by day 90 {d-norms-pz-share-fixed-by-90}, from 25 days for Linux {d-norms-pz-linux-fix} to 83 for Microsoft {d-norms-pz-microsoft-fix}. The cryptographic cases agree: report to fix took a day for Bitcoin {c-bitcoin-cve-2018-17144-report-to-binaries}, 78 for Terrapin {c-terrapin-notified-to-public}, 159 for Psychic Signatures {c-psychic-signatures-notified-to-public} and 241 for Zcash {c-zcash-counterfeiting-2019-discovered-to-fix-activation}. For a mathematical break the fix is mitigation or migration guidance, not a patch.",
+    "facts": [
+      "d-norms-pz-avg-fix-2019-2021",
+      "d-norms-pz-avg-fix-2021",
+      "d-norms-pz-share-fixed-by-90",
+      "d-norms-pz-linux-fix",
+      "d-norms-pz-microsoft-fix",
+      "c-bitcoin-cve-2018-17144-report-to-binaries",
+      "c-terrapin-notified-to-public",
+      "c-psychic-signatures-notified-to-public",
+      "c-zcash-counterfeiting-2019-discovered-to-fix-activation"
+    ]
   },
   {
     "id": "exploit-after-public-days",
@@ -274,11 +391,20 @@
     "unit": "days",
     "group": "dissemination",
     "kind": "assumption",
-    "value": 7,
+    "value": 5,
     "low": 1,
-    "high": 60,
-    "confidence": "low",
-    "basis": "TODO: Mandiant's time-to-exploit fell to about five days in 2023."
+    "high": 30,
+    "confidence": "medium",
+    "basis": "Mandiant's mean time from patch to exploitation fell to 5 days in 2023 {d-quant-tte-2023} and an estimated -7 in 2025 {d-quant-tte-2025-estimate}; of exploited n-days, 29% were hit within a week and 56% within a month {d-quant-nday-within-month}. The cases agree at the fast end: Heartbleed 1 day {c-heartbleed-public-to-exploitation}, ScreenOS 3 {c-juniper-screenos-public-to-exploitation}, Zerologon 12 {c-zerologon-public-to-exploitation}, WannaCry 59 {c-eternalblue-public-to-exploitation}.",
+    "facts": [
+      "d-quant-tte-2023",
+      "d-quant-tte-2025-estimate",
+      "d-quant-nday-within-month",
+      "c-heartbleed-public-to-exploitation",
+      "c-juniper-screenos-public-to-exploitation",
+      "c-zerologon-public-to-exploitation",
+      "c-eternalblue-public-to-exploitation"
+    ]
   },
   {
     "id": "partner-leak-per-year",
@@ -290,6 +416,11 @@
     "low": 0.03,
     "high": 0.5,
     "confidence": "low",
-    "basis": "TODO: Microsoft removed a MAPP partner for a leak in 2012 and investigated another in 2021."
+    "basis": "No per-party leak rate is published; CERT/CC says the chance rises steeply with every party told {d-coord-cvd-leak-vs-parties}. Microsoft confirmed one MAPP leak in 2012 {d-coord-mapp-2012-dptech} and investigated suspected ones in 2021 and 2025 [@mehrotra-bloomberg-mapp-2021; @gallagher-bloomberg-mapp-china-2025], with exploitation starting 13 days after partners were briefed in 2025 {c-ms-mapp-leak-toolshell-mapp-to-exploitation}. Three known cases across years of monthly sharing is a low rate per flaw; Tephra sets it higher because a cryptographic break is a far richer prize than a typical patch.",
+    "facts": [
+      "d-coord-cvd-leak-vs-parties",
+      "d-coord-mapp-2012-dptech",
+      "c-ms-mapp-leak-toolshell-mapp-to-exploitation"
+    ]
   }
 ]
