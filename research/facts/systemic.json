@@ -1,0 +1,4280 @@
+{
+  "facts": [
+    {
+      "id": "s-debian-prng-introduced",
+      "subject": "debian-openssl-prng",
+      "claim": "The vulnerable Debian OpenSSL package (0.9.8c-1) entered Debian unstable on 2006-09-17, about 20 months before the 2008-05-13 advisory.",
+      "value": 2006,
+      "unit": "year",
+      "low": null,
+      "high": null,
+      "asOf": "2008-05-13",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "debian-dsa1571-2008"
+      ],
+      "quote": "The first vulnerable version, 0.9.8c-1, was uploaded to the unstable distribution on 2006-09-17,",
+      "notes": "Quote obtained through a fetch summary of the advisory page."
+    },
+    {
+      "id": "s-debian-prng-keyspace",
+      "subject": "debian-openssl-prng",
+      "claim": "The Debian bug collapsed key generation to 294,912 distinct keys per key size over about two years.",
+      "value": 294912,
+      "unit": "keys per key size",
+      "low": null,
+      "high": null,
+      "asOf": "2008-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "heninger-mining-ps-qs-2012",
+        "yilek-debian-keys-2009"
+      ],
+      "quote": "The problem caused only 294,912 distinct keys to be generated per key size during a two year period before the error was found [51].",
+      "notes": ""
+    },
+    {
+      "id": "s-debian-prng-ssl-hosts-affected",
+      "subject": "debian-openssl-prng",
+      "claim": "Of over 50,000 popular SSL/TLS web servers scanned daily from day 4 after disclosure, 751 displayed certificates with Debian weak keys (about 1.5%).",
+      "value": 751,
+      "unit": "hosts",
+      "low": null,
+      "high": null,
+      "asOf": "2008-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "yilek-debian-keys-2009"
+      ],
+      "quote": "To study user response to this vulnerability, we collected a novel dataset of daily remote scans of over 50,000 SSL/TLS-enabled Web servers, of which 751 displayed vulnerable certificates.",
+      "notes": "The paper also states approximately 1.5% of servers displayed weak keys."
+    },
+    {
+      "id": "s-debian-prng-residual-6-months",
+      "subject": "debian-openssl-prng",
+      "claim": "30% of hosts that were vulnerable on day 4 after disclosure were still vulnerable almost six months later.",
+      "value": 0.3,
+      "unit": "share of initially vulnerable hosts",
+      "low": null,
+      "high": null,
+      "asOf": "2008-11",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "yilek-debian-keys-2009"
+      ],
+      "quote": "First, as expected from previous work, we find an extremely slow rate of fixing, with 30% of the hosts vulnerable when we began our survey on day 4 after disclosure still vulnerable almost six months later.",
+      "notes": "Survey ran 173 days. Hosts identified by IP address."
+    },
+    {
+      "id": "s-debian-prng-fixed-in-survey",
+      "subject": "debian-openssl-prng",
+      "claim": "Of 751 vulnerable hosts, 507 were fixed during the 173-day survey, 206 were still vulnerable on the final day and 38 stopped responding.",
+      "value": 507,
+      "unit": "hosts fixed",
+      "low": null,
+      "high": null,
+      "asOf": "2008-11",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "yilek-debian-keys-2009"
+      ],
+      "quote": "During the course of the survey, we observed 751 vulnerable hosts (473 HCs). 507 of these hosts (241 HCs) were fixed during the survey period, with the remainder of the hosts either vulnerable on the final day (n = 206) or not responding (n = 38).",
+      "notes": "Derived: 507/751 = 0.675 fixed; 206/751 = 0.274 still vulnerable."
+    },
+    {
+      "id": "s-typical-critical-vuln-half-life",
+      "subject": "vulnerability-remediation-baseline",
+      "claim": "Prior measurements of externally visible critical vulnerabilities show a fast exponential fixing phase with a half-life of about 10 to 20 days after announcement.",
+      "value": 15,
+      "unit": "days (half-life)",
+      "low": 10,
+      "high": 20,
+      "asOf": "2009",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "yilek-debian-keys-2009"
+      ],
+      "quote": "The general pattern for externally visible “critical vulnerabilities” seems to be of a fast (half-life on the order of 10–20 days) exponential fixing phase immediately after the announcement of the vulnerability.",
+      "notes": "Summary of earlier literature by Yilek et al.; value 15 is the midpoint of the stated range."
+    },
+    {
+      "id": "s-debian-prng-curve-shape",
+      "subject": "debian-openssl-prng",
+      "claim": "Unlike typical critical vulnerabilities, Debian weak-key fixing followed a long, slow, flat curve with significant fixing as late as six months.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2009",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "yilek-debian-keys-2009"
+      ],
+      "quote": "The vulnerability we study exhibits yet a different pattern: a long, slow, flat, fixing cycle that actually accelerates in the first 30 days with significant levels of fixing as far out as six months.",
+      "notes": ""
+    },
+    {
+      "id": "s-debian-prng-ca-revocation",
+      "subject": "debian-openssl-prng",
+      "claim": "Among certificates changed between the announcement and the first survey, fewer than 10% were revoked.",
+      "value": 0.1,
+      "unit": "share revoked (upper bound)",
+      "low": null,
+      "high": 0.1,
+      "asOf": "2008-05",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "yilek-debian-keys-2009"
+      ],
+      "quote": "Of those, less than 10% were revoked and only 3 of the revoked keys were weak.",
+      "notes": "Refers to certificates issued in the period between announcement and the first survey day."
+    },
+    {
+      "id": "s-debian-prng-2010-certificates",
+      "subject": "debian-openssl-prng",
+      "claim": "In August 2010, about two years after disclosure, the EFF SSL Observatory found about 28,000 certificates (500 browser-trusted) still using Debian weak keys.",
+      "value": 28000,
+      "unit": "certificates",
+      "low": null,
+      "high": null,
+      "asOf": "2010-08",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "heninger-mining-ps-qs-2012"
+      ],
+      "quote": "In August 2010, the EFF SSL Observatory [20] reported that approximately 28,000 certificates, 500 of which were signed by browser-trusted certificate authorities, were still using these Debian weak keys.",
+      "notes": "Secondary citation of the EFF SSL Observatory within Heninger et al."
+    },
+    {
+      "id": "s-debian-prng-2012-tls-residual",
+      "subject": "debian-openssl-prng",
+      "claim": "In the 2011 to 2012 internet-wide scan, 4,147 TLS hosts (0.03%) served Debian weak-key certificates; 11 browser-trusted ones had been signed after the 2008 announcement.",
+      "value": 0.0003,
+      "unit": "share of TLS hosts",
+      "low": null,
+      "high": null,
+      "asOf": "2011-10",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "heninger-mining-ps-qs-2012"
+      ],
+      "quote": "4,147 (0.03%) of the hosts in our TLS dataset served certificates with Debian weak keys. 17 of the 2,904 vulnerable certificates were signed by browser-trusted authorities and 11 were signed after the vulnerability was announced in August 2008.",
+      "notes": "The paper says August 2008 for the announcement; the Debian advisory is dated 2008-05-13."
+    },
+    {
+      "id": "s-debian-prng-2012-ssh-residual",
+      "subject": "debian-openssl-prng",
+      "claim": "Four years after disclosure, 0.34% of RSA SSH hosts (31,111) and 0.34% of DSA SSH hosts (22,030) still served Debian weak keys.",
+      "value": 0.0034,
+      "unit": "share of SSH hosts",
+      "low": null,
+      "high": null,
+      "asOf": "2012-02",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "heninger-mining-ps-qs-2012"
+      ],
+      "quote": "31,111 (0.34%) of the RSA SSH hosts and 22,030 (0.34%) of the DSA SSH hosts served Debian weak keys.",
+      "notes": ""
+    },
+    {
+      "id": "s-psqs-tls-factored",
+      "subject": "weak-rsa-keys-network-devices",
+      "claim": "In 2011 to 2012 scans, RSA private keys were obtainable for 0.50% of TLS hosts and 0.03% of SSH hosts, and DSA private keys for 1.03% of SSH hosts.",
+      "value": 0.005,
+      "unit": "share of TLS hosts",
+      "low": null,
+      "high": null,
+      "asOf": "2012-02",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "heninger-mining-ps-qs-2012"
+      ],
+      "quote": "Even more alarmingly, we are able to obtain RSA private keys for 0.50% of TLS hosts and 0.03% of SSH hosts, because their public keys shared nontrivial common factors due to entropy problems, and DSA private keys for 1.03% of SSH hosts, because of insufficient signature randomness.",
+      "notes": "Scans covered 12,828,613 TLS hosts and 10,216,363 SSH hosts."
+    },
+    {
+      "id": "s-psqs-tls-factored-count",
+      "subject": "weak-rsa-keys-network-devices",
+      "claim": "Factored keys covered 23,576 TLS certificates served on 64,081 TLS hosts.",
+      "value": 64081,
+      "unit": "TLS hosts",
+      "low": null,
+      "high": null,
+      "asOf": "2012-02",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "heninger-mining-ps-qs-2012"
+      ],
+      "quote": "This allowed us to obtain private keys for 23,576 (0.40%) of the TLS certificates in our scan data, which were served on 64,081 (0.50%) of the TLS hosts, and 1,013 (0.02%) of the RSA SSH host keys, which were served on 2,459 (0.027%) of the RSA SSH hosts.",
+      "notes": ""
+    },
+    {
+      "id": "s-psqs-repeated-keys",
+      "subject": "weak-rsa-keys-network-devices",
+      "claim": "At least 5.57% of TLS hosts and 9.60% of SSH hosts used keys repeated across hosts in an apparently vulnerable manner.",
+      "value": 0.0557,
+      "unit": "share of TLS hosts",
+      "low": null,
+      "high": null,
+      "asOf": "2012-02",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "heninger-mining-ps-qs-2012"
+      ],
+      "quote": "To our surprise, at least 5.57% of TLS hosts and 9.60% of SSH hosts use the same keys as other hosts in an apparently vulnerable manner (Section 4.1).",
+      "notes": "SSH share 0.096."
+    },
+    {
+      "id": "s-psqs-manufacturer-concentration",
+      "subject": "weak-rsa-keys-network-devices",
+      "claim": "Devices from 41 manufacturers accounted for 99% of hosts with factorable RSA keys.",
+      "value": 41,
+      "unit": "manufacturers",
+      "low": null,
+      "high": null,
+      "asOf": "2012",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "heninger-mining-ps-qs-2012"
+      ],
+      "quote": "We identified devices from 41 manufacturers in this way, which constituted 99% of the hosts that generated RSA keys we could factor.",
+      "notes": "54 manufacturers in total were identified across all vulnerability classes."
+    },
+    {
+      "id": "s-weakkeys-vendor-response",
+      "subject": "weak-rsa-keys-network-devices",
+      "claim": "Of vendors notified in March to June 2012, 5 responded publicly, 11 privately, 3 by auto-responder and 18 not at all; only 16 of 42 vendors had discoverable security contacts.",
+      "value": 18,
+      "unit": "vendors with no response",
+      "low": null,
+      "high": null,
+      "asOf": "2016",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "hastings-weak-keys-ietf98-2017"
+      ],
+      "quote": "Vendor response to original notification Public Response 5 Private AutoResponse responder 11 3 No response 18",
+      "notes": "Read from a slide table; text order is as extracted from the PDF. The 16/42 figure is on another slide."
+    },
+    {
+      "id": "s-weakkeys-patching-low",
+      "subject": "weak-rsa-keys-network-devices",
+      "claim": "Four years after notification, end-user patching of weak-key devices was low; the vulnerable population declined mainly through device churn.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2016",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "hastings-weak-keys-ietf98-2017"
+      ],
+      "quote": "Patching rate is low: Decreasing vulnerability due to device churn.",
+      "notes": "Based on 81.2 million RSA moduli from 2010 to 2016 scans. The IMC 2016 paper itself could not be opened."
+    },
+    {
+      "id": "s-weakkeys-juniper-offline",
+      "subject": "weak-rsa-keys-network-devices",
+      "claim": "About 30,000 Juniper-fingerprinted hosts, 9,000 of them with vulnerable keys, went offline after Heartbleed rather than reappearing patched.",
+      "value": 30000,
+      "unit": "hosts",
+      "low": null,
+      "high": null,
+      "asOf": "2014-04",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "hastings-weak-keys-ietf98-2017"
+      ],
+      "quote": "30,000 Juniper-fingerprinted hosts (9000 vulnerable) came offline after Heartbleed",
+      "notes": ""
+    },
+    {
+      "id": "s-taiwan-keys-factored",
+      "subject": "taiwan-citizen-digital-certificate",
+      "claim": "184 distinct RSA keys were factored out of more than two million 1024-bit keys in Taiwan's Citizen Digital Certificate database.",
+      "value": 184,
+      "unit": "keys",
+      "low": null,
+      "high": null,
+      "asOf": "2013-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bernstein-taiwan-coppersmith-2013"
+      ],
+      "quote": "This paper explains how an attacker can efficiently factor 184 distinct RSA keys out of more than two million 1024-bit RSA keys downloaded from Taiwan’s national “Citizen Digital Certificate” database.",
+      "notes": ""
+    },
+    {
+      "id": "s-taiwan-affected-batch",
+      "subject": "taiwan-citizen-digital-certificate",
+      "claim": "Taiwan's issuing authority estimated about 10,000 cards were issued without RNG health tests enabled.",
+      "value": 10000,
+      "unit": "cards",
+      "low": null,
+      "high": null,
+      "asOf": "2013",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "bernstein-taiwan-coppersmith-2013"
+      ],
+      "quote": "MOICA’s estimate is that about 10000 cards were issued without these tests, and that subsequent cards used a “FIPS mode” (see below) that enabled these tests.",
+      "notes": ""
+    },
+    {
+      "id": "s-taiwan-program-size",
+      "subject": "taiwan-citizen-digital-certificate",
+      "claim": "More than 3.5 million Citizen Digital Certificates were issued from 2003 to 2013.",
+      "value": 3500000,
+      "unit": "certificates",
+      "low": null,
+      "high": null,
+      "asOf": "2013",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bernstein-taiwan-coppersmith-2013"
+      ],
+      "quote": "Since the program’s launch in 2003, more than 3.5 million CDCs have been issued, providing public key certificate and attribute certificate services.",
+      "notes": ""
+    },
+    {
+      "id": "s-taiwan-remediation",
+      "subject": "taiwan-citizen-digital-certificate",
+      "claim": "Remediation required revoking certificates and physically replacing cards, coordinated through 408 registration offices.",
+      "value": 408,
+      "unit": "registration offices",
+      "low": null,
+      "high": null,
+      "asOf": "2013",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bernstein-taiwan-coppersmith-2013"
+      ],
+      "quote": "MOICA and Chunghwa Telecom subsequently confirmed our results; asked the cardholders to come in for replacement cards; revoked the compromised certificates; and initiated the task of contacting 408 registration offices across Taiwan to manually trace and replace all of the vulnerable cards from the same batch.",
+      "notes": ""
+    },
+    {
+      "id": "s-android-wallets-all-vulnerable",
+      "subject": "android-securerandom",
+      "claim": "All Bitcoin wallets generated on Android up to August 2013 were declared vulnerable; remediation required per-holder key rotation.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2013-08-11",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "bitcoin-org-android-alert-2013"
+      ],
+      "quote": "We recently learned that a component of Android responsible for generating secure random numbers contains critical weaknesses, that render all Android wallets generated to date vulnerable to theft.",
+      "notes": "Theft amounts could not be verified from an opened source."
+    },
+    {
+      "id": "s-android-jca-scope",
+      "subject": "android-securerandom",
+      "claim": "Google confirmed that Android apps using the Java Cryptography Architecture for key generation, signing or random numbers might not receive cryptographically strong values, and advised regenerating keys.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2013-08-14",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "google-android-securerandom-2013"
+      ],
+      "quote": "We have now determined that applications which use the Java Cryptography Architecture (JCA) for key generation, signing, or random number generation may not receive cryptographically strong values on Android devices due to improper initialization of the underlying PRNG.",
+      "notes": ""
+    },
+    {
+      "id": "s-dualec-default-bsafe",
+      "subject": "dual-ec-drbg",
+      "claim": "OpenSSL-FIPS v2 and Microsoft SChannel included Dual EC, and RSA's crypto libraries used it by default.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2014",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "checkoway-dual-ec-tls-2014"
+      ],
+      "quote": "For example, OpenSSLFIPS v2 and Microsoft’s SChannel include Dual EC, and RSA’s crypto libraries use Dual EC by default.",
+      "notes": ""
+    },
+    {
+      "id": "s-dualec-rsa-payment",
+      "subject": "dual-ec-drbg",
+      "claim": "RSA received $10 million in a deal that set Dual EC as the default random number generator in BSAFE.",
+      "value": 10000000,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2013-12-20",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "menn-reuters-rsa-nsa-2013"
+      ],
+      "quote": "Undisclosed until now was that RSA received $10 million in a deal that set the NSA formula as the preferred, or default, method for number generation in the BSafe software, according to two sources familiar with the contract.",
+      "notes": "USD, contract in the mid-2000s; reported via two anonymous sources. Reuters adds it was more than a third of the division's previous-year revenue."
+    },
+    {
+      "id": "s-juniper-exposure-window",
+      "subject": "juniper-screenos",
+      "claim": "Juniper ScreenOS's PRNG was exploitable by whoever chose the Dual EC Q value from 2008 until patched in April 2016, about eight years.",
+      "value": 8,
+      "unit": "years",
+      "low": null,
+      "high": null,
+      "asOf": "2016-04",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "checkoway-juniper-dual-ec-2016"
+      ],
+      "quote": "Our analysis shows that from 2008 until it was patched in April 2016, Juniper’s ScreenOS PRNG implementation was vulnerable to efficient state recovery attacks conducted by an attacker who could select the Q value.",
+      "notes": "The unauthorized Q change itself affected 6.2.0r15 to 6.2.0r18 and 6.3.0r12 to 6.3.0r20. No opened source counts deployed devices."
+    },
+    {
+      "id": "s-profanity-exposure-estimate",
+      "subject": "profanity",
+      "claim": "1inch estimated that tens to hundreds of millions of dollars in cryptocurrency held at Profanity vanity addresses could be stolen.",
+      "value": null,
+      "unit": "USD",
+      "low": 10000000,
+      "high": 100000000,
+      "asOf": "2022-09-15",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "oneinch-profanity-2022"
+      ],
+      "quote": "It’s not a simple task, but at this point it looks like tens of millions of dollars in cryptocurrency could be stolen, if not hundreds of millions.",
+      "notes": "USD 2022. Low and high are the order-of-magnitude floors of 'tens of millions' and 'hundreds of millions'. The Wintermute loss could not be verified from an opened source."
+    },
+    {
+      "id": "s-trust-wallet-at-risk",
+      "subject": "trust-wallet",
+      "claim": "A few days after the Trust Wallet browser extension's release, about $30 million was at risk; public disclosure waited until 2023-04-22 while users migrated funds.",
+      "value": 30000000,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2022-11",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "ledger-donjon-trust-wallet-2023"
+      ],
+      "quote": "Only a few days after the release of this vulnerable wallets, around $30 millions were at risk. 2023, March Trustwallet team granted us the highest bounty they offer : $100k 2023, April the 22nd After months waiting for users to migrate their funds, Trustwallet team disclosed the vulnerability",
+      "notes": "USD 2022."
+    },
+    {
+      "id": "s-trust-wallet-losses",
+      "subject": "trust-wallet",
+      "claim": "Trust Wallet's post-mortem put realized losses at about $170,000 across two exploits; attacks went back to December 2022.",
+      "value": 170000,
+      "unit": "USD",
+      "low": null,
+      "high": null,
+      "asOf": "2023-04",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "milksad-disclosure-2023"
+      ],
+      "quote": "In their post-mortem, the Trust Wallet team lists the total lost funds as $170,000 USD: Despite our best efforts, two exploits occurred, resulting in a total loss of approximately $170,000 USD at the time of the attack.",
+      "notes": "USD 2023. Trust Wallet's post-mortem page did not render; quoted via the Milk Sad write-up."
+    },
+    {
+      "id": "s-milksad-wallets",
+      "subject": "milk-sad",
+      "claim": "Over 2,600 actively used Bitcoin wallets were found derived from Libbitcoin Explorer's weak seed generator.",
+      "value": 2600,
+      "unit": "wallets",
+      "low": 2600,
+      "high": null,
+      "asOf": "2023-08-08",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "milksad-disclosure-2023"
+      ],
+      "quote": "In total, we discovered over 2600 distinct and actively used Bitcoin cryptocurrency wallets that are based on the bad bx seed entropy.",
+      "notes": ""
+    },
+    {
+      "id": "s-milksad-losses",
+      "subject": "milk-sad",
+      "claim": "Over $900,000 in cryptocurrency was moved in the Milk Sad thefts.",
+      "value": 900000,
+      "unit": "USD",
+      "low": 900000,
+      "high": null,
+      "asOf": "2023-08",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "milksad-disclosure-2023"
+      ],
+      "quote": "Overall, our estimation is that over $900,000 USD worth of cryptocurrency assets were moved as part of the overall theft actions (@exchange rate 8/2023), although some of the drained wallets may have been taken over via other vulnerabilities.",
+      "notes": "USD at August 2023 exchange rates."
+    },
+    {
+      "id": "s-roca-confirmed-keys",
+      "subject": "roca",
+      "claim": "About 760,000 ROCA-vulnerable keys were confirmed at disclosure, with possibly two to three orders of magnitude more vulnerable.",
+      "value": 760000,
+      "unit": "keys",
+      "low": 760000,
+      "high": 760000000,
+      "asOf": "2017-10",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "crocs-roca-2017"
+      ],
+      "quote": "The currently confirmed number of vulnerable keys found is about 760,000 but possibly up to two to three magnitudes more are vulnerable.",
+      "notes": "High is three orders of magnitude above the confirmed count, as the researchers' upper range; that part is an estimate."
+    },
+    {
+      "id": "s-roca-global-chips",
+      "subject": "roca",
+      "claim": "Estonia's information system authority put ROCA's global impact at at least 1 billion affected chips.",
+      "value": 1000000000,
+      "unit": "chips",
+      "low": 1000000000,
+      "high": null,
+      "asOf": "2018-05",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "ria-roca-lessons-2018"
+      ],
+      "quote": "While Estonia is unique in the breath of the ecosystem reliant on digital identity, Estonia’s 800,000 ID cards with the security flaw represent a negligible share of ROCA’s global impact of at least 1 billion affected chips.",
+      "notes": "Different unit from confirmed keys; no method given."
+    },
+    {
+      "id": "s-roca-age",
+      "subject": "roca",
+      "claim": "The flawed Infineon RSA library code dated back to 2012 at the latest, about five years before disclosure, in FIPS 140-2 and CC EAL 5+ certified devices.",
+      "value": 5,
+      "unit": "years latent",
+      "low": 5,
+      "high": null,
+      "asOf": "2017-10",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "nemec-roca-2017"
+      ],
+      "quote": "As the relevant library code was introduced in 2012 at the latest (and probably earlier), the impacted devices are now widespread.",
+      "notes": ""
+    },
+    {
+      "id": "s-roca-tpm-share",
+      "subject": "roca",
+      "claim": "About 24% of a sample of 41 laptop models had TPMs generating ROCA-vulnerable keys; all chips in devices introduced in 2013 or later were vulnerable.",
+      "value": 0.24,
+      "unit": "share of sampled laptop models",
+      "low": null,
+      "high": null,
+      "asOf": "2017",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "nemec-roca-2017"
+      ],
+      "quote": "Although it is difficult to directly extrapolate the overall prevalence of chips with vulnerable keypair generation from our limited sample of 41 laptops with different TPM chips, approximately 24% were producing vulnerable keys, indicating that the domain is significantly affected.",
+      "notes": "Small sample."
+    },
+    {
+      "id": "s-roca-tpm-remediation-path",
+      "subject": "roca",
+      "claim": "The UK NCSC directed owners of ROCA-affected TPMs and secure elements to firmware updates from each device OEM, and to software key replacements where no update existed.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2017-10-19",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ncsc-roca-guidance-2017"
+      ],
+      "quote": "Firmware updates for affected devices can be obtained from the device OEM.",
+      "notes": "The same guidance adds: 'Where updates are unavailable for the hardware or firmware, software replacements may provide a more secure alternative.'"
+    },
+    {
+      "id": "s-roca-pgp-keys",
+      "subject": "roca",
+      "claim": "2,892 ROCA-fingerprinted PGP keys were found on a public keyserver, most traced to the YubiKey 4.",
+      "value": 2892,
+      "unit": "PGP keys",
+      "low": null,
+      "high": null,
+      "asOf": "2017-04",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "nemec-roca-2017"
+      ],
+      "quote": "We detected 2,892 fingerprinted keys.",
+      "notes": "Keyserver snapshot from mid-April 2017."
+    },
+    {
+      "id": "s-roca-github-keys",
+      "subject": "roca",
+      "claim": "447 ROCA-fingerprinted SSH keys were found among 4.7 million GitHub user keys.",
+      "value": 447,
+      "unit": "SSH keys",
+      "low": null,
+      "high": null,
+      "asOf": "2017-02",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "nemec-roca-2017"
+      ],
+      "quote": "In total, we found 447 fingerprinted keys.",
+      "notes": "Population: almost 25 million GitHub users, 4.7 million SSH keys, scanned February 2017."
+    },
+    {
+      "id": "s-roca-estonia-share",
+      "subject": "estonia-id-card",
+      "claim": "Sampling showed more than half of Estonian citizen eIDs and all e-resident keys were ROCA-vulnerable.",
+      "value": 0.5,
+      "unit": "share of citizen eIDs (lower bound)",
+      "low": 0.5,
+      "high": null,
+      "asOf": "2017",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "nemec-roca-2017"
+      ],
+      "quote": "The public lookup service of Estonia allowed for a random sampling of the public keys of citizens and revealed that more than half of the eIDs of regular citizens are vulnerable and that all keys for e-residents are vulnerable.",
+      "notes": ""
+    },
+    {
+      "id": "s-roca-estonia-cards",
+      "subject": "estonia-id-card",
+      "claim": "About 760,000 Estonian ID cards issued between October 2014 and 25 October 2017 carried ROCA-affected keys; their certificates were suspended on 2017-11-03.",
+      "value": 760000,
+      "unit": "cards",
+      "low": null,
+      "high": null,
+      "asOf": "2017-11-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ria-estonia-renewed-2018",
+        "postimees-id-suspend-2017"
+      ],
+      "quote": "The Director General of the Police and Border Guard Board suspended the certificates of 760,000 ID-cards with a security risk on 3 November last year after Czech researchers had published their research describing the security risk in the chips manufactured by Infineon, which are used in Estonian ID-cards.",
+      "notes": "RIA's December 2017 release says around 800,000 instead; see s-roca-estonia-cards-800k."
+    },
+    {
+      "id": "s-roca-estonia-cards-800k",
+      "subject": "estonia-id-card",
+      "claim": "RIA's December 2017 release put the affected Estonian ID cards at around 800,000, more than half the 1.3 million population.",
+      "value": 800000,
+      "unit": "cards",
+      "low": null,
+      "high": null,
+      "asOf": "2017-12-08",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "ria-estonia-id-crisis-2017"
+      ],
+      "quote": "The security vulnerability discovered in August affected around 800 000 Estonian ID-cards which belong to more than a half of Estonia’s 1.3 million population.",
+      "notes": "Disagrees with the 760,000 figure in other RIA and press sources; likely rounding or different card classes."
+    },
+    {
+      "id": "s-roca-estonia-day0-updated",
+      "subject": "estonia-id-card",
+      "claim": "When suspension took effect, about 40,000 of 760,000 affected cards had been updated (about 5%).",
+      "value": 40000,
+      "unit": "cards updated",
+      "low": null,
+      "high": null,
+      "asOf": "2017-11-03",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "postimees-id-suspend-2017"
+      ],
+      "quote": "Only 15,000 people managed to update their certificates remotely yesterday, while 40,000 cards have been updated in total.",
+      "notes": "Derived share: 40,000/760,000 = 0.053."
+    },
+    {
+      "id": "s-roca-estonia-5-weeks",
+      "subject": "estonia-id-card",
+      "claim": "Five weeks after suspension, 327,000 users had updated their ID-card certificates, almost half of affected cards.",
+      "value": 327000,
+      "unit": "cards updated",
+      "low": null,
+      "high": null,
+      "asOf": "2017-12-08",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ria-estonia-id-crisis-2017"
+      ],
+      "quote": "As of today, 327 000 users have updated their ID-card certificates which is almost half of all the affected ID-cards,” said Ratnik.",
+      "notes": "Derived: 327,000/760,000 = 0.43. Time to about 50% re-keyed under suspension pressure: about 5 to 6 weeks."
+    },
+    {
+      "id": "s-roca-estonia-renewed-final",
+      "subject": "estonia-id-card",
+      "claim": "By the end of the update window (31 March 2018), 494,000 ID cards (including digital ID, residence permits and e-residency cards) had been renewed.",
+      "value": 494000,
+      "unit": "cards renewed",
+      "low": null,
+      "high": null,
+      "asOf": "2018-04-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ria-estonia-renewed-2018"
+      ],
+      "quote": "Numbers: 1.3 million ID-cards Certificates of 760,000 cards were suspended 494,000 ID-cards were renewed (incl. digital ID, residence permits, e-residency cards) Certificates of nearly 300,000 ID-cards were revoked 520,000 ID-cards were used electronically last year 160,000 users of mobile-ID",
+      "notes": "Derived: 494,000/760,000 = 0.65 renewed after about 5 months."
+    },
+    {
+      "id": "s-roca-estonia-revoked",
+      "subject": "estonia-id-card",
+      "claim": "On 1 April 2018 the certificates of almost 300,000 unrenewed Estonian ID cards were revoked; only about 30,000 of them had been used electronically at least once.",
+      "value": 300000,
+      "unit": "cards revoked",
+      "low": null,
+      "high": null,
+      "asOf": "2018-04-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ria-estonia-renewed-2018"
+      ],
+      "quote": "As at 1 April, the certificates of almost 300,000 cards were revoked.",
+      "notes": "Derived: about 0.39 of 760,000 cards. The 30,000 actively used figure suggests most unrenewed cards were dormant for electronic use."
+    },
+    {
+      "id": "s-roca-estonia-services",
+      "subject": "estonia-id-card",
+      "claim": "The Estonian ID card was the means of authentication and signing for close to 5,000 public and private services.",
+      "value": 5000,
+      "unit": "services",
+      "low": null,
+      "high": null,
+      "asOf": "2018-05",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "ria-roca-lessons-2018"
+      ],
+      "quote": "In Estonia, ID card is means of authentication and electronic signing for close to 5,000 public and private sector services.",
+      "notes": ""
+    },
+    {
+      "id": "s-roca-spain-estimate",
+      "subject": "spain-dnie",
+      "claim": "A ROCA co-discoverer estimated 5 to 10 million affected Spanish ID cards and certificates.",
+      "value": null,
+      "unit": "cards and certificates",
+      "low": 5000000,
+      "high": 10000000,
+      "asOf": "2017-11-15",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "register-spain-dnie-roca-2017"
+      ],
+      "quote": "the number of affected ID cards and certificates could be somewhere in the region of 5-10 million.",
+      "notes": "Single estimate from Dan Cvrcek (Enigma Bridge) quoted by The Register."
+    },
+    {
+      "id": "s-roca-spain-basque-revoked",
+      "subject": "spain-dnie",
+      "claim": "A Basque certification provider revoked 30,000 certificates after ROCA.",
+      "value": 30000,
+      "unit": "certificates",
+      "low": null,
+      "high": null,
+      "asOf": "2017-11",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "register-spain-dnie-roca-2017"
+      ],
+      "quote": "A Basque certification provider that revoked 30,000 certificates is quoted in an article by Spanish daily El Pais on the issue (story en Español aquí).",
+      "notes": ""
+    },
+    {
+      "id": "s-eucleak-latency",
+      "subject": "eucleak",
+      "claim": "The Infineon ECDSA side channel went unnoticed for 14 years and about 80 highest-level Common Criteria evaluations.",
+      "value": 14,
+      "unit": "years latent",
+      "low": null,
+      "high": null,
+      "asOf": "2024-09-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ninjalab-eucleak-2024"
+      ],
+      "quote": "This vulnerability – that went unnoticed for 14 years and about 80 highest-level Common Criteria certification evaluations – is due to a non constant-time modular inversion.",
+      "notes": ""
+    },
+    {
+      "id": "s-eucleak-scope",
+      "subject": "eucleak",
+      "claim": "All YubiKey 5 Series with firmware below 5.7 and, as far as known, all Infineon security microcontrollers running the Infineon crypto library, including all Infineon TPMs, were affected.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2024-09-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ninjalab-eucleak-2024"
+      ],
+      "quote": "All YubiKey 5 Series (with firmware version below 5.7) are impacted by the attack and in fact all Infineon security microcontrollers (including TPMs) that run the Infineon cryptographic library (as far as we know, any existing version) are vulnerable to the attack.",
+      "notes": "No opened source gives unit counts."
+    },
+    {
+      "id": "s-eucleak-no-update",
+      "subject": "eucleak",
+      "claim": "YubiKey firmware cannot be updated, so pre-5.7 keys stay vulnerable for life; Yubico announced no replacement program.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2024-09-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "yubico-ysa-2024-03"
+      ],
+      "quote": "As this risk has been rated as “moderate” according to the Common Vulnerability Scoring System (CVSS) and as maintaining possession of your YubiKey and deregistering it promptly if it is lost or stolen, can effectively mitigate this risk, we do not have an active key replacement program.",
+      "notes": "Yubico also states it does not allow firmware updates as a security practice."
+    },
+    {
+      "id": "s-heartbleed-initial-exposure",
+      "subject": "heartbleed",
+      "claim": "24 to 55% of Alexa Top 1 Million HTTPS sites were vulnerable to Heartbleed at disclosure.",
+      "value": null,
+      "unit": "share of Alexa Top 1M HTTPS sites",
+      "low": 0.24,
+      "high": 0.55,
+      "asOf": "2014-04-07",
+      "kind": "estimate",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "In summary, we can reasonably bound the proportion of vulnerable Alexa Top 1 Million HTTPS-enabled websites as lying between 24–55% at the time of the Heartbleed disclosure.",
+      "notes": "Bound reconstructed after the fact; first direct scan was at 48 hours."
+    },
+    {
+      "id": "s-heartbleed-codenomicon-66",
+      "subject": "heartbleed",
+      "claim": "Codenomicon, a co-discoverer, speculated that 66% of HTTPS sites were vulnerable.",
+      "value": 0.66,
+      "unit": "share of HTTPS sites",
+      "low": null,
+      "high": null,
+      "asOf": "2014-04",
+      "kind": "estimate",
+      "confidence": "low",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "Codenomicon, one of the groups that discovered Heartbleed, speculated that 66% of HTTPS sites were vulnerable [45].",
+      "notes": "Disagrees with the 24 to 55% bound."
+    },
+    {
+      "id": "s-heartbleed-top100-24h",
+      "subject": "heartbleed",
+      "claim": "Within 24 hours all but 5 of the Alexa Top 100 sites were patched, and within 48 hours all vulnerable Top 500 hosts.",
+      "value": 5,
+      "unit": "Top 100 sites unpatched at 24 hours",
+      "low": null,
+      "high": null,
+      "asOf": "2014-04-08",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "Our investigation of the operator community’s response finds that within the first 24 hours, all but 5 of the Alexa Top 100 sites were patched, and within 48 hours, all of the vulnerable hosts in the top 500 were patched.",
+      "notes": "At least 44 of the Top 100 were vulnerable."
+    },
+    {
+      "id": "s-heartbleed-day2-alexa",
+      "subject": "heartbleed",
+      "claim": "Two days after disclosure, 11.5% of Alexa Top 1 Million HTTPS sites remained vulnerable.",
+      "value": 0.115,
+      "unit": "share of Alexa Top 1M HTTPS sites",
+      "low": null,
+      "high": null,
+      "asOf": "2014-04-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "Between April 9 and June 4, the vulnerable population of the Alexa Top 1 Million shrank from 11.5% to 3.1%, and for all HTTPS hosts from 6.0% to 1.9%.",
+      "notes": "Derived: relative to the 24 to 55% initial bound, between 52% and 79% of initially vulnerable sites were fixed within about 2 days."
+    },
+    {
+      "id": "s-heartbleed-day2-ipv4",
+      "subject": "heartbleed",
+      "claim": "Two days after disclosure, 5.9% of all IPv4 HTTPS hosts were vulnerable.",
+      "value": 0.059,
+      "unit": "share of IPv4 HTTPS hosts",
+      "low": null,
+      "high": null,
+      "asOf": "2014-04-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "Our first scan found that 11.4% of HTTPS hosts supported the Heartbeat Extension and 5.9% of all HTTPS hosts were vulnerable.",
+      "notes": "Elsewhere the paper rounds this to 6.0%."
+    },
+    {
+      "id": "s-heartbleed-day58-residual",
+      "subject": "heartbleed",
+      "claim": "On 2014-06-04, 58 days after disclosure, 3.1% of Alexa Top 1 Million HTTPS sites and 1.9% of all HTTPS hosts were still vulnerable.",
+      "value": 0.031,
+      "unit": "share of Alexa Top 1M HTTPS sites",
+      "low": null,
+      "high": null,
+      "asOf": "2014-06-04",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "Between April 9 and June 4, the vulnerable population of the Alexa Top 1 Million shrank from 11.5% to 3.1%, and for all HTTPS hosts from 6.0% to 1.9%.",
+      "notes": "Derived: relative to the 24 to 55% initial bound, 87% to 94% fixed at about 2 months."
+    },
+    {
+      "id": "s-heartbleed-plateau",
+      "subject": "heartbleed",
+      "claim": "Heartbleed patching plateaued after about two weeks.",
+      "value": 14,
+      "unit": "days to plateau",
+      "low": null,
+      "high": null,
+      "asOf": "2014-06",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "While popular sites responded quickly, we observe that patching plateaued after about two weeks, and 3% of HTTPS sites in the Alexa Top 1 Million remained vulnerable almost two months after disclosure.",
+      "notes": ""
+    },
+    {
+      "id": "s-heartbleed-as-concentration",
+      "subject": "heartbleed",
+      "claim": "Ten autonomous systems held over 50% of vulnerable HTTPS hosts but only 8.6% of all HTTPS hosts.",
+      "value": 0.5,
+      "unit": "share of vulnerable hosts in 10 ASes (lower bound)",
+      "low": 0.5,
+      "high": null,
+      "asOf": "2014-04-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "Surprisingly, 10 ASes accounted for over 50% of vulnerable HTTPS hosts but represented only 8.6% of all HTTPS hosts (Figure 2).",
+      "notes": "Single providers patching produced step drops, e.g. 4.6% to 2.6% of IPv4 HTTPS hosts in one day."
+    },
+    {
+      "id": "s-heartbleed-notification-effect",
+      "subject": "heartbleed",
+      "claim": "Direct notification raised patching by about 47%: after eight days 39.5% of notified contacts had patched versus 26.8% of not-yet-notified ones.",
+      "value": 0.47,
+      "unit": "relative increase in patching",
+      "low": null,
+      "high": null,
+      "asOf": "2014-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "After eight days (just before the second group of notifications), 39.5% of Group A contacts had patched versus 26.8% in Group B.",
+      "notes": "Notifications sent from three weeks after disclosure to operators of about 150,000 hosts."
+    },
+    {
+      "id": "s-heartbleed-cert-replacement",
+      "subject": "heartbleed",
+      "claim": "Only 10.1% of Alexa sites vulnerable on 2014-04-09 replaced their certificates within a month, while 73% patched.",
+      "value": 0.101,
+      "unit": "share of vulnerable sites replacing certificates in 1 month",
+      "low": null,
+      "high": null,
+      "asOf": "2014-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "Of the Alexa sites we found vulnerable on April 9 (2 days after disclosure), only 10.1% replaced their certificates in the month following disclosure (Figure 5).",
+      "notes": "Derived: certificate replacement ran at about 0.14 of the patch rate (10.1/73)."
+    },
+    {
+      "id": "s-heartbleed-patch-month",
+      "subject": "heartbleed",
+      "claim": "73% of hosts vulnerable on 2014-04-09 patched within the following month.",
+      "value": 0.73,
+      "unit": "share patched in 1 month",
+      "low": null,
+      "high": null,
+      "asOf": "2014-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "For comparison, we observed that 73% of vulnerable hosts detected on April 9 patched in that same time frame, indicating that most hosts who patched did not replace certificates.",
+      "notes": ""
+    },
+    {
+      "id": "s-heartbleed-revoke-reuse",
+      "subject": "heartbleed",
+      "claim": "Of vulnerable sites that replaced certificates, only 19% revoked the old certificate and 14% reused the same private key.",
+      "value": 0.19,
+      "unit": "share revoking",
+      "low": null,
+      "high": null,
+      "asOf": "2014-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "In addition, it is striking to observe that only 19% of the vulnerable sites that did replace their certificates also revoked the original certificate in the same time frame, and even more striking that 14% re-used the same private key, thus gaining no actual protection by the replacement.",
+      "notes": "Key reuse share 0.14."
+    },
+    {
+      "id": "s-heartbleed-population-revocation",
+      "subject": "heartbleed",
+      "claim": "Across all Alexa Top 1 Million HTTPS sites, 23% replaced and 4% revoked certificates between April 9 and April 30, 2014.",
+      "value": 0.04,
+      "unit": "share revoking",
+      "low": null,
+      "high": null,
+      "asOf": "2014-04-30",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "We find that 23% of all HTTPS sites in the Alexa Top 1 Million replaced certificates and 4% revoked their certificates between April 9 and April 30, 2014.",
+      "notes": "Replacement share 0.23."
+    },
+    {
+      "id": "s-heartbleed-ca-revocation-bursts",
+      "subject": "heartbleed",
+      "claim": "GlobalSign revoked 56,353 certificates in two days (50.2% of its visible certificates) and GoDaddy 243,823 over three months.",
+      "value": 243823,
+      "unit": "certificates revoked by GoDaddy",
+      "low": null,
+      "high": null,
+      "asOf": "2014-07",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "Most notably, GlobalSign revoked 56,353 certificates over two days (50.2% of their visible certificates), and GoDaddy, the largest CA, revoked 243,823 certificates in week-long bursts over the following three months.",
+      "notes": ""
+    },
+    {
+      "id": "s-heartbleed-revocation-cost",
+      "subject": "heartbleed",
+      "claim": "CloudFlare estimated mass revocation would cost about 40 Gbps of sustained traffic, about $400,000 per month.",
+      "value": 400000,
+      "unit": "USD per month",
+      "low": null,
+      "high": null,
+      "asOf": "2014-04",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "CloudFlare hesitated to revoke their certificates, citing its significant cost, which they estimated would require an additional 40 Gbps of sustained traffic, corresponding to approximately $400,000 per month [60].",
+      "notes": "USD 2014."
+    },
+    {
+      "id": "s-heartbleed-ssl-pulse-2014-05",
+      "subject": "heartbleed",
+      "claim": "In May 2014, 1,291 of 156,022 trusted SSL Pulse sites (0.83%) were vulnerable to Heartbleed.",
+      "value": 0.0083,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2014-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 154731, \"vulnerable\": 1291 }",
+      "notes": "pulse-2014-05.json, trusted = 156022. Share computed by this corpus."
+    },
+    {
+      "id": "s-heartbleed-ssl-pulse-1yr",
+      "subject": "heartbleed",
+      "claim": "One year after disclosure, 416 of 146,462 trusted SSL Pulse sites (0.28%) were still vulnerable to Heartbleed, about one third of the May 2014 residual share.",
+      "value": 0.0028,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2015-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 146046, \"vulnerable\": 416 }",
+      "notes": "pulse-2015-05.json, trusted = 146462. Derived: 0.28/0.83 = 0.34 of the May 2014 residual remained."
+    },
+    {
+      "id": "s-heartbleed-ssl-pulse-2017",
+      "subject": "heartbleed",
+      "claim": "In January 2017, 140 of 139,741 trusted SSL Pulse sites (0.10%) were vulnerable to Heartbleed.",
+      "value": 0.001,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2017-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 139601, \"vulnerable\": 140 }",
+      "notes": "pulse-2017-01-01.json, trusted = 139741."
+    },
+    {
+      "id": "s-heartbleed-ssl-pulse-2020",
+      "subject": "heartbleed",
+      "claim": "In January 2020, 50 of 139,633 trusted SSL Pulse sites (0.036%) were vulnerable to Heartbleed.",
+      "value": 0.00036,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2020-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 139583, \"vulnerable\": 50 }",
+      "notes": "pulse-2020-01-01.json, trusted = 139633."
+    },
+    {
+      "id": "s-heartbleed-ssl-pulse-2025",
+      "subject": "heartbleed",
+      "claim": "In June 2025, more than 11 years after disclosure, 14 of 134,380 trusted SSL Pulse sites (0.010%) were still vulnerable to Heartbleed.",
+      "value": 0.0001,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2025-06-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 134366, \"vulnerable\": 14 }",
+      "notes": "pulse-2025-06-01.json, trusted = 134380. Latest SSL Pulse snapshot found."
+    },
+    {
+      "id": "s-heartbleed-shodan-2017",
+      "subject": "heartbleed",
+      "claim": "Shodan counted about 200,000 Heartbleed-vulnerable services in January 2017, 2 years and 9 months after disclosure.",
+      "value": 200000,
+      "unit": "services",
+      "low": null,
+      "high": null,
+      "asOf": "2017-01-22",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "register-heartbleed-2017"
+      ],
+      "quote": "Some 200,000 systems are still susceptible to Heartbleed more than two years and 9 months after the huge vulnerability was disclosed.",
+      "notes": "Shodan count reported via The Register; includes non-web services."
+    },
+    {
+      "id": "s-heartbleed-kev-lag",
+      "subject": "heartbleed",
+      "claim": "CISA added Heartbleed (CVE-2014-0160) to its Known Exploited Vulnerabilities catalog on 2022-05-04, eight years after publication.",
+      "value": 8,
+      "unit": "years",
+      "low": null,
+      "high": null,
+      "asOf": "2022-05-04",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "nvd-api-cve-records"
+      ],
+      "quote": "\"cisaExploitAdd\":\"2022-05-04\"",
+      "notes": "The KEV catalog itself began in November 2021, so the lag reflects catalog creation."
+    },
+    {
+      "id": "s-heartbleed-openssl-dependence",
+      "subject": "openssl",
+      "claim": "Of SSL Pulse sites supporting TLS 1.1 or 1.2 before Heartbleed, 72.7% ran known-vulnerable web servers.",
+      "value": 0.727,
+      "unit": "share of sites",
+      "low": null,
+      "high": null,
+      "asOf": "2014-04",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "durumeric-heartbleed-2014"
+      ],
+      "quote": "Of these sites, 72.7% used known vulnerable web servers, yielding an estimated lower bound of 23.7% of the sites being vulnerable.",
+      "notes": "A proxy for OpenSSL dependence among popular web servers; no library market-share source was found."
+    },
+    {
+      "id": "s-gotofail-scope",
+      "subject": "goto-fail",
+      "claim": "Apple's goto fail bug affected iOS 6.x before 6.1.6 and 7.x before 7.0.6, and OS X 10.9 before 10.9.2.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2014-02-22",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "nvd-api-cve-records",
+        "langley-apple-gotofail-2014"
+      ],
+      "quote": "Apple iOS 6.x before 6.1.6 and 7.x before 7.0.6",
+      "notes": ""
+    },
+    {
+      "id": "s-gnutls-2014-all-versions",
+      "subject": "gnutls-cve-2014-0092",
+      "claim": "The 2014 GnuTLS certificate verification flaw affected all GnuTLS versions.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2014-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "gnutls-security-advisories"
+      ],
+      "quote": "A vulnerability was discovered that affects the certificate verification functions of all gnutls versions.",
+      "notes": ""
+    },
+    {
+      "id": "s-curveball-ed-deadline",
+      "subject": "curveball",
+      "claim": "CISA ED 20-02 required federal agencies to patch all endpoints affected by CVE-2020-0601 within 10 business days, by 2020-01-29.",
+      "value": 10,
+      "unit": "business days",
+      "low": null,
+      "high": null,
+      "asOf": "2020-01-14",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "cisa-ed-20-02-2020"
+      ],
+      "quote": "Within 10 business days (by 5:00pm EST, January 29, 2020), ensure the January 2020 Security Updates patch is applied to all affected endpoints on agency information systems.",
+      "notes": "Quote via fetch summary of the CISA page."
+    },
+    {
+      "id": "s-psychic-affected-versions",
+      "subject": "psychic-signatures",
+      "claim": "Java 15 through 18 before the April 2022 Critical Patch Update accepted forged ECDSA signatures.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2022-04-19",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "madden-psychic-signatures-2022"
+      ],
+      "quote": "If you are using ECDSA signatures for any of these security mechanisms, then an attacker can trivially and completely bypass them if your server is running any Java 15, 16, 17, or 18 version before the April 2022 Critical Patch Update (CPU).",
+      "notes": "Oracle's first advisory also listed 7, 8 and 11, then was corrected to 15 to 18."
+    },
+    {
+      "id": "s-psychic-exposure-adoption",
+      "subject": "psychic-signatures",
+      "claim": "In early 2022 more than 48% of monitored production Java applications ran Java 11 and 46.45% Java 8, and only 2.7% ran non-LTS versions, limiting exposure to the Java 15 to 18 bug.",
+      "value": 0.027,
+      "unit": "share of applications on non-LTS Java",
+      "low": null,
+      "high": null,
+      "asOf": "2022",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "newrelic-java-ecosystem-2022"
+      ],
+      "quote": "However, uptake for interim, non-LTS Java versions remains extremely low when compared to LTS versions in production with only 2.7% of applications using non-LTS Java versions.",
+      "notes": "New Relic customer telemetry; Java 17 (LTS, affected) share was small but not stated numerically in the opened text."
+    },
+    {
+      "id": "s-bigsig-latency",
+      "subject": "nss-bigsig",
+      "claim": "The NSS signature-verification flaw fixed in NSS 3.73.0 had been exploitable since a June 2012 refactor, about 9.5 years.",
+      "value": 9.5,
+      "unit": "years latent",
+      "low": null,
+      "high": null,
+      "asOf": "2021-12",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "project-zero-bigsig-2021"
+      ],
+      "quote": "No, the original code was checked in with ECC support on the 17th October 2003, but wasn't exploitable until some refactoring in June 2012.",
+      "notes": "Derived duration from June 2012 to December 2021."
+    },
+    {
+      "id": "s-terrapin-exposure",
+      "subject": "terrapin",
+      "claim": "In October 2023, 71.6% of 15.164 million SSH servers supported an encryption mode affected by Terrapin, and 63.2% preferred one.",
+      "value": 0.716,
+      "unit": "share of SSH servers",
+      "low": null,
+      "high": null,
+      "asOf": "2023-10",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "baumer-terrapin-2024"
+      ],
+      "quote": "We find that 71.6% of SSH servers support a vulnerable encryption mode, while 63.2% even list it as their preferred choice.",
+      "notes": "Derived: about 10.9 million servers."
+    },
+    {
+      "id": "s-terrapin-exposure-site",
+      "subject": "terrapin",
+      "claim": "The Terrapin project site states at least 77% of SSH servers supported an exploitable mode.",
+      "value": 0.77,
+      "unit": "share of SSH servers",
+      "low": 0.77,
+      "high": null,
+      "asOf": "2023-12-18",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "terrapin-site-2023"
+      ],
+      "quote": "Our scan indicated that at least 77% of SSH servers on the internet supported at least one mode that can be exploited in practice.",
+      "notes": "Disagrees with the 71.6% in the paper; likely an earlier scan or different definition."
+    },
+    {
+      "id": "s-terrapin-patched-18-days",
+      "subject": "terrapin",
+      "claim": "On 2024-01-05, 18 days after disclosure, more than 3.4 million SSH servers had the Terrapin countermeasure.",
+      "value": 3400000,
+      "unit": "servers",
+      "low": 3400000,
+      "high": null,
+      "asOf": "2024-01-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "baumer-terrapin-2024"
+      ],
+      "quote": "To estimate the adoption rate of the countermeasure, we scanned the IPv4 address space on January 5th, 2024, indicating that more than 3.4M servers were patched.",
+      "notes": "Derived: about 0.22 of the 15.164 million servers in the October 2023 scan (different scans, approximate)."
+    },
+    {
+      "id": "s-terrapin-vendors",
+      "subject": "terrapin",
+      "claim": "28 of 33 notified SSH implementation vendors had shipped the countermeasure by February 2024, about two months after disclosure.",
+      "value": 28,
+      "unit": "vendors",
+      "low": null,
+      "high": null,
+      "asOf": "2024-02",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "baumer-terrapin-2024"
+      ],
+      "quote": "We disclosed our findings to 33 vendors of SSH implementations, including OpenSSH and AsyncSSH, in October and November 2023, followed by a public disclosure on December 18th, 2023. As of February 2024, 28 vendors have published patches implementing a backward-compatible countermeasure proposed by OpenSSH.",
+      "notes": "Derived: 28/33 = 0.85 of vendors."
+    },
+    {
+      "id": "s-xz-limited-deployment",
+      "subject": "xz-utils-backdoor",
+      "claim": "The backdoored xz 5.6.0 and 5.6.1 had not been widely integrated by Linux distributions when discovered, and where integrated mostly in pre-release versions.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2024-03-29",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "openwall-xz-backdoor-2024"
+      ],
+      "quote": "Luckily xz 5.6.0 and 5.6.1 have not yet widely been integrated by linux distributions, and where they have, mostly in pre-release versions.",
+      "notes": ""
+    },
+    {
+      "id": "s-xz-tumbleweed-window",
+      "subject": "xz-utils-backdoor",
+      "claim": "openSUSE Tumbleweed and MicroOS shipped the backdoored xz for 21 days, March 7 to March 28, 2024; SUSE Linux Enterprise and Leap did not.",
+      "value": 21,
+      "unit": "days",
+      "low": null,
+      "high": null,
+      "asOf": "2024-03-29",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "opensuse-xz-2024"
+      ],
+      "quote": "Our rolling release distribution openSUSE Tumbleweed and openSUSE MicroOS included this version between March 7 and March 28.",
+      "notes": ""
+    },
+    {
+      "id": "s-xz-kali-window",
+      "subject": "xz-utils-backdoor",
+      "claim": "Kali Linux shipped the backdoored xz from March 26 to March 29, 2024.",
+      "value": 3,
+      "unit": "days",
+      "low": null,
+      "high": null,
+      "asOf": "2024-03-29",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "kali-xz-2024"
+      ],
+      "quote": "The impact of this vulnerability affected Kali between March 26th to March 29th, during which time xz-utils 5.6.0-0.2 was available.",
+      "notes": ""
+    },
+    {
+      "id": "s-xz-arch-window",
+      "subject": "xz-utils-backdoor",
+      "claim": "Arch Linux container images built between 2024-02-24 and 2024-03-29 contained the backdoored xz.",
+      "value": 34,
+      "unit": "days",
+      "low": null,
+      "high": null,
+      "asOf": "2024-03-29",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "archlinux-xz-2024"
+      ],
+      "quote": "Any Arch Linux container image older than 2024-03-29 and younger than 2024-02-24 is affected.",
+      "notes": "Derived window length."
+    },
+    {
+      "id": "s-xz-fedora",
+      "subject": "xz-utils-backdoor",
+      "claim": "Fedora 40 beta shipped affected xz 5.6.0 packages and Fedora Rawhide received 5.6.0 or 5.6.1.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2024-03-30",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "redhat-xz-fedora-2024"
+      ],
+      "quote": "Updated March 30, 2024: We have determined that Fedora Linux 40 beta does contain two affected versions of xz libraries - xz-libs-5.6.0-1.fc40.x86_64.rpm and xz-libs-5.6.0-2.fc40.x86_64.rpm.",
+      "notes": ""
+    },
+    {
+      "id": "s-zerologon-ed-deadline",
+      "subject": "zerologon",
+      "claim": "CISA ED 20-04 (2020-09-18) required federal agencies to patch all domain controllers by 2020-09-21, three days after issue, because the flaw remained unpatched more than 30 days after the update.",
+      "value": 3,
+      "unit": "days",
+      "low": null,
+      "high": null,
+      "asOf": "2020-09-18",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "cisa-ed-20-04-2020"
+      ],
+      "quote": "the continued presence of the vulnerability more than 30 days since the update was released.",
+      "notes": "Deadline sentence: 'By 11:59 PM EDT, Monday, September 21, 2020, ...' (via fetch summary). No opened source gives a Zerologon patch curve."
+    },
+    {
+      "id": "s-zerologon-kev",
+      "subject": "zerologon",
+      "claim": "Zerologon (CVE-2020-1472), published 2020-08-17, was added to CISA's Known Exploited Vulnerabilities catalog on 2021-11-03.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2021-11-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "nvd-api-cve-records"
+      ],
+      "quote": "\"published\":\"2020-08-17T19:15:15.117\"",
+      "notes": "KEV add date from the same NVD record: \"cisaExploitAdd\":\"2021-11-03\"."
+    },
+    {
+      "id": "s-freak-at-announcement",
+      "subject": "freak",
+      "claim": "At FREAK's announcement, 36.7% of HTTPS servers with browser-trusted certificates accepted export RSA; the tracker later showed 6.5%.",
+      "value": 0.367,
+      "unit": "share of browser-trusted HTTPS servers",
+      "low": null,
+      "high": null,
+      "asOf": "2015-03-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "freakattack-tracking-2015"
+      ],
+      "quote": "Currently Vulnerable Change Since Mar. 3 HTTPS servers at Alexa Top 1 Million domain names 8.5% down from 9.6% HTTPS servers with browser-trusted certificates 6.5% down from 36.7% All HTTPS servers 11.8% down from 26.3%",
+      "notes": "Snapshot accompanies a list dated March 10, 2015. Derived: 82% reduction among browser-trusted servers in about one week. Alexa Top 1M fell only from 9.6% to 8.5%."
+    },
+    {
+      "id": "s-freak-ssl-pulse-2015",
+      "subject": "freak",
+      "claim": "In May 2015, 17,344 of 146,462 trusted SSL Pulse sites (11.8%) were vulnerable to FREAK.",
+      "value": 0.118,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2015-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"freak\": 17344",
+      "notes": "pulse-2015-05.json, trusted = 146462."
+    },
+    {
+      "id": "s-freak-ssl-pulse-2016",
+      "subject": "freak",
+      "claim": "In July 2016, 7,562 of 140,132 trusted SSL Pulse sites (5.4%) were vulnerable to FREAK.",
+      "value": 0.054,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2016-07",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"freak\": 7562",
+      "notes": "pulse-2016-07-02.json, trusted = 140132. Derived: tail halved in about 14 months."
+    },
+    {
+      "id": "s-freak-ssl-pulse-2025",
+      "subject": "freak",
+      "claim": "In June 2025, 74 of 134,380 trusted SSL Pulse sites (0.055%) were vulnerable to FREAK.",
+      "value": 0.00055,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2025-06-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"freak\": 74",
+      "notes": "pulse-2025-06-01.json, trusted = 134380."
+    },
+    {
+      "id": "s-logjam-at-disclosure",
+      "subject": "logjam",
+      "claim": "At Logjam's disclosure, 8.4% of Alexa Top 1 Million HTTPS sites and 3.4% of browser-trusted HTTPS servers supported export Diffie-Hellman.",
+      "value": 0.084,
+      "unit": "share of Alexa Top 1M HTTPS sites",
+      "low": null,
+      "high": null,
+      "asOf": "2015-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "adrian-logjam-2015"
+      ],
+      "quote": "We present measurements that show that this attack applies to 8.4% of Alexa Top Million HTTPS sites and 3.4% of all HTTPS servers that have browser-trusted certificates.",
+      "notes": ""
+    },
+    {
+      "id": "s-logjam-group-concentration",
+      "subject": "logjam",
+      "claim": "Breaking the single most common 1024-bit Diffie-Hellman prime used by web servers would expose connections to 18% of Top 1 Million HTTPS domains.",
+      "value": 0.18,
+      "unit": "share of Top 1M HTTPS domains",
+      "low": null,
+      "high": null,
+      "asOf": "2015-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "weakdh-site-2015"
+      ],
+      "quote": "Breaking the single, most common 1024-bit prime used by web servers would allow passive eavesdropping on connections to 18% of the Top 1 Million HTTPS domains.",
+      "notes": "A second prime would expose 66% of VPN servers and 26% of SSH servers. Concentration metric for an assumed break."
+    },
+    {
+      "id": "s-logjam-ssl-pulse-2015",
+      "subject": "logjam",
+      "claim": "In July 2015, 9,212 of 145,631 trusted SSL Pulse sites (6.3%) were vulnerable to Logjam.",
+      "value": 0.063,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2015-07",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"logjam\": 9212",
+      "notes": "pulse-2015-07.json, trusted = 145631."
+    },
+    {
+      "id": "s-logjam-ssl-pulse-2016",
+      "subject": "logjam",
+      "claim": "In July 2016, 4,801 of 140,132 trusted SSL Pulse sites (3.4%) were vulnerable to Logjam.",
+      "value": 0.034,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2016-07",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"logjam\": 4801",
+      "notes": "pulse-2016-07-02.json, trusted = 140132. Derived: tail roughly halved in one year."
+    },
+    {
+      "id": "s-logjam-ssl-pulse-2025",
+      "subject": "logjam",
+      "claim": "In June 2025, 36 of 134,380 trusted SSL Pulse sites (0.027%) were vulnerable to Logjam.",
+      "value": 0.00027,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2025-06-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"logjam\": 36",
+      "notes": "pulse-2025-06-01.json, trusted = 134380."
+    },
+    {
+      "id": "s-drown-at-disclosure",
+      "subject": "drown",
+      "claim": "At DROWN's disclosure, 11.5 million HTTPS servers (33%) were vulnerable, mostly through RSA key sharing with SSLv2-enabled services.",
+      "value": 0.33,
+      "unit": "share of all HTTPS servers",
+      "low": null,
+      "high": null,
+      "asOf": "2016-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "aviram-drown-2016",
+        "drownattack-site"
+      ],
+      "quote": "We found that 11.5 million HTTPS servers (33%) are vulnerable to this attack, because many HTTPS servers that do not directly support SSLv2 share RSA keys with other services that do.",
+      "notes": "22% of servers with browser-trusted certificates."
+    },
+    {
+      "id": "s-drown-sslv2-support",
+      "subject": "drown",
+      "claim": "In 2016, 6 million of 36 million HTTPS servers (17%) still supported SSLv2, two decades after it was superseded.",
+      "value": 0.17,
+      "unit": "share of HTTPS servers",
+      "low": null,
+      "high": null,
+      "asOf": "2016",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "aviram-drown-2016"
+      ],
+      "quote": "Yet in 2016, our Internet-wide scans find that out of 36 million HTTPS servers, 6 million (17%) support SSLv2.",
+      "notes": ""
+    },
+    {
+      "id": "s-drown-2019",
+      "subject": "drown",
+      "claim": "SSL Labs estimated 1.2% of HTTPS servers were vulnerable to DROWN in 2019.",
+      "value": 0.012,
+      "unit": "share of HTTPS servers",
+      "low": null,
+      "high": null,
+      "asOf": "2019",
+      "kind": "estimate",
+      "confidence": "medium",
+      "sources": [
+        "drownattack-site"
+      ],
+      "quote": "As of 2019, SSL Labs estimates that 1.2% of HTTPS servers are vulnerable.",
+      "notes": "Different population from the 33% figure."
+    },
+    {
+      "id": "s-drown-ssl-pulse-2016",
+      "subject": "drown",
+      "claim": "In July 2016, 10,984 of 140,132 trusted SSL Pulse sites (7.8%) were vulnerable to DROWN.",
+      "value": 0.078,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2016-07",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"drownVulnerable\": { \"unknown\": 504, \"vulnerable\": 10984, \"not_vulnerable\": 128644 }",
+      "notes": "pulse-2016-07-02.json, trusted = 140132."
+    },
+    {
+      "id": "s-drown-ssl-pulse-2018",
+      "subject": "drown",
+      "claim": "In January 2018, 3,896 of 135,718 trusted SSL Pulse sites (2.9%) were vulnerable to DROWN.",
+      "value": 0.029,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2018-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"drownVulnerable\": { \"unknown\": 642, \"vulnerable\": 3896, \"not_vulnerable\": 131180 }",
+      "notes": "pulse-2018-01-01.json, trusted = 135718."
+    },
+    {
+      "id": "s-drown-ssl-pulse-2022",
+      "subject": "drown",
+      "claim": "In May 2022, 250 of 135,302 trusted SSL Pulse sites (0.18%) were vulnerable to DROWN.",
+      "value": 0.0018,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2022-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"drownVulnerable\": { \"unknown\": 816, \"vulnerable\": 250, \"not_vulnerable\": 134236 }",
+      "notes": "pulse-2022-05-05.json, trusted = 135302. The field reads 0 from June 2022, apparently a retired test."
+    },
+    {
+      "id": "s-sslv3-before-poodle",
+      "subject": "sslv3",
+      "claim": "Just before POODLE (October 2014), 148,406 of 151,509 trusted SSL Pulse sites (97.9%) supported SSLv3.",
+      "value": 0.979,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2014-10-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"protocols\": { \"SSL_2_0\": 29326, \"SSL_3_0\": 148406, \"TLS_1_0\": 150410, \"TLS_1_1\": 63562, \"TLS_1_2\": 67134 }",
+      "notes": "pulse-2014-10.json, trusted = 151509."
+    },
+    {
+      "id": "s-sslv3-after-poodle-1-month",
+      "subject": "sslv3",
+      "claim": "About a month after POODLE, SSLv3 support fell to 91,526 of 151,089 trusted SSL Pulse sites (60.6%).",
+      "value": 0.606,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2014-11",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"protocols\": { \"SSL_2_0\": 25096, \"SSL_3_0\": 91526, \"TLS_1_0\": 150293, \"TLS_1_1\": 68595, \"TLS_1_2\": 72701 }",
+      "notes": "pulse-2014-11.json, trusted = 151089."
+    },
+    {
+      "id": "s-sslv3-half-life",
+      "subject": "sslv3",
+      "claim": "By January 2015, about 2.5 months after POODLE, SSLv3 support was 75,131 of 149,081 trusted SSL Pulse sites (50.4%), about half its pre-POODLE level.",
+      "value": 0.504,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2015-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"protocols\": { \"SSL_2_0\": 22260, \"SSL_3_0\": 75131, \"TLS_1_0\": 148637, \"TLS_1_1\": 74434, \"TLS_1_2\": 78563 }",
+      "notes": "pulse-2015-01.json, trusted = 149081. Derived: 0.504/0.979 = 0.51 of pre-POODLE support remained; time to about 50% removal about 3 months."
+    },
+    {
+      "id": "s-sslv3-90pct",
+      "subject": "sslv3",
+      "claim": "SSLv3 support fell to 13,582 of 139,849 trusted SSL Pulse sites (9.7%) by September 2018, about 47 months after POODLE.",
+      "value": 0.097,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2018-09-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"protocols\": { \"SSL_2_0\": 3444, \"SSL_3_0\": 13582, \"TLS_1_0\": 103771, \"TLS_1_1\": 111970, \"TLS_1_2\": 130742 }",
+      "notes": "pulse-2018-09-01.json, trusted = 139849. Derived: about 90% reduction from the pre-POODLE level took about 47 months."
+    },
+    {
+      "id": "s-sslv3-2025",
+      "subject": "sslv3",
+      "claim": "In June 2025, 1,406 of 134,380 trusted SSL Pulse sites (1.0%) still supported SSLv3.",
+      "value": 0.0105,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2025-06-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"protocols\": { \"SSL_2_0\": 122, \"SSL_3_0\": 1406, \"TLS_1_0\": 31626, \"TLS_1_1\": 33817, \"TLS_1_2\": 134324, \"TLS_1_3\": 101141 }",
+      "notes": "pulse-2025-06-01.json, trusted = 134380. Also 122 sites (0.09%) still supported SSLv2."
+    },
+    {
+      "id": "s-rc4-firefox-usage",
+      "subject": "rc4",
+      "claim": "Firefox TLS connections using RC4 fell from about 27% at the end of 2014 to 0.08% by September 2015.",
+      "value": 0.0008,
+      "unit": "share of Firefox TLS connections",
+      "low": null,
+      "high": null,
+      "asOf": "2015-09-11",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "mozilla-deprecating-rc4-2015"
+      ],
+      "quote": "As noted above, the share of Firefox TLS communications using RC4 has fallen from approximately 27% at the end of 2014 to only .08% at present.",
+      "notes": "Client-side decline driven by browser changes in Firefox 36 and 38."
+    },
+    {
+      "id": "s-rc4-ssl-pulse-2013",
+      "subject": "rc4",
+      "claim": "In October 2013, 56.3% of trusted SSL Pulse sites supported RC4.",
+      "value": 0.563,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2013-10",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"rc4\": { \"none\": 11691, \"supported\": 91787, \"modern\": 59552, \"none_p\": 7.2, \"supported_p\": 56.3, \"modern_p\": 36.5 }",
+      "notes": "pulse-2013-10.json, trusted = 163030. Percentage as computed by the dataset."
+    },
+    {
+      "id": "s-rc4-ssl-pulse-rfc",
+      "subject": "rc4",
+      "claim": "When RFC 7465 prohibited RC4 (February 2015), 51.2% of trusted SSL Pulse sites still supported it.",
+      "value": 0.512,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2015-02",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset",
+        "rfc7465"
+      ],
+      "quote": "\"rc4\": { \"none\": 37840, \"supported\": 75986, \"modern\": 34660, \"none_p\": 25.5, \"supported_p\": 51.2, \"modern_p\": 23.3 }",
+      "notes": "pulse-2015-02.json."
+    },
+    {
+      "id": "s-rc4-ssl-pulse-half",
+      "subject": "rc4",
+      "claim": "Two years after RFC 7465, RC4 support was 25.5% of trusted SSL Pulse sites, half its February 2015 level.",
+      "value": 0.255,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2017-02-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"rc4\": { \"none\": 96239, \"supported\": 35134, \"modern\": 6619, \"none_p\": 69.7, \"supported_p\": 25.5, \"modern_p\": 4.8 }",
+      "notes": "pulse-2017-02-01.json. Derived half-life of server-side RC4 support after the RFC: about 24 months."
+    },
+    {
+      "id": "s-rc4-ssl-pulse-90pct",
+      "subject": "rc4",
+      "claim": "RC4 support fell to 5.1% of trusted SSL Pulse sites by June 2022, about 7.3 years after RFC 7465.",
+      "value": 0.051,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2022-06-12",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"rc4\": { \"none\": 127887, \"supported\": 6922, \"modern\": 366, \"none_p\": 94.6, \"supported_p\": 5.1, \"modern_p\": 0.3 }",
+      "notes": "pulse-2022-06-12.json. Derived: about 90% reduction from the February 2015 level took about 7.3 years."
+    },
+    {
+      "id": "s-rc4-ssl-pulse-2025",
+      "subject": "rc4",
+      "claim": "In June 2025, 2.1% of trusted SSL Pulse sites still supported RC4.",
+      "value": 0.021,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2025-06-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"rc4\": { \"none\": 131430, \"supported\": 2795, \"modern\": 155, \"none_p\": 97.8, \"supported_p\": 2.1, \"modern_p\": 0.1 }",
+      "notes": "pulse-2025-06-01.json."
+    },
+    {
+      "id": "s-sha1-ssl-pulse-2014-01",
+      "subject": "sha1-certificates",
+      "claim": "In January 2014, 98.8% of trusted SSL Pulse sites used SHA-1 RSA certificate signatures.",
+      "value": 0.988,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2014-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"sigAlgs\": { \"SHA1withRSA\": 158060, \"SHA256withRSA\": 1986 }",
+      "notes": "pulse-2014-01.json, trusted = 160046."
+    },
+    {
+      "id": "s-sha1-ssl-pulse-2014-09",
+      "subject": "sha1-certificates",
+      "claim": "When Chrome announced its SHA-1 sunset (September 2014), 85.2% of trusted SSL Pulse sites used SHA-1 RSA signatures.",
+      "value": 0.852,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2014-09",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset",
+        "google-sunsetting-sha1-2014"
+      ],
+      "quote": "\"sigAlgs\": { \"SHA256withRSA\": 22542, \"SHA1withRSA\": 129423, \"SHA256withECDSA\": 2 }",
+      "notes": "pulse-2014-09.json, trusted = 151967."
+    },
+    {
+      "id": "s-sha1-ssl-pulse-half",
+      "subject": "sha1-certificates",
+      "claim": "By May 2015, about 8 months after Chrome's announcement, SHA-1 signatures were on 44.8% of trusted SSL Pulse sites.",
+      "value": 0.448,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2015-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"sigAlgs\": { \"SHA256withRSA\": 79849, \"SHA1withRSA\": 65643, \"SHA256withECDSA\": 963, \"SHA512withRSA\": 7 }",
+      "notes": "pulse-2015-05.json, trusted = 146462. Derived: about half of the September 2014 level after about 8 months."
+    },
+    {
+      "id": "s-sha1-ssl-pulse-90pct",
+      "subject": "sha1-certificates",
+      "claim": "By May 2016, about 20 months after Chrome's announcement, SHA-1 signatures were on 7.5% of trusted SSL Pulse sites.",
+      "value": 0.075,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2016-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"sigAlgs\": { \"SHA256withRSA\": 128819, \"SHA256withECDSA\": 1770, \"SHA1withRSA\": 10664, \"SHA384withRSA\": 7, \"SHA512withRSA\": 127 }",
+      "notes": "pulse-2016-05.json, trusted = 141387. Derived: about 91% reduction from September 2014 in about 20 months."
+    },
+    {
+      "id": "s-sha1-ssl-pulse-enforcement",
+      "subject": "sha1-certificates",
+      "claim": "In January 2017, as Chrome 56 removed SHA-1 support, 1.5% of trusted SSL Pulse sites still used SHA-1 RSA signatures.",
+      "value": 0.0145,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2017-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset",
+        "google-sha1-chrome-2016"
+      ],
+      "quote": "\"sigAlgs\": { \"SHA256withRSA\": 135412, \"SHA1withRSA\": 2031, \"SHA512withRSA\": 161, \"SHA256withECDSA\": 2123, \"SHA384withRSA\": 14 }",
+      "notes": "pulse-2017-01-01.json, trusted = 139741. From February 2017 the dataset shows no SHA-1 among trusted sites, plausibly because such sites stopped counting as trusted."
+    },
+    {
+      "id": "s-sha1-firefox-telemetry",
+      "subject": "sha1-certificates",
+      "claim": "Firefox telemetry saw SHA-1 use on the web fall from 3.5% to 0.8% between May and October 2016.",
+      "value": 0.008,
+      "unit": "share of Firefox connections",
+      "low": null,
+      "high": null,
+      "asOf": "2016-10-18",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "mozilla-phasing-out-sha1-2016"
+      ],
+      "quote": "Since May 2016, the use of SHA-1 on the web fell from 3.5% to 0.8% as measured by Firefox Telemetry.",
+      "notes": ""
+    },
+    {
+      "id": "s-tls10-chrome-usage-2018",
+      "subject": "tls-1-0-1-1",
+      "claim": "In October 2018 only 0.5% of Chrome HTTPS connections used TLS 1.0 or 1.1.",
+      "value": 0.005,
+      "unit": "share of Chrome HTTPS connections",
+      "low": null,
+      "high": null,
+      "asOf": "2018-10-15",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "google-modernizing-transport-2018"
+      ],
+      "quote": "Today only 0.5% of HTTPS connections made by Chrome use TLS 1.0 or 1.1.",
+      "notes": ""
+    },
+    {
+      "id": "s-tls10-ssl-pulse-2018",
+      "subject": "tls-1-0-1-1",
+      "claim": "When Chrome and Firefox announced removal (October 2018), 73.0% of trusted SSL Pulse sites still supported TLS 1.0.",
+      "value": 0.73,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2018-10-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"protocols\": { \"SSL_2_0\": 3072, \"SSL_3_0\": 12440, \"TLS_1_0\": 99151, \"TLS_1_1\": 108422, \"TLS_1_2\": 127687, \"TLS_1_3\": 12103 }",
+      "notes": "pulse-2018-10-01.json, trusted = 135900."
+    },
+    {
+      "id": "s-tls10-ssl-pulse-rfc8996",
+      "subject": "tls-1-0-1-1",
+      "claim": "Shortly after RFC 8996 (March 2021), 46.9% of trusted SSL Pulse sites still supported TLS 1.0.",
+      "value": 0.469,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2021-04-08",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset",
+        "rfc8996"
+      ],
+      "quote": "\"protocols\": { \"SSL_2_0\": 673, \"SSL_3_0\": 4722, \"TLS_1_0\": 64284, \"TLS_1_1\": 71665, \"TLS_1_2\": 136172, \"TLS_1_3\": 61371 }",
+      "notes": "pulse-2021-04-08.json, trusted = 136963."
+    },
+    {
+      "id": "s-tls10-ssl-pulse-half",
+      "subject": "tls-1-0-1-1",
+      "claim": "In June 2022, about 44 months after browser removal announcements, 36.5% of trusted SSL Pulse sites supported TLS 1.0, half the October 2018 level.",
+      "value": 0.365,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2022-06-12",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"protocols\": { \"SSL_2_0\": 342, \"SSL_3_0\": 3310, \"TLS_1_0\": 49354, \"TLS_1_1\": 53959, \"TLS_1_2\": 134878, \"TLS_1_3\": 75076 }",
+      "notes": "pulse-2022-06-12.json, trusted = 135175. Derived half-life of server-side TLS 1.0 support: about 44 months."
+    },
+    {
+      "id": "s-tls10-ssl-pulse-2025",
+      "subject": "tls-1-0-1-1",
+      "claim": "In June 2025, 23.5% of trusted SSL Pulse sites still supported TLS 1.0 and 25.2% TLS 1.1.",
+      "value": 0.235,
+      "unit": "share of SSL Pulse trusted sites",
+      "low": null,
+      "high": null,
+      "asOf": "2025-06-01",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "ssllabs-ssl-pulse-dataset"
+      ],
+      "quote": "\"protocols\": { \"SSL_2_0\": 122, \"SSL_3_0\": 1406, \"TLS_1_0\": 31626, \"TLS_1_1\": 33817, \"TLS_1_2\": 134324, \"TLS_1_3\": 101141 }",
+      "notes": "pulse-2025-06-01.json, trusted = 134380."
+    },
+    {
+      "id": "s-3des-support",
+      "subject": "3des",
+      "claim": "In 2016 about 87% of HTTPS servers supported 3DES and 1.2% would choose it with a modern browser; 1 to 2% of TLS connections likely used it.",
+      "value": 0.87,
+      "unit": "share of HTTPS servers supporting 3DES",
+      "low": null,
+      "high": null,
+      "asOf": "2016-08",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "bhargavan-sweet32-2016"
+      ],
+      "quote": "Triple-DES is the second most widely supported cipher (after AES) in HTTPS servers, with about 87% of servers supporting it.",
+      "notes": "The same page also says 86% of TLS servers include 3DES."
+    },
+    {
+      "id": "s-diginotar-rogue-certs",
+      "subject": "diginotar",
+      "claim": "A non-exhaustive 531 rogue certificates were identified in the DigiNotar breach.",
+      "value": 531,
+      "unit": "certificates",
+      "low": 531,
+      "high": null,
+      "asOf": "2012-08-13",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "foxit-black-tulip-update-2012"
+      ],
+      "quote": "In total, a non-exhaustive list of 531 rogue certificates with 140 unique distinguished names (DNs) and 53 unique common names (CNs) could be identified.",
+      "notes": "The interim report notes it is unknown how many certificates were issued without records."
+    },
+    {
+      "id": "s-diginotar-victims",
+      "subject": "diginotar",
+      "claim": "OCSP requests for the rogue *.google.com certificate came from 298,140 unique IP addresses, almost exclusively in Iran, a rough proxy for about 300,000 users.",
+      "value": 298140,
+      "unit": "unique IP addresses",
+      "low": null,
+      "high": null,
+      "asOf": "2011-08",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "foxit-black-tulip-update-2012"
+      ],
+      "quote": "The requests made to the OCSP responder for the rogue *.google.com certificate indicated that a total number of 298,140 unique IP addresses could be identified as having been victimized by the MITM attack.",
+      "notes": "Fox-IT calls this a very rough approximation of users affected."
+    },
+    {
+      "id": "s-diginotar-bankruptcy",
+      "subject": "diginotar",
+      "claim": "DigiNotar was declared bankrupt on 2011-09-20, three weeks after the breach became public; all its qualified and PKIoverheid certificates were revoked.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2011-09-20",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "foxit-black-tulip-update-2012"
+      ],
+      "quote": "The bankruptcy of DigiNotar B.V. was declared by the court of Haarlem on September 20, 2011.",
+      "notes": ""
+    },
+    {
+      "id": "s-diginotar-gov-services",
+      "subject": "diginotar",
+      "claim": "DigiNotar's PKIoverheid certificates supported Dutch eGovernment services including citizen authentication, vehicle registration and real-estate registration.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2011",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "foxit-black-tulip-update-2012"
+      ],
+      "quote": "The government accredited ‘PKIoverheid’certificates were used for a wide range of critical eGovernment services in The Netherlands, such as a citizen authentication service, vehicle registration and real-estate registration.",
+      "notes": "No opened source counts the PKIoverheid certificates that had to be replaced."
+    },
+    {
+      "id": "s-comodo-2011-scale",
+      "subject": "comodo-2011",
+      "claim": "In the March 2011 Comodo incident a compromised RA account issued 9 certificates across 7 domains, all revoked on discovery.",
+      "value": 9,
+      "unit": "certificates",
+      "low": null,
+      "high": null,
+      "asOf": "2011-03-23",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "comodo-incident-report-2011"
+      ],
+      "quote": "This RA account was then used fraudulently to issue 9 certificates (across 7 different domains).",
+      "notes": ""
+    },
+    {
+      "id": "s-turktrust-scale",
+      "subject": "turktrust",
+      "claim": "TURKTRUST mis-issued two intermediate certificates, at least one used for man-in-the-middle traffic management.",
+      "value": 2,
+      "unit": "intermediate certificates",
+      "low": null,
+      "high": null,
+      "asOf": "2013-01-03",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "mozilla-turktrust-2013"
+      ],
+      "quote": "TURKTRUST has scanned their certificate database and log files and confirmed that the mistake was made for only two certificates.",
+      "notes": ""
+    },
+    {
+      "id": "s-cnnic-partial-distrust",
+      "subject": "cnnic-mcs",
+      "claim": "Mozilla stopped trusting certificates from CNNIC roots with notBefore on or after 2015-04-01, after an MCS Holdings intermediate was used in a man-in-the-middle proxy.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2015-04-02",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "mozilla-cnnic-2015",
+        "google-cnnic-2015"
+      ],
+      "quote": "Therefore, after public discussion and consideration of the scope and impact of a range of options, we have decided to update our code so that Mozilla products will no longer trust any certificate issued by CNNIC’s roots with a notBefore date on or after 1st April 2015.",
+      "notes": ""
+    },
+    {
+      "id": "s-wosign-distrust",
+      "subject": "wosign-startcom",
+      "claim": "Mozilla and Chrome 56 distrusted WoSign and StartCom certificates issued after 2016-10-21, after backdated SHA-1 certificates were found.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2016-10-24",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "mozilla-wosign-startcom-2016",
+        "google-wosign-startcom-2016"
+      ],
+      "quote": "Most seriously, we discovered they were backdating SSL certificates in order to get around the deadline that CAs stop issuing SHA-1 SSL certificates by January 1, 2016.",
+      "notes": ""
+    },
+    {
+      "id": "s-symantec-misissued",
+      "subject": "symantec-pki",
+      "claim": "Symantec had misissued at least 30,000 certificates over several years, as came to light in January 2017.",
+      "value": 30000,
+      "unit": "certificates",
+      "low": 30000,
+      "high": null,
+      "asOf": "2017-01",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "tetelman-symantec-scan-2018"
+      ],
+      "quote": "In January 2017, it came to light that Symantec had misissued at least 30,000 certificates over a period of several years.",
+      "notes": "Secondary statement in an independent blog."
+    },
+    {
+      "id": "s-symantec-scan-2018",
+      "subject": "symantec-pki",
+      "claim": "A February 2018 scan of about 1.98 million hostnames found 11,510 hosts that Chrome 66 would distrust and 91,627 that Chrome 70 would distrust, out of 905,901 with valid TLS.",
+      "value": 91627,
+      "unit": "hosts",
+      "low": null,
+      "high": null,
+      "asOf": "2018-02-04",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "tetelman-symantec-scan-2018"
+      ],
+      "quote": "Category Count Doesn’t support TLS 968,602 Valid TLS 905,901 TLS with Symantec cert (M66) 11,510 TLS with Symantec cert (M70) 91,627",
+      "notes": "Derived: 1.3% (Chrome 66) and 10.1% (Chrome 70) of hosts with valid TLS, about 2.5 and 8.5 months before each cut-off."
+    },
+    {
+      "id": "s-symantec-mozilla-residual-2018-03",
+      "subject": "symantec-pki",
+      "claim": "In March 2018 roughly 1% of the top one million sites still used TLS certificates that Firefox 60 would distrust.",
+      "value": 0.01,
+      "unit": "share of top 1M sites",
+      "low": null,
+      "high": null,
+      "asOf": "2018-03-12",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "mozilla-symantec-distrust-2018"
+      ],
+      "quote": "Mozilla telemetry currently shows that a significant number of sites – roughly 1% of the top one million – are still using TLS certificates that are no longer trusted in Firefox 60.",
+      "notes": ""
+    },
+    {
+      "id": "s-symantec-mozilla-delay",
+      "subject": "symantec-pki",
+      "claim": "In October 2018, well over 1% of the top one million sites still used Symantec certificates due for distrust, and Mozilla delayed full distrust from Firefox 63 to Firefox 64.",
+      "value": 0.01,
+      "unit": "share of top 1M sites (lower bound)",
+      "low": 0.01,
+      "high": null,
+      "asOf": "2018-10-10",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "mozilla-symantec-delay-2018"
+      ],
+      "quote": "While the situation has been improving steadily, our latest data shows well over 1% of the top 1-million websites are still using a Symantec certificate that will be distrusted.",
+      "notes": "A residual of about 1% was enough to move a browser's enforcement date."
+    },
+    {
+      "id": "s-le-caa-affected",
+      "subject": "letsencrypt-caa-2020",
+      "claim": "Let's Encrypt's CAA rechecking bug affected 3,048,289 certificates, about 2.6% of its active certificates.",
+      "value": 3048289,
+      "unit": "certificates",
+      "low": null,
+      "high": null,
+      "asOf": "2020-03-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "letsencrypt-caa-revoking-2020",
+        "letsencrypt-caa-bug-2020"
+      ],
+      "quote": "A: Updated 2020-03-05: Of the original 3,048,289 certificates that were affected, over 1.7M have been replaced and revoked.",
+      "notes": ""
+    },
+    {
+      "id": "s-le-caa-replaced",
+      "subject": "letsencrypt-caa-2020",
+      "claim": "1,706,505 affected certificates were confirmed replaced and revoked before the 2020-03-05 03:00 UTC deadline; more than 1.7 million were replaced in under 48 hours of notification.",
+      "value": 1706505,
+      "unit": "certificates",
+      "low": null,
+      "high": null,
+      "asOf": "2020-03-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "letsencrypt-caa-revoking-2020"
+      ],
+      "quote": "ET 2020-03-04): 1,706,505 certificates that we are confident were replaced during the incident period 445 certificates that we treated as highest priority for revocation because, at the time we found the bug, they had CAA records that forbid issuance by Let’s Encrypt.",
+      "notes": "Derived: 1,706,505 / 3,048,289 = 0.56 replaced within about five days of the bug's discovery on 2020-02-29."
+    },
+    {
+      "id": "s-le-caa-not-revoked",
+      "subject": "letsencrypt-caa-2020",
+      "claim": "More than 1 million affected certificates were not replaced by the deadline, and Let's Encrypt chose not to revoke them.",
+      "value": 1000000,
+      "unit": "certificates",
+      "low": 1000000,
+      "high": null,
+      "asOf": "2020-03-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "letsencrypt-caa-bug-2020"
+      ],
+      "quote": "Rather than potentially break so many sites and cause concern for their visitors, we have determined that it is in the best interest of the health of the Internet for us to not revoke those certificates by the deadline.",
+      "notes": "Derived residual share about 0.44."
+    },
+    {
+      "id": "s-entrust-distrust",
+      "subject": "entrust",
+      "claim": "Chrome stopped trusting new Entrust-chained TLS certificates with an earliest SCT after 2024-11-11, citing six years of compliance failures.",
+      "value": 6,
+      "unit": "years of compliance failures cited",
+      "low": null,
+      "high": null,
+      "asOf": "2024-06-27",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "google-entrust-distrust-2024"
+      ],
+      "quote": "Over the past six years, we have observed a pattern of compliance failures, unmet improvement commitments, and the absence of tangible, measurable progress in response to publicly disclosed incident reports.",
+      "notes": "Existing certificates remained trusted until expiry, so the distrust phases out over certificate lifetimes."
+    },
+    {
+      "id": "s-storm0558-scale",
+      "subject": "storm-0558",
+      "claim": "Storm-0558 used a stolen Microsoft consumer signing key to forge tokens for Exchange Online accounts of 22 enterprise organizations and 503 related personal accounts.",
+      "value": 22,
+      "unit": "organizations",
+      "low": null,
+      "high": null,
+      "asOf": "2024-03-20",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "csrb-storm-0558-2024"
+      ],
+      "quote": "Ultimately, Microsoft determined that Storm-0558 used an acquired MSA consumer token signing key to forge tokens to access Microsoft Exchange Online accounts for 22 enterprise organizations, as well as 503 related personal 22 accounts, worldwide.",
+      "notes": "The '22' after 'personal' is a footnote marker in the report."
+    },
+    {
+      "id": "s-storm0558-emails",
+      "subject": "storm-0558",
+      "claim": "About 60,000 emails were downloaded from the State Department alone, over at least six weeks of access.",
+      "value": 60000,
+      "unit": "emails",
+      "low": null,
+      "high": null,
+      "asOf": "2023-06",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "csrb-storm-0558-2024"
+      ],
+      "quote": "Storm-0558 had access to some of these cloud-based mailboxes for at least six weeks, 7, 8 and during this time, the threat actor downloaded approximately 60,000 emails from State Department alone.",
+      "notes": ""
+    },
+    {
+      "id": "s-storm0558-key-age",
+      "subject": "storm-0558",
+      "claim": "The signing key had been created in 2016 and was meant to be retired in March 2021 but was not, so it was about seven years old when abused.",
+      "value": 7,
+      "unit": "years key age",
+      "low": null,
+      "high": null,
+      "asOf": "2023-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "csrb-storm-0558-2024"
+      ],
+      "quote": "Finally, this 2016 MSA key was originally intended to be retired in March 2021, but its removal was delayed due to unforeseen challenges associated with hardening the consumer key systems.",
+      "notes": "Derived key age from 2016 to 2023."
+    },
+    {
+      "id": "s-storm0558-rotation-stopped",
+      "subject": "storm-0558",
+      "claim": "Microsoft stopped rotating consumer MSA signing keys entirely in 2021 after a cloud outage linked to manual rotation.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2021",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "csrb-storm-0558-2024"
+      ],
+      "quote": "Microsoft continued to rotate consumer MSA keys infrequently and manually until it stopped the rotation entirely in 2021 following a major cloud outage linked to the manual rotation process.",
+      "notes": "Shows how re-keying risk (outages) can suppress re-keying."
+    },
+    {
+      "id": "s-rsa-securid-tokens",
+      "subject": "rsa-securid",
+      "claim": "After the 2011 breach, RSA offered to replace virtually all of the roughly 40 million SecurID tokens in use, about three months after disclosing the breach.",
+      "value": 40000000,
+      "unit": "tokens",
+      "low": null,
+      "high": null,
+      "asOf": "2011-06-06",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "ars-rsa-securid-2011",
+        "wired-rsa-securid-2011"
+      ],
+      "quote": "RSA Security will replace virtually every one of the 40 million SecurID tokens currently in use as a result of the hacking attack the company disclosed back in March.",
+      "notes": "Token count from press. Replacement cost not verified from an opened source."
+    },
+    {
+      "id": "s-gemalto-sim-volume",
+      "subject": "gemalto-sim",
+      "claim": "Gemalto produced about 2 billion SIM cards a year for some 450 wireless providers when SIM key theft by GCHQ and NSA was reported.",
+      "value": 2000000000,
+      "unit": "SIM cards per year",
+      "low": null,
+      "high": null,
+      "asOf": "2015-02-19",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "intercept-gemalto-2015"
+      ],
+      "quote": "In all, Gemalto produces some 2 billion SIM cards a year.",
+      "notes": "Gemalto's own investigation findings could not be opened."
+    },
+    {
+      "id": "s-secure-boot-2011-expiry",
+      "subject": "secure-boot-2011-ca",
+      "claim": "Microsoft's 2011 Secure Boot certificates expire in 2026: KEK CA 2011 on June 24, UEFI CA 2011 on June 27 and Windows Production PCA 2011 on October 19.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "microsoft-secure-boot-expiry-2026"
+      ],
+      "quote": "Microsoft Corporation KEK CA 2011 June 24, 2026 Microsoft Corporation KEK 2K CA 2023",
+      "notes": "Table text as extracted from Microsoft's support page."
+    },
+    {
+      "id": "s-secure-boot-unupdated-consequence",
+      "subject": "secure-boot-2011-ca",
+      "claim": "Windows devices that do not receive the 2023 certificates keep booting but can no longer receive new early-boot security protections, including revocation list updates.",
+      "value": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "asOf": "2026-05-05",
+      "kind": "documented",
+      "confidence": "high",
+      "sources": [
+        "microsoft-secure-boot-expiry-2026"
+      ],
+      "quote": "However, these devices will no longer be able to receive new security protections for the early boot process, including updates to Windows Boot Manager, Secure Boot databases, revocation lists, or mitigations for newly discovered boot level vulnerabilities.",
+      "notes": "No opened source reports the share of devices updated."
+    },
+    {
+      "id": "s-pkfail-leaked-key-devices",
+      "subject": "pkfail",
+      "claim": "A Secure Boot platform key leaked on GitHub in December 2022 was found on 215 devices; nearly 500 device models used untrusted test platform keys.",
+      "value": 215,
+      "unit": "devices using the leaked key",
+      "low": null,
+      "high": null,
+      "asOf": "2024-07-25",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "ars-pkfail-2024"
+      ],
+      "quote": "Binarly researchers said their scans of firmware images uncovered 215 devices that use the compromised key, which can be identified by the certificate serial number 55:fb:ef:87:81:23:00:84:47:17:0b:b3:cd:87:3a:f4.",
+      "notes": "Binarly's own blog did not render; numbers via Ars Technica."
+    },
+    {
+      "id": "s-pkfail-models",
+      "subject": "pkfail",
+      "claim": "Nearly 500 device models shipped platform keys labelled DO NOT TRUST.",
+      "value": 500,
+      "unit": "device models",
+      "low": null,
+      "high": 500,
+      "asOf": "2024-07-25",
+      "kind": "documented",
+      "confidence": "medium",
+      "sources": [
+        "ars-pkfail-2024"
+      ],
+      "quote": "Keys were labeled “DO NOT TRUST.” Nearly 500 device models use them anyway.",
+      "notes": "Remediation requires OEM firmware updates per CERT/CC."
+    }
+  ],
+  "timelines": [
+    {
+      "id": "s-debian-prng-remediation",
+      "title": "Debian OpenSSL weak keys: remediation curve",
+      "events": [
+        {
+          "date": "2006-09-17",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "debian"
+          ],
+          "text": "Vulnerable openssl 0.9.8c-1 uploaded to Debian unstable.",
+          "sources": [
+            "debian-dsa1571-2008"
+          ],
+          "quote": "The first vulnerable version, 0.9.8c-1, was uploaded to the unstable distribution on 2006-09-17,"
+        },
+        {
+          "date": "2008-05-13",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "debian"
+          ],
+          "text": "DSA-1571 published; users told to regenerate keys.",
+          "sources": [
+            "debian-dsa1571-2008"
+          ],
+          "quote": "We recommend that you upgrade your openssl package and subsequently regenerate any cryptographic material, as outlined above."
+        },
+        {
+          "date": "2008-05",
+          "precision": "approx",
+          "kind": "other",
+          "actors": [
+            "ucsd"
+          ],
+          "text": "Day 4: 751 of over 50,000 surveyed SSL servers show weak keys.",
+          "sources": [
+            "yilek-debian-keys-2009"
+          ],
+          "quote": "To study user response to this vulnerability, we collected a novel dataset of daily remote scans of over 50,000 SSL/TLS-enabled Web servers, of which 751 displayed vulnerable certificates."
+        },
+        {
+          "date": "2008-11",
+          "precision": "approx",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "About six months: 30% of initially vulnerable hosts still vulnerable.",
+          "sources": [
+            "yilek-debian-keys-2009"
+          ],
+          "quote": "First, as expected from previous work, we find an extremely slow rate of fixing, with 30% of the hosts vulnerable when we began our survey on day 4 after disclosure still vulnerable almost six months later."
+        },
+        {
+          "date": "2010-08",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "eff"
+          ],
+          "text": "About 28,000 certificates (500 browser-trusted) still use Debian weak keys.",
+          "sources": [
+            "heninger-mining-ps-qs-2012"
+          ],
+          "quote": "In August 2010, the EFF SSL Observatory [20] reported that approximately 28,000 certificates, 500 of which were signed by browser-trusted certificate authorities, were still using these Debian weak keys."
+        },
+        {
+          "date": "2012-02",
+          "precision": "approx",
+          "kind": "other",
+          "actors": [
+            "umich"
+          ],
+          "text": "0.03% of TLS hosts and 0.34% of SSH hosts still serve Debian weak keys.",
+          "sources": [
+            "heninger-mining-ps-qs-2012"
+          ],
+          "quote": "31,111 (0.34%) of the RSA SSH hosts and 22,030 (0.34%) of the DSA SSH hosts served Debian weak keys."
+        }
+      ]
+    },
+    {
+      "id": "s-heartbleed-remediation",
+      "title": "Heartbleed: patch and re-key curve",
+      "events": [
+        {
+          "date": "2014-04-07",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "openssl"
+          ],
+          "text": "Heartbleed disclosed; 24 to 55% of Alexa Top 1M HTTPS sites estimated vulnerable.",
+          "sources": [
+            "durumeric-heartbleed-2014"
+          ],
+          "quote": "In summary, we can reasonably bound the proportion of vulnerable Alexa Top 1 Million HTTPS-enabled websites as lying between 24–55% at the time of the Heartbleed disclosure."
+        },
+        {
+          "date": "2014-04-08",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "top-websites"
+          ],
+          "text": "Within 24 hours all but 5 of the Alexa Top 100 patched.",
+          "sources": [
+            "durumeric-heartbleed-2014"
+          ],
+          "quote": "Our investigation of the operator community’s response finds that within the first 24 hours, all but 5 of the Alexa Top 100 sites were patched, and within 48 hours, all of the vulnerable hosts in the top 500 were patched."
+        },
+        {
+          "date": "2014-04-09",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "umich"
+          ],
+          "text": "11.5% of Alexa Top 1M and 5.9% of IPv4 HTTPS hosts vulnerable.",
+          "sources": [
+            "durumeric-heartbleed-2014"
+          ],
+          "quote": "Our first scan found that 11.4% of HTTPS hosts supported the Heartbeat Extension and 5.9% of all HTTPS hosts were vulnerable."
+        },
+        {
+          "date": "2014-04-23",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "hosting-providers"
+          ],
+          "text": "Provider patching drops IPv4 vulnerable share from 4.6% to 2.6% in one day.",
+          "sources": [
+            "durumeric-heartbleed-2014"
+          ],
+          "quote": "The largest discrepancy occurs between April 22, 14:35 EDT and April 23, 14:35 EDT, during which the total number of vulnerable hosts fell by nearly a factor of two, from 4.6% to 2.6%."
+        },
+        {
+          "date": "2014-04-30",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "alexa-top-1m"
+          ],
+          "text": "23% of all Alexa HTTPS sites have replaced and 4% revoked certificates since April 9.",
+          "sources": [
+            "durumeric-heartbleed-2014"
+          ],
+          "quote": "We find that 23% of all HTTPS sites in the Alexa Top 1 Million replaced certificates and 4% revoked their certificates between April 9 and April 30, 2014."
+        },
+        {
+          "date": "2014-05",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "ssl-labs"
+          ],
+          "text": "SSL Pulse: 0.83% of trusted sites vulnerable.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 154731, \"vulnerable\": 1291 }"
+        },
+        {
+          "date": "2014-06-04",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "umich"
+          ],
+          "text": "3.1% of Alexa Top 1M and 1.9% of all HTTPS hosts still vulnerable.",
+          "sources": [
+            "durumeric-heartbleed-2014"
+          ],
+          "quote": "Between April 9 and June 4, the vulnerable population of the Alexa Top 1 Million shrank from 11.5% to 3.1%, and for all HTTPS hosts from 6.0% to 1.9%."
+        },
+        {
+          "date": "2015-05",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "ssl-labs"
+          ],
+          "text": "SSL Pulse: 0.28% of trusted sites vulnerable one year on.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 146046, \"vulnerable\": 416 }"
+        },
+        {
+          "date": "2017-01-22",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "shodan"
+          ],
+          "text": "About 200,000 services still vulnerable.",
+          "sources": [
+            "register-heartbleed-2017"
+          ],
+          "quote": "Some 200,000 systems are still susceptible to Heartbleed more than two years and 9 months after the huge vulnerability was disclosed."
+        },
+        {
+          "date": "2020-01",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "ssl-labs"
+          ],
+          "text": "SSL Pulse: 0.036% of trusted sites vulnerable.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 139583, \"vulnerable\": 50 }"
+        },
+        {
+          "date": "2022-05-04",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "cisa"
+          ],
+          "text": "Added to CISA Known Exploited Vulnerabilities catalog.",
+          "sources": [
+            "nvd-api-cve-records"
+          ],
+          "quote": "\"cisaExploitAdd\":\"2022-05-04\""
+        },
+        {
+          "date": "2025-06-01",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "ssl-labs"
+          ],
+          "text": "SSL Pulse: 14 trusted sites (0.010%) still vulnerable.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 134366, \"vulnerable\": 14 }"
+        }
+      ]
+    },
+    {
+      "id": "s-sslv3-deprecation",
+      "title": "SSLv3 after POODLE: server support curve",
+      "events": [
+        {
+          "date": "2014-10-01",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "ssl-labs"
+          ],
+          "text": "97.9% of trusted SSL Pulse sites support SSLv3.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 29326, \"SSL_3_0\": 148406, \"TLS_1_0\": 150410, \"TLS_1_1\": 63562, \"TLS_1_2\": 67134 }"
+        },
+        {
+          "date": "2014-10-14",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "google"
+          ],
+          "text": "POODLE published; Google plans to remove SSL 3.0 from clients.",
+          "sources": [
+            "google-poodle-2014"
+          ],
+          "quote": "In the coming months, we hope to remove support for SSL 3.0 completely from our client products."
+        },
+        {
+          "date": "2014-11",
+          "precision": "month",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "60.6% support SSLv3.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 25096, \"SSL_3_0\": 91526, \"TLS_1_0\": 150293, \"TLS_1_1\": 68595, \"TLS_1_2\": 72701 }"
+        },
+        {
+          "date": "2015-01",
+          "precision": "month",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "50.4% support SSLv3 (about half the pre-POODLE level).",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 22260, \"SSL_3_0\": 75131, \"TLS_1_0\": 148637, \"TLS_1_1\": 74434, \"TLS_1_2\": 78563 }"
+        },
+        {
+          "date": "2015-06",
+          "precision": "month",
+          "kind": "deprecated",
+          "actors": [
+            "ietf"
+          ],
+          "text": "RFC 7568 requires that SSLv3 not be used.",
+          "sources": [
+            "rfc7568"
+          ],
+          "quote": "This document requires that SSLv3 not be used."
+        },
+        {
+          "date": "2016-01",
+          "precision": "month",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "29.0% support SSLv3.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 13256, \"SSL_3_0\": 41083, \"TLS_1_0\": 139880, \"TLS_1_1\": 98862, \"TLS_1_2\": 102112 }"
+        },
+        {
+          "date": "2018-09-01",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "9.7% support SSLv3 (about 90% reduction).",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 3444, \"SSL_3_0\": 13582, \"TLS_1_0\": 103771, \"TLS_1_1\": 111970, \"TLS_1_2\": 130742 }"
+        },
+        {
+          "date": "2020-01-01",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "6.2% support SSLv3.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 1959, \"SSL_3_0\": 8605, \"TLS_1_0\": 87779, \"TLS_1_1\": 101975, \"TLS_1_2\": 134750, \"TLS_1_3\": 30673 }"
+        },
+        {
+          "date": "2025-06-01",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "1.0% support SSLv3.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 122, \"SSL_3_0\": 1406, \"TLS_1_0\": 31626, \"TLS_1_1\": 33817, \"TLS_1_2\": 134324, \"TLS_1_3\": 101141 }"
+        }
+      ]
+    },
+    {
+      "id": "s-rc4-deprecation",
+      "title": "RC4: client removal vs server support",
+      "events": [
+        {
+          "date": "2013-10",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "ssl-labs"
+          ],
+          "text": "56.3% of trusted SSL Pulse sites support RC4.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"rc4\": { \"none\": 11691, \"supported\": 91787, \"modern\": 59552, \"none_p\": 7.2, \"supported_p\": 56.3, \"modern_p\": 36.5 }"
+        },
+        {
+          "date": "2015-02",
+          "precision": "month",
+          "kind": "deprecated",
+          "actors": [
+            "ietf"
+          ],
+          "text": "RFC 7465 prohibits RC4 cipher suites; 51.2% of sites still support RC4.",
+          "sources": [
+            "rfc7465",
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "This document requires that Transport Layer Security (TLS) clients and servers never negotiate the use of RC4 cipher suites when they establish connections."
+        },
+        {
+          "date": "2015-09-11",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "mozilla"
+          ],
+          "text": "Firefox RC4 use down from about 27% to 0.08% of TLS connections.",
+          "sources": [
+            "mozilla-deprecating-rc4-2015"
+          ],
+          "quote": "As noted above, the share of Firefox TLS communications using RC4 has fallen from approximately 27% at the end of 2014 to only .08% at present."
+        },
+        {
+          "date": "2016-01-26",
+          "precision": "day",
+          "kind": "retired",
+          "actors": [
+            "mozilla"
+          ],
+          "text": "Firefox 44 stops offering RC4 by default, even in fallback.",
+          "sources": [
+            "mozilla-deprecating-rc4-2015"
+          ],
+          "quote": "RC4 will no longer be offered by default in TLS fallback beginning with Firefox 44, set to be released on January 26, 2016."
+        },
+        {
+          "date": "2017-02-01",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "25.5% of sites support RC4 (half the RFC-date level).",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"rc4\": { \"none\": 96239, \"supported\": 35134, \"modern\": 6619, \"none_p\": 69.7, \"supported_p\": 25.5, \"modern_p\": 4.8 }"
+        },
+        {
+          "date": "2020-01-01",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "10.8% of sites support RC4.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"rc4\": { \"none\": 123121, \"supported\": 15133, \"modern\": 1379, \"none_p\": 88.2, \"supported_p\": 10.8, \"modern_p\": 1 }"
+        },
+        {
+          "date": "2022-06-12",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "5.1% of sites support RC4.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"rc4\": { \"none\": 127887, \"supported\": 6922, \"modern\": 366, \"none_p\": 94.6, \"supported_p\": 5.1, \"modern_p\": 0.3 }"
+        },
+        {
+          "date": "2025-06-01",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "2.1% of sites support RC4.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"rc4\": { \"none\": 131430, \"supported\": 2795, \"modern\": 155, \"none_p\": 97.8, \"supported_p\": 2.1, \"modern_p\": 0.1 }"
+        }
+      ]
+    },
+    {
+      "id": "s-sha1-webpki-deprecation",
+      "title": "SHA-1 certificates in the Web PKI",
+      "events": [
+        {
+          "date": "2014-01",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "ssl-labs"
+          ],
+          "text": "98.8% of trusted SSL Pulse sites use SHA-1 RSA signatures.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"sigAlgs\": { \"SHA1withRSA\": 158060, \"SHA256withRSA\": 1986 }"
+        },
+        {
+          "date": "2014-09-05",
+          "precision": "day",
+          "kind": "announced",
+          "actors": [
+            "google"
+          ],
+          "text": "Chrome announces gradual SHA-1 sunset; 85.2% of sites still SHA-1.",
+          "sources": [
+            "google-sunsetting-sha1-2014"
+          ],
+          "quote": "HTTPS sites whose certificate chains use SHA-1 and are valid past 1 January 2017 will no longer appear to be fully trustworthy in Chrome’s user interface."
+        },
+        {
+          "date": "2015-05",
+          "precision": "month",
+          "kind": "mitigated",
+          "actors": [
+            "site-operators"
+          ],
+          "text": "44.8% of sites SHA-1.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"sigAlgs\": { \"SHA256withRSA\": 79849, \"SHA1withRSA\": 65643, \"SHA256withECDSA\": 963, \"SHA512withRSA\": 7 }"
+        },
+        {
+          "date": "2016-01-01",
+          "precision": "day",
+          "kind": "deprecated",
+          "actors": [
+            "ca-browser-forum"
+          ],
+          "text": "Deadline for CAs to stop issuing SHA-1 SSL certificates.",
+          "sources": [
+            "mozilla-wosign-startcom-2016"
+          ],
+          "quote": "Most seriously, we discovered they were backdating SSL certificates in order to get around the deadline that CAs stop issuing SHA-1 SSL certificates by January 1, 2016."
+        },
+        {
+          "date": "2016-01",
+          "precision": "month",
+          "kind": "mitigated",
+          "actors": [
+            "site-operators"
+          ],
+          "text": "13.2% of sites SHA-1.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"sigAlgs\": { \"SHA256withRSA\": 121624, \"SHA1withRSA\": 18660, \"SHA256withECDSA\": 1452, \"SHA512withRSA\": 89, \"SHA384withRSA\": 6 }"
+        },
+        {
+          "date": "2016-05",
+          "precision": "month",
+          "kind": "mitigated",
+          "actors": [
+            "site-operators"
+          ],
+          "text": "7.5% of sites SHA-1.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"sigAlgs\": { \"SHA256withRSA\": 128819, \"SHA256withECDSA\": 1770, \"SHA1withRSA\": 10664, \"SHA384withRSA\": 7, \"SHA512withRSA\": 127 }"
+        },
+        {
+          "date": "2016-10-18",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "mozilla"
+          ],
+          "text": "Firefox telemetry: SHA-1 use fell from 3.5% to 0.8% since May 2016.",
+          "sources": [
+            "mozilla-phasing-out-sha1-2016"
+          ],
+          "quote": "Since May 2016, the use of SHA-1 on the web fell from 3.5% to 0.8% as measured by Firefox Telemetry."
+        },
+        {
+          "date": "2017-01",
+          "precision": "month",
+          "kind": "retired",
+          "actors": [
+            "google"
+          ],
+          "text": "Chrome 56 removes SHA-1 certificate support; 1.5% of sites still SHA-1.",
+          "sources": [
+            "google-sha1-chrome-2016",
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "We are planning to remove support for SHA-1 certificates in Chrome 56, which will be released to the stable channel around the end of January 2017 ."
+        }
+      ]
+    },
+    {
+      "id": "s-tls10-deprecation",
+      "title": "TLS 1.0 and 1.1: client removal vs server support",
+      "events": [
+        {
+          "date": "2015-01",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "ssl-labs"
+          ],
+          "text": "99.7% of trusted SSL Pulse sites support TLS 1.0.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 22260, \"SSL_3_0\": 75131, \"TLS_1_0\": 148637, \"TLS_1_1\": 74434, \"TLS_1_2\": 78563 }"
+        },
+        {
+          "date": "2018-10-15",
+          "precision": "day",
+          "kind": "announced",
+          "actors": [
+            "google",
+            "mozilla"
+          ],
+          "text": "Chrome and Firefox announce removal for early 2020; only 0.5% of Chrome connections use TLS 1.0/1.1; 73.0% of sites still support TLS 1.0.",
+          "sources": [
+            "google-modernizing-transport-2018",
+            "mozilla-removing-old-tls-2018"
+          ],
+          "quote": "Today only 0.5% of HTTPS connections made by Chrome use TLS 1.0 or 1.1."
+        },
+        {
+          "date": "2020-01-01",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "62.9% of sites support TLS 1.0.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 1959, \"SSL_3_0\": 8605, \"TLS_1_0\": 87779, \"TLS_1_1\": 101975, \"TLS_1_2\": 134750, \"TLS_1_3\": 30673 }"
+        },
+        {
+          "date": "2021-03",
+          "precision": "month",
+          "kind": "deprecated",
+          "actors": [
+            "ietf"
+          ],
+          "text": "RFC 8996 formally deprecates TLS 1.0 and 1.1.",
+          "sources": [
+            "rfc8996"
+          ],
+          "quote": "This document formally deprecates Transport Layer Security (TLS) versions 1.0 (RFC 2246) and 1.1 (RFC 4346)."
+        },
+        {
+          "date": "2021-04-08",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "46.9% of sites support TLS 1.0.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 673, \"SSL_3_0\": 4722, \"TLS_1_0\": 64284, \"TLS_1_1\": 71665, \"TLS_1_2\": 136172, \"TLS_1_3\": 61371 }"
+        },
+        {
+          "date": "2022-06-12",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "36.5% of sites support TLS 1.0 (half the October 2018 level).",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 342, \"SSL_3_0\": 3310, \"TLS_1_0\": 49354, \"TLS_1_1\": 53959, \"TLS_1_2\": 134878, \"TLS_1_3\": 75076 }"
+        },
+        {
+          "date": "2025-06-01",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "23.5% of sites support TLS 1.0.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"protocols\": { \"SSL_2_0\": 122, \"SSL_3_0\": 1406, \"TLS_1_0\": 31626, \"TLS_1_1\": 33817, \"TLS_1_2\": 134324, \"TLS_1_3\": 101141 }"
+        }
+      ]
+    },
+    {
+      "id": "s-export-crypto-remediation",
+      "title": "FREAK, Logjam and DROWN: export-grade and SSLv2 exposure curves",
+      "events": [
+        {
+          "date": "2015-03-03",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "freak-researchers"
+          ],
+          "text": "FREAK announced; 36.7% of browser-trusted HTTPS servers accept export RSA, falling to 6.5% at the tracker snapshot about a week later.",
+          "sources": [
+            "freakattack-tracking-2015"
+          ],
+          "quote": "Currently Vulnerable Change Since Mar. 3 HTTPS servers at Alexa Top 1 Million domain names 8.5% down from 9.6% HTTPS servers with browser-trusted certificates 6.5% down from 36.7% All HTTPS servers 11.8% down from 26.3%"
+        },
+        {
+          "date": "2015-05",
+          "precision": "month",
+          "kind": "disclosed",
+          "actors": [
+            "weakdh-researchers"
+          ],
+          "text": "Logjam: 8.4% of Top 1M domains support export DHE.",
+          "sources": [
+            "weakdh-site-2015"
+          ],
+          "quote": "The attack affects any server that supports DHE_EXPORT ciphers, and affects all modern web browsers. 8.4% of the Top 1 Million domains were initially vulnerable."
+        },
+        {
+          "date": "2015-05",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "ssl-labs"
+          ],
+          "text": "SSL Pulse: 11.8% of trusted sites vulnerable to FREAK.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"freak\": 17344"
+        },
+        {
+          "date": "2015-07",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "ssl-labs"
+          ],
+          "text": "SSL Pulse: 6.3% of trusted sites vulnerable to Logjam.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"logjam\": 9212"
+        },
+        {
+          "date": "2016-03",
+          "precision": "month",
+          "kind": "disclosed",
+          "actors": [
+            "drown-researchers"
+          ],
+          "text": "DROWN: 33% of all HTTPS servers vulnerable.",
+          "sources": [
+            "drownattack-site"
+          ],
+          "quote": "At the time of public disclosure on March 2016, our measurements indicated 33% of all HTTPS servers were vulnerable to the attack."
+        },
+        {
+          "date": "2016-07",
+          "precision": "month",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "SSL Pulse: FREAK 5.4%, Logjam 3.4%, DROWN 7.8% of trusted sites.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"drownVulnerable\": { \"unknown\": 504, \"vulnerable\": 10984, \"not_vulnerable\": 128644 }"
+        },
+        {
+          "date": "2018-01",
+          "precision": "month",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "SSL Pulse: FREAK 2.8%, Logjam 1.8%, DROWN 2.9% of trusted sites.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"drownVulnerable\": { \"unknown\": 642, \"vulnerable\": 3896, \"not_vulnerable\": 131180 }"
+        },
+        {
+          "date": "2019",
+          "precision": "year",
+          "kind": "other",
+          "actors": [
+            "ssl-labs"
+          ],
+          "text": "SSL Labs estimates 1.2% of HTTPS servers vulnerable to DROWN.",
+          "sources": [
+            "drownattack-site"
+          ],
+          "quote": "As of 2019, SSL Labs estimates that 1.2% of HTTPS servers are vulnerable."
+        },
+        {
+          "date": "2022-05-05",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "SSL Pulse: DROWN 0.18% of trusted sites.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"drownVulnerable\": { \"unknown\": 816, \"vulnerable\": 250, \"not_vulnerable\": 134236 }"
+        },
+        {
+          "date": "2025-06-01",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "SSL Pulse: FREAK 74 sites, Logjam 36 sites.",
+          "sources": [
+            "ssllabs-ssl-pulse-dataset"
+          ],
+          "quote": "\"freak\": 74"
+        }
+      ]
+    },
+    {
+      "id": "s-roca-estonia-rekeying",
+      "title": "ROCA: Estonian ID card re-keying campaign",
+      "events": [
+        {
+          "date": "2017-10-16",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "crocs-masaryk"
+          ],
+          "text": "ROCA public disclosure; about 760,000 vulnerable keys confirmed.",
+          "sources": [
+            "crocs-roca-2017"
+          ],
+          "quote": "The currently confirmed number of vulnerable keys found is about 760,000 but possibly up to two to three magnitudes more are vulnerable."
+        },
+        {
+          "date": "2017-11-03",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "estonia-ppa",
+            "estonia-ria"
+          ],
+          "text": "Certificates of about 760,000 cards suspended; about 40,000 already updated.",
+          "sources": [
+            "postimees-id-suspend-2017"
+          ],
+          "quote": "Only 15,000 people managed to update their certificates remotely yesterday, while 40,000 cards have been updated in total."
+        },
+        {
+          "date": "2017-12-08",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "estonia-ria"
+          ],
+          "text": "327,000 users updated, almost half of affected cards.",
+          "sources": [
+            "ria-estonia-id-crisis-2017"
+          ],
+          "quote": "As of today, 327 000 users have updated their ID-card certificates which is almost half of all the affected ID-cards,” said Ratnik."
+        },
+        {
+          "date": "2018-03-31",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "estonia-ria"
+          ],
+          "text": "Update window closes.",
+          "sources": [
+            "ria-estonia-id-crisis-2017"
+          ],
+          "quote": "Updating process will continue until 31 March 2018."
+        },
+        {
+          "date": "2018-04-01",
+          "precision": "day",
+          "kind": "retired",
+          "actors": [
+            "estonia-ppa"
+          ],
+          "text": "Certificates of almost 300,000 unrenewed cards revoked; 494,000 renewed.",
+          "sources": [
+            "ria-estonia-renewed-2018"
+          ],
+          "quote": "As at 1 April, the certificates of almost 300,000 cards were revoked."
+        }
+      ]
+    },
+    {
+      "id": "s-letsencrypt-caa-2020",
+      "title": "Let's Encrypt CAA mass revocation, 2020",
+      "events": [
+        {
+          "date": "2020-02-29",
+          "precision": "day",
+          "kind": "discovered",
+          "actors": [
+            "lets-encrypt"
+          ],
+          "text": "CAA rechecking bug found; about 3 million certificates (2.6% of active) affected.",
+          "sources": [
+            "letsencrypt-caa-bug-2020"
+          ],
+          "quote": "Eastern time), we announced that we would be revoking approximately 2.6% of our active certificates that were potentially affected by the bug, totalling approximately 3 million certificates [2]."
+        },
+        {
+          "date": "2020-03-05",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "lets-encrypt",
+            "subscribers"
+          ],
+          "text": "1,706,505 replaced and revoked before the deadline; over 1.7 million replaced in under 48 hours.",
+          "sources": [
+            "letsencrypt-caa-revoking-2020",
+            "letsencrypt-caa-bug-2020"
+          ],
+          "quote": "More than 1.7 million affected certificates have been replaced in less than 48 hours."
+        },
+        {
+          "date": "2020-03-05",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "lets-encrypt"
+          ],
+          "text": "Over 1 million unreplaced certificates left unrevoked.",
+          "sources": [
+            "letsencrypt-caa-bug-2020"
+          ],
+          "quote": "Rather than potentially break so many sites and cause concern for their visitors, we have determined that it is in the best interest of the health of the Internet for us to not revoke those certificates by the deadline."
+        }
+      ]
+    },
+    {
+      "id": "s-symantec-distrust",
+      "title": "Symantec distrust: phased remediation",
+      "events": [
+        {
+          "date": "2017-01",
+          "precision": "month",
+          "kind": "discovered",
+          "actors": [
+            "symantec"
+          ],
+          "text": "At least 30,000 misissued certificates come to light.",
+          "sources": [
+            "tetelman-symantec-scan-2018"
+          ],
+          "quote": "In January 2017, it came to light that Symantec had misissued at least 30,000 certificates over a period of several years."
+        },
+        {
+          "date": "2017-09-11",
+          "precision": "day",
+          "kind": "announced",
+          "actors": [
+            "google"
+          ],
+          "text": "Chrome publishes phased distrust plan.",
+          "sources": [
+            "google-symantec-distrust-2017"
+          ],
+          "quote": "Starting with Chrome 66, Chrome will remove trust in Symantec-issued certificates issued prior to June 1, 2016."
+        },
+        {
+          "date": "2017-12-01",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "symantec",
+            "digicert"
+          ],
+          "text": "Issuance moves to DigiCert infrastructure.",
+          "sources": [
+            "google-symantec-distrust-2017"
+          ],
+          "quote": "Additionally, by December 1, 2017, Symantec will transition issuance and operation of publicly-trusted certificates to DigiCert infrastructure, and certificates issued from the old Symantec infrastructure after this date will not be trusted in Chrome."
+        },
+        {
+          "date": "2018-02-04",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "independent-researcher"
+          ],
+          "text": "Scan: 11,510 hosts break under Chrome 66, 91,627 under Chrome 70.",
+          "sources": [
+            "tetelman-symantec-scan-2018"
+          ],
+          "quote": "Category Count Doesn’t support TLS 968,602 Valid TLS 905,901 TLS with Symantec cert (M66) 11,510 TLS with Symantec cert (M70) 91,627"
+        },
+        {
+          "date": "2018-03-12",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "mozilla"
+          ],
+          "text": "Roughly 1% of top 1M sites still on certificates Firefox 60 distrusts.",
+          "sources": [
+            "mozilla-symantec-distrust-2018"
+          ],
+          "quote": "Mozilla telemetry currently shows that a significant number of sites – roughly 1% of the top one million – are still using TLS certificates that are no longer trusted in Firefox 60."
+        },
+        {
+          "date": "2018-04-17",
+          "precision": "approx",
+          "kind": "retired",
+          "actors": [
+            "google"
+          ],
+          "text": "Chrome 66 distrusts pre-June-2016 Symantec certificates.",
+          "sources": [
+            "google-symantec-distrust-2017"
+          ],
+          "quote": "Chrome 66 is currently scheduled to be released to Chrome Beta users on March 15, 2018 and to Chrome Stable users around April 17, 2018."
+        },
+        {
+          "date": "2018-10-10",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "mozilla"
+          ],
+          "text": "Well over 1% of top 1M sites still affected; Mozilla delays full distrust to Firefox 64.",
+          "sources": [
+            "mozilla-symantec-delay-2018"
+          ],
+          "quote": "While the situation has been improving steadily, our latest data shows well over 1% of the top 1-million websites are still using a Symantec certificate that will be distrusted."
+        },
+        {
+          "date": "2018-10-23",
+          "precision": "approx",
+          "kind": "retired",
+          "actors": [
+            "google"
+          ],
+          "text": "Chrome 70 removes trust in all old-infrastructure Symantec certificates.",
+          "sources": [
+            "google-symantec-distrust-2017"
+          ],
+          "quote": "Around the week of October 23, 2018, Chrome 70 will be released, which will fully remove trust in Symantec’s old infrastructure and all of the certificates it has issued."
+        }
+      ]
+    },
+    {
+      "id": "s-diginotar-collapse",
+      "title": "DigiNotar: breach to bankruptcy",
+      "events": [
+        {
+          "date": "2011-06-17",
+          "precision": "day",
+          "kind": "exploited",
+          "actors": [
+            "unknown-intruder"
+          ],
+          "text": "DigiNotar network first breached.",
+          "sources": [
+            "foxit-black-tulip-update-2012"
+          ],
+          "quote": "In the ensuing investigation traces were recovered that indicated that the outer limits of DigiNotar's network were first breached on June 17, 2011."
+        },
+        {
+          "date": "2011-07-10",
+          "precision": "day",
+          "kind": "exploited",
+          "actors": [
+            "unknown-intruder"
+          ],
+          "text": "First rogue certificate issued.",
+          "sources": [
+            "foxit-black-tulip-update-2012"
+          ],
+          "quote": "The first rogue certificate was successfully issued on July 10, 2011."
+        },
+        {
+          "date": "2011-07-19",
+          "precision": "day",
+          "kind": "discovered",
+          "actors": [
+            "diginotar"
+          ],
+          "text": "128 rogue certificates detected in routine check and revoked.",
+          "sources": [
+            "foxit-black-tulip-2011"
+          ],
+          "quote": "This information gave us a rough overview of what happened: The signing of 128 rogue certificates was detected on July 19th during the daily routine security check."
+        },
+        {
+          "date": "2011-08-29",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "google"
+          ],
+          "text": "Rogue *.google.com certificate used against users primarily in Iran becomes public; Chrome disables DigiNotar.",
+          "sources": [
+            "google-diginotar-2011"
+          ],
+          "quote": "The people affected were primarily located in Iran."
+        },
+        {
+          "date": "2011-09-03",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "dutch-government"
+          ],
+          "text": "Dutch state takes operational control of DigiNotar.",
+          "sources": [
+            "foxit-black-tulip-update-2012"
+          ],
+          "quote": "On September 3, 2011, an operational director that acted on behalf of the Dutch state was appointed by the board of DigiNotar under Power of Attorney and the Dutch state."
+        },
+        {
+          "date": "2011-09-20",
+          "precision": "day",
+          "kind": "retired",
+          "actors": [
+            "diginotar"
+          ],
+          "text": "DigiNotar declared bankrupt.",
+          "sources": [
+            "foxit-black-tulip-update-2012"
+          ],
+          "quote": "The bankruptcy of DigiNotar B.V. was declared by the court of Haarlem on September 20, 2011."
+        }
+      ]
+    },
+    {
+      "id": "s-terrapin-patch-progress",
+      "title": "Terrapin: SSH patch progress",
+      "events": [
+        {
+          "date": "2023-10",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "rub-researchers"
+          ],
+          "text": "Scan of 15.164 million SSH servers: 71.6% support an affected mode.",
+          "sources": [
+            "baumer-terrapin-2024"
+          ],
+          "quote": "The scan was performed over two days in early October 2023, totaling 15.164M SSH servers."
+        },
+        {
+          "date": "2023-12-18",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "rub-researchers"
+          ],
+          "text": "Public disclosure after notifying 33 vendors.",
+          "sources": [
+            "baumer-terrapin-2024"
+          ],
+          "quote": "We disclosed our findings to 33 vendors of SSH implementations, including OpenSSH and AsyncSSH, in October and November 2023, followed by a public disclosure on December 18th, 2023. As of February 2024, 28 vendors have published patches implementing a backward-compatible countermeasure proposed by OpenSSH."
+        },
+        {
+          "date": "2024-01-05",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "server-operators"
+          ],
+          "text": "More than 3.4 million servers patched.",
+          "sources": [
+            "baumer-terrapin-2024"
+          ],
+          "quote": "To estimate the adoption rate of the countermeasure, we scanned the IPv4 address space on January 5th, 2024, indicating that more than 3.4M servers were patched."
+        },
+        {
+          "date": "2024-02",
+          "precision": "month",
+          "kind": "patched",
+          "actors": [
+            "ssh-vendors"
+          ],
+          "text": "28 of 33 vendors have shipped the countermeasure.",
+          "sources": [
+            "baumer-terrapin-2024"
+          ],
+          "quote": "We disclosed our findings to 33 vendors of SSH implementations, including OpenSSH and AsyncSSH, in October and November 2023, followed by a public disclosure on December 18th, 2023. As of February 2024, 28 vendors have published patches implementing a backward-compatible countermeasure proposed by OpenSSH."
+        }
+      ]
+    },
+    {
+      "id": "s-xz-exposure-windows",
+      "title": "xz-utils backdoor: distribution exposure windows",
+      "events": [
+        {
+          "date": "2024-02-24",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "arch-linux"
+          ],
+          "text": "Earliest affected Arch Linux container images.",
+          "sources": [
+            "archlinux-xz-2024"
+          ],
+          "quote": "Any Arch Linux container image older than 2024-03-29 and younger than 2024-02-24 is affected."
+        },
+        {
+          "date": "2024-03-07",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "opensuse"
+          ],
+          "text": "openSUSE Tumbleweed and MicroOS begin shipping the backdoored version.",
+          "sources": [
+            "opensuse-xz-2024"
+          ],
+          "quote": "Our rolling release distribution openSUSE Tumbleweed and openSUSE MicroOS included this version between March 7 and March 28."
+        },
+        {
+          "date": "2024-03-26",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "kali"
+          ],
+          "text": "Kali begins shipping xz-utils 5.6.0-0.2.",
+          "sources": [
+            "kali-xz-2024"
+          ],
+          "quote": "The impact of this vulnerability affected Kali between March 26th to March 29th, during which time xz-utils 5.6.0-0.2 was available."
+        },
+        {
+          "date": "2024-03-29",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "andres-freund",
+            "cisa"
+          ],
+          "text": "Backdoor disclosed; distributions revert.",
+          "sources": [
+            "openwall-xz-backdoor-2024",
+            "cisa-xz-alert-2024"
+          ],
+          "quote": "Luckily xz 5.6.0 and 5.6.1 have not yet widely been integrated by linux distributions, and where they have, mostly in pre-release versions."
+        }
+      ]
+    },
+    {
+      "id": "s-zerologon-response",
+      "title": "Zerologon: federal remediation deadlines",
+      "events": [
+        {
+          "date": "2020-08-17",
+          "precision": "day",
+          "kind": "patched",
+          "actors": [
+            "microsoft"
+          ],
+          "text": "CVE-2020-1472 published with the August 2020 patch.",
+          "sources": [
+            "nvd-api-cve-records",
+            "secura-zerologon-2020"
+          ],
+          "quote": "\"published\":\"2020-08-17T19:15:15.117\""
+        },
+        {
+          "date": "2020-09-18",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "cisa"
+          ],
+          "text": "ED 20-04 issued because the flaw remained unpatched more than 30 days after the update.",
+          "sources": [
+            "cisa-ed-20-04-2020"
+          ],
+          "quote": "the continued presence of the vulnerability more than 30 days since the update was released."
+        },
+        {
+          "date": "2020-09-21",
+          "precision": "day",
+          "kind": "mitigated",
+          "actors": [
+            "us-federal-agencies"
+          ],
+          "text": "Federal deadline to patch or disconnect all domain controllers.",
+          "sources": [
+            "cisa-ed-20-04-2020"
+          ],
+          "quote": "By 11:59 PM EDT, Monday, September 21, 2020, ensure technical and/or management controls are in place"
+        },
+        {
+          "date": "2021-02",
+          "precision": "month",
+          "kind": "mitigated",
+          "actors": [
+            "microsoft"
+          ],
+          "text": "Enforcement update tightens Netlogon restrictions.",
+          "sources": [
+            "secura-zerologon-2020"
+          ],
+          "quote": "An update in February 2021 will further tighten these restrictions, which may break some third-party devices or software."
+        }
+      ]
+    },
+    {
+      "id": "s-storm0558-key-lifecycle",
+      "title": "Storm-0558: signing key lifecycle",
+      "events": [
+        {
+          "date": "2016",
+          "precision": "year",
+          "kind": "introduced",
+          "actors": [
+            "microsoft"
+          ],
+          "text": "MSA consumer signing key created.",
+          "sources": [
+            "csrb-storm-0558-2024"
+          ],
+          "quote": "Moreover, tokens used by the threat actor had been digitally signed with a Microsoft Services Account (MSA) 17 cryptographic key that Microsoft had issued in 2016."
+        },
+        {
+          "date": "2021-03",
+          "precision": "month",
+          "kind": "other",
+          "actors": [
+            "microsoft"
+          ],
+          "text": "Planned retirement of the key missed.",
+          "sources": [
+            "csrb-storm-0558-2024"
+          ],
+          "quote": "Finally, this 2016 MSA key was originally intended to be retired in March 2021, but its removal was delayed due to unforeseen challenges associated with hardening the consumer key systems."
+        },
+        {
+          "date": "2021",
+          "precision": "year",
+          "kind": "other",
+          "actors": [
+            "microsoft"
+          ],
+          "text": "Consumer key rotation stopped entirely.",
+          "sources": [
+            "csrb-storm-0558-2024"
+          ],
+          "quote": "Microsoft continued to rotate consumer MSA keys infrequently and manually until it stopped the rotation entirely in 2021 following a major cloud outage linked to the manual rotation process."
+        },
+        {
+          "date": "2023-05",
+          "precision": "month",
+          "kind": "exploited",
+          "actors": [
+            "storm-0558"
+          ],
+          "text": "Forged tokens used against 22 organizations and over 500 individuals.",
+          "sources": [
+            "csrb-storm-0558-2024"
+          ],
+          "quote": "In May and June 2023, a threat actor compromised the Microsoft Exchange Online mailboxes of 22 organizations and over 500 individuals around the world."
+        },
+        {
+          "date": "2024-03-20",
+          "precision": "day",
+          "kind": "other",
+          "actors": [
+            "csrb"
+          ],
+          "text": "CSRB report: theft path still undetermined.",
+          "sources": [
+            "csrb-storm-0558-2024"
+          ],
+          "quote": "While Microsoft updated this blog on March 12, 2024 to correct its assessment of these theories, 64 it has not determined that this is how Storm-0558 obtained the key."
+        }
+      ]
+    },
+    {
+      "id": "s-eucleak-response",
+      "title": "EUCLEAK: unfixable devices",
+      "events": [
+        {
+          "date": "2024-04-19",
+          "precision": "day",
+          "kind": "reported",
+          "actors": [
+            "ninjalab",
+            "yubico"
+          ],
+          "text": "NinjaLab informs Yubico.",
+          "sources": [
+            "yubico-ysa-2024-03"
+          ],
+          "quote": "Timeline April 19, 2024 NinjaLab informs Yubico of their research May 21, 2024 Yubico releases YubiKey 5.7 September 2, 2024 Yubico announces YubiHSM 2.4 September 3, 2024 Yubico releases advisory YSA-2024-03"
+        },
+        {
+          "date": "2024-05-21",
+          "precision": "day",
+          "kind": "patched",
+          "actors": [
+            "yubico"
+          ],
+          "text": "YubiKey firmware 5.7 ships for new devices only.",
+          "sources": [
+            "yubico-ysa-2024-03"
+          ],
+          "quote": "Timeline April 19, 2024 NinjaLab informs Yubico of their research May 21, 2024 Yubico releases YubiKey 5.7 September 2, 2024 Yubico announces YubiHSM 2.4 September 3, 2024 Yubico releases advisory YSA-2024-03"
+        },
+        {
+          "date": "2024-09-03",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "ninjalab",
+            "yubico"
+          ],
+          "text": "Public disclosure; no replacement program for existing keys.",
+          "sources": [
+            "yubico-ysa-2024-03"
+          ],
+          "quote": "As this risk has been rated as “moderate” according to the Common Vulnerability Scoring System (CVSS) and as maintaining possession of your YubiKey and deregistering it promptly if it is lost or stolen, can effectively mitigate this risk, we do not have an active key replacement program."
+        }
+      ]
+    },
+    {
+      "id": "s-wallet-rng-losses",
+      "title": "Cryptocurrency key generator failures: exposure and losses",
+      "events": [
+        {
+          "date": "2013-08-11",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "bitcoin-org"
+          ],
+          "text": "All Android-generated Bitcoin wallets declared vulnerable; key rotation required.",
+          "sources": [
+            "bitcoin-org-android-alert-2013"
+          ],
+          "quote": "We recently learned that a component of Android responsible for generating secure random numbers contains critical weaknesses, that render all Android wallets generated to date vulnerable to theft."
+        },
+        {
+          "date": "2022-09-15",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "1inch"
+          ],
+          "text": "Profanity flaw published; tens to hundreds of millions of dollars estimated at risk.",
+          "sources": [
+            "oneinch-profanity-2022"
+          ],
+          "quote": "It’s not a simple task, but at this point it looks like tens of millions of dollars in cryptocurrency could be stolen, if not hundreds of millions."
+        },
+        {
+          "date": "2022-11-14",
+          "precision": "day",
+          "kind": "introduced",
+          "actors": [
+            "trust-wallet"
+          ],
+          "text": "Trust Wallet browser extension released.",
+          "sources": [
+            "ledger-donjon-trust-wallet-2023"
+          ],
+          "quote": "On November 14th 2022, Trust Wallet, a widely used software wallet, announced the release of its browser extension."
+        },
+        {
+          "date": "2022-11-17",
+          "precision": "day",
+          "kind": "reported",
+          "actors": [
+            "ledger-donjon"
+          ],
+          "text": "Reported via bug bounty; about $30 million at risk.",
+          "sources": [
+            "ledger-donjon-trust-wallet-2023"
+          ],
+          "quote": "Remediation 2022, November the 17th Vulnerability has been reported to Binance using their bug bounty program on 2022, November the 17th."
+        },
+        {
+          "date": "2023-04-22",
+          "precision": "day",
+          "kind": "disclosed",
+          "actors": [
+            "trust-wallet"
+          ],
+          "text": "Public disclosure after months of user migration; losses about $170,000.",
+          "sources": [
+            "ledger-donjon-trust-wallet-2023",
+            "milksad-disclosure-2023"
+          ],
+          "quote": "Only a few days after the release of this vulnerable wallets, around $30 millions were at risk. 2023, March Trustwallet team granted us the highest bounty they offer : $100k 2023, April the 22nd After months waiting for users to migrate their funds, Trustwallet team disclosed the vulnerability"
+        },
+        {
+          "date": "2023-07-12",
+          "precision": "day",
+          "kind": "exploited",
+          "actors": [
+            "unknown-attacker"
+          ],
+          "text": "Main Milk Sad theft from Libbitcoin Explorer wallets.",
+          "sources": [
+            "milksad-disclosure-2023"
+          ],
+          "quote": "The funds were sent to the attacker’s addresses on July 12th, at a time when the hardware wallet wasn’t in use for several days."
+        }
+      ]
+    },
+    {
+      "id": "s-secure-boot-2011-ca-expiry",
+      "title": "Microsoft Secure Boot 2011 CA expiry (live re-keying)",
+      "events": [
+        {
+          "date": "2026-06-24",
+          "precision": "day",
+          "kind": "retired",
+          "actors": [
+            "microsoft"
+          ],
+          "text": "Microsoft Corporation KEK CA 2011 expires.",
+          "sources": [
+            "microsoft-secure-boot-expiry-2026"
+          ],
+          "quote": "Microsoft Corporation KEK CA 2011 June 24, 2026 Microsoft Corporation KEK 2K CA 2023"
+        },
+        {
+          "date": "2026-06-27",
+          "precision": "day",
+          "kind": "retired",
+          "actors": [
+            "microsoft"
+          ],
+          "text": "Microsoft UEFI CA 2011 (third-party boot loaders and option ROMs) expires.",
+          "sources": [
+            "microsoft-secure-boot-expiry-2026"
+          ],
+          "quote": "Microsoft UEFI CA 2011*** June 27, 2026 Microsoft UEFI CA 2023 Stored in DB Signs third-party boot loaders and EFI applications."
+        },
+        {
+          "date": "2026-10-19",
+          "precision": "day",
+          "kind": "retired",
+          "actors": [
+            "microsoft"
+          ],
+          "text": "Microsoft Windows Production PCA 2011 expires.",
+          "sources": [
+            "microsoft-secure-boot-expiry-2026"
+          ],
+          "quote": "Microsoft Windows Production PCA 2011 October 19, 2026 Windows UEFI CA 2023 Stored in DB Used for signing the Windows boot loader."
+        }
+      ]
+    },
+    {
+      "id": "s-juniper-dual-ec",
+      "title": "Juniper ScreenOS Dual EC exposure",
+      "events": [
+        {
+          "date": "2008",
+          "precision": "year",
+          "kind": "introduced",
+          "actors": [
+            "juniper"
+          ],
+          "text": "Dual EC introduced into ScreenOS; exploitable by whoever controls Q from here.",
+          "sources": [
+            "checkoway-juniper-dual-ec-2016"
+          ],
+          "quote": "Our analysis shows that from 2008 until it was patched in April 2016, Juniper’s ScreenOS PRNG implementation was vulnerable to efficient state recovery attacks conducted by an attacker who could select the Q value."
+        },
+        {
+          "date": "2015-12",
+          "precision": "month",
+          "kind": "disclosed",
+          "actors": [
+            "juniper"
+          ],
+          "text": "Juniper announces unauthorized code in ScreenOS.",
+          "sources": [
+            "checkoway-juniper-dual-ec-2016"
+          ],
+          "quote": "In December 2015, Juniper Networks announced multiple security vulnerabilities stemming from unauthorized code in ScreenOS, the operating system for their NetScreen VPN routers."
+        },
+        {
+          "date": "2016-04",
+          "precision": "month",
+          "kind": "patched",
+          "actors": [
+            "juniper"
+          ],
+          "text": "ScreenOS PRNG patched.",
+          "sources": [
+            "checkoway-juniper-dual-ec-2016"
+          ],
+          "quote": "Our analysis shows that from 2008 until it was patched in April 2016, Juniper’s ScreenOS PRNG implementation was vulnerable to efficient state recovery attacks conducted by an attacker who could select the Q value."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1319 @@
+[
+  {
+    "id": "debian-dsa1571-2008",
+    "title": "DSA-1571-1 openssl: predictable random number generator",
+    "authors": "Debian Security Team",
+    "publisher": "debian-security-announce mailing list",
+    "date": "2008-05-13",
+    "url": "https://lists.debian.org/debian-security-announce/2008/msg00152.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "The first vulnerable version, 0.9.8c-1, was uploaded to the unstable distribution on 2006-09-17,", "supports": "Introduction date of the vulnerable package" },
+      { "text": "Affected keys include SSH keys, OpenVPN keys, DNSSEC keys, and key material for use in X.509 certificates", "supports": "Classes of keys affected" },
+      { "text": "We recommend that you upgrade your openssl package and subsequently regenerate any cryptographic material, as outlined above.", "supports": "Remediation required re-keying, not only patching" }
+    ]
+  },
+  {
+    "id": "yilek-debian-keys-2009",
+    "title": "When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability",
+    "authors": "Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright, Stefan Savage",
+    "publisher": "ACM Internet Measurement Conference (IMC) 2009",
+    "date": "2009-11",
+    "url": "https://hovav.net/ucsd/dist/debiankey.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "To study user response to this vulnerability, we collected a novel dataset of daily remote scans of over 50,000 SSL/TLS-enabled Web servers, of which 751 displayed vulnerable certificates.", "supports": "Population and number of vulnerable hosts" },
+      { "text": "First, as expected from previous work, we find an extremely slow rate of fixing, with 30% of the hosts vulnerable when we began our survey on day 4 after disclosure still vulnerable almost six months later.", "supports": "Residual share after about six months" },
+      { "text": "During the course of the survey, we observed 751 vulnerable hosts (473 HCs). 507 of these hosts (241 HCs) were fixed during the survey period, with the remainder of the hosts either vulnerable on the final day (n = 206) or not responding (n = 38).", "supports": "Counts fixed, still vulnerable and lost" },
+      { "text": "The general pattern for externally visible “critical vulnerabilities” seems to be of a fast (half-life on the order of 10–20 days) exponential fixing phase immediately after the announcement of the vulnerability.", "supports": "Reference half-life for typical critical vulnerabilities" },
+      { "text": "The vulnerability we study exhibits yet a different pattern: a long, slow, flat, fixing cycle that actually accelerates in the first 30 days with significant levels of fixing as far out as six months.", "supports": "Shape of the Debian remediation curve" },
+      { "text": "Third, we find that certificate authorities continued to issue certificates to servers with weak keys long after the vulnerability was disclosed.", "supports": "CAs kept certifying weak keys" },
+      { "text": "Of those, less than 10% were revoked and only 3 of the revoked keys were weak.", "supports": "Low revocation share" },
+      { "text": "We performed a daily survey of popular SSL servers, beginning shortly after the bug was disclosed and continuing for some six months.", "supports": "Survey design" }
+    ]
+  },
+  {
+    "id": "heninger-mining-ps-qs-2012",
+    "title": "Mining Your Ps and Qs: Detection of Widespread Weak Keys in Network Devices (extended version)",
+    "authors": "Nadia Heninger, Zakir Durumeric, Eric Wustrow, J. Alex Halderman",
+    "publisher": "USENIX Security Symposium 2012",
+    "date": "2012-08",
+    "url": "https://factorable.net/weakkeys12.extended.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Even more alarmingly, we are able to obtain RSA private keys for 0.50% of TLS hosts and 0.03% of SSH hosts, because their public keys shared nontrivial common factors due to entropy problems, and DSA private keys for 1.03% of SSH hosts, because of insufficient signature randomness.", "supports": "Share of hosts with recoverable private keys" },
+      { "text": "To our surprise, at least 5.57% of TLS hosts and 9.60% of SSH hosts use the same keys as other hosts in an apparently vulnerable manner (Section 4.1).", "supports": "Share of hosts with vulnerable repeated keys" },
+      { "text": "This allowed us to obtain private keys for 23,576 (0.40%) of the TLS certificates in our scan data, which were served on 64,081 (0.50%) of the TLS hosts, and 1,013 (0.02%) of the RSA SSH host keys, which were served on 2,459 (0.027%) of the RSA SSH hosts.", "supports": "Absolute counts of factored keys" },
+      { "text": "We identified devices from 41 manufacturers in this way, which constituted 99% of the hosts that generated RSA keys we could factor.", "supports": "Concentration in a few manufacturers" },
+      { "text": "We identified vulnerable devices and software from 54 manufacturers, including some of the largest names in the technology industry, and worked to notify the responsible parties.", "supports": "Number of manufacturers notified" },
+      { "text": "Nearly all served information identifying them as headless or embedded systems, including routers, server management cards, firewalls, and other network devices.", "supports": "Device classes affected" },
+      { "text": "4,147 (0.03%) of the hosts in our TLS dataset served certificates with Debian weak keys. 17 of the 2,904 vulnerable certificates were signed by browser-trusted authorities and 11 were signed after the vulnerability was announced in August 2008.", "supports": "Debian weak keys still in use in 2011 to 2012" },
+      { "text": "31,111 (0.34%) of the RSA SSH hosts and 22,030 (0.34%) of the DSA SSH hosts served Debian weak keys.", "supports": "Debian weak SSH keys in 2012" },
+      { "text": "The problem caused only 294,912 distinct keys to be generated per key size during a two year period before the error was found [51].", "supports": "Debian key space" },
+      { "text": "In August 2010, the EFF SSL Observatory [20] reported that approximately 28,000 certificates, 500 of which were signed by browser-trusted certificate authorities, were still using these Debian weak keys.", "supports": "Debian weak keys still in use in 2010" },
+      { "text": "We executed our first host discovery scan beginning on October 6, 2011 from 25 Amazon EC2 Micro instances spread across five EC2 regions (Virginia, California, Japan, Singapore, and Ireland).", "supports": "Scan date" }
+    ]
+  },
+  {
+    "id": "hastings-weak-keys-ietf98-2017",
+    "title": "Weak keys remain widespread in network devices (slides, IETF 98 MAPRG)",
+    "authors": "Marcella Hastings, Joshua Fried, Nadia Heninger",
+    "publisher": "IETF 98 Measurement and Analysis for Protocols Research Group",
+    "date": "2017-03",
+    "url": "https://datatracker.ietf.org/meeting/98/materials/slides-98-maprg-weak-keys-remain-widespread-in-network-devices-marcella-hastings-00.pdf",
+    "kind": "talk",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Computed GCDs for 81.2 million RSA moduli", "supports": "Size of the 2010 to 2016 dataset" },
+      { "text": "Patching rate is low: Decreasing vulnerability due to device churn.", "supports": "Main remediation finding" },
+      { "text": "(16/42 vendors had discoverable contacts)", "supports": "Vendor reachability" },
+      { "text": "Vendor response to original notification Public Response 5 Private AutoResponse responder 11 3 No response 18", "supports": "Vendor response counts (slide table, text order as extracted)" },
+      { "text": "30,000 Juniper-fingerprinted hosts (9000 vulnerable) came offline after Heartbleed", "supports": "Population left the internet rather than patching" },
+      { "text": "Vulnerable population rises for several years after notification", "supports": "Cisco devices: vulnerable population grew after notification" }
+    ]
+  },
+  {
+    "id": "bernstein-taiwan-coppersmith-2013",
+    "title": "Factoring RSA keys from certified smart cards: Coppersmith in the wild",
+    "authors": "Daniel J. Bernstein, Yun-An Chang, Chen-Mou Cheng, Li-Ping Chou, Nadia Heninger, Tanja Lange, Nicko van Someren",
+    "publisher": "ASIACRYPT 2013 (version dated 2013-09-16)",
+    "date": "2013-09-16",
+    "url": "https://smartfacts.cr.yp.to/smartfacts-20130916.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "This paper explains how an attacker can efficiently factor 184 distinct RSA keys out of more than two million 1024-bit RSA keys downloaded from Taiwan’s national “Citizen Digital Certificate” database.", "supports": "Number of keys broken and population" },
+      { "text": "Since the program’s launch in 2003, more than 3.5 million CDCs have been issued, providing public key certificate and attribute certificate services.", "supports": "Program size" },
+      { "text": "MOICA’s estimate is that about 10000 cards were issued without these tests, and that subsequent cards used a “FIPS mode” (see below) that enabled these tests.", "supports": "Size of the affected batch" },
+      { "text": "This is a fatal flaw, and it can be expected to continue causing problems until all of the vulnerable cards are replaced.", "supports": "Only replacement remediates" },
+      { "text": "MOICA and Chunghwa Telecom subsequently confirmed our results; asked the cardholders to come in for replacement cards; revoked the compromised certificates; and initiated the task of contacting 408 registration offices across Taiwan to manually trace and replace all of the vulnerable cards from the same batch.", "supports": "Remediation actions" },
+      { "text": "In April 2012 we shared with MOICA our preliminary list of 103 certificates compromised by GCD.", "supports": "Notification date" }
+    ]
+  },
+  {
+    "id": "bitcoin-org-android-alert-2013",
+    "title": "Android Security Vulnerability",
+    "authors": "Bitcoin.org",
+    "publisher": "Bitcoin.org network alerts",
+    "date": "2013-08-11",
+    "url": "https://bitcoin.org/en/alert/2013-08-11-android",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "We recently learned that a component of Android responsible for generating secure random numbers contains critical weaknesses, that render all Android wallets generated to date vulnerable to theft.", "supports": "Scope: all Android-generated wallets" },
+      { "text": "In order to re-secure existing wallets, key rotation is necessary. This involves generating a new address with a repaired random number generator and then sending all the money in your wallet back to yourself.", "supports": "Remediation is per-holder key rotation" }
+    ]
+  },
+  {
+    "id": "google-android-securerandom-2013",
+    "title": "Some SecureRandom Thoughts",
+    "authors": "Alex Klyubin (Android Developers Blog)",
+    "publisher": "Google",
+    "date": "2013-08-14",
+    "url": "https://android-developers.googleblog.com/2013/08/some-securerandom-thoughts.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "We have now determined that applications which use the Java Cryptography Architecture (JCA) for key generation, signing, or random number generation may not receive cryptographically strong values on Android devices due to improper initialization of the underlying PRNG.", "supports": "Scope of the flaw" },
+      { "text": "Also, developers should evaluate whether to regenerate cryptographic keys or other random values previously generated using JCA APIs such as SecureRandom, KeyGenerator, KeyPairGenerator, KeyAgreement, and Signature.", "supports": "Re-keying advice" },
+      { "text": "In addition to this developer recommendation, Android has developed patches that ensure that Android’s OpenSSL PRNG is initialized correctly.", "supports": "Platform patch" }
+    ]
+  },
+  {
+    "id": "checkoway-dual-ec-tls-2014",
+    "title": "On the Practical Exploitability of Dual EC in TLS Implementations",
+    "authors": "Stephen Checkoway, Matthew Fredrikson, Ruben Niederhagen, Adam Everspaugh, Matthew Green, Tanja Lange, Thomas Ristenpart, Daniel J. Bernstein, Jake Maskiewicz, Hovav Shacham",
+    "publisher": "USENIX Security Symposium 2014",
+    "date": "2014-08",
+    "url": "https://www.usenix.org/system/files/conference/usenixsecurity14/sec14-paper-checkoway.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "For example, OpenSSLFIPS v2 and Microsoft’s SChannel include Dual EC, and RSA’s crypto libraries use Dual EC by default.", "supports": "Products that included or defaulted to Dual EC" },
+      { "text": "Despite the known weaknesses in Dual EC, several vendors have implemented Dual EC in their products [22].", "supports": "Multiple vendors implemented Dual EC" }
+    ]
+  },
+  {
+    "id": "menn-reuters-rsa-nsa-2013",
+    "title": "Exclusive: Secret contract tied NSA and security industry pioneer",
+    "authors": "Joseph Menn",
+    "publisher": "Reuters",
+    "date": "2013-12-20",
+    "url": "https://www.reuters.com/article/us-usa-security-rsa-idUSBRE9BJ1C220131220",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Undisclosed until now was that RSA received $10 million in a deal that set the NSA formula as the preferred, or default, method for number generation in the BSafe software, according to two sources familiar with the contract.", "supports": "Payment and default setting" },
+      { "text": "Although that sum might seem paltry, it represented more than a third of the revenue that the relevant division at RSA had taken in during the entire previous year, securities filings show.", "supports": "Relative size of the payment" }
+    ]
+  },
+  {
+    "id": "checkoway-juniper-dual-ec-2016",
+    "title": "A Systematic Analysis of the Juniper Dual EC Incident",
+    "authors": "Stephen Checkoway, Jacob Maskiewicz, Christina Garman, Joshua Fried, Shaanan Cohney, Matthew Green, Nadia Heninger, Ralf-Philipp Weinmann, Eric Rescorla, Hovav Shacham",
+    "publisher": "ACM CCS 2016 (IACR ePrint 2016/376)",
+    "date": "2016-10",
+    "url": "https://hovav.net/ucsd/dist/juniper.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Our analysis shows that from 2008 until it was patched in April 2016, Juniper’s ScreenOS PRNG implementation was vulnerable to efficient state recovery attacks conducted by an attacker who could select the Q value.", "supports": "Exposure window 2008 to April 2016" },
+      { "text": "This issue affects ScreenOS 6.2.0r15 through 6.2.0r18 and 6.3.0r12 through 6.3.0r20.", "supports": "Affected releases (quoting Juniper's bulletin)" },
+      { "text": "In December 2015, Juniper Networks announced multiple security vulnerabilities stemming from unauthorized code in ScreenOS, the operating system for their NetScreen VPN routers.", "supports": "Disclosure" },
+      { "text": "Juniper’s NetScreen devices were FIPS certified, and the affected code implemented the standard IPsec protocol suite.", "supports": "Certified product" }
+    ]
+  },
+  {
+    "id": "milksad-disclosure-2023",
+    "title": "Milk Sad: technical write-up for CVE-2023-39910",
+    "authors": "Milk Sad research team",
+    "publisher": "milksad.info",
+    "date": "2023-08-08",
+    "url": "https://milksad.info/disclosure.html",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "In total, we discovered over 2600 distinct and actively used Bitcoin cryptocurrency wallets that are based on the bad bx seed entropy.", "supports": "Wallets affected" },
+      { "text": "Overall, our estimation is that over $900,000 USD worth of cryptocurrency assets were moved as part of the overall theft actions (@exchange rate 8/2023), although some of the drained wallets may have been taken over via other vulnerabilities.", "supports": "Loss estimate" },
+      { "text": "The funds were sent to the attacker’s addresses on July 12th, at a time when the hardware wallet wasn’t in use for several days.", "supports": "Theft date" },
+      { "text": "In their post-mortem, the Trust Wallet team lists the total lost funds as $170,000 USD: Despite our best efforts, two exploits occurred, resulting in a total loss of approximately $170,000 USD at the time of the attack.", "supports": "Trust Wallet losses" },
+      { "text": "And the Trust Wallet publication confirms that attacks on their user’s wallets go back as far as December 2022.", "supports": "Trust Wallet attack start" },
+      { "text": "Additionally, they paid a significant $100,000 USD bug bounty to Ledger Donjon for the coordinated disclosure.", "supports": "Bounty paid" },
+      { "text": "As we understand, Trust Wallet decided to financially incentivize users to move their funds to safety, as well as reimbursing lost funds for users affected by the theft.", "supports": "Trust Wallet remediation" }
+    ]
+  },
+  {
+    "id": "oneinch-profanity-2022",
+    "title": "A vulnerability disclosed in Profanity, an Ethereum vanity address tool",
+    "authors": "Vladimir Kozlov",
+    "publisher": "1inch Blog",
+    "date": "2022-09-15",
+    "url": "https://blog.1inch.io/a-vulnerability-disclosed-in-profanity-an-ethereum-vanity-address-tool/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "In early 2022, some of the 1inch contributors noticed that Profanity used a random 32-bit vector to seed 256-bit private keys and suspected it could be unsafe.", "supports": "Nature of the flaw" },
+      { "text": "It’s not a simple task, but at this point it looks like tens of millions of dollars in cryptocurrency could be stolen, if not hundreds of millions.", "supports": "Exposure estimate" }
+    ]
+  },
+  {
+    "id": "ledger-donjon-trust-wallet-2023",
+    "title": "Funds of every wallet created with the Trust Wallet browser extension could have been stolen",
+    "authors": "Ledger Donjon",
+    "publisher": "Ledger",
+    "date": "2023-04",
+    "url": "https://blog.ledger.com/Funds-of-every-wallet-created-with-the-Trust-Wallet-browser-extension-could-have-been-stolen/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "On November 14th 2022, Trust Wallet, a widely used software wallet, announced the release of its browser extension.", "supports": "Release date" },
+      { "text": "Only a few days after the release of this vulnerable wallets, around $30 millions were at risk. 2023, March Trustwallet team granted us the highest bounty they offer : $100k 2023, April the 22nd After months waiting for users to migrate their funds, Trustwallet team disclosed the vulnerability", "supports": "Value at risk and remediation timeline" },
+      { "text": "Remediation 2022, November the 17th Vulnerability has been reported to Binance using their bug bounty program on 2022, November the 17th.", "supports": "Report date" }
+    ]
+  },
+  {
+    "id": "crocs-roca-2017",
+    "title": "ROCA: Vulnerable RSA generation (CVE-2017-15361)",
+    "authors": "Centre for Research on Cryptography and Security, Masaryk University",
+    "publisher": "CRoCS wiki",
+    "date": "2017-10-16",
+    "url": "https://crocs.fi.muni.cz/public/papers/rsa_ccs17",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "The currently confirmed number of vulnerable keys found is about 760,000 but possibly up to two to three magnitudes more are vulnerable.", "supports": "Confirmed key count and upper range" },
+      { "text": "Q: There was a recent (10th of October) security advisory regarding Trusted Platform Modules (TPM) by Microsoft, Google and other vendors.", "supports": "TPM advisories" }
+    ]
+  },
+  {
+    "id": "nemec-roca-2017",
+    "title": "The Return of Coppersmith's Attack: Practical Factorization of Widely Used RSA Moduli",
+    "authors": "Matus Nemec, Marek Sys, Petr Svenda, Dusan Klinec, Vashek Matyas",
+    "publisher": "ACM CCS 2017",
+    "date": "2017-10-30",
+    "url": "https://crocs.fi.muni.cz/_media/public/papers/nemec_roca_ccs17_preprint.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "The library in question is found in NIST FIPS 140-2 and CC EAL 5+ certified devices used for a wide range of real-world applications, including identity cards, passports, Trusted Platform Modules, PGP and tokens for authentication or software signing.", "supports": "Domains affected" },
+      { "text": "As the relevant library code was introduced in 2012 at the latest (and probably earlier), the impacted devices are now widespread.", "supports": "Age of the flaw" },
+      { "text": "We detected 2,892 fingerprinted keys.", "supports": "PGP keys affected" },
+      { "text": "The Yubikey 4 token seems to be the origin for the majority of these keys as hundreds even contain identifying strings in the keyholder information and the date of generation correlates with the release date of this token.", "supports": "Token source of PGP keys" },
+      { "text": "We analyzed the profiles of almost 25 million GitHub users and found 4.7 M SSH keys in a scan performed in February 2017.", "supports": "GitHub population" },
+      { "text": "In total, we found 447 fingerprinted keys.", "supports": "GitHub keys affected" },
+      { "text": "Although it is difficult to directly extrapolate the overall prevalence of chips with vulnerable keypair generation from our limited sample of 41 laptops with different TPM chips, approximately 24% were producing vulnerable keys, indicating that the domain is significantly affected.", "supports": "TPM share" },
+      { "text": "All chips found in devices introduced in 2013 or later were vulnerable, including both TPM 1.2 and TPM 2.0.", "supports": "TPM generations affected" },
+      { "text": "The public lookup service of Estonia allowed for a random sampling of the public keys of citizens and revealed that more than half of the eIDs of regular citizens are vulnerable and that all keys for e-residents are vulnerable.", "supports": "Estonian eID share" },
+      { "text": "Additionally, we analyzed keys from a limited sample of keys extracted from the physical electronic documents of three other countries and detected one (Slovakia) issuing documents with fingerprinted 2048-bit keys.", "supports": "Slovakia affected" },
+      { "text": "We found only a negligible fraction of vulnerable keys in the TLS/HTTPS domain.", "supports": "TLS impact small" }
+    ]
+  },
+  {
+    "id": "ria-estonia-id-crisis-2017",
+    "title": "Estonia resolves its ID-card crisis",
+    "authors": "Riigi Infosüsteemi Amet (RIA)",
+    "publisher": "Estonian Information System Authority",
+    "date": "2017-12-08",
+    "url": "https://ria.ee/en/news/estonia-resolves-its-id-card-crisis",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "The security vulnerability discovered in August affected around 800 000 Estonian ID-cards which belong to more than a half of Estonia’s 1.3 million population.", "supports": "Scale (around 800,000)" },
+      { "text": "Therefore PBGB decided to suspend the certificates of the affected ID-cards from 3 November.", "supports": "Suspension date" },
+      { "text": "As of today, 327 000 users have updated their ID-card certificates which is almost half of all the affected ID-cards,” said Ratnik.", "supports": "Progress at five weeks" },
+      { "text": "The certificates of the affected ID-cards that have not been updated will be permanently revoked on 1 April 2018.", "supports": "Revocation deadline" },
+      { "text": "Updating process will continue until 31 March 2018.", "supports": "Update window" }
+    ]
+  },
+  {
+    "id": "ria-estonia-renewed-2018",
+    "title": "The majority of electronically used ID-cards were renewed",
+    "authors": "Riigi Infosüsteemi Amet (RIA)",
+    "publisher": "Estonian Information System Authority",
+    "date": "2018-04-03",
+    "url": "https://ria.ee/en/news/majority-electronically-used-id-cards-were-renewed",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "The Director General of the Police and Border Guard Board suspended the certificates of 760,000 ID-cards with a security risk on 3 November last year after Czech researchers had published their research describing the security risk in the chips manufactured by Infineon, which are used in Estonian ID-cards.", "supports": "Cards suspended" },
+      { "text": "The security risk affected ID-cards, including residence permit cards, e-residency cards, and digital ID, issued between October 2014 and 25 October 2017.", "supports": "Issuance window of affected cards" },
+      { "text": "As at 1 April, the certificates of almost 300,000 cards were revoked.", "supports": "Cards revoked" },
+      { "text": "About 30,000 cards that were not renewed have been used electronically at least once.", "supports": "Active use among unrenewed cards" },
+      { "text": "Numbers: 1.3 million ID-cards Certificates of 760,000 cards were suspended 494,000 ID-cards were renewed (incl. digital ID, residence permits, e-residency cards) Certificates of nearly 300,000 ID-cards were revoked 520,000 ID-cards were used electronically last year 160,000 users of mobile-ID", "supports": "Final campaign numbers" }
+    ]
+  },
+  {
+    "id": "ria-roca-lessons-2018",
+    "title": "Estonia Offers Recommendations in the Light of eID Vulnerability",
+    "authors": "Riigi Infosüsteemi Amet (RIA)",
+    "publisher": "Estonian Information System Authority",
+    "date": "2018-05-14",
+    "url": "https://ria.ee/en/news/estonia-offers-recommendations-light-eid-vulnerability",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "While Estonia is unique in the breath of the ecosystem reliant on digital identity, Estonia’s 800,000 ID cards with the security flaw represent a negligible share of ROCA’s global impact of at least 1 billion affected chips.", "supports": "Global chip estimate" },
+      { "text": "Furthermore, Estonia had the possibility to suspend the affected certificates while other countries revoked the impacted certificates.", "supports": "Suspension vs revocation" },
+      { "text": "In Estonia, ID card is means of authentication and electronic signing for close to 5,000 public and private sector services.", "supports": "Dependent services" }
+    ]
+  },
+  {
+    "id": "postimees-id-suspend-2017",
+    "title": "ID-card certificates to be suspended tonight",
+    "authors": "Aivar Pau",
+    "publisher": "Postimees",
+    "date": "2017-11-03",
+    "url": "https://news.postimees.ee/4298385/id-card-certificates-to-be-suspended-tonight",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "There are approximately 760,000 ID-cards with the vulnerability currently in use.", "supports": "Affected cards" },
+      { "text": "Only 15,000 people managed to update their certificates remotely yesterday, while 40,000 cards have been updated in total.", "supports": "Progress at suspension" }
+    ]
+  },
+  {
+    "id": "register-spain-dnie-roca-2017",
+    "title": "Confusion reigns over crypto vuln in Spanish electronic ID smartcards",
+    "authors": "The Register",
+    "publisher": "The Register",
+    "date": "2017-11-15",
+    "url": "https://www.theregister.com/2017/11/15/spanish_id_card/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "A Basque certification provider that revoked 30,000 certificates is quoted in an article by Spanish daily El Pais on the issue (story en Español aquí).", "supports": "Revocations by one provider" },
+      { "text": "the number of affected ID cards and certificates could be somewhere in the region of 5-10 million.", "supports": "Estimate of Spanish cards and certificates by Dan Cvrcek (Enigma Bridge, ROCA co-discoverer)" },
+      { "text": "Policia Nacional said: “Until the necessary technical solutions are implemented (which will be done in the near future), the functionality of the digital certificates will be deactivated by the current DNIe.", "supports": "Certificates deactivated" }
+    ]
+  },
+  {
+    "id": "ncsc-roca-guidance-2017",
+    "title": "ROCA: Infineon TPM and Secure Element RSA Vulnerability Guidance",
+    "authors": "UK National Cyber Security Centre",
+    "publisher": "NCSC",
+    "date": "2017-10-19",
+    "url": "https://www.ncsc.gov.uk/sites/default/files/2026-06/ROCA-Infineon-TPM-and-Secure-Element-RSA-Vulnerability-Guidance.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Where updates are unavailable for the hardware or firmware, software replacements may provide a more secure alternative.", "supports": "Remediation where firmware cannot be updated" },
+      { "text": "Firmware updates for affected devices can be obtained from the device OEM.", "supports": "TPM remediation path via OEM firmware" }
+    ]
+  },
+  {
+    "id": "ninjalab-eucleak-2024",
+    "title": "EUCLEAK",
+    "authors": "Thomas Roche (NinjaLab)",
+    "publisher": "NinjaLab",
+    "date": "2024-09-03",
+    "url": "https://ninjalab.io/eucleak/",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "This vulnerability – that went unnoticed for 14 years and about 80 highest-level Common Criteria certification evaluations – is due to a non constant-time modular inversion.", "supports": "Latency and certification count" },
+      { "text": "All YubiKey 5 Series (with firmware version below 5.7) are impacted by the attack and in fact all Infineon security microcontrollers (including TPMs) that run the Infineon cryptographic library (as far as we know, any existing version) are vulnerable to the attack.", "supports": "Products affected" },
+      { "text": "For instance, all existing versions of Infineon TPMs are affected.", "supports": "TPMs affected" }
+    ]
+  },
+  {
+    "id": "yubico-ysa-2024-03",
+    "title": "Security Advisory YSA-2024-03: Infineon ECDSA Private Key Recovery",
+    "authors": "Yubico",
+    "publisher": "Yubico",
+    "date": "2024-09-03",
+    "url": "https://www.yubico.com/support/security-advisories/ysa-2024-03/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "The severity of the issue in Yubico devices is moderate.", "supports": "Severity" },
+      { "text": "The attacker would need physical possession of the YubiKey, Security Key, or YubiHSM, knowledge of the accounts they want to target, and specialized equipment to perform the necessary attack.", "supports": "Capability required" },
+      { "text": "Timeline April 19, 2024 NinjaLab informs Yubico of their research May 21, 2024 Yubico releases YubiKey 5.7 September 2, 2024 Yubico announces YubiHSM 2.4 September 3, 2024 Yubico releases advisory YSA-2024-03", "supports": "Timeline" },
+      { "text": "We believe that not allowing firmware updates is the best practice to maximize the security of your keys.", "supports": "Devices cannot be updated" },
+      { "text": "As this risk has been rated as “moderate” according to the Common Vulnerability Scoring System (CVSS) and as maintaining possession of your YubiKey and deregistering it promptly if it is lost or stolen, can effectively mitigate this risk, we do not have an active key replacement program.", "supports": "No replacement program" }
+    ]
+  },
+  {
+    "id": "durumeric-heartbleed-2014",
+    "title": "The Matter of Heartbleed",
+    "authors": "Zakir Durumeric, Frank Li, James Kasten, Johanna Amann, Jethro Beekman, Mathias Payer, Nicolas Weaver, David Adrian, Vern Paxson, Michael Bailey, J. Alex Halderman",
+    "publisher": "ACM Internet Measurement Conference (IMC) 2014",
+    "date": "2014-11",
+    "url": "https://jhalderm.com/pub/papers/heartbleed-imc14.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "In summary, we can reasonably bound the proportion of vulnerable Alexa Top 1 Million HTTPS-enabled websites as lying between 24–55% at the time of the Heartbleed disclosure.", "supports": "Initial exposure range" },
+      { "text": "Combining these press releases, Mashable’s report, and Al-Bassam’s scan, we find that at least 44 of the Alexa Top 100 websites were vulnerable.", "supports": "Top 100 exposure" },
+      { "text": "Our investigation of the operator community’s response finds that within the first 24 hours, all but 5 of the Alexa Top 100 sites were patched, and within 48 hours, all of the vulnerable hosts in the top 500 were patched.", "supports": "Head of the patch curve" },
+      { "text": "Two days after disclosure, we observed that 11% of HTTPS sites in the Alexa Top 1 Million remained vulnerable, as did 6% of all HTTPS servers in the public IPv4 address space.", "supports": "Exposure at day 2" },
+      { "text": "Our first scan found that 11.4% of HTTPS hosts supported the Heartbeat Extension and 5.9% of all HTTPS hosts were vulnerable.", "supports": "IPv4 exposure at day 2" },
+      { "text": "Between April 9 and June 4, the vulnerable population of the Alexa Top 1 Million shrank from 11.5% to 3.1%, and for all HTTPS hosts from 6.0% to 1.9%.", "supports": "Exposure at about two months" },
+      { "text": "While popular sites responded quickly, we observe that patching plateaued after about two weeks, and 3% of HTTPS sites in the Alexa Top 1 Million remained vulnerable almost two months after disclosure.", "supports": "Plateau after two weeks" },
+      { "text": "Surprisingly, 10 ASes accounted for over 50% of vulnerable HTTPS hosts but represented only 8.6% of all HTTPS hosts (Figure 2).", "supports": "Concentration of vulnerable hosts" },
+      { "text": "The largest discrepancy occurs between April 22, 14:35 EDT and April 23, 14:35 EDT, during which the total number of vulnerable hosts fell by nearly a factor of two, from 4.6% to 2.6%.", "supports": "Step drop from provider patching" },
+      { "text": "Of the Alexa sites we found vulnerable on April 9 (2 days after disclosure), only 10.1% replaced their certificates in the month following disclosure (Figure 5).", "supports": "Certificate replacement rate" },
+      { "text": "For comparison, we observed that 73% of vulnerable hosts detected on April 9 patched in that same time frame, indicating that most hosts who patched did not replace certificates.", "supports": "Patch rate in the same month" },
+      { "text": "In addition, it is striking to observe that only 19% of the vulnerable sites that did replace their certificates also revoked the original certificate in the same time frame, and even more striking that 14% re-used the same private key, thus gaining no actual protection by the replacement.", "supports": "Revocation and key reuse" },
+      { "text": "We find that 23% of all HTTPS sites in the Alexa Top 1 Million replaced certificates and 4% revoked their certificates between April 9 and April 30, 2014.", "supports": "Population-wide replacement and revocation" },
+      { "text": "Most notably, GlobalSign revoked 56,353 certificates over two days (50.2% of their visible certificates), and GoDaddy, the largest CA, revoked 243,823 certificates in week-long bursts over the following three months.", "supports": "CA revocation bursts" },
+      { "text": "CloudFlare hesitated to revoke their certificates, citing its significant cost, which they estimated would require an additional 40 Gbps of sustained traffic, corresponding to approximately $400,000 per month [60].", "supports": "Cost of mass revocation" },
+      { "text": "After eight days (just before the second group of notifications), 39.5% of Group A contacts had patched versus 26.8% in Group B.", "supports": "Notification effect" },
+      { "text": "We report the effects of our notifications, observing a surprisingly high 47% increase in patching by notified operators.", "supports": "Notification effect size" },
+      { "text": "We see that while entities patched Heartbleed faster than the Debian PRNG bug, they replaced certificates more slowly, which we speculate reflects a perception that the less-definitive risk of certificate compromise led a number of entities to forgo the work that reissuing entails.", "supports": "Comparison with Debian" },
+      { "text": "Of these sites, 72.7% used known vulnerable web servers, yielding an estimated lower bound of 23.7% of the sites being vulnerable.", "supports": "OpenSSL-based server dependence proxy" },
+      { "text": "Codenomicon, one of the groups that discovered Heartbleed, speculated that 66% of HTTPS sites were vulnerable [45].", "supports": "Competing estimate" }
+    ]
+  },
+  {
+    "id": "register-heartbleed-2017",
+    "title": "It's 2017 and 200,000 services still have unpatched Heartbleeds",
+    "authors": "Darren Pauli",
+    "publisher": "The Register",
+    "date": "2017-01-23",
+    "url": "https://www.theregister.com/2017/01/23/heartbleed_2017/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Some 200,000 systems are still susceptible to Heartbleed more than two years and 9 months after the huge vulnerability was disclosed.", "supports": "Residual count in 2017" },
+      { "text": "Shodan boss John Matherly says about 200,000 services remain Heartbleed-exploitable thanks to unpatched OpenSSL instances.", "supports": "Source of the count" }
+    ]
+  },
+  {
+    "id": "ssllabs-ssl-pulse-dataset",
+    "title": "SSL Pulse monthly survey data (pulse-2012-04.json to pulse-2025-06-01.json)",
+    "authors": "Qualys SSL Labs",
+    "publisher": "Qualys SSL Labs",
+    "date": "2025-06-01",
+    "url": "https://www.ssllabs.com/assets/project/ssl-pulse/data/index.json",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "\"rc4\": { \"none\": 11691, \"supported\": 91787, \"modern\": 59552, \"none_p\": 7.2, \"supported_p\": 56.3, \"modern_p\": 36.5 }", "supports": "pulse-2013-10.json (trusted 163030): RC4 support, and the dataset's own percentage uses trusted as denominator. Whitespace normalized." },
+      { "text": "\"protocols\": { \"SSL_2_0\": 29326, \"SSL_3_0\": 148406, \"TLS_1_0\": 150410, \"TLS_1_1\": 63562, \"TLS_1_2\": 67134 }", "supports": "pulse-2014-10.json (trusted 151509): protocol support before POODLE" },
+      { "text": "\"protocols\": { \"SSL_2_0\": 25096, \"SSL_3_0\": 91526, \"TLS_1_0\": 150293, \"TLS_1_1\": 68595, \"TLS_1_2\": 72701 }", "supports": "pulse-2014-11.json (trusted 151089)" },
+      { "text": "\"protocols\": { \"SSL_2_0\": 22260, \"SSL_3_0\": 75131, \"TLS_1_0\": 148637, \"TLS_1_1\": 74434, \"TLS_1_2\": 78563 }", "supports": "pulse-2015-01.json (trusted 149081)" },
+      { "text": "\"protocols\": { \"SSL_2_0\": 13256, \"SSL_3_0\": 41083, \"TLS_1_0\": 139880, \"TLS_1_1\": 98862, \"TLS_1_2\": 102112 }", "supports": "pulse-2016-01.json (trusted 141831)" },
+      { "text": "\"protocols\": { \"SSL_2_0\": 3444, \"SSL_3_0\": 13582, \"TLS_1_0\": 103771, \"TLS_1_1\": 111970, \"TLS_1_2\": 130742 }", "supports": "pulse-2018-09-01.json (trusted 139849)" },
+      { "text": "\"protocols\": { \"SSL_2_0\": 3072, \"SSL_3_0\": 12440, \"TLS_1_0\": 99151, \"TLS_1_1\": 108422, \"TLS_1_2\": 127687, \"TLS_1_3\": 12103 }", "supports": "pulse-2018-10-01.json (trusted 135900)" },
+      { "text": "\"protocols\": { \"SSL_2_0\": 1959, \"SSL_3_0\": 8605, \"TLS_1_0\": 87779, \"TLS_1_1\": 101975, \"TLS_1_2\": 134750, \"TLS_1_3\": 30673 }", "supports": "pulse-2020-01-01.json (trusted 139633)" },
+      { "text": "\"protocols\": { \"SSL_2_0\": 673, \"SSL_3_0\": 4722, \"TLS_1_0\": 64284, \"TLS_1_1\": 71665, \"TLS_1_2\": 136172, \"TLS_1_3\": 61371 }", "supports": "pulse-2021-04-08.json (trusted 136963)" },
+      { "text": "\"protocols\": { \"SSL_2_0\": 342, \"SSL_3_0\": 3310, \"TLS_1_0\": 49354, \"TLS_1_1\": 53959, \"TLS_1_2\": 134878, \"TLS_1_3\": 75076 }", "supports": "pulse-2022-06-12.json (trusted 135175)" },
+      { "text": "\"protocols\": { \"SSL_2_0\": 122, \"SSL_3_0\": 1406, \"TLS_1_0\": 31626, \"TLS_1_1\": 33817, \"TLS_1_2\": 134324, \"TLS_1_3\": 101141 }", "supports": "pulse-2025-06-01.json (trusted 134380)" },
+      { "text": "\"rc4\": { \"none\": 37840, \"supported\": 75986, \"modern\": 34660, \"none_p\": 25.5, \"supported_p\": 51.2, \"modern_p\": 23.3 }", "supports": "pulse-2015-02.json" },
+      { "text": "\"rc4\": { \"none\": 75199, \"supported\": 52591, \"modern\": 14041, \"none_p\": 53, \"supported_p\": 37.1, \"modern_p\": 9.9 }", "supports": "pulse-2016-01.json" },
+      { "text": "\"rc4\": { \"none\": 96239, \"supported\": 35134, \"modern\": 6619, \"none_p\": 69.7, \"supported_p\": 25.5, \"modern_p\": 4.8 }", "supports": "pulse-2017-02-01.json" },
+      { "text": "\"rc4\": { \"none\": 123121, \"supported\": 15133, \"modern\": 1379, \"none_p\": 88.2, \"supported_p\": 10.8, \"modern_p\": 1 }", "supports": "pulse-2020-01-01.json" },
+      { "text": "\"rc4\": { \"none\": 127887, \"supported\": 6922, \"modern\": 366, \"none_p\": 94.6, \"supported_p\": 5.1, \"modern_p\": 0.3 }", "supports": "pulse-2022-06-12.json" },
+      { "text": "\"rc4\": { \"none\": 131430, \"supported\": 2795, \"modern\": 155, \"none_p\": 97.8, \"supported_p\": 2.1, \"modern_p\": 0.1 }", "supports": "pulse-2025-06-01.json" },
+      { "text": "\"sigAlgs\": { \"SHA1withRSA\": 158060, \"SHA256withRSA\": 1986 }", "supports": "pulse-2014-01.json (trusted 160046)" },
+      { "text": "\"sigAlgs\": { \"SHA256withRSA\": 22542, \"SHA1withRSA\": 129423, \"SHA256withECDSA\": 2 }", "supports": "pulse-2014-09.json (trusted 151967)" },
+      { "text": "\"sigAlgs\": { \"SHA256withRSA\": 79849, \"SHA1withRSA\": 65643, \"SHA256withECDSA\": 963, \"SHA512withRSA\": 7 }", "supports": "pulse-2015-05.json (trusted 146462)" },
+      { "text": "\"sigAlgs\": { \"SHA256withRSA\": 121624, \"SHA1withRSA\": 18660, \"SHA256withECDSA\": 1452, \"SHA512withRSA\": 89, \"SHA384withRSA\": 6 }", "supports": "pulse-2016-01.json (trusted 141831)" },
+      { "text": "\"sigAlgs\": { \"SHA256withRSA\": 128819, \"SHA256withECDSA\": 1770, \"SHA1withRSA\": 10664, \"SHA384withRSA\": 7, \"SHA512withRSA\": 127 }", "supports": "pulse-2016-05.json (trusted 141387)" },
+      { "text": "\"sigAlgs\": { \"SHA256withRSA\": 135412, \"SHA1withRSA\": 2031, \"SHA512withRSA\": 161, \"SHA256withECDSA\": 2123, \"SHA384withRSA\": 14 }", "supports": "pulse-2017-01-01.json (trusted 139741)" },
+      { "text": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 154731, \"vulnerable\": 1291 }", "supports": "pulse-2014-05.json (trusted 156022)" },
+      { "text": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 146046, \"vulnerable\": 416 }", "supports": "pulse-2015-05.json (trusted 146462)" },
+      { "text": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 139601, \"vulnerable\": 140 }", "supports": "pulse-2017-01-01.json (trusted 139741)" },
+      { "text": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 139583, \"vulnerable\": 50 }", "supports": "pulse-2020-01-01.json (trusted 139633)" },
+      { "text": "\"heartbleed\": { \"unknown\": 0, \"not_vulnerable\": 134366, \"vulnerable\": 14 }", "supports": "pulse-2025-06-01.json (trusted 134380)" },
+      { "text": "\"freak\": 17344", "supports": "pulse-2015-05.json (trusted 146462)" },
+      { "text": "\"freak\": 7562", "supports": "pulse-2016-07-02.json (trusted 140132)" },
+      { "text": "\"freak\": 3767", "supports": "pulse-2018-01-01.json (trusted 135718)" },
+      { "text": "\"freak\": 74", "supports": "pulse-2025-06-01.json (trusted 134380)" },
+      { "text": "\"logjam\": 9212", "supports": "pulse-2015-07.json (trusted 145631)" },
+      { "text": "\"logjam\": 4801", "supports": "pulse-2016-07-02.json (trusted 140132)" },
+      { "text": "\"logjam\": 2415", "supports": "pulse-2018-01-01.json (trusted 135718)" },
+      { "text": "\"logjam\": 36", "supports": "pulse-2025-06-01.json (trusted 134380)" },
+      { "text": "\"drownVulnerable\": { \"unknown\": 504, \"vulnerable\": 10984, \"not_vulnerable\": 128644 }", "supports": "pulse-2016-07-02.json (trusted 140132)" },
+      { "text": "\"drownVulnerable\": { \"unknown\": 642, \"vulnerable\": 3896, \"not_vulnerable\": 131180 }", "supports": "pulse-2018-01-01.json (trusted 135718)" },
+      { "text": "\"drownVulnerable\": { \"unknown\": 749, \"vulnerable\": 1252, \"not_vulnerable\": 137632 }", "supports": "pulse-2020-01-01.json (trusted 139633)" },
+      { "text": "\"drownVulnerable\": { \"unknown\": 816, \"vulnerable\": 250, \"not_vulnerable\": 134236 }", "supports": "pulse-2022-05-05.json (trusted 135302)" }
+    ]
+  },
+  {
+    "id": "langley-apple-gotofail-2014",
+    "title": "Apple's SSL/TLS bug",
+    "authors": "Adam Langley",
+    "publisher": "ImperialViolet",
+    "date": "2014-02-22",
+    "url": "https://www.imperialviolet.org/2014/02/22/applebug.html",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Since this is in SecureTransport, it affects iOS from some point prior to 7.0.6 (I confirmed on 7.0.4) and also OS X prior to 10.9.2 (confirmed on 10.9.1).", "supports": "Affected platforms" },
+      { "text": "(Update: it looks like the bug was introduced in 10.9 for OS X but existed in at least some versions of iOS 6. iOS 6.1.6 was released yesterday to fix it.)", "supports": "Introduction and fix versions" }
+    ]
+  },
+  {
+    "id": "gnutls-security-advisories",
+    "title": "GnuTLS security advisories (GNUTLS-SA entry for CVE-2014-0092)",
+    "authors": "GnuTLS project",
+    "publisher": "gnutls.org",
+    "date": "2014",
+    "url": "https://www.gnutls.org/security-new.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "A vulnerability was discovered that affects the certificate verification functions of all gnutls versions.", "supports": "Scope: all versions" },
+      { "text": "Anyone using certificate authentication in any version of GnuTLS.", "supports": "Who was affected" }
+    ]
+  },
+  {
+    "id": "madden-psychic-signatures-2022",
+    "title": "CVE-2022-21449: Psychic Signatures in Java",
+    "authors": "Neil Madden",
+    "publisher": "neilmadden.blog",
+    "date": "2022-04-19",
+    "url": "https://neilmadden.blog/2022/04/19/psychic-signatures-in-java/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "If you are using ECDSA signatures for any of these security mechanisms, then an attacker can trivially and completely bypass them if your server is running any Java 15, 16, 17, or 18 version before the April 2022 Critical Patch Update (CPU).", "supports": "Affected versions and fix" },
+      { "text": "This is a relatively recent bug introduced by a rewrite of the EC code from native C++ code to Java, which happened in the Java 15 release.", "supports": "Introduction" },
+      { "text": "Update 2: Oracle have informed me they are in the process of correcting the advisory to state that only versions 15-18 are impacted.", "supports": "Advisory correction" }
+    ]
+  },
+  {
+    "id": "newrelic-java-ecosystem-2022",
+    "title": "2022 State of the Java Ecosystem",
+    "authors": "New Relic",
+    "publisher": "New Relic",
+    "date": "2022",
+    "url": "https://newrelic.com/resources/report/2022-state-of-java-ecosystem",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "More than 48% of applications are now using Java 11 in production (up from 11.11% in 2020) with Java 8 a close second, capturing 46.45% of applications using the version in production.", "supports": "LTS dominance" },
+      { "text": "However, uptake for interim, non-LTS Java versions remains extremely low when compared to LTS versions in production with only 2.7% of applications using non-LTS Java versions.", "supports": "Non-LTS share" }
+    ]
+  },
+  {
+    "id": "project-zero-bigsig-2021",
+    "title": "This shouldn't have happened: A vulnerability postmortem",
+    "authors": "Tavis Ormandy",
+    "publisher": "Google Project Zero",
+    "date": "2021-12",
+    "url": "https://googleprojectzero.blogspot.com/2021/12/this-shouldnt-have-happened.html",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "No, the original code was checked in with ECC support on the 17th October 2003, but wasn't exploitable until some refactoring in June 2012.", "supports": "Latency" },
+      { "text": "This vulnerability is CVE-2021-43527, and is resolved in NSS 3.73.0.", "supports": "Fix version" }
+    ]
+  },
+  {
+    "id": "terrapin-site-2023",
+    "title": "Terrapin Attack",
+    "authors": "Fabian Bäumer, Marcus Brinkmann, Jörg Schwenk",
+    "publisher": "Ruhr University Bochum",
+    "date": "2023-12-18",
+    "url": "https://terrapin-attack.com/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Our scan indicated that at least 77% of SSH servers on the internet supported at least one mode that can be exploited in practice.", "supports": "Site headline exposure figure" },
+      { "text": "Connecting a vulnerable client to a patched server, and vice versa, still results in a vulnerable connection.", "supports": "Both ends must be patched" }
+    ]
+  },
+  {
+    "id": "baumer-terrapin-2024",
+    "title": "Terrapin Attack: Breaking SSH Channel Integrity By Sequence Number Manipulation",
+    "authors": "Fabian Bäumer, Marcus Brinkmann, Jörg Schwenk",
+    "publisher": "USENIX Security Symposium 2024",
+    "date": "2024",
+    "url": "https://terrapin-attack.com/TerrapinAttack.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "We find that 71.6% of SSH servers support a vulnerable encryption mode, while 63.2% even list it as their preferred choice.", "supports": "Exposure share" },
+      { "text": "The scan was performed over two days in early October 2023, totaling 15.164M SSH servers.", "supports": "Population and date" },
+      { "text": "To estimate the adoption rate of the countermeasure, we scanned the IPv4 address space on January 5th, 2024, indicating that more than 3.4M servers were patched.", "supports": "Patch count at about 18 days" },
+      { "text": "We disclosed our findings to 33 vendors of SSH implementations, including OpenSSH and AsyncSSH, in October and November 2023, followed by a public disclosure on December 18th, 2023. As of February 2024, 28 vendors have published patches implementing a backward-compatible countermeasure proposed by OpenSSH.", "supports": "Vendor patch progress" }
+    ]
+  },
+  {
+    "id": "openwall-xz-backdoor-2024",
+    "title": "backdoor in upstream xz/liblzma leading to ssh server compromise",
+    "authors": "Andres Freund",
+    "publisher": "oss-security mailing list (Openwall)",
+    "date": "2024-03-29",
+    "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Luckily xz 5.6.0 and 5.6.1 have not yet widely been integrated by linux distributions, and where they have, mostly in pre-release versions.", "supports": "Limited deployment" },
+      { "text": "One portion of the backdoor is *solely in the distributed tarballs*.", "supports": "Delivery via release tarballs" }
+    ]
+  },
+  {
+    "id": "redhat-xz-fedora-2024",
+    "title": "Urgent security alert for Fedora 40 and Fedora Rawhide users",
+    "authors": "Red Hat",
+    "publisher": "Red Hat Blog",
+    "date": "2024-03-29",
+    "url": "https://www.redhat.com/en/blog/urgent-security-alert-fedora-41-and-rawhide-users",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Updated March 30, 2024: We have determined that Fedora Linux 40 beta does contain two affected versions of xz libraries - xz-libs-5.6.0-1.fc40.x86_64.rpm and xz-libs-5.6.0-2.fc40.x86_64.rpm.", "supports": "Fedora 40 beta shipped affected versions" },
+      { "text": "Fedora Rawhide users may have received version 5.6.0 or 5.6.1.", "supports": "Rawhide exposure" }
+    ]
+  },
+  {
+    "id": "opensuse-xz-2024",
+    "title": "openSUSE addresses supply chain attack against xz compression library",
+    "authors": "openSUSE",
+    "publisher": "openSUSE News",
+    "date": "2024-03-29",
+    "url": "https://news.opensuse.org/2024/03/29/xz-backdoor/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Our rolling release distribution openSUSE Tumbleweed and openSUSE MicroOS included this version between March 7 and March 28.", "supports": "Exposure window" },
+      { "text": "It has been established that the malicious file introduced into Tumbleweed is not present in SUSE Linux Enterprise and/or openSUSE Leap.", "supports": "Enterprise releases not affected" }
+    ]
+  },
+  {
+    "id": "kali-xz-2024",
+    "title": "All about the xz-utils backdoor",
+    "authors": "Kali Linux",
+    "publisher": "Kali Linux Blog",
+    "date": "2024-03-29",
+    "url": "https://www.kali.org/blog/about-the-xz-backdoor/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "The impact of this vulnerability affected Kali between March 26th to March 29th, during which time xz-utils 5.6.0-0.2 was available.", "supports": "Exposure window" }
+    ]
+  },
+  {
+    "id": "archlinux-xz-2024",
+    "title": "The xz package has been backdoored",
+    "authors": "Arch Linux",
+    "publisher": "Arch Linux News",
+    "date": "2024-03-29",
+    "url": "https://archlinux.org/news/the-xz-package-has-been-backdoored/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Any Arch Linux container image older than 2024-03-29 and younger than 2024-02-24 is affected.", "supports": "Exposure window for images" }
+    ]
+  },
+  {
+    "id": "cisa-xz-alert-2024",
+    "title": "Reported Supply Chain Compromise Affecting XZ Utils Data Compression Library, CVE-2024-3094",
+    "authors": "CISA",
+    "publisher": "Cybersecurity and Infrastructure Security Agency",
+    "date": "2024-03-29",
+    "url": "https://www.cisa.gov/news-events/alerts/2024/03/29/reported-supply-chain-compromise-affecting-xz-utils-data-compression-library-cve-2024-3094",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "malicious code being embedded in XZ Utils versions 5.6.0 and 5.6.1", "supports": "Affected versions (fragment, via fetch summary)" },
+      { "text": "recommends developers and users to downgrade XZ Utils to an uncompromised version", "supports": "Recommended remediation (fragment, via fetch summary)" }
+    ]
+  },
+  {
+    "id": "secura-zerologon-2020",
+    "title": "Zerologon: Unauthenticated domain controller compromise by subverting Netlogon cryptography (CVE-2020-1472)",
+    "authors": "Tom Tervoort",
+    "publisher": "Secura",
+    "date": "2020-09",
+    "url": "https://www.secura.com/uploads/whitepapers/Zerologon.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "In order to mitigate this issue, it is highly recommended to install Microsoft’s August 2020 security patches on all Active Directory domain controllers.", "supports": "Patch" },
+      { "text": "Leaving a DC unpatched will allow attackers to compromise it and give themselves domain admin privileges.", "supports": "Impact" },
+      { "text": "An update in February 2021 will further tighten these restrictions, which may break some third-party devices or software.", "supports": "Enforcement phase" }
+    ]
+  },
+  {
+    "id": "cisa-ed-20-04-2020",
+    "title": "Emergency Directive 20-04: Mitigate Netlogon Elevation of Privilege Vulnerability from August 2020 Patch Tuesday",
+    "authors": "CISA",
+    "publisher": "Cybersecurity and Infrastructure Security Agency",
+    "date": "2020-09-18",
+    "url": "https://www.cisa.gov/news-events/directives/emergency-directive-20-04",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "By 11:59 PM EDT, Monday, September 21, 2020, ensure technical and/or management controls are in place", "supports": "Deadline (first 120 characters, via fetch summary)" },
+      { "text": "the continued presence of the vulnerability more than 30 days since the update was released.", "supports": "Reason: unpatched after 30 days" },
+      { "text": "CISA has determined that this vulnerability poses an unacceptable risk to the Federal Civilian Executive Branch", "supports": "Determination" }
+    ]
+  },
+  {
+    "id": "cisa-ed-20-02-2020",
+    "title": "Emergency Directive 20-02: Mitigate Windows Vulnerabilities from January 2020 Patch Tuesday",
+    "authors": "CISA",
+    "publisher": "Cybersecurity and Infrastructure Security Agency",
+    "date": "2020-01-14",
+    "url": "https://www.cisa.gov/news-events/directives/emergency-directive-20-02",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Within 10 business days (by 5:00pm EST, January 29, 2020), ensure the January 2020 Security Updates patch is applied to all affected endpoints on agency information systems.", "supports": "Patch deadline (via fetch summary)" }
+    ]
+  },
+  {
+    "id": "nvd-api-cve-records",
+    "title": "National Vulnerability Database CVE API records (CVE-2014-0160, CVE-2014-1266, CVE-2020-0601, CVE-2020-1472, CVE-2021-43527, CVE-2022-21449, CVE-2023-48795, CVE-2024-3094)",
+    "authors": "NIST",
+    "publisher": "NIST National Vulnerability Database",
+    "date": "2026-12-01",
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "\"published\":\"2014-04-07T22:55:03.893\"", "supports": "CVE-2014-0160 publication" },
+      { "text": "\"cisaExploitAdd\":\"2022-05-04\"", "supports": "CVE-2014-0160 added to CISA KEV" },
+      { "text": "\"published\":\"2020-01-14T23:15:30.207\"", "supports": "CVE-2020-0601 publication" },
+      { "text": "\"cisaExploitAdd\":\"2021-11-03\"", "supports": "CVE-2020-0601 and CVE-2020-1472 added to CISA KEV" },
+      { "text": "\"published\":\"2020-08-17T19:15:15.117\"", "supports": "CVE-2020-1472 publication" },
+      { "text": "Apple iOS 6.x before 6.1.6 and 7.x before 7.0.6", "supports": "CVE-2014-1266 affected iOS versions" },
+      { "text": "NSS (Network Security Services) versions prior to 3.73 or 3.68.1 ESR are vulnerable to a heap overflow when handling DER-encoded DSA or RSA-PSS signatures.", "supports": "CVE-2021-43527 scope" }
+    ]
+  },
+  {
+    "id": "adrian-logjam-2015",
+    "title": "Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice",
+    "authors": "David Adrian, Karthikeyan Bhargavan, Zakir Durumeric, Pierrick Gaudry, Matthew Green, J. Alex Halderman, Nadia Heninger, Drew Springall, Emmanuel Thomé, Luke Valenta, Benjamin VanderSloot, Eric Wustrow, Santiago Zanella-Béguelin, Paul Zimmermann",
+    "publisher": "ACM CCS 2015",
+    "date": "2015-10",
+    "url": "https://weakdh.org/imperfect-forward-secrecy-ccs15.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "We present measurements that show that this attack applies to 8.4% of Alexa Top Million HTTPS sites and 3.4% of all HTTPS servers that have browser-trusted certificates.", "supports": "Exposure at disclosure" },
+      { "text": "We find that 82% of vulnerable servers use a single 512-bit group, allowing us to compromise connections to 7% of Alexa Top Million HTTPS sites.", "supports": "Parameter concentration" }
+    ]
+  },
+  {
+    "id": "weakdh-site-2015",
+    "title": "Weak Diffie-Hellman and the Logjam Attack",
+    "authors": "Adrian et al.",
+    "publisher": "weakdh.org",
+    "date": "2015-05-20",
+    "url": "https://weakdh.org/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "The attack affects any server that supports DHE_EXPORT ciphers, and affects all modern web browsers. 8.4% of the Top 1 Million domains were initially vulnerable.", "supports": "Initial exposure" },
+      { "text": "Breaking the single, most common 1024-bit prime used by web servers would allow passive eavesdropping on connections to 18% of the Top 1 Million HTTPS domains.", "supports": "Concentration of a single group (HTTPS)" },
+      { "text": "A second prime would allow passive decryption of connections to 66% of VPN servers and 26% of SSH servers.", "supports": "Concentration of a second group (VPN, SSH)" }
+    ]
+  },
+  {
+    "id": "freakattack-tracking-2015",
+    "title": "Tracking the FREAK Attack",
+    "authors": "University of Michigan (Censys team)",
+    "publisher": "freakattack.com",
+    "date": "2015-03",
+    "url": "https://freakattack.com/",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Currently Vulnerable Change Since Mar. 3 HTTPS servers at Alexa Top 1 Million domain names 8.5% down from 9.6% HTTPS servers with browser-trusted certificates 6.5% down from 36.7% All HTTPS servers 11.8% down from 26.3%", "supports": "Exposure at announcement and at the tracker snapshot" },
+      { "text": "This list is current as of March 10 at 8:00 AM EST.", "supports": "Snapshot date" }
+    ]
+  },
+  {
+    "id": "aviram-drown-2016",
+    "title": "DROWN: Breaking TLS using SSLv2",
+    "authors": "Nimrod Aviram, Sebastian Schinzel, Juraj Somorovsky, Nadia Heninger, Maik Dankel, Jens Steube, Luke Valenta, David Adrian, J. Alex Halderman, Viktor Dukhovni, Emilia Käsper, Shaanan Cohney, Susanne Engels, Christof Paar, Yuval Shavitt",
+    "publisher": "USENIX Security Symposium 2016",
+    "date": "2016",
+    "url": "https://drownattack.com/drown-attack-paper.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "We found that 11.5 million HTTPS servers (33%) are vulnerable to this attack, because many HTTPS servers that do not directly support SSLv2 share RSA keys with other services that do.", "supports": "Exposure at disclosure" },
+      { "text": "Yet in 2016, our Internet-wide scans find that out of 36 million HTTPS servers, 6 million (17%) support SSLv2.", "supports": "SSLv2 still enabled" },
+      { "text": "Of servers offering HTTPS with browser-trusted certificates, 22% are vulnerable.", "supports": "Trusted subset" }
+    ]
+  },
+  {
+    "id": "drownattack-site",
+    "title": "The DROWN Attack",
+    "authors": "Aviram et al.",
+    "publisher": "drownattack.com",
+    "date": "2016-03-01",
+    "url": "https://drownattack.com/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "At the time of public disclosure on March 2016, our measurements indicated 33% of all HTTPS servers were vulnerable to the attack.", "supports": "Exposure at disclosure" },
+      { "text": "As of 2019, SSL Labs estimates that 1.2% of HTTPS servers are vulnerable.", "supports": "Residual in 2019" }
+    ]
+  },
+  {
+    "id": "bhargavan-sweet32-2016",
+    "title": "Sweet32: Birthday attacks on 64-bit block ciphers in TLS and OpenVPN",
+    "authors": "Karthikeyan Bhargavan, Gaëtan Leurent",
+    "publisher": "sweet32.info (ACM CCS 2016)",
+    "date": "2016-08-24",
+    "url": "https://sweet32.info/",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Triple-DES is the second most widely supported cipher (after AES) in HTTPS servers, with about 87% of servers supporting it.", "supports": "3DES support" },
+      { "text": "Moreover, 1.2% of these servers are configured in such a way that they will actually pick a Triple-DES based ciphersuite with a modern browser, even though better alternatives are available.", "supports": "3DES preferred share" },
+      { "text": "However, we find evidence that 1-2% of all TLS connections likely use Triple-DES in CBC mode, as described below.", "supports": "3DES connection share" }
+    ]
+  },
+  {
+    "id": "rfc7465",
+    "title": "RFC 7465: Prohibiting RC4 Cipher Suites",
+    "authors": "A. Popov",
+    "publisher": "IETF",
+    "date": "2015-02",
+    "url": "https://www.rfc-editor.org/rfc/rfc7465.txt",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "This document requires that Transport Layer Security (TLS) clients and servers never negotiate the use of RC4 cipher suites when they establish connections.", "supports": "Prohibition" }
+    ]
+  },
+  {
+    "id": "rfc7568",
+    "title": "RFC 7568: Deprecating Secure Sockets Layer Version 3.0",
+    "authors": "R. Barnes, M. Thomson, A. Pironti, A. Langley",
+    "publisher": "IETF",
+    "date": "2015-06",
+    "url": "https://www.rfc-editor.org/rfc/rfc7568.txt",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "This document requires that SSLv3 not be used.", "supports": "Deprecation" }
+    ]
+  },
+  {
+    "id": "rfc8996",
+    "title": "RFC 8996: Deprecating TLS 1.0 and TLS 1.1",
+    "authors": "K. Moriarty, S. Farrell",
+    "publisher": "IETF",
+    "date": "2021-03",
+    "url": "https://www.rfc-editor.org/rfc/rfc8996.txt",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "This document formally deprecates Transport Layer Security (TLS) versions 1.0 (RFC 2246) and 1.1 (RFC 4346).", "supports": "Deprecation" }
+    ]
+  },
+  {
+    "id": "google-disabling-sslv3-rc4-2015",
+    "title": "Disabling SSLv3 and RC4",
+    "authors": "Adam Langley",
+    "publisher": "Google Online Security Blog",
+    "date": "2015-09-17",
+    "url": "https://security.googleblog.com/2015/09/disabling-sslv3-and-rc4.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "The SSL Pulse survey of the top 200,000 HTTPS sites finds that, already, 42% of sites have disabled RC4 and 65% of sites have disabled SSLv3.", "supports": "Server-side progress in 2015" },
+      { "text": "(Indeed, SSLv3 support has already been removed from Chrome.)", "supports": "Client removal" }
+    ]
+  },
+  {
+    "id": "mozilla-deprecating-rc4-2015",
+    "title": "Deprecating the RC4 Cipher",
+    "authors": "April King",
+    "publisher": "Mozilla Security Blog",
+    "date": "2015-09-11",
+    "url": "https://blog.mozilla.org/security/2015/09/11/deprecating-the-rc4-cipher/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "As noted above, the share of Firefox TLS communications using RC4 has fallen from approximately 27% at the end of 2014 to only .08% at present.", "supports": "Client-side RC4 decline" },
+      { "text": "RC4 will no longer be offered by default in TLS fallback beginning with Firefox 44, set to be released on January 26, 2016.", "supports": "Removal date" }
+    ]
+  },
+  {
+    "id": "google-modernizing-transport-2018",
+    "title": "Modernizing Transport Security",
+    "authors": "Google Chrome team",
+    "publisher": "Google Online Security Blog",
+    "date": "2018-10-15",
+    "url": "https://security.googleblog.com/2018/10/modernizing-transport-security.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Today only 0.5% of HTTPS connections made by Chrome use TLS 1.0 or 1.1.", "supports": "Client use share" },
+      { "text": "In line with these industry standards, Google Chrome will deprecate TLS 1.0 and TLS 1.1 in Chrome 72.", "supports": "Deprecation plan" },
+      { "text": "This will affect users on early release channels starting January 2020.", "supports": "Removal timing" }
+    ]
+  },
+  {
+    "id": "mozilla-removing-old-tls-2018",
+    "title": "Removing Old Versions of TLS",
+    "authors": "Martin Thomson",
+    "publisher": "Mozilla Security Blog",
+    "date": "2018-10-15",
+    "url": "https://blog.mozilla.org/security/2018/10/15/removing-old-versions-of-tls/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Our telemetry shows that only 0.1% of connections use TLS 1.1.", "supports": "TLS 1.1 client share" },
+      { "text": "That is why we are making this announcement so far in advance of the March 2020 removal date of TLS 1.0 and TLS 1.1.", "supports": "Removal date" }
+    ]
+  },
+  {
+    "id": "google-sunsetting-sha1-2014",
+    "title": "Gradually sunsetting SHA-1",
+    "authors": "Google Chrome team",
+    "publisher": "Google Online Security Blog",
+    "date": "2014-09-05",
+    "url": "https://security.googleblog.com/2014/09/gradually-sunsetting-sha-1.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "HTTPS sites whose certificate chains use SHA-1 and are valid past 1 January 2017 will no longer appear to be fully trustworthy in Chrome’s user interface.", "supports": "Announcement of the sunset" }
+    ]
+  },
+  {
+    "id": "google-sha1-chrome-2016",
+    "title": "SHA-1 Certificates in Chrome",
+    "authors": "Google Chrome team",
+    "publisher": "Google Online Security Blog",
+    "date": "2016-11-16",
+    "url": "https://security.googleblog.com/2016/11/sha-1-certificates-in-chrome.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "We are planning to remove support for SHA-1 certificates in Chrome 56, which will be released to the stable channel around the end of January 2017 .", "supports": "Enforcement date" }
+    ]
+  },
+  {
+    "id": "mozilla-phasing-out-sha1-2016",
+    "title": "Phasing Out SHA-1 on the Public Web",
+    "authors": "Mozilla",
+    "publisher": "Mozilla Security Blog",
+    "date": "2016-10-18",
+    "url": "https://blog.mozilla.org/security/2016/10/18/phasing-out-sha-1-on-the-public-web/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Since May 2016, the use of SHA-1 on the web fell from 3.5% to 0.8% as measured by Firefox Telemetry.", "supports": "Client-side SHA-1 decline" },
+      { "text": "Via our and others’ work in the CA/Browser Forum, following our deprecation plan announced last year and per recommendations by NIST, issuance of SHA-1 certificates mostly halted for the web last January, with new certificates moving to more secure algorithms.", "supports": "Issuance halted January 2016" }
+    ]
+  },
+  {
+    "id": "google-poodle-2014",
+    "title": "This POODLE bites: exploiting the SSL 3.0 fallback",
+    "authors": "Bodo Möller",
+    "publisher": "Google Online Security Blog",
+    "date": "2014-10-14",
+    "url": "https://security.googleblog.com/2014/10/this-poodle-bites-exploiting-ssl-30.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "In the coming months, we hope to remove support for SSL 3.0 completely from our client products.", "supports": "Planned client removal" }
+    ]
+  },
+  {
+    "id": "foxit-black-tulip-2011",
+    "title": "DigiNotar Certificate Authority breach: Operation Black Tulip (interim report v1.0)",
+    "authors": "Fox-IT",
+    "publisher": "Dutch Ministry of the Interior and Kingdom Relations",
+    "date": "2011-09-05",
+    "url": "https://www.rijksoverheid.nl/bestanden/documenten-en-publicaties/rapporten/2011/09/05/diginotar-public-report-version-1/rapport-fox-it-operation-black-tulip-v1-0.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "This information gave us a rough overview of what happened: The signing of 128 rogue certificates was detected on July 19th during the daily routine security check.", "supports": "Detection" },
+      { "text": "This leads to the conclusion that it is unknown how many certificates were issued without any record present.", "supports": "Unknown full scope" }
+    ]
+  },
+  {
+    "id": "foxit-black-tulip-update-2012",
+    "title": "Black Tulip: Report of the investigation into the DigiNotar Certificate Authority breach",
+    "authors": "Fox-IT",
+    "publisher": "Dutch Ministry of the Interior and Kingdom Relations",
+    "date": "2012-08-13",
+    "url": "https://www.rijksoverheid.nl/bestanden/documenten-en-publicaties/rapporten/2012/08/13/black-tulip-update/black-tulip-update.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "In total, a non-exhaustive list of 531 rogue certificates with 140 unique distinguished names (DNs) and 53 unique common names (CNs) could be identified.", "supports": "Rogue certificates" },
+      { "text": "The requests made to the OCSP responder for the rogue *.google.com certificate indicated that a total number of 298,140 unique IP addresses could be identified as having been victimized by the MITM attack.", "supports": "Victim IPs" },
+      { "text": "The number of unique IP addresses can only be regarded as a very rough approximation of the number of users affected.", "supports": "Caveat" },
+      { "text": "For weeks the rogue certificate had been abused in a large scale Man-In-The-Middle (MITM) attack on approximately 300,000 users that were almost exclusively located in the Islamic Republic of Iran.", "supports": "Users affected" },
+      { "text": "In the ensuing investigation traces were recovered that indicated that the outer limits of DigiNotar's network were first breached on June 17, 2011.", "supports": "Breach date" },
+      { "text": "The first rogue certificate was successfully issued on July 10, 2011.", "supports": "First rogue certificate" },
+      { "text": "The bankruptcy of DigiNotar B.V. was declared by the court of Haarlem on September 20, 2011.", "supports": "Bankruptcy" },
+      { "text": "All qualified and PKIoverheid certificates issued by DigiNotar were revoked.", "supports": "Revocation of government certificates" },
+      { "text": "The government accredited ‘PKIoverheid’certificates were used for a wide range of critical eGovernment services in The Netherlands, such as a citizen authentication service, vehicle registration and real-estate registration.", "supports": "Dependent government services" },
+      { "text": "On September 3, 2011, an operational director that acted on behalf of the Dutch state was appointed by the board of DigiNotar under Power of Attorney and the Dutch state.", "supports": "State takeover" },
+      { "text": "At the end of August the intrusion became public knowledge and set into motion a chain of events that eventually led to the removal of all the Certificate Authorities that were hosted by DigiNotar from trust lists and ultimately the bankruptcy of the company.", "supports": "Consequences" }
+    ]
+  },
+  {
+    "id": "google-diginotar-2011",
+    "title": "An update on attempted man-in-the-middle attacks",
+    "authors": "Heather Adkins",
+    "publisher": "Google Online Security Blog",
+    "date": "2011-08-29",
+    "url": "https://security.googleblog.com/2011/08/update-on-attempted-man-in-middle.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "The people affected were primarily located in Iran.", "supports": "Victim location" },
+      { "text": "To further protect the safety and privacy of our users, we plan to disable the DigiNotar certificate authority in Chrome while investigations continue.", "supports": "Browser response" }
+    ]
+  },
+  {
+    "id": "mozilla-diginotar-2011",
+    "title": "DigiNotar Removal Follow Up",
+    "authors": "Johnathan Nightingale",
+    "publisher": "Mozilla Security Blog",
+    "date": "2011-09-02",
+    "url": "https://blog.mozilla.org/security/2011/09/02/diginotar-removal-follow-up/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "The Dutch government therefore requested that we exempt these certificates from the removal of trust, which we agreed to do in our initial security update early this week.", "supports": "Initial exemption" },
+      { "text": "The Dutch government has since audited DigiNotar’s performance and rescinded this assessment.", "supports": "Exemption withdrawn" }
+    ]
+  },
+  {
+    "id": "comodo-incident-report-2011",
+    "title": "Comodo Report of Incident",
+    "authors": "Comodo",
+    "publisher": "Comodo",
+    "date": "2011-03-23",
+    "url": "https://www.comodo.com/Comodo-Fraud-Incident-2011-03-23.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "This RA account was then used fraudulently to issue 9 certificates (across 7 different domains).", "supports": "Scale" },
+      { "text": "All of these certificates were revoked immediately on discovery.", "supports": "Response" }
+    ]
+  },
+  {
+    "id": "mozilla-turktrust-2013",
+    "title": "Revoking Trust in Two TurkTrust Certificates",
+    "authors": "Mozilla",
+    "publisher": "Mozilla Security Blog",
+    "date": "2013-01-03",
+    "url": "https://blog.mozilla.org/security/2013/01/03/revoking-trust-in-two-turktrust-certficates/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "TURKTRUST has scanned their certificate database and log files and confirmed that the mistake was made for only two certificates.", "supports": "Scale" },
+      { "text": "Nevertheless, we are concerned that at least one of the mis-issued intermediate certificates was used for man-in-the-middle (MITM) traffic management of domain names that the customer did not legitimately own or control.", "supports": "Use for interception" }
+    ]
+  },
+  {
+    "id": "google-cnnic-2015",
+    "title": "Maintaining digital certificate security",
+    "authors": "Adam Langley",
+    "publisher": "Google Online Security Blog",
+    "date": "2015-03-23",
+    "url": "https://security.googleblog.com/2015/03/maintaining-digital-certificate-security.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "However, rather than keep the private key in a suitable HSM , MCS installed it in a man-in-the-middle proxy.", "supports": "Key custody failure" },
+      { "text": "We promptly alerted CNNIC and other major browsers about the incident, and we blocked the MCS Holdings certificate in Chrome with a CRLSet push.", "supports": "Response" }
+    ]
+  },
+  {
+    "id": "mozilla-cnnic-2015",
+    "title": "Distrusting New CNNIC Certificates",
+    "authors": "Kathleen Wilson",
+    "publisher": "Mozilla Security Blog",
+    "date": "2015-04-02",
+    "url": "https://blog.mozilla.org/security/2015/04/02/distrusting-new-cnnic-certificates/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Therefore, after public discussion and consideration of the scope and impact of a range of options, we have decided to update our code so that Mozilla products will no longer trust any certificate issued by CNNIC’s roots with a notBefore date on or after 1st April 2015.", "supports": "Partial distrust" }
+    ]
+  },
+  {
+    "id": "mozilla-wosign-startcom-2016",
+    "title": "Distrusting New WoSign and StartCom Certificates",
+    "authors": "Kathleen Wilson",
+    "publisher": "Mozilla Security Blog",
+    "date": "2016-10-24",
+    "url": "https://blog.mozilla.org/security/2016/10/24/distrusting-new-wosign-and-startcom-certificates/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Most seriously, we discovered they were backdating SSL certificates in order to get around the deadline that CAs stop issuing SHA-1 SSL certificates by January 1, 2016.", "supports": "Backdating and SHA-1 deadline" },
+      { "text": "Distrust certificates with a notBefore date after October 21, 2016 which chain up to the following affected roots.", "supports": "Distrust scope" }
+    ]
+  },
+  {
+    "id": "google-wosign-startcom-2016",
+    "title": "Distrusting WoSign and StartCom Certificates",
+    "authors": "Andrew Whalley",
+    "publisher": "Google Online Security Blog",
+    "date": "2016-10-31",
+    "url": "https://security.googleblog.com/2016/10/distrusting-wosign-and-startcom.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Beginning with Chrome 56, certificates issued by WoSign and StartCom after October 21, 2016 00:00:00 UTC will not be trusted.", "supports": "Chrome distrust" }
+    ]
+  },
+  {
+    "id": "google-symantec-distrust-2017",
+    "title": "Chrome's Plan to Distrust Symantec Certificates",
+    "authors": "Devon O'Brien, Ryan Sleevi, Andrew Whalley",
+    "publisher": "Google Online Security Blog",
+    "date": "2017-09-11",
+    "url": "https://security.googleblog.com/2017/09/chromes-plan-to-distrust-symantec.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Starting with Chrome 66, Chrome will remove trust in Symantec-issued certificates issued prior to June 1, 2016.", "supports": "Phase 1" },
+      { "text": "Chrome 66 is currently scheduled to be released to Chrome Beta users on March 15, 2018 and to Chrome Stable users around April 17, 2018.", "supports": "Phase 1 date" },
+      { "text": "Additionally, by December 1, 2017, Symantec will transition issuance and operation of publicly-trusted certificates to DigiCert infrastructure, and certificates issued from the old Symantec infrastructure after this date will not be trusted in Chrome.", "supports": "Infrastructure transition" },
+      { "text": "Around the week of October 23, 2018, Chrome 70 will be released, which will fully remove trust in Symantec’s old infrastructure and all of the certificates it has issued.", "supports": "Phase 2" }
+    ]
+  },
+  {
+    "id": "mozilla-symantec-distrust-2018",
+    "title": "Distrust of Symantec TLS Certificates",
+    "authors": "Mozilla",
+    "publisher": "Mozilla Security Blog",
+    "date": "2018-03-12",
+    "url": "https://blog.mozilla.org/security/2018/03/12/distrust-symantec-tls-certificates/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Mozilla telemetry currently shows that a significant number of sites – roughly 1% of the top one million – are still using TLS certificates that are no longer trusted in Firefox 60.", "supports": "Residual one month before Firefox 60 beta" },
+      { "text": "October 2018 (Firefox 63): Distrust of Symantec root certificates for website server TLS authentication.", "supports": "Planned full distrust" }
+    ]
+  },
+  {
+    "id": "mozilla-symantec-delay-2018",
+    "title": "Delaying Further Symantec TLS Certificate Distrust",
+    "authors": "Mozilla",
+    "publisher": "Mozilla Security Blog",
+    "date": "2018-10-10",
+    "url": "https://blog.mozilla.org/security/2018/10/10/delaying-further-symantec-tls-certificate-distrust/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "While the situation has been improving steadily, our latest data shows well over 1% of the top 1-million websites are still using a Symantec certificate that will be distrusted.", "supports": "Residual weeks before planned distrust" },
+      { "text": "This change will remain enabled in Nightly, and we plan to enable it in Firefox 64 Beta when it ships in mid-October.", "supports": "Delay" }
+    ]
+  },
+  {
+    "id": "tetelman-symantec-scan-2018",
+    "title": "Quantifying Untrusted Symantec Certificates",
+    "authors": "Arkadiy Tetelman",
+    "publisher": "arkadiyt.com",
+    "date": "2018-02-04",
+    "url": "https://arkadiyt.com/2018/02/04/quantifying-untrusted-symantec-certificates/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "In January 2017, it came to light that Symantec had misissued at least 30,000 certificates over a period of several years.", "supports": "Misissuance scale" },
+      { "text": "Category Count Doesn’t support TLS 968,602 Valid TLS 905,901 TLS with Symantec cert (M66) 11,510 TLS with Symantec cert (M70) 91,627", "supports": "Hosts affected by each phase (table text as extracted)" },
+      { "text": "The original 1 million hosts were expanded to ~1,980,000 hosts (by adding www. domains).", "supports": "Scan population" }
+    ]
+  },
+  {
+    "id": "letsencrypt-caa-revoking-2020",
+    "title": "Revoking certain certificates on March 4",
+    "authors": "Let's Encrypt",
+    "publisher": "Let's Encrypt Community Support",
+    "date": "2020-03-03",
+    "url": "https://community.letsencrypt.org/t/revoking-certain-certificates-on-march-4/114864",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "A: Updated 2020-03-05: Of the original 3,048,289 certificates that were affected, over 1.7M have been replaced and revoked.", "supports": "Affected count and replaced share" },
+      { "text": "There are more than 1M whose status is either unknown or not replaced.", "supports": "Unreplaced remainder" },
+      { "text": "ET 2020-03-04): 1,706,505 certificates that we are confident were replaced during the incident period 445 certificates that we treated as highest priority for revocation because, at the time we found the bug, they had CAA records that forbid issuance by Let’s Encrypt.", "supports": "Revoked before deadline" }
+    ]
+  },
+  {
+    "id": "letsencrypt-caa-bug-2020",
+    "title": "2020.02.29 CAA Rechecking Bug",
+    "authors": "Let's Encrypt",
+    "publisher": "Let's Encrypt Community Support",
+    "date": "2020-02-29",
+    "url": "https://community.letsencrypt.org/t/2020-02-29-caa-rechecking-bug/114591",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Eastern time), we announced that we would be revoking approximately 2.6% of our active certificates that were potentially affected by the bug, totalling approximately 3 million certificates [2].", "supports": "Share of active certificates" },
+      { "text": "More than 1.7 million affected certificates have been replaced in less than 48 hours.", "supports": "Speed of replacement" },
+      { "text": "Rather than potentially break so many sites and cause concern for their visitors, we have determined that it is in the best interest of the health of the Internet for us to not revoke those certificates by the deadline.", "supports": "Decision not to revoke the remainder" }
+    ]
+  },
+  {
+    "id": "google-entrust-distrust-2024",
+    "title": "Sustaining Digital Certificate Security: Entrust Certificate Distrust",
+    "authors": "Chrome Root Program, Chrome Security Team",
+    "publisher": "Google Online Security Blog",
+    "date": "2024-06-27",
+    "url": "https://security.googleblog.com/2024/06/sustaining-digital-certificate-security.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Over the past six years, we have observed a pattern of compliance failures, unmet improvement commitments, and the absence of tangible, measurable progress in response to publicly disclosed incident reports.", "supports": "Reason" },
+      { "text": "Upcoming change in Chrome 131 and higher: TLS server authentication certificates validating to the following Entrust roots whose earliest Signed Certificate Timestamp (SCT) is dated after November 11, 2024 (11:59:59 PM UTC), will no longer be trusted by default.", "supports": "Scope and cut-off" },
+      { "text": "Blocking action will begin on approximately November 12, 2024, affecting certificates issued at that point or later.", "supports": "Start date" }
+    ]
+  },
+  {
+    "id": "csrb-storm-0558-2024",
+    "title": "Review of the Summer 2023 Microsoft Exchange Online Intrusion",
+    "authors": "Cyber Safety Review Board",
+    "publisher": "U.S. Department of Homeland Security / CISA",
+    "date": "2024-03-20",
+    "url": "https://www.cisa.gov/sites/default/files/2024-04/CSRB_Review_of_the_Summer_2023_MEO_Intrusion_Final_508c.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "In May and June 2023, a threat actor compromised the Microsoft Exchange Online mailboxes of 22 organizations and over 500 individuals around the world.", "supports": "Scale" },
+      { "text": "Storm-0558 had access to some of these cloud-based mailboxes for at least six weeks, 7, 8 and during this time, the threat actor downloaded approximately 60,000 emails from State Department alone.", "supports": "Data taken" },
+      { "text": "Moreover, tokens used by the threat actor had been digitally signed with a Microsoft Services Account (MSA) 17 cryptographic key that Microsoft had issued in 2016.", "supports": "Key age" },
+      { "text": "Finally, this 2016 MSA key was originally intended to be retired in March 2021, but its removal was delayed due to unforeseen challenges associated with hardening the consumer key systems.", "supports": "Missed retirement" },
+      { "text": "Microsoft continued to rotate consumer MSA keys infrequently and manually until it stopped the rotation entirely in 2021 following a major cloud outage linked to the manual rotation process.", "supports": "Rotation stopped" },
+      { "text": "Ultimately, Microsoft determined that Storm-0558 used an acquired MSA consumer token signing key to forge tokens to access Microsoft Exchange Online accounts for 22 enterprise organizations, as well as 503 related personal 22 accounts, worldwide.", "supports": "Accounts affected" },
+      { "text": "While Microsoft updated this blog on March 12, 2024 to correct its assessment of these theories, 64 it has not determined that this is how Storm-0558 obtained the key.", "supports": "Theft path undetermined" },
+      { "text": "Storm-0558 was able to succeed because of a cascade of security failures at Microsoft, as outlined in this report.", "supports": "Board conclusion" }
+    ]
+  },
+  {
+    "id": "intercept-gemalto-2015",
+    "title": "The Great SIM Heist: How Spies Stole the Keys to the Encryption Castle",
+    "authors": "Jeremy Scahill, Josh Begley",
+    "publisher": "The Intercept",
+    "date": "2015-02-19",
+    "url": "https://theintercept.com/2015/02/19/great-sim-heist/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "In all, Gemalto produces some 2 billion SIM cards a year.", "supports": "Production volume" },
+      { "text": "Among its clients are AT&T, T-Mobile, Verizon, Sprint and some 450 wireless network providers around the world.", "supports": "Operator count" },
+      { "text": "International shipping records obtained by The Intercept show that in 2011, Gemalto shipped 450,000 smart cards from its plant in Mexico to Germany’s Deutsche Telekom in just one shipment.", "supports": "Batch size" }
+    ]
+  },
+  {
+    "id": "ars-rsa-securid-2011",
+    "title": "RSA finally comes clean: SecurID is compromised",
+    "authors": "Ars Technica staff",
+    "publisher": "Ars Technica",
+    "date": "2011-06-06",
+    "url": "https://arstechnica.com/information-technology/2011/06/rsa-finally-comes-clean-securid-is-compromised/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "RSA Security will replace virtually every one of the 40 million SecurID tokens currently in use as a result of the hacking attack the company disclosed back in March.", "supports": "Replacement scale" }
+    ]
+  },
+  {
+    "id": "wired-rsa-securid-2011",
+    "title": "RSA Agrees to Replace Security Tokens After Admitting Compromise",
+    "authors": "Kim Zetter",
+    "publisher": "WIRED",
+    "date": "2011-06-07",
+    "url": "https://www.wired.com/2011/06/rsa-replaces-securid-tokens/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Nearly three months after RSA Security was breached by hackers, the company has announced it will replace the security tokens for nearly all of its SecurID customers.", "supports": "Replacement decision and timing" },
+      { "text": "The move, announced in a letter to customers Monday, comes after news that defense contractor Lockheed Martin was reportedly breached by hackers using duplicates of the SecurID keys that RSA had issued the contractor.", "supports": "Trigger" }
+    ]
+  },
+  {
+    "id": "microsoft-secure-boot-expiry-2026",
+    "title": "Windows Secure Boot certificate expiration and CA updates",
+    "authors": "Microsoft",
+    "publisher": "Microsoft Support",
+    "date": "2026-05-05",
+    "url": "https://support.microsoft.com/en-us/topic/windows-secure-boot-certificate-expiration-and-ca-updates-7ff40d33-95dc-4c3c-8725-a9b95457578e",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "These older certificates begin expiring in June 2026.", "supports": "Expiry" },
+      { "text": "However, these devices will no longer be able to receive new security protections for the early boot process, including updates to Windows Boot Manager, Secure Boot databases, revocation lists, or mitigations for newly discovered boot level vulnerabilities.", "supports": "Consequence for unupdated devices" },
+      { "text": "Most Windows devices will receive the updated certificates automatically, and many OEMs provide firmware updates when needed.", "supports": "Update channel" },
+      { "text": "Microsoft Corporation KEK CA 2011 June 24, 2026 Microsoft Corporation KEK 2K CA 2023", "supports": "KEK expiry date (table text as extracted)" },
+      { "text": "Microsoft Windows Production PCA 2011 October 19, 2026 Windows UEFI CA 2023 Stored in DB Used for signing the Windows boot loader.", "supports": "Windows PCA expiry" },
+      { "text": "Microsoft UEFI CA 2011*** June 27, 2026 Microsoft UEFI CA 2023 Stored in DB Signs third-party boot loaders and EFI applications.", "supports": "Third-party UEFI CA expiry" },
+      { "text": "Since Windows introduced Secure Boot support, all Windows-based devices have carried the same set of Microsoft certificates in the KEK and DB.", "supports": "Uniform trust anchors across the installed base" }
+    ]
+  },
+  {
+    "id": "ars-pkfail-2024",
+    "title": "Secure Boot is completely broken on 200+ models from 5 big device makers",
+    "authors": "Dan Goodin",
+    "publisher": "Ars Technica",
+    "date": "2024-07-25",
+    "url": "https://arstechnica.com/security/2024/07/secure-boot-is-completely-compromised-on-200-models-from-5-big-device-makers/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Keys were labeled “DO NOT TRUST.” Nearly 500 device models use them anyway.", "supports": "Total models" },
+      { "text": "Binarly researchers said their scans of firmware images uncovered 215 devices that use the compromised key, which can be identified by the certificate serial number 55:fb:ef:87:81:23:00:84:47:17:0b:b3:cd:87:3a:f4.", "supports": "Devices using the leaked key" },
+      { "text": "The cause: a cryptographic key underpinning Secure Boot on those models that was compromised in 2022.", "supports": "Leak year" },
+      { "text": "On Thursday, researchers from security firm Binarly revealed that Secure Boot is completely compromised on more than 200 device models sold by Acer, Dell, Gigabyte, Intel, and Supermicro.", "supports": "Vendors" }
+    ]
+  },
+  {
+    "id": "certcc-pkfail-2024",
+    "title": "VU#455367: Insecure Platform Key (PK) used in UEFI system firmware signature",
+    "authors": "CERT Coordination Center",
+    "publisher": "Carnegie Mellon University Software Engineering Institute",
+    "date": "2024-08-30",
+    "url": "https://kb.cert.org/vuls/id/455367",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      { "text": "Update UEFI Firmware: Ensure you install the latest stable version of UEFI firmware provided by your PC vendor or the reseller of your computing environment.", "supports": "Remediation requires OEM firmware" },
+      { "text": "While the Platform Key is expected to originate from the Original Equipment Manufacturer (OEM) using a secure hardware security module (HSM), in practice, much of the UEFI software and drivers are developed by a complex network of supply-chain partners and Independent BIOS Vendors (IBVs).", "supports": "Supply-chain cause" }
+    ]
+  }
+]
