@@ -17,7 +17,7 @@
 # A deploy counts only when a production domain proves it:
 #   - / answers 200 with the security headers and this commit's build marker;
 #   - its share card, icons, stylesheet, manifest, robots and sitemap answer with their types;
-#   - every page in the sitemap answers 200 and shows no unfilled {fact-id}, the data downloads and
+#   - every page in the sitemap answers 200 and shows no unfilled {fact-id} or [#fact-id], the data downloads and
 #     schemas answer as JSON, and a missing page is a 404.
 # A custom domain whose DNS does not point at Vercel yet is skipped with the records it needs; the
 # project's vercel.app domain is always checked.
@@ -204,10 +204,10 @@ for domain in "${live[@]}"; do
   while read -r path; do
     code="$(curl -sS --max-time 20 -o "$work/page" -w '%{http_code}' "$url${path:-/}")"
     [[ "$code" == 200 ]] || fail "$url${path:-/} returned $code"
-    P="${path:-/}" perl -0777 -ne 's/<(script|style)\b.*?<\/\1>//gs; s/<[^>]*>/ /g; print "$ENV{P} $1\n" while /(\{[a-z][a-z0-9.-]*\}|\[@[a-z0-9][^\]]*\])/g' "$work/page" >>"$work/raw"
+    P="${path:-/}" perl -0777 -ne 's/<(script|style)\b.*?<\/\1>//gs; s/<[^>]*>/ /g; print "$ENV{P} $1\n" while /(\{[a-z][a-z0-9.-]*\}|\[[@#][a-z0-9][^\]]*\])/g' "$work/page" >>"$work/raw"
     pages=$((pages + 1))
   done <"$work/paths"
-  [[ -s "$work/raw" ]] && fail "pages show raw {fact-id} templates or [@source] keys: $(head -n 5 "$work/raw" | tr '\n' ';')"
+  [[ -s "$work/raw" ]] && fail "pages show raw {fact-id} templates, [#fact-id] marks or [@source] keys: $(head -n 5 "$work/raw" | tr '\n' ';')"
   echo "  ok  all $pages pages in the sitemap answer 200, with every template and citation resolved"
   checks=$((checks + 1))
 
