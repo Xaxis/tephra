@@ -1,0 +1,2560 @@
+[
+  {
+    "from": "drbg",
+    "to": "openssl-family",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Libraries draw keys and nonces from a standard DRBG; a backdoored DRBG design would sit in some builds, as Dual_EC did in RSA BSAFE."
+  },
+  {
+    "from": "drbg",
+    "to": "openssl-family",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Libraries draw keys and nonces from a standard DRBG; a backdoored DRBG design would sit in some builds, as Dual_EC did in RSA BSAFE."
+  },
+  {
+    "from": "drbg",
+    "to": "platform-crypto",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Platform libraries implement standard DRBGs for key generation."
+  },
+  {
+    "from": "drbg",
+    "to": "platform-crypto",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Platform libraries implement standard DRBGs for key generation."
+  },
+  {
+    "from": "drbg",
+    "to": "hsm",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "HSMs generate keys with certified DRBGs."
+  },
+  {
+    "from": "drbg",
+    "to": "hsm",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "HSMs generate keys with certified DRBGs."
+  },
+  {
+    "from": "os-entropy",
+    "to": "openssl-family",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "OpenSSL seeds from the operating system; the Debian bug broke exactly this path."
+  },
+  {
+    "from": "os-entropy",
+    "to": "openssl-family",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "OpenSSL seeds from the operating system; the Debian bug broke exactly this path."
+  },
+  {
+    "from": "os-entropy",
+    "to": "platform-crypto",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Platform crypto is the OS entropy source's main consumer."
+  },
+  {
+    "from": "os-entropy",
+    "to": "platform-crypto",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Platform crypto is the OS entropy source's main consumer."
+  },
+  {
+    "from": "os-entropy",
+    "to": "chain-signatures",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Software wallets generate keys and signature nonces from OS randomness; Android's 2013 SecureRandom flaw led to stolen bitcoin."
+  },
+  {
+    "from": "os-entropy",
+    "to": "e2ee-messaging",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Messaging apps generate identity and session keys from platform randomness."
+  },
+  {
+    "from": "os-entropy",
+    "to": "e2ee-messaging",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Messaging apps generate identity and session keys from platform randomness."
+  },
+  {
+    "from": "hw-rng",
+    "to": "secure-elements",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Cards, TPMs and security keys generate keys with their own hardware RNGs."
+  },
+  {
+    "from": "hw-rng",
+    "to": "secure-elements",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Cards, TPMs and security keys generate keys with their own hardware RNGs."
+  },
+  {
+    "from": "hw-rng",
+    "to": "hsm",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "HSMs use hardware noise sources."
+  },
+  {
+    "from": "hw-rng",
+    "to": "hsm",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "HSMs use hardware noise sources."
+  },
+  {
+    "from": "hw-rng",
+    "to": "platform-crypto",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "Operating systems mix CPU hardware RNG output into their pools."
+  },
+  {
+    "from": "hw-rng",
+    "to": "platform-crypto",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "Operating systems mix CPU hardware RNG output into their pools."
+  },
+  {
+    "from": "openssl-family",
+    "to": "tls",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "OpenSSL and BoringSSL terminate most server-side TLS (Apache, nginx, most CDNs)."
+  },
+  {
+    "from": "openssl-family",
+    "to": "tls",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "OpenSSL and BoringSSL terminate most server-side TLS (Apache, nginx, most CDNs)."
+  },
+  {
+    "from": "platform-crypto",
+    "to": "tls",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Clients (browsers, OS stacks) and Windows servers use platform TLS libraries."
+  },
+  {
+    "from": "platform-crypto",
+    "to": "tls",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Clients (browsers, OS stacks) and Windows servers use platform TLS libraries."
+  },
+  {
+    "from": "web-pki",
+    "to": "tls",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "TLS server authentication rests on Web PKI certificates."
+  },
+  {
+    "from": "openssl-family",
+    "to": "ssh",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "OpenSSH uses libcrypto from the OpenSSL family for most algorithms."
+  },
+  {
+    "from": "openssl-family",
+    "to": "ssh",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "OpenSSH uses libcrypto from the OpenSSL family for most algorithms."
+  },
+  {
+    "from": "openssl-family",
+    "to": "vpn",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "OpenVPN and many appliances build on OpenSSL."
+  },
+  {
+    "from": "openssl-family",
+    "to": "vpn",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "OpenVPN and many appliances build on OpenSSL."
+  },
+  {
+    "from": "platform-crypto",
+    "to": "vpn",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "OS-native IPsec stacks use platform crypto."
+  },
+  {
+    "from": "platform-crypto",
+    "to": "vpn",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "OS-native IPsec stacks use platform crypto."
+  },
+  {
+    "from": "gov-pki",
+    "to": "vpn",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "IPsec VPNs authenticate with enterprise certificates."
+  },
+  {
+    "from": "openssl-family",
+    "to": "email-crypto",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Mail servers sign DKIM and run S/MIME with OpenSSL."
+  },
+  {
+    "from": "openssl-family",
+    "to": "email-crypto",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Mail servers sign DKIM and run S/MIME with OpenSSL."
+  },
+  {
+    "from": "gov-pki",
+    "to": "email-crypto",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "S/MIME certificates come from enterprise and government CAs."
+  },
+  {
+    "from": "code-signing",
+    "to": "boot-signing",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Boot chains verify images against code-signing keys."
+  },
+  {
+    "from": "code-signing",
+    "to": "update-signing",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Update channels sign with code-signing keys."
+  },
+  {
+    "from": "platform-crypto",
+    "to": "update-signing",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Updates are verified by the platform's own signature checks."
+  },
+  {
+    "from": "platform-crypto",
+    "to": "boot-signing",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Bootloaders reuse platform verification code."
+  },
+  {
+    "from": "secure-elements",
+    "to": "passkeys",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Passkey and security-key private keys live in secure hardware."
+  },
+  {
+    "from": "platform-crypto",
+    "to": "passkeys",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Platform authenticators and token verifiers use platform crypto."
+  },
+  {
+    "from": "hsm",
+    "to": "passkeys",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Identity providers keep token-signing keys in HSMs and KMS."
+  },
+  {
+    "from": "secure-elements",
+    "to": "storage-encryption",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Disk keys are sealed by TPMs and secure enclaves."
+  },
+  {
+    "from": "platform-crypto",
+    "to": "storage-encryption",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "BitLocker, FileVault and Android encryption are platform crypto."
+  },
+  {
+    "from": "hsm",
+    "to": "storage-encryption",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Cloud storage keys are wrapped by KMS."
+  },
+  {
+    "from": "secure-elements",
+    "to": "emv",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Card keys live in the chip."
+  },
+  {
+    "from": "secure-elements",
+    "to": "emv",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Card keys live in the chip."
+  },
+  {
+    "from": "hsm",
+    "to": "emv",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Issuers and acquirers process cryptograms and PINs in payment HSMs."
+  },
+  {
+    "from": "hsm",
+    "to": "emv",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Issuers and acquirers process cryptograms and PINs in payment HSMs."
+  },
+  {
+    "from": "gov-pki",
+    "to": "emrtd",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Document signers chain to each country's signing CA."
+  },
+  {
+    "from": "secure-elements",
+    "to": "emrtd",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Passport and ID chips are secure elements."
+  },
+  {
+    "from": "secure-elements",
+    "to": "emrtd",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Passport and ID chips are secure elements."
+  },
+  {
+    "from": "hsm",
+    "to": "national-security-crypto",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "National security keys are generated and held in certified hardware."
+  },
+  {
+    "from": "hsm",
+    "to": "national-security-crypto",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "National security keys are generated and held in certified hardware."
+  },
+  {
+    "from": "gov-pki",
+    "to": "v2x",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "V2X messages are signed with certificates from the vehicle PKI (SCMS)."
+  },
+  {
+    "from": "openssl-family",
+    "to": "ics-protocols",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "OPC UA stacks and gateways often build on OpenSSL."
+  },
+  {
+    "from": "openssl-family",
+    "to": "ics-protocols",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "OPC UA stacks and gateways often build on OpenSSL."
+  },
+  {
+    "from": "secure-elements",
+    "to": "cellular",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Subscriber keys live in the SIM or eSIM."
+  },
+  {
+    "from": "secure-elements",
+    "to": "cellular",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Subscriber keys live in the SIM or eSIM."
+  },
+  {
+    "from": "hsm",
+    "to": "cellular",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Operators keep subscriber master keys in HSMs."
+  },
+  {
+    "from": "hsm",
+    "to": "cellular",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Operators keep subscriber master keys in HSMs."
+  },
+  {
+    "from": "hsm",
+    "to": "chain-signatures",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "Custodians hold keys in HSMs or MPC systems."
+  },
+  {
+    "from": "tls",
+    "to": "web",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "HTTPS is TLS."
+  },
+  {
+    "from": "tls",
+    "to": "web",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "HTTPS is TLS."
+  },
+  {
+    "from": "web-pki",
+    "to": "web",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Browsers check every site's certificate against the Web PKI."
+  },
+  {
+    "from": "dns",
+    "to": "web",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "A forged DNS answer sends users to the wrong server, stopped only where TLS still holds.",
+    "lagMonths": {
+      "kind": "assumption",
+      "value": 0,
+      "low": 0,
+      "high": 1,
+      "confidence": "low",
+      "basis": "DNS spoofing is usable at once."
+    }
+  },
+  {
+    "from": "tls",
+    "to": "cloud",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Every API call and tenant connection is TLS."
+  },
+  {
+    "from": "tls",
+    "to": "cloud",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Every API call and tenant connection is TLS."
+  },
+  {
+    "from": "passkeys",
+    "to": "cloud",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Cloud consoles and APIs authenticate with signed tokens."
+  },
+  {
+    "from": "storage-encryption",
+    "to": "cloud",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Data at rest is encrypted under KMS-wrapped keys."
+  },
+  {
+    "from": "ssh",
+    "to": "cloud",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Machines are administered over SSH."
+  },
+  {
+    "from": "ssh",
+    "to": "cloud",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Machines are administered over SSH."
+  },
+  {
+    "from": "hsm",
+    "to": "cloud",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Cloud KMS and HSM services hold customers' keys."
+  },
+  {
+    "from": "hsm",
+    "to": "cloud",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Cloud KMS and HSM services hold customers' keys."
+  },
+  {
+    "from": "update-signing",
+    "to": "software-supply",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Updates are trusted because they are signed."
+  },
+  {
+    "from": "boot-signing",
+    "to": "software-supply",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "The boot chain decides what code runs first."
+  },
+  {
+    "from": "tls",
+    "to": "software-supply",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Updates and packages are fetched over TLS."
+  },
+  {
+    "from": "tls",
+    "to": "software-supply",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Updates and packages are fetched over TLS."
+  },
+  {
+    "from": "ssh",
+    "to": "software-supply",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Source code moves over SSH (Git)."
+  },
+  {
+    "from": "ssh",
+    "to": "software-supply",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Source code moves over SSH (Git)."
+  },
+  {
+    "from": "ssh",
+    "to": "remote-admin",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Remote administration is mostly SSH."
+  },
+  {
+    "from": "ssh",
+    "to": "remote-admin",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Remote administration is mostly SSH."
+  },
+  {
+    "from": "vpn",
+    "to": "remote-admin",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Administrators reach internal systems through VPNs."
+  },
+  {
+    "from": "vpn",
+    "to": "remote-admin",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Administrators reach internal systems through VPNs."
+  },
+  {
+    "from": "dnssec",
+    "to": "dns",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Only validating resolvers check DNSSEC; most lookups are not protected by it."
+  },
+  {
+    "from": "tls",
+    "to": "dns",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "Encrypted DNS (DoH, DoT) protects a share of lookups."
+  },
+  {
+    "from": "email-crypto",
+    "to": "email",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "DKIM authenticates senders; S/MIME and OpenPGP protect a minority of content."
+  },
+  {
+    "from": "email-crypto",
+    "to": "email",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "DKIM authenticates senders; S/MIME and OpenPGP protect a minority of content."
+  },
+  {
+    "from": "tls",
+    "to": "email",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Mail moves between servers and to clients over TLS."
+  },
+  {
+    "from": "tls",
+    "to": "email",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Mail moves between servers and to clients over TLS."
+  },
+  {
+    "from": "vpn",
+    "to": "enterprise-it",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Remote access and site links."
+  },
+  {
+    "from": "vpn",
+    "to": "enterprise-it",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Remote access and site links."
+  },
+  {
+    "from": "tls",
+    "to": "enterprise-it",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Internal apps and SaaS."
+  },
+  {
+    "from": "tls",
+    "to": "enterprise-it",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Internal apps and SaaS."
+  },
+  {
+    "from": "passkeys",
+    "to": "enterprise-it",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Single sign-on and device sign-in."
+  },
+  {
+    "from": "gov-pki",
+    "to": "enterprise-it",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Device and user certificates from the corporate CA."
+  },
+  {
+    "from": "storage-encryption",
+    "to": "enterprise-it",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Laptop and server disk encryption."
+  },
+  {
+    "from": "emv",
+    "to": "card-payments",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Card-present payments are EMV."
+  },
+  {
+    "from": "emv",
+    "to": "card-payments",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Card-present payments are EMV."
+  },
+  {
+    "from": "tls",
+    "to": "card-payments",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Online card payments and network links run over TLS."
+  },
+  {
+    "from": "tls",
+    "to": "card-payments",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Online card payments and network links run over TLS."
+  },
+  {
+    "from": "hsm",
+    "to": "card-payments",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Payment HSMs process every PIN and cryptogram."
+  },
+  {
+    "from": "hsm",
+    "to": "card-payments",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Payment HSMs process every PIN and cryptogram."
+  },
+  {
+    "from": "tls",
+    "to": "interbank",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Message transport between banks and networks."
+  },
+  {
+    "from": "tls",
+    "to": "interbank",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Message transport between banks and networks."
+  },
+  {
+    "from": "hsm",
+    "to": "interbank",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Payment messages are signed with HSM-held keys."
+  },
+  {
+    "from": "gov-pki",
+    "to": "interbank",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Network PKIs authenticate member institutions."
+  },
+  {
+    "from": "vpn",
+    "to": "interbank",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Private network links between members."
+  },
+  {
+    "from": "tls",
+    "to": "online-banking",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Banking apps and websites are HTTPS."
+  },
+  {
+    "from": "tls",
+    "to": "online-banking",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Banking apps and websites are HTTPS."
+  },
+  {
+    "from": "passkeys",
+    "to": "online-banking",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Customer authentication increasingly uses passkeys and signed tokens."
+  },
+  {
+    "from": "chain-signatures",
+    "to": "bitcoin",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Every bitcoin is controlled by a signature key."
+  },
+  {
+    "from": "chain-hashing",
+    "to": "bitcoin",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Proof of work and transaction ids are SHA-256."
+  },
+  {
+    "from": "chain-signatures",
+    "to": "smart-chains",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Every account is controlled by a signature key."
+  },
+  {
+    "from": "chain-signatures",
+    "to": "custody",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Custodians move coins by signing."
+  },
+  {
+    "from": "hsm",
+    "to": "custody",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Cold storage keys live in HSMs or MPC systems."
+  },
+  {
+    "from": "tls",
+    "to": "custody",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Exchange APIs and customer sessions."
+  },
+  {
+    "from": "tls",
+    "to": "custody",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Exchange APIs and customer sessions."
+  },
+  {
+    "from": "emrtd",
+    "to": "id-documents",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Passports and eIDs are the chip protocol."
+  },
+  {
+    "from": "emrtd",
+    "to": "id-documents",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Passports and eIDs are the chip protocol."
+  },
+  {
+    "from": "tls",
+    "to": "e-government",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Online services are HTTPS."
+  },
+  {
+    "from": "tls",
+    "to": "e-government",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Online services are HTTPS."
+  },
+  {
+    "from": "emrtd",
+    "to": "e-government",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "National eID cards and wallets sign people in."
+  },
+  {
+    "from": "gov-pki",
+    "to": "e-government",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Government services trust national certificate hierarchies."
+  },
+  {
+    "from": "national-security-crypto",
+    "to": "classified-comms",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Classified links use approved algorithms."
+  },
+  {
+    "from": "national-security-crypto",
+    "to": "classified-comms",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Classified links use approved algorithms."
+  },
+  {
+    "from": "vpn",
+    "to": "classified-comms",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Sensitive but unclassified networks use commercial VPNs."
+  },
+  {
+    "from": "vpn",
+    "to": "classified-comms",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Sensitive but unclassified networks use commercial VPNs."
+  },
+  {
+    "from": "ics-protocols",
+    "to": "grid-ics",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Authenticated control traffic, where any exists."
+  },
+  {
+    "from": "vpn",
+    "to": "grid-ics",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Utilities connect sites over VPNs."
+  },
+  {
+    "from": "vpn",
+    "to": "grid-ics",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Utilities connect sites over VPNs."
+  },
+  {
+    "from": "boot-signing",
+    "to": "grid-ics",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Signed controller firmware."
+  },
+  {
+    "from": "boot-signing",
+    "to": "iot",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Device firmware signing."
+  },
+  {
+    "from": "tls",
+    "to": "iot",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Device-to-cloud links."
+  },
+  {
+    "from": "tls",
+    "to": "iot",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Device-to-cloud links."
+  },
+  {
+    "from": "secure-elements",
+    "to": "iot",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Device identity in secure chips."
+  },
+  {
+    "from": "secure-elements",
+    "to": "iot",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Device identity in secure chips."
+  },
+  {
+    "from": "gnss-space",
+    "to": "satellites",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Command links and signal authentication."
+  },
+  {
+    "from": "gnss-space",
+    "to": "satellites",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Command links and signal authentication."
+  },
+  {
+    "from": "v2x",
+    "to": "vehicles",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Signed safety messages and firmware."
+  },
+  {
+    "from": "boot-signing",
+    "to": "vehicles",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "ECU secure boot."
+  },
+  {
+    "from": "cellular",
+    "to": "vehicles",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Telematics connections."
+  },
+  {
+    "from": "cellular",
+    "to": "vehicles",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Telematics connections."
+  },
+  {
+    "from": "cellular",
+    "to": "mobile-networks",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Subscriber authentication and radio encryption."
+  },
+  {
+    "from": "cellular",
+    "to": "mobile-networks",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Subscriber authentication and radio encryption."
+  },
+  {
+    "from": "vpn",
+    "to": "mobile-networks",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "IPsec protects backhaul and core links."
+  },
+  {
+    "from": "vpn",
+    "to": "mobile-networks",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "IPsec protects backhaul and core links."
+  },
+  {
+    "from": "tls",
+    "to": "health-it",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Health portals and records exchange."
+  },
+  {
+    "from": "tls",
+    "to": "health-it",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Health portals and records exchange."
+  },
+  {
+    "from": "storage-encryption",
+    "to": "health-it",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Records at rest."
+  },
+  {
+    "from": "boot-signing",
+    "to": "health-it",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Medical device firmware."
+  },
+  {
+    "from": "e2ee-messaging",
+    "to": "messaging",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "End-to-end encryption is the product."
+  },
+  {
+    "from": "e2ee-messaging",
+    "to": "messaging",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "End-to-end encryption is the product."
+  },
+  {
+    "from": "tls",
+    "to": "messaging",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "Transport to servers."
+  },
+  {
+    "from": "tls",
+    "to": "messaging",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "Transport to servers."
+  },
+  {
+    "from": "boot-signing",
+    "to": "personal-devices",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Phones and laptops boot only signed code."
+  },
+  {
+    "from": "update-signing",
+    "to": "personal-devices",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Apps and OS updates."
+  },
+  {
+    "from": "storage-encryption",
+    "to": "personal-devices",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Device encryption."
+  },
+  {
+    "from": "passkeys",
+    "to": "personal-devices",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Device sign-in and passkeys."
+  },
+  {
+    "from": "tls",
+    "to": "accounts",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Sign-in pages and sessions are HTTPS."
+  },
+  {
+    "from": "tls",
+    "to": "accounts",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Sign-in pages and sessions are HTTPS."
+  },
+  {
+    "from": "passkeys",
+    "to": "accounts",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Federated sign-in and passkeys."
+  },
+  {
+    "from": "email",
+    "to": "accounts",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Email is the recovery channel for most accounts."
+  },
+  {
+    "from": "card-payments",
+    "to": "financial-sector",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Card revenue and fraud liability."
+  },
+  {
+    "from": "card-payments",
+    "to": "financial-sector",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Card revenue and fraud liability."
+  },
+  {
+    "from": "interbank",
+    "to": "financial-sector",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Settlement between institutions."
+  },
+  {
+    "from": "interbank",
+    "to": "financial-sector",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Settlement between institutions."
+  },
+  {
+    "from": "online-banking",
+    "to": "financial-sector",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Retail customer access."
+  },
+  {
+    "from": "online-banking",
+    "to": "financial-sector",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Retail customer access."
+  },
+  {
+    "from": "cloud",
+    "to": "financial-sector",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Banks increasingly run on cloud."
+  },
+  {
+    "from": "cloud",
+    "to": "financial-sector",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Banks increasingly run on cloud."
+  },
+  {
+    "from": "enterprise-it",
+    "to": "financial-sector",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Internal operations."
+  },
+  {
+    "from": "enterprise-it",
+    "to": "financial-sector",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Internal operations."
+  },
+  {
+    "from": "bitcoin",
+    "to": "digital-assets",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "The largest asset by value."
+  },
+  {
+    "from": "smart-chains",
+    "to": "digital-assets",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Ethereum, stablecoins and DeFi."
+  },
+  {
+    "from": "custody",
+    "to": "digital-assets",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Where most holders keep their assets."
+  },
+  {
+    "from": "id-documents",
+    "to": "government",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Borders and legal identity."
+  },
+  {
+    "from": "id-documents",
+    "to": "government",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Borders and legal identity."
+  },
+  {
+    "from": "e-government",
+    "to": "government",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Citizen services."
+  },
+  {
+    "from": "e-government",
+    "to": "government",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Citizen services."
+  },
+  {
+    "from": "enterprise-it",
+    "to": "government",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Agencies run on ordinary IT."
+  },
+  {
+    "from": "enterprise-it",
+    "to": "government",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Agencies run on ordinary IT."
+  },
+  {
+    "from": "email",
+    "to": "government",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Official correspondence."
+  },
+  {
+    "from": "email",
+    "to": "government",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Official correspondence."
+  },
+  {
+    "from": "classified-comms",
+    "to": "defense",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Command and intelligence."
+  },
+  {
+    "from": "classified-comms",
+    "to": "defense",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Command and intelligence."
+  },
+  {
+    "from": "satellites",
+    "to": "defense",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Communications, navigation and reconnaissance."
+  },
+  {
+    "from": "satellites",
+    "to": "defense",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Communications, navigation and reconnaissance."
+  },
+  {
+    "from": "enterprise-it",
+    "to": "defense",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Contractors and unclassified networks."
+  },
+  {
+    "from": "enterprise-it",
+    "to": "defense",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Contractors and unclassified networks."
+  },
+  {
+    "from": "cloud",
+    "to": "tech-sector",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "The providers' own business."
+  },
+  {
+    "from": "cloud",
+    "to": "tech-sector",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "The providers' own business."
+  },
+  {
+    "from": "software-supply",
+    "to": "tech-sector",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Shipping software is the business."
+  },
+  {
+    "from": "web",
+    "to": "tech-sector",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Online platforms."
+  },
+  {
+    "from": "web",
+    "to": "tech-sector",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Online platforms."
+  },
+  {
+    "from": "remote-admin",
+    "to": "tech-sector",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Operations."
+  },
+  {
+    "from": "remote-admin",
+    "to": "tech-sector",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Operations."
+  },
+  {
+    "from": "mobile-networks",
+    "to": "telecom",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "The operators' networks."
+  },
+  {
+    "from": "mobile-networks",
+    "to": "telecom",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "The operators' networks."
+  },
+  {
+    "from": "dns",
+    "to": "telecom",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Operators run resolvers."
+  },
+  {
+    "from": "satellites",
+    "to": "telecom",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Satellite links and network timing."
+  },
+  {
+    "from": "satellites",
+    "to": "telecom",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Satellite links and network timing."
+  },
+  {
+    "from": "grid-ics",
+    "to": "energy",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Control of generation and distribution."
+  },
+  {
+    "from": "grid-ics",
+    "to": "energy",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Control of generation and distribution."
+  },
+  {
+    "from": "iot",
+    "to": "energy",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Smart meters and field devices."
+  },
+  {
+    "from": "satellites",
+    "to": "energy",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "GNSS timing for grid synchronization."
+  },
+  {
+    "from": "vehicles",
+    "to": "transport",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Vehicles and signalling."
+  },
+  {
+    "from": "vehicles",
+    "to": "transport",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Vehicles and signalling."
+  },
+  {
+    "from": "satellites",
+    "to": "transport",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Navigation."
+  },
+  {
+    "from": "grid-ics",
+    "to": "transport",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Rail and port control systems."
+  },
+  {
+    "from": "grid-ics",
+    "to": "manufacturing",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Factory control."
+  },
+  {
+    "from": "iot",
+    "to": "manufacturing",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Sensors and robots."
+  },
+  {
+    "from": "iot",
+    "to": "manufacturing",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Sensors and robots."
+  },
+  {
+    "from": "software-supply",
+    "to": "manufacturing",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Industrial software updates."
+  },
+  {
+    "from": "health-it",
+    "to": "health",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Records and devices."
+  },
+  {
+    "from": "health-it",
+    "to": "health",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Records and devices."
+  },
+  {
+    "from": "enterprise-it",
+    "to": "health",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Hospital IT."
+  },
+  {
+    "from": "enterprise-it",
+    "to": "health",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Hospital IT."
+  },
+  {
+    "from": "messaging",
+    "to": "households",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Private conversations."
+  },
+  {
+    "from": "messaging",
+    "to": "households",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Private conversations."
+  },
+  {
+    "from": "personal-devices",
+    "to": "households",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Phones and computers."
+  },
+  {
+    "from": "personal-devices",
+    "to": "households",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Phones and computers."
+  },
+  {
+    "from": "accounts",
+    "to": "households",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Online life."
+  },
+  {
+    "from": "accounts",
+    "to": "households",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Online life."
+  },
+  {
+    "from": "online-banking",
+    "to": "households",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Personal finances."
+  },
+  {
+    "from": "online-banking",
+    "to": "households",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Personal finances."
+  },
+  {
+    "from": "iot",
+    "to": "households",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "Home devices."
+  },
+  {
+    "from": "iot",
+    "to": "households",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "Home devices."
+  },
+  {
+    "from": "messaging",
+    "to": "civil-society",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Source and activist communication."
+  },
+  {
+    "from": "messaging",
+    "to": "civil-society",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Source and activist communication."
+  },
+  {
+    "from": "email",
+    "to": "civil-society",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Correspondence and archives."
+  },
+  {
+    "from": "email",
+    "to": "civil-society",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Correspondence and archives."
+  },
+  {
+    "from": "personal-devices",
+    "to": "civil-society",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Notes, files and contacts."
+  },
+  {
+    "from": "personal-devices",
+    "to": "civil-society",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Notes, files and contacts."
+  },
+  {
+    "from": "households",
+    "to": "private-life",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Private life is lived on these systems."
+  },
+  {
+    "from": "households",
+    "to": "private-life",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Private life is lived on these systems."
+  },
+  {
+    "from": "civil-society",
+    "to": "private-life",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Free press and association."
+  },
+  {
+    "from": "civil-society",
+    "to": "private-life",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Free press and association."
+  },
+  {
+    "from": "telecom",
+    "to": "private-life",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Calls and texts."
+  },
+  {
+    "from": "financial-sector",
+    "to": "money",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "The banking system."
+  },
+  {
+    "from": "financial-sector",
+    "to": "money",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "The banking system."
+  },
+  {
+    "from": "digital-assets",
+    "to": "money",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "A growing share of savings for some."
+  },
+  {
+    "from": "tech-sector",
+    "to": "software-trust",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Software vendors and their update channels."
+  },
+  {
+    "from": "government",
+    "to": "identity",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Identity documents and registries."
+  },
+  {
+    "from": "government",
+    "to": "identity",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Identity documents and registries."
+  },
+  {
+    "from": "financial-sector",
+    "to": "identity",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Banks verify identity."
+  },
+  {
+    "from": "energy",
+    "to": "safety",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Power and water."
+  },
+  {
+    "from": "transport",
+    "to": "safety",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Vehicles and signalling."
+  },
+  {
+    "from": "health",
+    "to": "safety",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Patient safety."
+  },
+  {
+    "from": "health",
+    "to": "safety",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Patient safety."
+  },
+  {
+    "from": "manufacturing",
+    "to": "safety",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Industrial accidents."
+  },
+  {
+    "from": "defense",
+    "to": "secrets-of-the-past",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Classified archives."
+  },
+  {
+    "from": "government",
+    "to": "secrets-of-the-past",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Diplomatic and administrative records."
+  },
+  {
+    "from": "health",
+    "to": "secrets-of-the-past",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Medical histories."
+  },
+  {
+    "from": "civil-society",
+    "to": "secrets-of-the-past",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Sources and private correspondence."
+  },
+  {
+    "from": "households",
+    "to": "secrets-of-the-past",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Private lives."
+  }
+]

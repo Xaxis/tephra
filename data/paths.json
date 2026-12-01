@@ -1,0 +1,77 @@
+[
+  {
+    "id": "open",
+    "label": "Open publication",
+    "short": "Found by open researchers and published at once.",
+    "description": "Academic or independent cryptanalysts find the break and publish it, as happened with SIKE and Rainbow. Everyone learns together, attackers included; nobody gets a head start on fixes.",
+    "start": "open-researchers",
+    "secretBreadth": {
+      "kind": "assumption",
+      "value": 0,
+      "low": 0,
+      "high": 0.01,
+      "confidence": "medium",
+      "basis": "Nobody exploits a break before it is published by people who publish."
+    }
+  },
+  {
+    "id": "coordinated",
+    "label": "Coordinated disclosure",
+    "short": "Reported privately, fixed under embargo, then published.",
+    "description": "Researchers report to the vendor or a coordinator, fixes are prepared under embargo, and the advisory and the fix arrive together, as with ROCA, Heartbleed (partly) and Terrapin.",
+    "start": "cvd-researchers",
+    "secretBreadth": {
+      "kind": "assumption",
+      "value": 0.005,
+      "low": 0,
+      "high": 0.02,
+      "confidence": "low",
+      "basis": "Leaks during an embargo are rare."
+    }
+  },
+  {
+    "id": "allied-held",
+    "label": "Held by an allied agency",
+    "short": "Found by NSA, GCHQ or a peer: disclosed, or retained for operations.",
+    "description": "A signals agency finds the break. Its equities process weighs defense against intelligence value: it may disclose, as NSA did with CurveBall, or keep it, as NSA kept EternalBlue until it was stolen.",
+    "start": "allied-agency",
+    "secretBreadth": {
+      "kind": "assumption",
+      "value": 0.04,
+      "low": 0.01,
+      "high": 0.12,
+      "confidence": "low",
+      "basis": "Retained breaks are used against chosen targets, not broadly."
+    }
+  },
+  {
+    "id": "adversary-held",
+    "label": "Held by an adversary state",
+    "short": "Found by a rival state's service and used quietly.",
+    "description": "A hostile state finds the break and uses it against its targets until someone notices, or until others find it too.",
+    "start": "adversary-agency",
+    "secretBreadth": {
+      "kind": "assumption",
+      "value": 0.08,
+      "low": 0.02,
+      "high": 0.2,
+      "confidence": "low",
+      "basis": "A state uses a held break against many targets, but discreetly."
+    }
+  },
+  {
+    "id": "criminal",
+    "label": "Criminal exploitation",
+    "short": "Found or bought by criminals and monetized fast.",
+    "description": "A criminal group uses the break for money, as wallet-randomness flaws were used to empty Bitcoin wallets. Losses reveal it quickly.",
+    "start": "criminal-group",
+    "secretBreadth": {
+      "kind": "assumption",
+      "value": 0.15,
+      "low": 0.05,
+      "high": 0.35,
+      "confidence": "low",
+      "basis": "Monetization is broad but limited to what can be turned into money."
+    }
+  }
+]

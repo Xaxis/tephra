@@ -1,0 +1,2621 @@
+[
+  {
+    "flags": {},
+    "facets": {
+      "C": [
+        {
+          "part": "key exchange",
+          "configs": [
+            {
+              "id": "x25519mlkem768",
+              "label": "X25519MLKEM768 hybrid",
+              "share": {
+                "kind": "assumption",
+                "value": 0.38,
+                "low": 0.3,
+                "high": 0.5,
+                "confidence": "low",
+                "basis": "TODO: Cloudflare Radar post-quantum share of human HTTPS requests."
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519",
+                "ml-kem"
+              ],
+              "rule": "all",
+              "projection": [
+                {
+                  "year": 2023,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0,
+                    "low": 0,
+                    "high": 0.01,
+                    "confidence": "high",
+                    "basis": "Hybrid post-quantum key exchange was not deployed by default before 2024."
+                  }
+                },
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.85,
+                    "low": 0.6,
+                    "high": 0.95,
+                    "confidence": "low",
+                    "basis": "Projection: browsers and major servers already default to hybrid; the rest follows deprecation deadlines around 2030."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.97,
+                    "low": 0.85,
+                    "high": 1,
+                    "confidence": "low",
+                    "basis": "Projection: quantum-vulnerable key exchange disallowed by 2035 in US federal guidance."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "x25519",
+              "label": "X25519 alone",
+              "share": {
+                "kind": "assumption",
+                "value": 0.5,
+                "low": 0.35,
+                "high": 0.6,
+                "confidence": "low",
+                "basis": "TODO: classical X25519 share."
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ],
+              "projection": [
+                {
+                  "year": 2023,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.85,
+                    "low": 0.75,
+                    "high": 0.92,
+                    "confidence": "low",
+                    "basis": "TODO: X25519 dominated TLS 1.3 key exchange before hybrids."
+                  }
+                },
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.12,
+                    "low": 0.04,
+                    "high": 0.3,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.02,
+                    "low": 0,
+                    "high": 0.1,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "p256",
+              "label": "ECDHE P-256/P-384",
+              "share": {
+                "kind": "assumption",
+                "value": 0.1,
+                "low": 0.05,
+                "high": 0.15,
+                "confidence": "low",
+                "basis": "TODO: NIST-curve ECDHE share."
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ],
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.03,
+                    "low": 0.01,
+                    "high": 0.08,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.01,
+                    "low": 0,
+                    "high": 0.04,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "rsa-kx",
+              "label": "RSA key transport and finite-field DHE",
+              "share": {
+                "kind": "assumption",
+                "value": 0.02,
+                "low": 0.005,
+                "high": 0.05,
+                "confidence": "low",
+                "basis": "TODO: legacy TLS 1.2 RSA and DHE share."
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa",
+                "ffdh"
+              ],
+              "projection": [
+                {
+                  "year": 2015,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.3,
+                    "low": 0.2,
+                    "high": 0.45,
+                    "confidence": "low",
+                    "basis": "TODO: RSA key transport was common before forward secrecy became the norm."
+                  }
+                },
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.005,
+                    "low": 0,
+                    "high": 0.02,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "part": "bulk cipher",
+          "configs": [
+            {
+              "id": "aes128gcm",
+              "label": "AES-128-GCM",
+              "share": {
+                "kind": "assumption",
+                "value": 0.55,
+                "low": 0.4,
+                "high": 0.7,
+                "confidence": "low",
+                "basis": "TODO: share of TLS connections using AES-128-GCM."
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-128"
+              ]
+            },
+            {
+              "id": "aes256gcm",
+              "label": "AES-256-GCM",
+              "share": {
+                "kind": "assumption",
+                "value": 0.3,
+                "low": 0.2,
+                "high": 0.45,
+                "confidence": "low",
+                "basis": "TODO: share of AES-256-GCM."
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-256"
+              ]
+            },
+            {
+              "id": "chacha",
+              "label": "ChaCha20-Poly1305",
+              "share": {
+                "kind": "assumption",
+                "value": 0.15,
+                "low": 0.08,
+                "high": 0.25,
+                "confidence": "low",
+                "basis": "TODO: share of ChaCha20-Poly1305."
+              },
+              "asOf": 2025,
+              "needs": [
+                "chacha20"
+              ]
+            }
+          ]
+        }
+      ],
+      "A": [
+        {
+          "part": "server certificates",
+          "configs": [
+            {
+              "id": "rsa-cert",
+              "label": "RSA server certificates",
+              "share": {
+                "kind": "assumption",
+                "value": 0.6,
+                "low": 0.45,
+                "high": 0.75,
+                "confidence": "low",
+                "basis": "TODO: RSA share of server certificate keys."
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "ecdsa-cert",
+              "label": "ECDSA server certificates",
+              "share": {
+                "kind": "assumption",
+                "value": 0.4,
+                "low": 0.25,
+                "high": 0.55,
+                "confidence": "low",
+                "basis": "TODO: ECDSA share of server certificate keys."
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            }
+          ]
+        },
+        {
+          "part": "handshake hashing",
+          "configs": [
+            {
+              "id": "sha256-hs",
+              "label": "SHA-256 transcript and signature hashing",
+              "share": {
+                "kind": "assumption",
+                "value": 0.9,
+                "low": 0.8,
+                "high": 1,
+                "confidence": "medium",
+                "basis": "TODO: SHA-256 is the default transcript hash in TLS 1.3 suites."
+              },
+              "asOf": 2025,
+              "needs": [
+                "sha256"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "tls",
+    "name": "TLS (HTTPS and most secure connections)",
+    "label": "TLS",
+    "domain": "internet",
+    "summary": "The protocol that encrypts and authenticates web traffic, APIs, email transport and most machine-to-machine connections.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Nearly all internet traffic depends on it."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 30,
+      "low": 12,
+      "high": 72,
+      "confidence": "low",
+      "basis": "TODO: TLS key-exchange migration on the client side happens with browser updates (months), on servers and devices over years."
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 10,
+      "low": 2,
+      "high": 25,
+      "confidence": "low",
+      "basis": "Most web traffic loses sensitivity within years, but logins, health and financial data last longer."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {},
+    "facets": {
+      "C": [
+        {
+          "part": "key exchange",
+          "configs": [
+            {
+              "id": "ssh-pq",
+              "label": "Post-quantum hybrid (mlkem768x25519, sntrup761x25519)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.3,
+                "low": 0.15,
+                "high": 0.5,
+                "confidence": "low",
+                "basis": "TODO: share of SSH sessions negotiating a hybrid KEX."
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519",
+                "ml-kem"
+              ],
+              "rule": "all",
+              "projection": [
+                {
+                  "year": 2021,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0,
+                    "low": 0,
+                    "high": 0.01,
+                    "confidence": "high",
+                    "basis": "No PQ SSH defaults before OpenSSH 9.0 (2022)."
+                  }
+                },
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.8,
+                    "low": 0.5,
+                    "high": 0.95,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ssh-x25519",
+              "label": "curve25519-sha256",
+              "share": {
+                "kind": "assumption",
+                "value": 0.5,
+                "low": 0.35,
+                "high": 0.65,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ],
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.15,
+                    "low": 0.04,
+                    "high": 0.4,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ssh-ecdh",
+              "label": "ECDH on NIST curves",
+              "share": {
+                "kind": "assumption",
+                "value": 0.12,
+                "low": 0.05,
+                "high": 0.2,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ],
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.04,
+                    "low": 0.01,
+                    "high": 0.1,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ssh-dh",
+              "label": "Finite-field DH groups",
+              "share": {
+                "kind": "assumption",
+                "value": 0.08,
+                "low": 0.03,
+                "high": 0.15,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ffdh"
+              ],
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.02,
+                    "low": 0,
+                    "high": 0.06,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "part": "bulk cipher",
+          "configs": [
+            {
+              "id": "ssh-aes",
+              "label": "AES-GCM and AES-CTR",
+              "share": {
+                "kind": "assumption",
+                "value": 0.6,
+                "low": 0.4,
+                "high": 0.75,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-128",
+                "aes-256"
+              ]
+            },
+            {
+              "id": "ssh-chacha",
+              "label": "chacha20-poly1305",
+              "share": {
+                "kind": "assumption",
+                "value": 0.4,
+                "low": 0.25,
+                "high": 0.6,
+                "confidence": "low",
+                "basis": "TODO: OpenSSH's default cipher."
+              },
+              "asOf": 2025,
+              "needs": [
+                "chacha20"
+              ]
+            }
+          ]
+        }
+      ],
+      "A": [
+        {
+          "part": "host and user keys",
+          "configs": [
+            {
+              "id": "ssh-ed25519",
+              "label": "Ed25519 keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.45,
+                "low": 0.3,
+                "high": 0.6,
+                "confidence": "low",
+                "basis": "TODO: share of Ed25519 host keys."
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ]
+            },
+            {
+              "id": "ssh-rsa",
+              "label": "RSA keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.45,
+                "low": 0.3,
+                "high": 0.6,
+                "confidence": "low",
+                "basis": "TODO: share of RSA host keys."
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "ssh-ecdsa",
+              "label": "ECDSA keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.1,
+                "low": 0.05,
+                "high": 0.2,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "ssh",
+    "name": "SSH",
+    "label": "SSH",
+    "domain": "internet",
+    "summary": "Remote administration of servers, routers and cloud machines, and the transport for Git and file transfer.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Administrative access to most of the internet's servers."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 24,
+      "low": 8,
+      "high": 60,
+      "confidence": "low",
+      "basis": "TODO: OpenSSH defaults change with releases; old versions linger on servers and network gear for years."
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 1,
+      "high": 15,
+      "confidence": "low",
+      "basis": "Administrative sessions carry credentials and configuration that stay useful for a few years."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {},
+    "facets": {
+      "C": [
+        {
+          "part": "key exchange",
+          "configs": [
+            {
+              "id": "vpn-dh",
+              "label": "Finite-field DH groups (IKE)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.35,
+                "low": 0.2,
+                "high": 0.5,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ffdh"
+              ]
+            },
+            {
+              "id": "vpn-ecdh",
+              "label": "ECDH on NIST curves (IKE)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.35,
+                "low": 0.2,
+                "high": 0.5,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            },
+            {
+              "id": "vpn-wg",
+              "label": "WireGuard (X25519)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.25,
+                "low": 0.1,
+                "high": 0.4,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ]
+            },
+            {
+              "id": "vpn-pq",
+              "label": "Hybrid post-quantum (RFC 9370, PSK)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.05,
+                "low": 0.01,
+                "high": 0.12,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist",
+                "ml-kem"
+              ],
+              "rule": "all",
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.5,
+                    "low": 0.2,
+                    "high": 0.8,
+                    "confidence": "low",
+                    "basis": "Projection: national-security deadlines push VPN migration first."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "part": "bulk cipher",
+          "configs": [
+            {
+              "id": "vpn-aes",
+              "label": "AES-GCM / AES-CBC",
+              "share": {
+                "kind": "assumption",
+                "value": 0.75,
+                "low": 0.6,
+                "high": 0.85,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-128",
+                "aes-256"
+              ]
+            },
+            {
+              "id": "vpn-chacha",
+              "label": "ChaCha20-Poly1305 (WireGuard)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.25,
+                "low": 0.1,
+                "high": 0.4,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "chacha20"
+              ]
+            }
+          ]
+        }
+      ],
+      "A": [
+        {
+          "part": "peer authentication",
+          "configs": [
+            {
+              "id": "vpn-rsa",
+              "label": "RSA certificates",
+              "share": {
+                "kind": "assumption",
+                "value": 0.5,
+                "low": 0.3,
+                "high": 0.65,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "vpn-ecdsa",
+              "label": "ECDSA certificates",
+              "share": {
+                "kind": "assumption",
+                "value": 0.2,
+                "low": 0.1,
+                "high": 0.35,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            },
+            {
+              "id": "vpn-wgauth",
+              "label": "WireGuard static keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.25,
+                "low": 0.1,
+                "high": 0.4,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "vpn",
+    "name": "IPsec, WireGuard and VPNs",
+    "label": "VPNs",
+    "domain": "internet",
+    "summary": "Site-to-site and remote-access tunnels: IKEv2/IPsec, WireGuard, OpenVPN and the appliances that run them.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Corporate, government and industrial networks are stitched together with them."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 36,
+      "low": 12,
+      "high": 84,
+      "confidence": "low",
+      "basis": "TODO: VPN appliances are patched slowly; CISA has repeatedly issued emergency directives for them."
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 10,
+      "low": 3,
+      "high": 25,
+      "confidence": "low",
+      "basis": "Tunnels carry internal business and government traffic of long sensitivity."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {},
+    "facets": {
+      "A": [
+        {
+          "part": "zone signatures",
+          "configs": [
+            {
+              "id": "dnssec-rsa",
+              "label": "RSA/SHA-256 (algorithm 8)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.6,
+                "low": 0.4,
+                "high": 0.75,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa",
+                "sha256"
+              ]
+            },
+            {
+              "id": "dnssec-ecdsa",
+              "label": "ECDSA P-256 (algorithm 13)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.38,
+                "low": 0.2,
+                "high": 0.55,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist",
+                "sha256"
+              ]
+            },
+            {
+              "id": "dnssec-ed",
+              "label": "Ed25519 (algorithm 15)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.02,
+                "low": 0,
+                "high": 0.05,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "dnssec",
+    "name": "DNSSEC",
+    "label": "DNSSEC",
+    "domain": "internet",
+    "summary": "Signatures on DNS records, from the root zone down. Validated by a minority of resolvers.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 3,
+      "low": 2,
+      "high": 4,
+      "confidence": "low",
+      "basis": "Protects name resolution where validated; most of the internet does not validate."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 24,
+      "low": 12,
+      "high": 60,
+      "confidence": "low",
+      "basis": "TODO: the 2018 root KSK rollover took about two years of planning plus a one-year delay."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {},
+    "facets": {
+      "C": [
+        {
+          "part": "message encryption",
+          "configs": [
+            {
+              "id": "mail-rsa",
+              "label": "RSA (OpenPGP, S/MIME)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.75,
+                "low": 0.6,
+                "high": 0.9,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "mail-ecc",
+              "label": "Elliptic-curve OpenPGP",
+              "share": {
+                "kind": "assumption",
+                "value": 0.25,
+                "low": 0.1,
+                "high": 0.4,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519",
+                "ecc-nist"
+              ]
+            }
+          ]
+        }
+      ],
+      "A": [
+        {
+          "part": "DKIM and message signatures",
+          "configs": [
+            {
+              "id": "dkim-rsa",
+              "label": "RSA DKIM keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.95,
+                "low": 0.85,
+                "high": 1,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa",
+                "sha256"
+              ]
+            },
+            {
+              "id": "dkim-ed",
+              "label": "Ed25519 DKIM keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.05,
+                "low": 0,
+                "high": 0.1,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "email-crypto",
+    "name": "Email signing and encryption",
+    "label": "Email crypto",
+    "domain": "internet",
+    "summary": "DKIM signatures on outgoing mail, and the OpenPGP and S/MIME encryption used by a minority of senders.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 3,
+      "low": 2,
+      "high": 4,
+      "confidence": "low",
+      "basis": "Spoofed DKIM enables convincing phishing; encrypted mail archives hold long-lived secrets."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 24,
+      "low": 6,
+      "high": 60,
+      "confidence": "low",
+      "basis": "TODO: DKIM keys of 1024 bits persisted for years after guidance moved to 2048."
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 15,
+      "low": 5,
+      "high": 30,
+      "confidence": "low",
+      "basis": "Encrypted mail archives are kept for years and stay sensitive."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {},
+    "facets": {
+      "C": [
+        {
+          "part": "handshake and ratchet",
+          "configs": [
+            {
+              "id": "msg-pq",
+              "label": "Hybrid post-quantum (PQXDH, PQ3)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.35,
+                "low": 0.15,
+                "high": 0.6,
+                "confidence": "low",
+                "basis": "TODO: share of E2EE messaging on PQ handshakes (Signal, iMessage)."
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519",
+                "ml-kem"
+              ],
+              "rule": "all",
+              "projection": [
+                {
+                  "year": 2023,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0,
+                    "low": 0,
+                    "high": 0.01,
+                    "confidence": "high",
+                    "basis": "PQXDH shipped in late 2023."
+                  }
+                },
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.9,
+                    "low": 0.6,
+                    "high": 1,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "msg-x25519",
+              "label": "X25519 alone",
+              "share": {
+                "kind": "assumption",
+                "value": 0.55,
+                "low": 0.3,
+                "high": 0.75,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ],
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.08,
+                    "low": 0,
+                    "high": 0.35,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "msg-nist",
+              "label": "NIST-curve protocols (older iMessage, others)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.1,
+                "low": 0.02,
+                "high": 0.2,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ],
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.02,
+                    "low": 0,
+                    "high": 0.08,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "part": "message cipher",
+          "configs": [
+            {
+              "id": "msg-aes",
+              "label": "AES-256",
+              "share": {
+                "kind": "assumption",
+                "value": 0.9,
+                "low": 0.7,
+                "high": 1,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-256"
+              ]
+            },
+            {
+              "id": "msg-other",
+              "label": "Other ciphers",
+              "share": {
+                "kind": "assumption",
+                "value": 0.1,
+                "low": 0,
+                "high": 0.3,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "chacha20"
+              ]
+            }
+          ]
+        }
+      ],
+      "A": [
+        {
+          "part": "identity keys",
+          "configs": [
+            {
+              "id": "msg-ed",
+              "label": "Curve25519 identity keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.85,
+                "low": 0.7,
+                "high": 0.95,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ]
+            },
+            {
+              "id": "msg-ecdsa",
+              "label": "NIST-curve identity keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.15,
+                "low": 0.05,
+                "high": 0.3,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "e2ee-messaging",
+    "name": "End-to-end encrypted messaging protocols",
+    "label": "E2EE messaging",
+    "domain": "people",
+    "summary": "The Signal protocol (Signal, WhatsApp, and others), Apple's iMessage, MLS and Matrix: end-to-end encryption for billions of people.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Private conversations of billions, including journalists, activists and officials."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 9,
+      "low": 3,
+      "high": 24,
+      "confidence": "low",
+      "basis": "TODO: messaging apps auto-update; Signal and iMessage shipped post-quantum handshakes in months."
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 20,
+      "low": 5,
+      "high": 50,
+      "confidence": "low",
+      "basis": "Private conversations can stay sensitive for a lifetime."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {
+      "A": [
+        {
+          "part": "boot keys",
+          "configs": [
+            {
+              "id": "boot-rsa",
+              "label": "RSA-2048 boot keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.8,
+                "low": 0.6,
+                "high": 0.9,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "boot-ecdsa",
+              "label": "ECDSA boot keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.2,
+                "low": 0.1,
+                "high": 0.4,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            }
+          ]
+        },
+        {
+          "part": "image digests",
+          "configs": [
+            {
+              "id": "boot-sha",
+              "label": "SHA-256 digests",
+              "share": {
+                "kind": "assumption",
+                "value": 0.95,
+                "low": 0.85,
+                "high": 1,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "sha256"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "boot-signing",
+    "name": "Secure Boot and firmware signing",
+    "label": "Secure Boot",
+    "domain": "industry",
+    "summary": "Signature checks that let a device boot only trusted firmware and operating systems: UEFI Secure Boot, phone boot chains, embedded bootloaders.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "A forged boot signature gives persistent control below the operating system."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 48,
+      "low": 18,
+      "high": 120,
+      "confidence": "low",
+      "basis": "TODO: boot keys are often fused into hardware; Microsoft's 2011 CA replacement took about three years."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {},
+    "facets": {
+      "A": [
+        {
+          "part": "release signatures",
+          "configs": [
+            {
+              "id": "upd-rsa",
+              "label": "RSA release keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.75,
+                "low": 0.6,
+                "high": 0.9,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "upd-ecdsa",
+              "label": "ECDSA release keys (Sigstore, app stores)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.15,
+                "low": 0.05,
+                "high": 0.25,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            },
+            {
+              "id": "upd-ed",
+              "label": "Ed25519 release keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.1,
+                "low": 0.03,
+                "high": 0.2,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ]
+            }
+          ]
+        },
+        {
+          "part": "digests",
+          "configs": [
+            {
+              "id": "upd-sha",
+              "label": "SHA-256 digests",
+              "share": {
+                "kind": "assumption",
+                "value": 0.95,
+                "low": 0.85,
+                "high": 1,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "sha256"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "update-signing",
+    "name": "Software update and package signing",
+    "label": "Update signing",
+    "domain": "internet",
+    "summary": "Signatures on operating-system updates, Linux packages, app-store apps, browser updates and open-source releases.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Every automatic update trusts these signatures."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 18,
+      "low": 6,
+      "high": 48,
+      "confidence": "low",
+      "basis": "TODO: package ecosystems can rotate keys in months, but old clients pin old keys."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {},
+    "facets": {
+      "A": [
+        {
+          "part": "assertion and token signatures",
+          "configs": [
+            {
+              "id": "pk-es256",
+              "label": "ECDSA P-256 (ES256)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.6,
+                "low": 0.4,
+                "high": 0.75,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            },
+            {
+              "id": "pk-rs256",
+              "label": "RSA (RS256)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.35,
+                "low": 0.2,
+                "high": 0.5,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "pk-ed",
+              "label": "Ed25519 (EdDSA)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.05,
+                "low": 0,
+                "high": 0.12,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "passkeys",
+    "name": "FIDO2, passkeys and token signing",
+    "label": "Passkeys and tokens",
+    "domain": "people",
+    "summary": "WebAuthn passkeys and security keys, and the signed tokens (OAuth, OpenID Connect, SAML) that carry a login from one service to another.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Forged sign-in assertions or tokens open any account."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 18,
+      "low": 6,
+      "high": 48,
+      "confidence": "low",
+      "basis": "TODO: token signing keys rotate quickly; passkeys and security keys are bound to hardware."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {},
+    "facets": {
+      "C": [
+        {
+          "part": "data cipher",
+          "configs": [
+            {
+              "id": "st-aes128",
+              "label": "AES-128 (XTS, GCM)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.35,
+                "low": 0.2,
+                "high": 0.5,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-128"
+              ]
+            },
+            {
+              "id": "st-aes256",
+              "label": "AES-256 (XTS, GCM)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.65,
+                "low": 0.5,
+                "high": 0.8,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-256"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "storage-encryption",
+    "name": "Disk and storage encryption",
+    "label": "Storage encryption",
+    "domain": "people",
+    "summary": "Full-disk encryption on laptops and phones, encrypted databases and cloud storage: symmetric ciphers whose keys are wrapped by TPMs, secure enclaves or KMS.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Data at rest on every modern device and cloud."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 24,
+      "low": 6,
+      "high": 72,
+      "confidence": "low",
+      "basis": "TODO: re-encrypting stored data is slow and often never done."
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 15,
+      "low": 3,
+      "high": 50,
+      "confidence": "low",
+      "basis": "Stored data includes records kept for decades."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {
+      "C": [
+        {
+          "part": "PIN protection",
+          "configs": [
+            {
+              "id": "pin-tdes",
+              "label": "Triple DES PIN blocks",
+              "share": {
+                "kind": "assumption",
+                "value": 0.5,
+                "low": 0.3,
+                "high": 0.7,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "tdes"
+              ]
+            },
+            {
+              "id": "pin-aes",
+              "label": "AES PIN blocks",
+              "share": {
+                "kind": "assumption",
+                "value": 0.3,
+                "low": 0.1,
+                "high": 0.5,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-128"
+              ]
+            },
+            {
+              "id": "pin-rsa",
+              "label": "RSA offline PIN encipherment",
+              "share": {
+                "kind": "assumption",
+                "value": 0.2,
+                "low": 0.05,
+                "high": 0.35,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            }
+          ]
+        }
+      ],
+      "A": [
+        {
+          "part": "offline card authentication",
+          "configs": [
+            {
+              "id": "oda-rsa",
+              "label": "RSA (SDA, DDA, CDA)",
+              "share": {
+                "kind": "assumption",
+                "value": 1,
+                "low": 0.95,
+                "high": 1,
+                "confidence": "medium",
+                "basis": "TODO: EMV offline data authentication uses RSA."
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa",
+                "sha256"
+              ],
+              "note": "Older cards hash with SHA-1; modeled as SHA-256 for simplicity."
+            }
+          ]
+        },
+        {
+          "part": "online cryptograms",
+          "configs": [
+            {
+              "id": "arqc-tdes",
+              "label": "Triple DES cryptograms",
+              "share": {
+                "kind": "assumption",
+                "value": 0.7,
+                "low": 0.5,
+                "high": 0.85,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "tdes"
+              ]
+            },
+            {
+              "id": "arqc-aes",
+              "label": "AES cryptograms",
+              "share": {
+                "kind": "assumption",
+                "value": 0.3,
+                "low": 0.15,
+                "high": 0.5,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-128"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "emv",
+    "name": "EMV chip cards",
+    "label": "EMV cards",
+    "domain": "finance",
+    "summary": "The chip-card protocol: RSA-based offline authentication of cards, and symmetric cryptograms that authorize each transaction online.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Card-present payments worldwide."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 48,
+      "low": 24,
+      "high": 96,
+      "confidence": "low",
+      "basis": "TODO: cards reissue on 3 to 5 year cycles; the US EMV migration took about five years."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {
+      "irreversible": true
+    },
+    "facets": {
+      "A": [
+        {
+          "part": "spending signatures",
+          "configs": [
+            {
+              "id": "cs-secp",
+              "label": "secp256k1 (Bitcoin, Ethereum, most chains)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.9,
+                "low": 0.8,
+                "high": 0.97,
+                "confidence": "low",
+                "basis": "TODO: share of digital-asset value secured by secp256k1."
+              },
+              "asOf": 2025,
+              "needs": [
+                "secp256k1"
+              ]
+            },
+            {
+              "id": "cs-ed",
+              "label": "Ed25519 (Solana and others)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.1,
+                "low": 0.03,
+                "high": 0.2,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "chain-signatures",
+    "name": "Blockchain signatures",
+    "label": "Chain signatures",
+    "domain": "finance",
+    "summary": "The ECDSA and Schnorr signatures that authorize every transaction on Bitcoin, Ethereum and most other chains. A forged signature moves coins irreversibly.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Ownership of every coin is a private key."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 60,
+      "low": 24,
+      "high": 120,
+      "confidence": "low",
+      "basis": "TODO: Bitcoin soft forks took years from proposal to activation, and every holder must then move coins."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {
+      "irreversible": true
+    },
+    "facets": {
+      "A": [
+        {
+          "part": "ledger hashing",
+          "configs": [
+            {
+              "id": "ch-sha",
+              "label": "SHA-256 (double SHA-256)",
+              "share": {
+                "kind": "assumption",
+                "value": 1,
+                "low": 1,
+                "high": 1,
+                "confidence": "high",
+                "basis": "Bitcoin's block headers, transaction ids and proof of work use double SHA-256."
+              },
+              "asOf": 2025,
+              "needs": [
+                "sha256"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "chain-hashing",
+    "name": "Blockchain hashing and proof of work",
+    "label": "Chain hashing",
+    "domain": "finance",
+    "summary": "SHA-256 in Bitcoin's proof of work, block and transaction ids, Merkle trees and addresses.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "The integrity of the Bitcoin ledger."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 48,
+      "low": 24,
+      "high": 120,
+      "confidence": "low",
+      "basis": "A change to Bitcoin's hash function would need a hard fork, never attempted."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {
+      "C": [
+        {
+          "part": "chip access (BAC/PACE)",
+          "configs": [
+            {
+              "id": "pace-ecdh",
+              "label": "PACE with ECDH",
+              "share": {
+                "kind": "assumption",
+                "value": 0.7,
+                "low": 0.5,
+                "high": 0.85,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            },
+            {
+              "id": "pace-dh",
+              "label": "PACE with DH, or BAC",
+              "share": {
+                "kind": "assumption",
+                "value": 0.3,
+                "low": 0.15,
+                "high": 0.5,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ffdh"
+              ]
+            }
+          ]
+        }
+      ],
+      "A": [
+        {
+          "part": "document signatures",
+          "configs": [
+            {
+              "id": "ds-rsa",
+              "label": "RSA document signers",
+              "share": {
+                "kind": "assumption",
+                "value": 0.55,
+                "low": 0.35,
+                "high": 0.7,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "ds-ecdsa",
+              "label": "ECDSA document signers",
+              "share": {
+                "kind": "assumption",
+                "value": 0.45,
+                "low": 0.3,
+                "high": 0.65,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "emrtd",
+    "name": "ePassport and eID chips",
+    "label": "ePassports and eIDs",
+    "domain": "government",
+    "summary": "ICAO 9303 electronic passports and national ID cards: chips signed by each country's document signers, and chip-to-reader key agreement.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Border control and legal identity for over a billion people."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 72,
+      "low": 36,
+      "high": 120,
+      "confidence": "low",
+      "basis": "TODO: passports are valid for up to ten years; Estonia's ROCA response re-keyed ID cards in about five months."
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 10,
+      "low": 5,
+      "high": 20,
+      "confidence": "low",
+      "basis": "Biometric data on the chip stays sensitive for the document's life and beyond."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {},
+    "facets": {
+      "C": [
+        {
+          "part": "key establishment",
+          "configs": [
+            {
+              "id": "cnsa1-kx",
+              "label": "CNSA 1.0 (ECDH P-384, RSA-3072)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.85,
+                "low": 0.6,
+                "high": 0.95,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist",
+                "rsa"
+              ],
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.4,
+                    "low": 0.15,
+                    "high": 0.7,
+                    "confidence": "low",
+                    "basis": "Projection from CNSA 2.0 milestones."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.05,
+                    "low": 0,
+                    "high": 0.2,
+                    "confidence": "low",
+                    "basis": "Projection: CNSA 2.0 completes by 2035."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cnsa2-kx",
+              "label": "CNSA 2.0 (ML-KEM-1024)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.15,
+                "low": 0.05,
+                "high": 0.4,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ml-kem"
+              ],
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.6,
+                    "low": 0.3,
+                    "high": 0.85,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.95,
+                    "low": 0.8,
+                    "high": 1,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "part": "bulk cipher",
+          "configs": [
+            {
+              "id": "cnsa-aes",
+              "label": "AES-256",
+              "share": {
+                "kind": "assumption",
+                "value": 1,
+                "low": 1,
+                "high": 1,
+                "confidence": "high",
+                "basis": "CNSA requires AES-256."
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-256"
+              ]
+            }
+          ]
+        }
+      ],
+      "A": [
+        {
+          "part": "signatures",
+          "configs": [
+            {
+              "id": "cnsa1-sig",
+              "label": "CNSA 1.0 (ECDSA P-384, RSA-3072)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.85,
+                "low": 0.6,
+                "high": 0.95,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist",
+                "rsa"
+              ],
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.4,
+                    "low": 0.15,
+                    "high": 0.7,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.05,
+                    "low": 0,
+                    "high": 0.2,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cnsa2-sig",
+              "label": "CNSA 2.0 (ML-DSA-87, LMS/XMSS)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.15,
+                "low": 0.05,
+                "high": 0.4,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ml-dsa"
+              ],
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.6,
+                    "low": 0.3,
+                    "high": 0.85,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.95,
+                    "low": 0.8,
+                    "high": 1,
+                    "confidence": "low",
+                    "basis": "Projection."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "national-security-crypto",
+    "name": "National security encryption (CNSA)",
+    "label": "CNSA crypto",
+    "domain": "government",
+    "summary": "The algorithms approved for classified and national security systems: CNSA 1.0 (P-384, RSA-3072, AES-256) now moving to CNSA 2.0 (ML-KEM-1024, ML-DSA-87).",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Military and intelligence communications."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 60,
+      "low": 24,
+      "high": 120,
+      "confidence": "low",
+      "basis": "TODO: CNSA 2.0 sets transition dates out to 2033 and 2035."
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 25,
+      "low": 10,
+      "high": 75,
+      "confidence": "medium",
+      "basis": "Classified information is protected for 25 years or more before automatic declassification."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {
+      "A": [
+        {
+          "part": "message and firmware signatures",
+          "configs": [
+            {
+              "id": "v2x-ecdsa",
+              "label": "ECDSA P-256",
+              "share": {
+                "kind": "assumption",
+                "value": 0.8,
+                "low": 0.6,
+                "high": 0.9,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            },
+            {
+              "id": "v2x-rsa",
+              "label": "RSA firmware keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.2,
+                "low": 0.1,
+                "high": 0.4,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "v2x",
+    "name": "Vehicle and V2X security",
+    "label": "V2X and vehicles",
+    "domain": "industry",
+    "summary": "Signed vehicle-to-everything safety messages (IEEE 1609.2) and signed firmware for the dozens of computers in a modern car.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Forged safety messages or firmware reach physical control of vehicles."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 72,
+      "low": 36,
+      "high": 144,
+      "confidence": "low",
+      "basis": "TODO: vehicles stay on the road for well over a decade."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {
+      "A": [
+        {
+          "part": "device authentication",
+          "configs": [
+            {
+              "id": "ics-rsa",
+              "label": "RSA certificates (OPC UA, IEC 62351)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.6,
+                "low": 0.4,
+                "high": 0.8,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "ics-ecc",
+              "label": "ECC certificates",
+              "share": {
+                "kind": "assumption",
+                "value": 0.2,
+                "low": 0.05,
+                "high": 0.35,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            },
+            {
+              "id": "ics-hmac",
+              "label": "HMAC-SHA-256 (DNP3-SA)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.2,
+                "low": 0.05,
+                "high": 0.35,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "sha256"
+              ],
+              "note": "HMAC does not rest on collision resistance; only the preimage scenario touches it."
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "ics-protocols",
+    "name": "Industrial protocol security",
+    "label": "Industrial protocols",
+    "domain": "industry",
+    "summary": "Security layers on industrial control protocols: OPC UA certificates, DNP3 Secure Authentication, IEC 62351. Much industrial traffic still has none.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Control of the grid, water, pipelines and factories."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 96,
+      "low": 36,
+      "high": 180,
+      "confidence": "low",
+      "basis": "TODO: industrial assets run for 20 to 40 years."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {
+      "C": [
+        {
+          "part": "command link encryption",
+          "configs": [
+            {
+              "id": "sat-aes",
+              "label": "AES-256",
+              "share": {
+                "kind": "assumption",
+                "value": 0.8,
+                "low": 0.6,
+                "high": 1,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-256"
+              ]
+            },
+            {
+              "id": "sat-other",
+              "label": "Other or none",
+              "share": {
+                "kind": "assumption",
+                "value": 0.2,
+                "low": 0,
+                "high": 0.4,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-128"
+              ]
+            }
+          ]
+        }
+      ],
+      "A": [
+        {
+          "part": "signal and command authentication",
+          "configs": [
+            {
+              "id": "osnma",
+              "label": "ECDSA P-256 with hash chains (OSNMA)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.5,
+                "low": 0.3,
+                "high": 0.7,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist",
+                "sha256"
+              ]
+            },
+            {
+              "id": "sat-mac",
+              "label": "Symmetric command authentication",
+              "share": {
+                "kind": "assumption",
+                "value": 0.5,
+                "low": 0.3,
+                "high": 0.7,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-256"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "gnss-space",
+    "name": "Satellite links and GNSS authentication",
+    "label": "Space links",
+    "domain": "industry",
+    "summary": "Command links to satellites and the new authenticated navigation signals (Galileo OSNMA) that let receivers reject spoofed positions.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Satellites cannot be recalled to replace keys; navigation underpins timing for grids and networks."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 120,
+      "low": 60,
+      "high": 180,
+      "confidence": "low",
+      "basis": "TODO: satellites fly for about 15 years with the keys they launched with."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {
+      "C": [
+        {
+          "part": "radio encryption (AKA)",
+          "configs": [
+            {
+              "id": "aka-aes",
+              "label": "AES-based MILENAGE and 128-bit ciphers",
+              "share": {
+                "kind": "assumption",
+                "value": 0.95,
+                "low": 0.85,
+                "high": 1,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-128"
+              ]
+            },
+            {
+              "id": "aka-other",
+              "label": "Other algorithms",
+              "share": {
+                "kind": "assumption",
+                "value": 0.05,
+                "low": 0,
+                "high": 0.15,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "aes-256"
+              ]
+            }
+          ]
+        },
+        {
+          "part": "identity concealment (SUCI)",
+          "configs": [
+            {
+              "id": "suci-x",
+              "label": "ECIES Profile A (X25519)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.6,
+                "low": 0.3,
+                "high": 0.8,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ]
+            },
+            {
+              "id": "suci-p",
+              "label": "ECIES Profile B (P-256)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.4,
+                "low": 0.2,
+                "high": 0.7,
+                "confidence": "low",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "cellular",
+    "name": "Mobile network security",
+    "label": "Cellular",
+    "domain": "industry",
+    "summary": "SIM-based authentication and encryption on 4G and 5G (symmetric, with keys in SIMs), and 5G's subscriber-identity concealment (elliptic-curve ECIES).",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Voice, data and SMS for billions; SMS still carries many login codes."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 60,
+      "low": 24,
+      "high": 120,
+      "confidence": "low",
+      "basis": "TODO: SIM and network generations turn over across a decade."
+    },
+    "ring": 2,
+    "kind": "protocol"
+  }
+]

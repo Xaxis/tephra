@@ -1,0 +1,10 @@
+{
+  "name": "tephra",
+  "version": "0.1.0",
+  "schemaVersion": "1.0.0",
+  "updated": "2026-12-01",
+  "license": "CC-BY-4.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-01", "summary": "First dataset: the graph, nine scenarios, the dissemination network." }
+  ]
+}

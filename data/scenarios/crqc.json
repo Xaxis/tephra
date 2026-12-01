@@ -1,0 +1,226 @@
+{
+  "id": "crqc",
+  "title": "A quantum computer breaks public-key cryptography",
+  "short": "RSA, Diffie-Hellman and every elliptic curve fall to a cryptographically relevant quantum computer.",
+  "premise": "Assume a cryptographically relevant quantum computer exists: it recovers private keys from public keys for RSA, finite-field Diffie-Hellman and elliptic curves, at a rate set by its scope. Symmetric ciphers and hashes keep their security margins.",
+  "class": "quantum",
+  "recordedPast": true,
+  "defaultScope": "early",
+  "defaultPath": "allied-held",
+  "defaultYear": 2034,
+  "years": [
+    2027,
+    2045
+  ],
+  "scopes": [
+    {
+      "id": "early",
+      "label": "Early machine",
+      "description": "The first machine: a handful of keys per day, so its owner must choose targets. Capacity grows as more machines come online.",
+      "breaks": [
+        {
+          "node": "rsa",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        },
+        {
+          "node": "ffdh",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        },
+        {
+          "node": "ecc-nist",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        },
+        {
+          "node": "secp256k1",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        },
+        {
+          "node": "curve25519",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.02,
+          "low": 0.005,
+          "high": 0.08,
+          "confidence": "low",
+          "basis": "TODO: resource estimates put an early fault-tolerant machine at hours to days per RSA-2048 key."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 60,
+          "low": 24,
+          "high": 120,
+          "confidence": "low",
+          "basis": "TODO: how fast more and faster machines follow the first."
+        },
+        "describe": "A few keys per day at first; bulk capacity after several years."
+      }
+    },
+    {
+      "id": "mature",
+      "label": "Mature fleet",
+      "description": "Many machines or a much faster one: any exposed public key can be broken on demand.",
+      "breaks": [
+        {
+          "node": "rsa",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        },
+        {
+          "node": "ffdh",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        },
+        {
+          "node": "ecc-nist",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        },
+        {
+          "node": "secp256k1",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        },
+        {
+          "node": "curve25519",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.3,
+          "low": 0.1,
+          "high": 0.6,
+          "confidence": "low",
+          "basis": "A mature fleet starts with substantial capacity."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 18,
+          "low": 6,
+          "high": 36,
+          "confidence": "low",
+          "basis": "Capacity is complete within a couple of years."
+        },
+        "describe": "Thousands of keys per day, rising to any key on demand."
+      }
+    }
+  ],
+  "narrative": [
+    "TODO"
+  ],
+  "precedents": [],
+  "cases": [],
+  "facts": [],
+  "sources": []
+}

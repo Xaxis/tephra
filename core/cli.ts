@@ -95,7 +95,7 @@ switch (cmd) {
       .sort((a, b) => a.s.arrival - b.s.arrival || b.s.peak - a.s.peak);
     for (const { s, n } of rows) {
       console.log(
-        `${String(n?.ring)} ${(n?.id ?? "").padEnd(28)} arrive ${mo(s.arrival).padStart(9)}  peak ${pct(s.peak).padStart(4)} @ ${String(s.peakMonth).padStart(3)}  recovered ${mo(s.recovered).padStart(9)}  past ${pct(s.past).padStart(4)}  ${s.recoverability}`,
+        `${String(n?.ring)} ${(n?.id ?? "").padEnd(28)} arrive ${mo(s.arrival).padStart(9)}  peak ${pct(s.peak).padStart(4)} @ ${String(s.peakMonth).padStart(3)}  recovered ${mo(s.recovered).padStart(9)}  past ${pct(s.past).padStart(4)}  ${s.recoverability}${s.permanent.length ? ` (permanent: ${s.permanent.join(", ")})` : ""}`,
       );
     }
     if (r.rings) {

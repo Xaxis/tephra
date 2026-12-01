@@ -1,0 +1,747 @@
+[
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "web",
+    "name": "The web",
+    "label": "The web",
+    "domain": "internet",
+    "summary": "Websites, web apps and the APIs behind phone apps.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "The interface to most services."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 12,
+      "low": 4,
+      "high": 36,
+      "confidence": "low",
+      "basis": "TODO: server software and certificates turn over in months at large sites, years at small ones."
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "cloud",
+    "name": "Cloud platforms",
+    "label": "Cloud",
+    "domain": "internet",
+    "summary": "The hyperscale clouds and SaaS platforms where most organizations now run.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Concentrated: a handful of providers host a large share of the world's computing."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 9,
+      "low": 3,
+      "high": 24,
+      "confidence": "low",
+      "basis": "TODO: providers control their own stack and can roll changes fleet-wide quickly."
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "software-supply",
+    "name": "Software updates and supply chain",
+    "label": "Software updates",
+    "domain": "internet",
+    "summary": "How every device and server gets new code: OS updates, package managers, app stores, CI/CD pipelines.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "A forged update is the fastest way to compromise everything at once."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 18,
+      "low": 6,
+      "high": 48,
+      "confidence": "low",
+      "basis": "TODO: update channels can re-key, but clients pinned to old keys must first be updated."
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "remote-admin",
+    "name": "Remote administration",
+    "label": "Remote admin",
+    "domain": "internet",
+    "summary": "How operators reach servers, routers and cloud machines.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Administrative access is the key to everything else."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 18,
+      "low": 6,
+      "high": 48,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "dns",
+    "name": "The Domain Name System",
+    "label": "DNS",
+    "domain": "internet",
+    "summary": "Name resolution for every connection.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Every connection starts with a lookup."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 24,
+      "low": 12,
+      "high": 60,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "email",
+    "name": "Email",
+    "label": "Email",
+    "domain": "internet",
+    "summary": "Business and personal mail, and the archives of it.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Still the backbone of business communication and account recovery."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 24,
+      "low": 6,
+      "high": 60,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "enterprise-it",
+    "name": "Enterprise networks and identity",
+    "label": "Enterprise IT",
+    "domain": "internet",
+    "summary": "Corporate networks, directory services, device management and remote access.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "How organizations run day to day."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 24,
+      "low": 9,
+      "high": 60,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {
+      "irreversible": false
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "card-payments",
+    "name": "Card payments",
+    "label": "Card payments",
+    "domain": "finance",
+    "summary": "Card-present and online card transactions through the card networks.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Everyday commerce."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 36,
+      "low": 12,
+      "high": 72,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {
+      "irreversible": true
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "interbank",
+    "name": "Interbank messaging and settlement",
+    "label": "Interbank",
+    "domain": "finance",
+    "summary": "SWIFT, Fedwire, TARGET2 and the other systems that move money between banks.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Trillions of dollars a day; settled payments are final."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 24,
+      "low": 9,
+      "high": 60,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "online-banking",
+    "name": "Online and mobile banking",
+    "label": "Online banking",
+    "domain": "finance",
+    "summary": "Customer access to accounts, transfers and payments apps.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Retail access to money."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 12,
+      "low": 4,
+      "high": 36,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {
+      "irreversible": true
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "bitcoin",
+    "name": "Bitcoin",
+    "label": "Bitcoin",
+    "domain": "finance",
+    "summary": "The largest digital asset, secured by secp256k1 signatures and SHA-256 proof of work.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "A large store of value held by individuals, funds and companies."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 72,
+      "low": 24,
+      "high": 144,
+      "confidence": "low",
+      "basis": "TODO: a quantum-safe soft fork plus migration of every coin."
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {
+      "irreversible": true
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "smart-chains",
+    "name": "Ethereum and smart-contract chains",
+    "label": "Smart chains",
+    "domain": "finance",
+    "summary": "Ethereum and other account-based chains, with their stablecoins, bridges and decentralized finance.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Hundreds of billions in assets, including dollar stablecoins."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 48,
+      "low": 18,
+      "high": 120,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {
+      "irreversible": true
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "custody",
+    "name": "Exchanges and custodians",
+    "label": "Exchanges",
+    "domain": "finance",
+    "summary": "Where most people hold digital assets: exchanges, custodians, and the ETF custodians behind them.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Concentrated holdings in hot and cold wallets."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 12,
+      "low": 3,
+      "high": 36,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "id-documents",
+    "name": "Passports and ID cards",
+    "label": "ID documents",
+    "domain": "government",
+    "summary": "Machine-readable travel documents and national eID cards, and the border systems that check them.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Who a person is, at borders and in law."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 72,
+      "low": 24,
+      "high": 120,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "e-government",
+    "name": "E-government and digital identity",
+    "label": "E-government",
+    "domain": "government",
+    "summary": "Online tax, benefits, voting (in Estonia), health portals and digital-identity wallets.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Citizens' access to the state."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 24,
+      "low": 9,
+      "high": 60,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "classified-comms",
+    "name": "Military and classified communications",
+    "label": "Classified comms",
+    "domain": "government",
+    "summary": "Command, intelligence and diplomatic networks.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "National security."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 48,
+      "low": 18,
+      "high": 96,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "grid-ics",
+    "name": "Industrial control and the grid",
+    "label": "Grid and ICS",
+    "domain": "industry",
+    "summary": "SCADA and control systems for power, water, oil and gas, and manufacturing.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Physical processes people's safety depends on."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 96,
+      "low": 36,
+      "high": 180,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "iot",
+    "name": "IoT and embedded devices",
+    "label": "IoT",
+    "domain": "industry",
+    "summary": "Cameras, routers, meters, building systems and the billions of small computers in everything.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 3,
+      "low": 2,
+      "high": 4,
+      "confidence": "low",
+      "basis": "Individually small, collectively vast and rarely updated."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 84,
+      "low": 36,
+      "high": 180,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "satellites",
+    "name": "Satellites and navigation",
+    "label": "Satellites",
+    "domain": "industry",
+    "summary": "Communications and Earth-observation satellites, and the navigation signals (GPS, Galileo) used for position and time.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Timing for networks and grids; positioning for transport."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 120,
+      "low": 60,
+      "high": 180,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "vehicles",
+    "name": "Vehicles and transport systems",
+    "label": "Vehicles",
+    "domain": "industry",
+    "summary": "Connected cars, V2X roadside systems, rail signalling and aviation datalinks.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Physical safety in motion."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 96,
+      "low": 48,
+      "high": 180,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "mobile-networks",
+    "name": "Mobile networks",
+    "label": "Mobile networks",
+    "domain": "industry",
+    "summary": "The operators' radio and core networks.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Connectivity for nearly everyone."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 48,
+      "low": 18,
+      "high": 96,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "health-it",
+    "name": "Health records and medical devices",
+    "label": "Health IT",
+    "domain": "people",
+    "summary": "Hospital systems, electronic health records and connected medical devices.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Patient safety and lifelong-sensitive records."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 48,
+      "low": 18,
+      "high": 120,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "messaging",
+    "name": "Private messaging",
+    "label": "Messaging",
+    "domain": "people",
+    "summary": "Signal, WhatsApp, iMessage and other chat apps.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "The private conversations of billions."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 9,
+      "low": 3,
+      "high": 24,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "personal-devices",
+    "name": "Phones and personal computers",
+    "label": "Personal devices",
+    "domain": "people",
+    "summary": "The phones and laptops people carry, and what is stored on them.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Everyone's data and credentials."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 36,
+      "low": 12,
+      "high": 72,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "accounts",
+    "name": "Online accounts and sign-in",
+    "label": "Accounts",
+    "domain": "people",
+    "summary": "Email, social, shopping and work accounts, and the single sign-on systems that link them.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "The keys to people's digital lives."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 12,
+      "low": 4,
+      "high": 36,
+      "confidence": "low",
+      "basis": "TODO"
+    },
+    "ring": 3,
+    "kind": "system"
+  }
+]

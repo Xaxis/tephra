@@ -1,0 +1,121 @@
+{
+  "id": "aes",
+  "title": "A practical attack on AES",
+  "short": "AES keys can be recovered from ciphertext at practical cost.",
+  "premise": "Assume a cryptanalytic advance recovers AES keys from captured ciphertext at a cost within reach of a large agency. Public-key cryptography and hashes are unaffected.",
+  "class": "symmetric",
+  "recordedPast": true,
+  "defaultScope": "aes-128",
+  "defaultPath": "allied-held",
+  "defaultYear": 2030,
+  "years": [
+    2026,
+    2045
+  ],
+  "scopes": [
+    {
+      "id": "aes-128",
+      "label": "AES-128 only",
+      "description": "The 128-bit variant falls; AES-256 keeps enough margin.",
+      "breaks": [
+        {
+          "node": "aes-128",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.03,
+          "low": 0.005,
+          "high": 0.1,
+          "confidence": "low",
+          "basis": "A first attack on a cipher this studied would cost a great deal per key."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 48,
+          "low": 12,
+          "high": 120,
+          "confidence": "low",
+          "basis": "Specialized hardware lowers cost over years."
+        },
+        "describe": "One key at a time, at great cost, at first."
+      }
+    },
+    {
+      "id": "all-aes",
+      "label": "Every key size",
+      "description": "AES-128 and AES-256 both fall.",
+      "breaks": [
+        {
+          "node": "aes-128",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        },
+        {
+          "node": "aes-256",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.02,
+          "low": 0.005,
+          "high": 0.08,
+          "confidence": "low",
+          "basis": "As for AES-128."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 60,
+          "low": 12,
+          "high": 120,
+          "confidence": "low",
+          "basis": "As for AES-128."
+        },
+        "describe": "One key at a time, at great cost, at first."
+      }
+    }
+  ],
+  "narrative": [
+    "TODO"
+  ],
+  "precedents": [],
+  "cases": [],
+  "facts": [],
+  "sources": []
+}

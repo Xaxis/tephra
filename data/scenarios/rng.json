@@ -1,0 +1,147 @@
+{
+  "id": "rng",
+  "title": "Randomness fails at scale",
+  "short": "Keys and nonces from a widely used random number generator become predictable to someone.",
+  "premise": "Assume the random numbers from a widely used source are predictable to an attacker, because of a backdoor or a bug, for keys and nonces generated while the flaw is present. The algorithms themselves are sound.",
+  "class": "randomness",
+  "recordedPast": true,
+  "defaultScope": "drbg-backdoor",
+  "defaultPath": "adversary-held",
+  "defaultYear": 2027,
+  "years": [
+    2026,
+    2040
+  ],
+  "scopes": [
+    {
+      "id": "drbg-backdoor",
+      "label": "Backdoored generator standard",
+      "description": "A standardized generator design carries a secret trapdoor, as Dual_EC_DRBG was shown to permit. Only the holder of the trapdoor can predict outputs.",
+      "breaks": [
+        {
+          "node": "drbg",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 0.15,
+            "low": 0.03,
+            "high": 0.4,
+            "confidence": "low",
+            "basis": "TODO: share of deployments that would use one specific generator; Dual_EC was the default only in some products."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 1,
+          "low": 1,
+          "high": 1,
+          "confidence": "high",
+          "basis": "Prediction is cheap for the trapdoor holder."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 0,
+          "low": 0,
+          "high": 0,
+          "confidence": "high",
+          "basis": "Immediate."
+        },
+        "describe": "Cheap for the holder of the trapdoor; impossible for everyone else."
+      }
+    },
+    {
+      "id": "os-entropy",
+      "label": "Entropy failure in a major OS or library",
+      "description": "A bug strips the entropy from a dominant platform's generator for a period, as the Debian OpenSSL bug did for 20 months.",
+      "breaks": [
+        {
+          "node": "os-entropy",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 0.25,
+            "low": 0.05,
+            "high": 0.5,
+            "confidence": "low",
+            "basis": "TODO: share of keys generated on the affected platform during the flawed window."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 1,
+          "low": 1,
+          "high": 1,
+          "confidence": "high",
+          "basis": "Weak keys can be enumerated cheaply once the flaw is known."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 0,
+          "low": 0,
+          "high": 0,
+          "confidence": "high",
+          "basis": "Immediate."
+        },
+        "describe": "Affected keys can be enumerated on a laptop."
+      }
+    },
+    {
+      "id": "hw-rng",
+      "label": "Weak hardware generator in a common chip",
+      "description": "A widely used chip's entropy source is weak, as Infineon's key generation was in ROCA.",
+      "breaks": [
+        {
+          "node": "hw-rng",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 0.2,
+            "low": 0.05,
+            "high": 0.5,
+            "confidence": "low",
+            "basis": "TODO: share of secure elements from the affected vendor."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.3,
+          "low": 0.05,
+          "high": 1,
+          "confidence": "low",
+          "basis": "Per-key cost depends on the flaw; ROCA cost thousands of dollars of cloud time per 2048-bit key."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 12,
+          "low": 0,
+          "high": 36,
+          "confidence": "low",
+          "basis": "Optimizations follow publication."
+        },
+        "describe": "Moderate cost per key."
+      }
+    }
+  ],
+  "narrative": [
+    "TODO"
+  ],
+  "precedents": [],
+  "cases": [],
+  "facts": [],
+  "sources": []
+}

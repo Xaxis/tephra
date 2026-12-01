@@ -1,0 +1,145 @@
+{
+  "id": "pki",
+  "title": "A root of trust is compromised",
+  "short": "A root CA's key, an HSM vendor's fleet or a platform's code-signing key falls into the wrong hands.",
+  "premise": "Assume an attacker obtains the private key of a major trust anchor, or can extract keys from a vendor's deployed HSMs. Every algorithm is sound; the keys themselves are lost.",
+  "class": "trust",
+  "recordedPast": false,
+  "defaultScope": "root-ca",
+  "defaultPath": "adversary-held",
+  "defaultYear": 2027,
+  "years": [
+    2026,
+    2035
+  ],
+  "scopes": [
+    {
+      "id": "root-ca",
+      "label": "A major root CA",
+      "description": "A widely trusted CA's signing key is stolen. Any trusted CA can issue a certificate for any domain, so every site is impersonable until the CA is distrusted.",
+      "breaks": [
+        {
+          "node": "web-pki",
+          "modes": [
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 0.85,
+            "low": 0.6,
+            "high": 1,
+            "confidence": "low",
+            "basis": "Certificate Transparency and pinning catch some misuse; otherwise any name can be impersonated."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 1,
+          "low": 1,
+          "high": 1,
+          "confidence": "high",
+          "basis": "Issuing certificates costs nothing."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 0,
+          "low": 0,
+          "high": 0,
+          "confidence": "high",
+          "basis": "Immediate."
+        },
+        "describe": "Certificates for any name, on demand."
+      }
+    },
+    {
+      "id": "hsm-fleet",
+      "label": "An HSM vendor's fleet",
+      "description": "A vulnerability or backdoor lets keys be extracted from one vendor's deployed HSMs.",
+      "breaks": [
+        {
+          "node": "hsm",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 0.35,
+            "low": 0.15,
+            "high": 0.6,
+            "confidence": "low",
+            "basis": "TODO: one vendor's share of the HSM market."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.2,
+          "low": 0.05,
+          "high": 0.5,
+          "confidence": "low",
+          "basis": "Extraction needs access to each HSM or its network."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 12,
+          "low": 3,
+          "high": 36,
+          "confidence": "low",
+          "basis": "Access is gained site by site."
+        },
+        "describe": "Site by site."
+      }
+    },
+    {
+      "id": "code-signing-key",
+      "label": "A platform code-signing key",
+      "description": "A major platform vendor's signing key is stolen, as Microsoft's consumer signing key was in the Storm-0558 intrusion.",
+      "breaks": [
+        {
+          "node": "code-signing",
+          "modes": [
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 0.5,
+            "low": 0.2,
+            "high": 0.8,
+            "confidence": "low",
+            "basis": "One major platform's share of devices."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 1,
+          "low": 1,
+          "high": 1,
+          "confidence": "high",
+          "basis": "Signing costs nothing."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 0,
+          "low": 0,
+          "high": 0,
+          "confidence": "high",
+          "basis": "Immediate."
+        },
+        "describe": "Signed malware on demand."
+      }
+    }
+  ],
+  "narrative": [
+    "TODO"
+  ],
+  "precedents": [],
+  "cases": [],
+  "facts": [],
+  "sources": []
+}

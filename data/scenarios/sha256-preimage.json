@@ -1,0 +1,64 @@
+{
+  "id": "sha256-preimage",
+  "title": "SHA-256 preimages become practical",
+  "short": "Given a SHA-256 hash, an input that produces it can be found: commitments, addresses and proof of work stop meaning what they mean.",
+  "premise": "Assume second preimages for SHA-256 can be computed at practical cost: given any existing message, a different one with the same hash can be found. This is far stronger than a collision and has no historical precedent for a standard hash.",
+  "class": "hash",
+  "recordedPast": false,
+  "defaultScope": "second-preimage",
+  "defaultPath": "open",
+  "defaultYear": 2035,
+  "years": [
+    2026,
+    2050
+  ],
+  "scopes": [
+    {
+      "id": "second-preimage",
+      "label": "Second preimages",
+      "description": "Existing signatures, certificates, Merkle proofs and transaction ids can be matched by forgeries.",
+      "breaks": [
+        {
+          "node": "sha256",
+          "modes": [
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.1,
+          "low": 0.02,
+          "high": 0.4,
+          "confidence": "low",
+          "basis": "A first preimage attack would be costly per target."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 24,
+          "low": 6,
+          "high": 60,
+          "confidence": "low",
+          "basis": "Costs fall with optimization."
+        },
+        "describe": "Costly per target at first."
+      }
+    }
+  ],
+  "narrative": [
+    "TODO"
+  ],
+  "precedents": [],
+  "cases": [],
+  "facts": [],
+  "sources": []
+}

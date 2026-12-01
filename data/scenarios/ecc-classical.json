@@ -1,0 +1,147 @@
+{
+  "id": "ecc-classical",
+  "title": "A classical break of an elliptic curve",
+  "short": "A new classical algorithm solves discrete logarithms on one curve family, with no quantum computer needed.",
+  "premise": "Assume a classical algorithm solves the elliptic-curve discrete logarithm problem on one curve family at practical cost: private keys can be computed from public keys on ordinary hardware. Other curves, RSA and post-quantum algorithms are unaffected.",
+  "class": "classical-math",
+  "recordedPast": true,
+  "defaultScope": "secp256k1",
+  "defaultPath": "open",
+  "defaultYear": 2027,
+  "years": [
+    2026,
+    2040
+  ],
+  "scopes": [
+    {
+      "id": "secp256k1",
+      "label": "secp256k1",
+      "description": "The Bitcoin and Ethereum curve falls. Its use outside digital assets is small.",
+      "breaks": [
+        {
+          "node": "secp256k1",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.4,
+          "low": 0.1,
+          "high": 0.8,
+          "confidence": "low",
+          "basis": "A practical classical algorithm still costs compute per key at first."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 6,
+          "low": 1,
+          "high": 24,
+          "confidence": "low",
+          "basis": "Implementations and hardware improve fast once an algorithm is public."
+        },
+        "describe": "Hours of cluster time per key at first, then minutes."
+      }
+    },
+    {
+      "id": "curve25519",
+      "label": "Curve25519 (X25519, Ed25519)",
+      "description": "The curve behind most modern key exchange and many signature systems falls. Hybrid post-quantum key exchange still holds.",
+      "breaks": [
+        {
+          "node": "curve25519",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.4,
+          "low": 0.1,
+          "high": 0.8,
+          "confidence": "low",
+          "basis": "As for secp256k1."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 6,
+          "low": 1,
+          "high": 24,
+          "confidence": "low",
+          "basis": "As for secp256k1."
+        },
+        "describe": "Hours of cluster time per key at first, then minutes."
+      }
+    },
+    {
+      "id": "nist-curves",
+      "label": "NIST P-curves",
+      "description": "P-256 and P-384 fall: certificates, passkeys, smart cards, vehicles and national-security systems.",
+      "breaks": [
+        {
+          "node": "ecc-nist",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.4,
+          "low": 0.1,
+          "high": 0.8,
+          "confidence": "low",
+          "basis": "As for secp256k1."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 6,
+          "low": 1,
+          "high": 24,
+          "confidence": "low",
+          "basis": "As for secp256k1."
+        },
+        "describe": "Hours of cluster time per key at first, then minutes."
+      }
+    }
+  ],
+  "narrative": [
+    "TODO"
+  ],
+  "precedents": [],
+  "cases": [],
+  "facts": [],
+  "sources": []
+}

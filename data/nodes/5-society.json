@@ -1,0 +1,128 @@
+[
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "private-life",
+    "name": "Private communication",
+    "label": "Private life",
+    "domain": "people",
+    "summary": "The ability to speak, write and store things privately.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "A precondition of free expression."
+    },
+    "ring": 5,
+    "kind": "society"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "money",
+    "name": "Money and settlement",
+    "label": "Money",
+    "domain": "finance",
+    "summary": "Confidence that payments are genuine and final.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "The economy runs on it."
+    },
+    "ring": 5,
+    "kind": "society"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "software-trust",
+    "name": "Trust in software",
+    "label": "Software trust",
+    "domain": "internet",
+    "summary": "Confidence that the code running on devices is what its makers shipped.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Every digital system depends on it."
+    },
+    "ring": 5,
+    "kind": "society"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "identity",
+    "name": "Identity and borders",
+    "label": "Identity",
+    "domain": "government",
+    "summary": "Proving who someone is, to a border guard, a bank or a court.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Legal personhood in a digital state."
+    },
+    "ring": 5,
+    "kind": "society"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "safety",
+    "name": "Physical safety",
+    "label": "Safety",
+    "domain": "industry",
+    "summary": "Power that stays on, vehicles that obey their drivers, devices that keep patients alive.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Lives."
+    },
+    "ring": 5,
+    "kind": "society"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "secrets-of-the-past",
+    "name": "Secrets of the past",
+    "label": "Past secrets",
+    "domain": "government",
+    "summary": "Everything encrypted in the past that someone recorded: diplomatic cables, sources, medical histories, private lives.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Cannot be remediated once read."
+    },
+    "ring": 5,
+    "kind": "society"
+  }
+]

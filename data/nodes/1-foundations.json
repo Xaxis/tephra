@@ -1,0 +1,412 @@
+[
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "openssl-family",
+    "name": "OpenSSL and its forks",
+    "label": "OpenSSL family",
+    "domain": "internet",
+    "kind": "library",
+    "summary": "OpenSSL, BoringSSL and LibreSSL: the library code that terminates most server-side TLS and backs OpenSSH, VPNs and countless products.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "A failure here reaches most internet servers at once, as Heartbleed showed."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 2,
+      "low": 0.5,
+      "high": 6,
+      "confidence": "medium",
+      "basis": "TODO: Heartbleed patch curve: most large sites patched within days, a long tail of embedded devices for years."
+    },
+    "ring": 1
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "platform-crypto",
+    "name": "Platform and runtime crypto",
+    "label": "Platform crypto",
+    "domain": "internet",
+    "kind": "library",
+    "summary": "The verifiers and libraries built into operating systems and runtimes: Windows CryptoAPI and SChannel, Apple corecrypto, Android, Java, Go, NSS.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Every application on a platform trusts its verifier; CurveBall and Psychic Signatures broke signature checks for whole platforms."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 1.5,
+      "low": 0.5,
+      "high": 6,
+      "confidence": "medium",
+      "basis": "TODO: platform updates ship monthly; Patch Tuesday and auto-update push most desktops within weeks."
+    },
+    "ring": 1
+  },
+  {
+    "flags": {},
+    "facets": {
+      "A": [
+        {
+          "part": "root and intermediate signatures",
+          "configs": [
+            {
+              "id": "rsa-roots",
+              "label": "RSA roots and intermediates",
+              "share": {
+                "kind": "assumption",
+                "value": 0.8,
+                "low": 0.65,
+                "high": 0.9,
+                "confidence": "low",
+                "basis": "TODO: share of Web PKI chains signed with RSA."
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "ecdsa-roots",
+              "label": "ECDSA P-256/P-384 chains",
+              "share": {
+                "kind": "assumption",
+                "value": 0.2,
+                "low": 0.1,
+                "high": 0.35,
+                "confidence": "low",
+                "basis": "TODO: share of chains signed with ECDSA."
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            }
+          ]
+        },
+        {
+          "part": "certificate hashing",
+          "configs": [
+            {
+              "id": "sha256-certs",
+              "label": "SHA-256 signatures",
+              "share": {
+                "kind": "assumption",
+                "value": 0.98,
+                "low": 0.95,
+                "high": 1,
+                "confidence": "medium",
+                "basis": "TODO: SHA-256 dominates certificate signatures since SHA-1 was retired."
+              },
+              "asOf": 2025,
+              "needs": [
+                "sha256"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "web-pki",
+    "name": "The Web PKI",
+    "label": "Web PKI",
+    "domain": "internet",
+    "kind": "trust",
+    "summary": "The certificate authorities and browser root stores that vouch for every HTTPS site. Any trusted CA can issue a certificate for any name.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Every HTTPS identity rests on it; a forged certificate lets an attacker impersonate any site."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 18,
+      "low": 6,
+      "high": 48,
+      "confidence": "low",
+      "basis": "TODO: re-keying or replacing a root takes years of root-store inclusion; distrust of a CA is faster (months)."
+    },
+    "ring": 1
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {
+      "A": [
+        {
+          "part": "signing keys",
+          "configs": [
+            {
+              "id": "rsa-codesign",
+              "label": "RSA signing keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.85,
+                "low": 0.7,
+                "high": 0.95,
+                "confidence": "low",
+                "basis": "TODO: Authenticode, Apple, UEFI and most package keys are RSA."
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "ecdsa-codesign",
+              "label": "ECDSA signing keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.1,
+                "low": 0.03,
+                "high": 0.2,
+                "confidence": "low",
+                "basis": "TODO: Sigstore and some app stores use ECDSA."
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            },
+            {
+              "id": "ed25519-codesign",
+              "label": "Ed25519 signing keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.05,
+                "low": 0.01,
+                "high": 0.1,
+                "confidence": "low",
+                "basis": "TODO: some package ecosystems sign with Ed25519."
+              },
+              "asOf": 2025,
+              "needs": [
+                "curve25519"
+              ]
+            }
+          ]
+        },
+        {
+          "part": "digests",
+          "configs": [
+            {
+              "id": "sha256-digests",
+              "label": "SHA-256 digests",
+              "share": {
+                "kind": "assumption",
+                "value": 0.97,
+                "low": 0.9,
+                "high": 1,
+                "confidence": "medium",
+                "basis": "TODO: SHA-256 digests in signed code."
+              },
+              "asOf": 2025,
+              "needs": [
+                "sha256"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "code-signing",
+    "name": "Code-signing PKI",
+    "label": "Code signing",
+    "domain": "internet",
+    "kind": "trust",
+    "summary": "The keys and certificates that sign operating systems, drivers, firmware, packages and app-store software.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "A forged code signature lets malware install as a trusted update, on every device that trusts that key."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 30,
+      "low": 12,
+      "high": 72,
+      "confidence": "low",
+      "basis": "TODO: re-keying code signing roots is slow; Microsoft's Secure Boot 2011 CA replacement spans 2023 to 2026."
+    },
+    "ring": 1
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {
+      "A": [
+        {
+          "part": "CA signatures",
+          "configs": [
+            {
+              "id": "rsa-gov",
+              "label": "RSA CAs",
+              "share": {
+                "kind": "assumption",
+                "value": 0.65,
+                "low": 0.5,
+                "high": 0.8,
+                "confidence": "low",
+                "basis": "TODO: RSA dominates enterprise and many national CAs."
+              },
+              "asOf": 2025,
+              "needs": [
+                "rsa"
+              ]
+            },
+            {
+              "id": "ecdsa-gov",
+              "label": "ECDSA CAs (NIST and Brainpool curves)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.35,
+                "low": 0.2,
+                "high": 0.5,
+                "confidence": "low",
+                "basis": "TODO: ECDSA in newer national hierarchies."
+              },
+              "asOf": 2025,
+              "needs": [
+                "ecc-nist"
+              ]
+            }
+          ]
+        },
+        {
+          "part": "digests",
+          "configs": [
+            {
+              "id": "sha256-gov",
+              "label": "SHA-256 digests",
+              "share": {
+                "kind": "assumption",
+                "value": 0.95,
+                "low": 0.85,
+                "high": 1,
+                "confidence": "medium",
+                "basis": "TODO"
+              },
+              "asOf": 2025,
+              "needs": [
+                "sha256"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [],
+    "sources": [],
+    "id": "gov-pki",
+    "name": "Government and enterprise PKI",
+    "label": "Gov and corp PKI",
+    "domain": "government",
+    "kind": "trust",
+    "summary": "Private certificate hierarchies: national ID and passport authorities, smart-card logins (PIV, CAC), Active Directory Certificate Services, SCMS for vehicles.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Identity documents, government logins and corporate device trust rest on it."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 36,
+      "low": 12,
+      "high": 96,
+      "confidence": "low",
+      "basis": "TODO: national CA hierarchies re-key on multi-year cycles; Estonia's ROCA response re-keyed cards over months."
+    },
+    "ring": 1
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "hsm",
+    "name": "HSMs and cloud key management",
+    "label": "HSMs and KMS",
+    "domain": "finance",
+    "kind": "hardware",
+    "summary": "Hardware security modules and the cloud key-management services built on them: where banks, CAs, payment networks and clouds keep their most valuable keys.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "The keys that sign certificates, settle payments and wrap cloud data live here."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 18,
+      "low": 6,
+      "high": 48,
+      "confidence": "low",
+      "basis": "TODO: HSM fleet replacement and key ceremonies take months to years."
+    },
+    "ring": 1
+  },
+  {
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "secure-elements",
+    "name": "Secure elements, smart cards and TPMs",
+    "label": "Secure elements",
+    "domain": "people",
+    "kind": "hardware",
+    "summary": "The chips that hold keys in cards, passports, SIMs, phones, laptops (TPMs) and security keys. Their firmware usually cannot be updated.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Billions of chips; a flaw means physical replacement, as ROCA and EUCLEAK showed."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 36,
+      "low": 12,
+      "high": 84,
+      "confidence": "low",
+      "basis": "TODO: ROCA-affected cards and TPMs were replaced over years; cards reissue on 3 to 5 year cycles."
+    },
+    "ring": 1
+  }
+]

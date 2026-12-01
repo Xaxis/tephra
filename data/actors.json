@@ -1,0 +1,128 @@
+[
+  {
+    "id": "world",
+    "name": "Everyone else looking",
+    "label": "Everyone else",
+    "group": "discoverers",
+    "kind": "researcher",
+    "seed": true,
+    "summary": "Researchers and services around the world working on the same problems. Any of them may find the same break independently."
+  },
+  {
+    "id": "open-researchers",
+    "name": "Open researchers",
+    "label": "Open researchers",
+    "group": "discoverers",
+    "kind": "academia",
+    "summary": "Academic and independent cryptanalysts who publish their results, usually on IACR ePrint or at conferences."
+  },
+  {
+    "id": "cvd-researchers",
+    "name": "Researchers reporting privately",
+    "label": "Private reporters",
+    "group": "discoverers",
+    "kind": "researcher",
+    "summary": "Researchers and vendor security teams who report a flaw privately and agree an embargo before going public."
+  },
+  {
+    "id": "allied-agency",
+    "name": "Allied signals agency",
+    "label": "Allied agency",
+    "group": "discoverers",
+    "kind": "agency",
+    "summary": "NSA, GCHQ and their Five Eyes peers: agencies with both a code-making and a code-breaking mission."
+  },
+  {
+    "id": "adversary-agency",
+    "name": "Adversary state service",
+    "label": "Adversary state",
+    "group": "discoverers",
+    "kind": "adversary",
+    "hostile": true,
+    "summary": "A rival state's intelligence or military service that finds a break and keeps it."
+  },
+  {
+    "id": "criminal-group",
+    "name": "Criminal group",
+    "label": "Criminals",
+    "group": "discoverers",
+    "kind": "criminal",
+    "hostile": true,
+    "summary": "A financially motivated group that finds or buys a break and monetizes it."
+  },
+  {
+    "id": "equities-board",
+    "name": "Equities review",
+    "label": "Equities review",
+    "group": "gatekeepers",
+    "kind": "government",
+    "summary": "The interagency process (the US Vulnerabilities Equities Process, GCHQ's equities process and peers) that decides whether a government-found flaw is disclosed or retained."
+  },
+  {
+    "id": "retained",
+    "name": "Retained for operations",
+    "label": "Retained",
+    "group": "gatekeepers",
+    "kind": "agency",
+    "summary": "A break the agency keeps for intelligence or military use, re-reviewed periodically."
+  },
+  {
+    "id": "coordinators",
+    "name": "Coordinators",
+    "label": "Coordinators",
+    "group": "gatekeepers",
+    "kind": "coordinator",
+    "summary": "CERT/CC, CISA, national CERTs and the CVE program: they route reports to vendors and set disclosure dates."
+  },
+  {
+    "id": "standards",
+    "name": "Standards bodies",
+    "label": "Standards bodies",
+    "group": "gatekeepers",
+    "kind": "standards",
+    "summary": "NIST, the IETF and its research group CFRG, ISO and EMVCo: they withdraw, deprecate and replace algorithms."
+  },
+  {
+    "id": "vendors",
+    "name": "Vendors and maintainers",
+    "label": "Vendors",
+    "group": "builders",
+    "kind": "vendor",
+    "summary": "Companies and open-source maintainers who ship the affected code."
+  },
+  {
+    "id": "embargo-partners",
+    "name": "Embargo partners",
+    "label": "Embargo partners",
+    "group": "builders",
+    "kind": "operator",
+    "summary": "Those told early so fixes are ready on disclosure day: Linux distributions, cloud providers, security vendors in programs like Microsoft's MAPP."
+  },
+  {
+    "id": "fix-released",
+    "name": "Fix or mitigation released",
+    "label": "Fix released",
+    "group": "builders",
+    "kind": "vendor",
+    "isFix": true,
+    "summary": "A patch, a configuration change, or migration guidance is out. For a mathematical break, this is when replacement can begin."
+  },
+  {
+    "id": "public",
+    "name": "The public record",
+    "label": "Public",
+    "group": "world",
+    "kind": "public",
+    "isPublic": true,
+    "summary": "Published: an advisory, a paper, a news story or a leak. From here everyone knows, including attackers."
+  },
+  {
+    "id": "adversaries",
+    "name": "Hostile actors",
+    "label": "Hostile actors",
+    "group": "world",
+    "kind": "adversary",
+    "hostile": true,
+    "summary": "Hostile states and criminals beyond the original discoverer."
+  }
+]

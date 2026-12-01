@@ -1,0 +1,198 @@
+{
+  "id": "pqc-break",
+  "title": "A post-quantum standard falls after migration",
+  "short": "ML-KEM, ML-DSA or SLH-DSA is broken classically, after the world has started moving to it.",
+  "premise": "Assume a classical attack breaks one of NIST's post-quantum standards at practical cost after deployment has begun, as SIKE and Rainbow were broken late in NIST's competition. Classical algorithms keep their pre-quantum security.",
+  "class": "pqc",
+  "recordedPast": true,
+  "defaultScope": "ml-kem",
+  "defaultPath": "open",
+  "defaultYear": 2031,
+  "years": [
+    2026,
+    2045
+  ],
+  "scopes": [
+    {
+      "id": "ml-kem",
+      "label": "ML-KEM",
+      "description": "The key-encapsulation standard falls. Hybrid key exchange keeps its classical half.",
+      "breaks": [
+        {
+          "node": "ml-kem",
+          "modes": [
+            "C"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.6,
+          "low": 0.2,
+          "high": 1,
+          "confidence": "low",
+          "basis": "TODO: the SIKE break ran in about an hour on one core."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 3,
+          "low": 0,
+          "high": 12,
+          "confidence": "low",
+          "basis": "Public attack code would follow quickly."
+        },
+        "describe": "Practical on ordinary hardware."
+      }
+    },
+    {
+      "id": "ml-dsa",
+      "label": "ML-DSA",
+      "description": "The lattice signature standard falls: post-quantum certificates and firmware signed with it can be forged.",
+      "breaks": [
+        {
+          "node": "ml-dsa",
+          "modes": [
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.6,
+          "low": 0.2,
+          "high": 1,
+          "confidence": "low",
+          "basis": "TODO: Rainbow's break took a weekend on a laptop."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 3,
+          "low": 0,
+          "high": 12,
+          "confidence": "low",
+          "basis": "As above."
+        },
+        "describe": "Practical on ordinary hardware."
+      }
+    },
+    {
+      "id": "module-lattice",
+      "label": "Both (module lattices)",
+      "description": "A structural attack on module lattices takes down ML-KEM and ML-DSA together.",
+      "breaks": [
+        {
+          "node": "ml-kem",
+          "modes": [
+            "C"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        },
+        {
+          "node": "ml-dsa",
+          "modes": [
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.4,
+          "low": 0.1,
+          "high": 0.8,
+          "confidence": "low",
+          "basis": "A deeper attack may cost more at first."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 6,
+          "low": 1,
+          "high": 24,
+          "confidence": "low",
+          "basis": "As above."
+        },
+        "describe": "Practical on clusters, then ordinary hardware."
+      }
+    },
+    {
+      "id": "slh-dsa",
+      "label": "SLH-DSA",
+      "description": "The hash-based signature standard falls; it rests only on hash-function assumptions, so this implies a hash weakness too.",
+      "breaks": [
+        {
+          "node": "slh-dsa",
+          "modes": [
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 1,
+            "low": 1,
+            "high": 1,
+            "confidence": "high",
+            "basis": "The premise: the primitive is broken outright."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.3,
+          "low": 0.05,
+          "high": 0.6,
+          "confidence": "low",
+          "basis": "Hash-based schemes are conservative; a break would likely be costly."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 12,
+          "low": 3,
+          "high": 36,
+          "confidence": "low",
+          "basis": "As above."
+        },
+        "describe": "Costly per signature at first."
+      }
+    }
+  ],
+  "narrative": [
+    "TODO"
+  ],
+  "precedents": [],
+  "cases": [],
+  "facts": [],
+  "sources": []
+}

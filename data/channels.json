@@ -1,0 +1,922 @@
+[
+  {
+    "id": "world-rediscovers-hostile",
+    "from": "world",
+    "to": "adversaries",
+    "kind": "rediscover",
+    "label": "An adversary finds it independently",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "ref",
+        "ref": "adversary-rediscovery-per-year"
+      }
+    },
+    "onlyIfSecret": true
+  },
+  {
+    "id": "world-rediscovers-open",
+    "from": "world",
+    "to": "open-researchers",
+    "kind": "rediscover",
+    "label": "Open researchers find it independently",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "ref",
+        "ref": "open-rediscovery-per-year"
+      }
+    },
+    "onlyIfSecret": true
+  },
+  {
+    "id": "open-publishes",
+    "from": "open-researchers",
+    "to": "public",
+    "kind": "publish",
+    "label": "Published openly",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 21,
+        "low": 3,
+        "high": 60,
+        "confidence": "low",
+        "basis": "TODO: SIKE and Rainbow went straight to ePrint."
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 90,
+        "low": 30,
+        "high": 240,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    }
+  },
+  {
+    "id": "open-tells-standards",
+    "from": "open-researchers",
+    "to": "standards",
+    "kind": "notify",
+    "label": "Tells the standards body",
+    "p": {
+      "kind": "assumption",
+      "value": 0.7,
+      "low": 0.4,
+      "high": 0.95,
+      "confidence": "low",
+      "basis": "Researchers breaking a standard usually notify its maintainers."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 7,
+        "low": 1,
+        "high": 30,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 30,
+        "low": 10,
+        "high": 90,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    }
+  },
+  {
+    "id": "cvd-reports-vendor",
+    "from": "cvd-researchers",
+    "to": "vendors",
+    "kind": "report",
+    "label": "Reports to the vendor",
+    "p": {
+      "kind": "assumption",
+      "value": 0.95,
+      "low": 0.8,
+      "high": 1,
+      "confidence": "medium",
+      "basis": "Coordinated disclosure starts with the vendor."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 7,
+        "low": 1,
+        "high": 30,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 30,
+        "low": 7,
+        "high": 90,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    }
+  },
+  {
+    "id": "cvd-reports-coordinator",
+    "from": "cvd-researchers",
+    "to": "coordinators",
+    "kind": "report",
+    "label": "Reports to a coordinator",
+    "p": {
+      "kind": "assumption",
+      "value": 0.4,
+      "low": 0.1,
+      "high": 0.7,
+      "confidence": "low",
+      "basis": "Many reports go through CERT/CC or a national CERT."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 14,
+        "low": 3,
+        "high": 45,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 60,
+        "low": 20,
+        "high": 120,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    }
+  },
+  {
+    "id": "cvd-publishes",
+    "from": "cvd-researchers",
+    "to": "public",
+    "kind": "advisory",
+    "label": "Coordinated disclosure date",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "ref",
+        "ref": "embargo-days"
+      },
+      "p90Days": {
+        "kind": "ref",
+        "ref": "embargo-days",
+        "scale": 2.5
+      }
+    },
+    "onlyIfSecret": true
+  },
+  {
+    "id": "agency-submits",
+    "from": "allied-agency",
+    "to": "equities-board",
+    "kind": "review",
+    "label": "Submitted for equities review",
+    "p": {
+      "kind": "assumption",
+      "value": 0.85,
+      "low": 0.5,
+      "high": 1,
+      "confidence": "low",
+      "basis": "TODO: the VEP charter requires submission, with exceptions."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 30,
+        "low": 7,
+        "high": 120,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 120,
+        "low": 30,
+        "high": 365,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    },
+    "group": "submit"
+  },
+  {
+    "id": "agency-keeps",
+    "from": "allied-agency",
+    "to": "retained",
+    "kind": "retain",
+    "label": "Kept without review",
+    "p": {
+      "kind": "assumption",
+      "value": 0.15,
+      "low": 0,
+      "high": 0.5,
+      "confidence": "low",
+      "basis": "TODO: exceptions in the charter (partner-shared, NDA-restricted)."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 30,
+        "low": 7,
+        "high": 120,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 120,
+        "low": 30,
+        "high": 365,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    },
+    "group": "submit"
+  },
+  {
+    "id": "board-discloses",
+    "from": "equities-board",
+    "to": "vendors",
+    "kind": "notify",
+    "label": "Disclosed to the vendor",
+    "p": {
+      "kind": "ref",
+      "ref": "equities-disclose-share"
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "ref",
+        "ref": "equities-review-days"
+      },
+      "p90Days": {
+        "kind": "ref",
+        "ref": "equities-review-days",
+        "scale": 3
+      }
+    },
+    "group": "decide"
+  },
+  {
+    "id": "board-retains",
+    "from": "equities-board",
+    "to": "retained",
+    "kind": "retain",
+    "label": "Retained for operations",
+    "p": {
+      "kind": "ref",
+      "ref": "equities-disclose-share",
+      "complement": true
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "ref",
+        "ref": "equities-review-days"
+      },
+      "p90Days": {
+        "kind": "ref",
+        "ref": "equities-review-days",
+        "scale": 3
+      }
+    },
+    "group": "decide",
+    "note": "One minus the disclosure share."
+  },
+  {
+    "id": "retained-released",
+    "from": "retained",
+    "to": "vendors",
+    "kind": "notify",
+    "label": "Released after re-review",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "ref",
+        "ref": "release-after-hold-per-year"
+      }
+    }
+  },
+  {
+    "id": "retained-quiet-guidance",
+    "from": "retained",
+    "to": "standards",
+    "kind": "notify",
+    "label": "Pushes migration without saying why",
+    "p": {
+      "kind": "assumption",
+      "value": 0.3,
+      "low": 0.05,
+      "high": 0.6,
+      "confidence": "low",
+      "basis": "TODO: NSA's 2015 move away from Suite B elliptic curves came without public explanation."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 365,
+        "low": 90,
+        "high": 1095,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 1460,
+        "low": 365,
+        "high": 3000,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    }
+  },
+  {
+    "id": "retained-stolen",
+    "from": "retained",
+    "to": "adversaries",
+    "kind": "leak",
+    "label": "Stolen or leaked to adversaries",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "ref",
+        "ref": "agency-leak-per-year"
+      }
+    }
+  },
+  {
+    "id": "retained-leaked-public",
+    "from": "retained",
+    "to": "public",
+    "kind": "leak",
+    "label": "Leaked publicly",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "ref",
+        "ref": "agency-leak-per-year",
+        "scale": 0.6
+      }
+    }
+  },
+  {
+    "id": "retained-detected",
+    "from": "retained",
+    "to": "public",
+    "kind": "detect",
+    "label": "Use detected in the wild",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "ref",
+        "ref": "secret-use-detection-per-year"
+      }
+    },
+    "onlyIfSecret": true
+  },
+  {
+    "id": "coordinator-to-vendor",
+    "from": "coordinators",
+    "to": "vendors",
+    "kind": "coordinate",
+    "label": "Routes to the vendor",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 10,
+        "low": 2,
+        "high": 30,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 45,
+        "low": 10,
+        "high": 120,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    }
+  },
+  {
+    "id": "standards-to-vendors",
+    "from": "standards",
+    "to": "vendors",
+    "kind": "notify",
+    "label": "Tells implementers",
+    "p": {
+      "kind": "assumption",
+      "value": 0.8,
+      "low": 0.5,
+      "high": 1,
+      "confidence": "low",
+      "basis": "Standards bodies notify implementers of breaks."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 30,
+        "low": 7,
+        "high": 90,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 120,
+        "low": 30,
+        "high": 365,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    }
+  },
+  {
+    "id": "standards-deprecate",
+    "from": "standards",
+    "to": "public",
+    "kind": "advisory",
+    "label": "Deprecates the algorithm publicly",
+    "p": {
+      "kind": "assumption",
+      "value": 0.85,
+      "low": 0.5,
+      "high": 1,
+      "confidence": "low",
+      "basis": "Standards processes are public."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 90,
+        "low": 14,
+        "high": 365,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 365,
+        "low": 90,
+        "high": 1095,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    },
+    "onlyIfSecret": true
+  },
+  {
+    "id": "vendor-tells-partners",
+    "from": "vendors",
+    "to": "embargo-partners",
+    "kind": "share",
+    "label": "Shares with embargo partners",
+    "p": {
+      "kind": "assumption",
+      "value": 0.7,
+      "low": 0.3,
+      "high": 0.95,
+      "confidence": "low",
+      "basis": "Large vendors pre-notify distributions and security partners."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 14,
+        "low": 3,
+        "high": 45,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 45,
+        "low": 10,
+        "high": 120,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    }
+  },
+  {
+    "id": "vendor-fixes",
+    "from": "vendors",
+    "to": "fix-released",
+    "kind": "fix",
+    "label": "Ships a fix or mitigation",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "ref",
+        "ref": "vendor-fix-days"
+      },
+      "p90Days": {
+        "kind": "ref",
+        "ref": "vendor-fix-days",
+        "scale": 4
+      }
+    }
+  },
+  {
+    "id": "vendor-advisory",
+    "from": "vendors",
+    "to": "public",
+    "kind": "advisory",
+    "label": "Publishes an advisory",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "ref",
+        "ref": "embargo-days"
+      },
+      "p90Days": {
+        "kind": "ref",
+        "ref": "embargo-days",
+        "scale": 2.5
+      }
+    },
+    "onlyIfSecret": true
+  },
+  {
+    "id": "partner-leak",
+    "from": "embargo-partners",
+    "to": "adversaries",
+    "kind": "leak",
+    "label": "Leaks before the embargo ends",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "ref",
+        "ref": "partner-leak-per-year"
+      }
+    },
+    "onlyIfSecret": true
+  },
+  {
+    "id": "fix-reveals",
+    "from": "fix-released",
+    "to": "public",
+    "kind": "advisory",
+    "label": "The fix reveals the flaw",
+    "p": {
+      "kind": "assumption",
+      "value": 0.9,
+      "low": 0.6,
+      "high": 1,
+      "confidence": "low",
+      "basis": "Patches are diffed and mitigation guidance is public."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 3,
+        "low": 0,
+        "high": 14,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 30,
+        "low": 7,
+        "high": 90,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    },
+    "onlyIfSecret": true
+  },
+  {
+    "id": "public-exploited",
+    "from": "public",
+    "to": "adversaries",
+    "kind": "exploit",
+    "label": "Attackers act on the disclosure",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "ref",
+        "ref": "exploit-after-public-days"
+      },
+      "p90Days": {
+        "kind": "ref",
+        "ref": "exploit-after-public-days",
+        "scale": 6
+      }
+    }
+  },
+  {
+    "id": "public-to-vendors",
+    "from": "public",
+    "to": "vendors",
+    "kind": "notify",
+    "label": "Vendors learn from the news",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 3,
+        "low": 0,
+        "high": 14,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 21,
+        "low": 7,
+        "high": 60,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    }
+  },
+  {
+    "id": "public-to-standards",
+    "from": "public",
+    "to": "standards",
+    "kind": "notify",
+    "label": "Standards bodies respond",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "lognormal",
+      "medianDays": {
+        "kind": "assumption",
+        "value": 14,
+        "low": 2,
+        "high": 60,
+        "confidence": "low",
+        "basis": "TODO"
+      },
+      "p90Days": {
+        "kind": "assumption",
+        "value": 90,
+        "low": 30,
+        "high": 240,
+        "confidence": "low",
+        "basis": "TODO"
+      }
+    }
+  },
+  {
+    "id": "hostile-detected",
+    "from": "adversaries",
+    "to": "public",
+    "kind": "detect",
+    "label": "Exploitation detected",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "ref",
+        "ref": "wild-detection-per-year"
+      }
+    },
+    "onlyIfSecret": true
+  },
+  {
+    "id": "adversary-state-detected",
+    "from": "adversary-agency",
+    "to": "public",
+    "kind": "detect",
+    "label": "Discreet use detected",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "ref",
+        "ref": "secret-use-detection-per-year"
+      }
+    },
+    "onlyIfSecret": true
+  },
+  {
+    "id": "adversary-state-shares",
+    "from": "adversary-agency",
+    "to": "adversaries",
+    "kind": "share",
+    "label": "Shared with or stolen by others",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "assumption",
+        "value": 0.15,
+        "low": 0.03,
+        "high": 0.5,
+        "confidence": "low",
+        "basis": "TODO: state tools spread to allies, contractors and thieves."
+      }
+    }
+  },
+  {
+    "id": "criminal-detected",
+    "from": "criminal-group",
+    "to": "public",
+    "kind": "detect",
+    "label": "Losses reveal the break",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "ref",
+        "ref": "criminal-detection-per-year"
+      }
+    },
+    "onlyIfSecret": true
+  },
+  {
+    "id": "criminal-sells",
+    "from": "criminal-group",
+    "to": "adversaries",
+    "kind": "share",
+    "label": "Sold or copied",
+    "p": {
+      "kind": "assumption",
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "confidence": "high",
+      "basis": "Always, once the source knows."
+    },
+    "delay": {
+      "dist": "exponential",
+      "perYear": {
+        "kind": "assumption",
+        "value": 1,
+        "low": 0.3,
+        "high": 4,
+        "confidence": "low",
+        "basis": "Criminal tools spread through markets."
+      }
+    }
+  }
+]

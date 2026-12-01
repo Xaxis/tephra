@@ -74,7 +74,10 @@ export class Values {
 
   /** The value of an inline or referenced quantity. */
   q(x: Quantity): number {
-    if (x.kind === "ref") return this.a(x.ref) * x.scale;
+    if (x.kind === "ref") {
+      const v = this.a(x.ref) * x.scale;
+      return x.complement ? 1 - v : v;
+    }
     const hit = this.cache.get(x);
     if (hit !== undefined) return hit;
     let v = x.value;
@@ -91,7 +94,8 @@ export function central(x: Quantity, assumptions: Map<string, Assumption>): numb
   if (x.kind === "ref") {
     const a = assumptions.get(x.ref);
     if (!a) throw new Error(`unknown assumption ${x.ref}`);
-    return a.value * x.scale;
+    const v = a.value * x.scale;
+    return x.complement ? 1 - v : v;
   }
   return x.value;
 }

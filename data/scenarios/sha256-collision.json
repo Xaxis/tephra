@@ -1,0 +1,64 @@
+{
+  "id": "sha256-collision",
+  "title": "SHA-256 collisions become practical",
+  "short": "Two different inputs with the same SHA-256 hash can be made on demand, including with chosen prefixes.",
+  "premise": "Assume chosen-prefix collisions for SHA-256 cost about what a SHA-1 chosen-prefix collision cost in 2020: within reach of a well-funded group. Preimages remain infeasible, so existing hashes and HMAC stay safe.",
+  "class": "hash",
+  "recordedPast": false,
+  "defaultScope": "chosen-prefix",
+  "defaultPath": "open",
+  "defaultYear": 2030,
+  "years": [
+    2026,
+    2045
+  ],
+  "scopes": [
+    {
+      "id": "chosen-prefix",
+      "label": "Chosen-prefix collisions",
+      "description": "An attacker can craft a benign and a malicious document with the same hash, get the benign one signed, and reuse the signature.",
+      "breaks": [
+        {
+          "node": "sha256",
+          "modes": [
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 0.7,
+            "low": 0.4,
+            "high": 0.9,
+            "confidence": "low",
+            "basis": "Collisions do not touch HMAC, key derivation or existing signatures, only new signatures over attacker-influenced content."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 0.1,
+          "low": 0.02,
+          "high": 0.3,
+          "confidence": "low",
+          "basis": "TODO: SHA-1 chosen-prefix collisions cost about $45k in 2020 after the first collision cost far more."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 24,
+          "low": 6,
+          "high": 60,
+          "confidence": "low",
+          "basis": "TODO: collision cost fell several-fold within three years for SHA-1."
+        },
+        "describe": "A costly computation per collision at first, falling with optimization."
+      }
+    }
+  ],
+  "narrative": [
+    "TODO"
+  ],
+  "precedents": [],
+  "cases": [],
+  "facts": [],
+  "sources": []
+}

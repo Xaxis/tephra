@@ -116,6 +116,10 @@
             "scale": {
               "default": 1,
               "type": "number"
+            },
+            "complement": {
+              "default": false,
+              "type": "boolean"
             }
           },
           "required": [

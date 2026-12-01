@@ -103,6 +103,8 @@ export const RefQuantity = z.object({
   kind: z.literal("ref"),
   ref: Id,
   scale: z.number().default(1),
+  /** Use one minus the scaled value (the other branch of a choice). */
+  complement: z.boolean().default(false),
 });
 
 export const Quantity = z.discriminatedUnion("kind", [RecordQuantity, AssumedQuantity, RefQuantity]);
@@ -491,9 +493,9 @@ export const ResponseOption = z.object({
 });
 
 export const Assets = z.object({
-  summary: z.array(Prose).min(1),
-  exposures: z.array(Exposure).min(1),
-  responses: z.array(ResponseOption).min(1),
+  summary: z.array(Prose).default([]),
+  exposures: z.array(Exposure).default([]),
+  responses: z.array(ResponseOption).default([]),
   precedents: z.array(Prose).default([]),
   facts: z.array(Id).default([]),
 });

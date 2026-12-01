@@ -1,0 +1,254 @@
+[
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "financial-sector",
+    "name": "Banking and finance",
+    "label": "Finance",
+    "domain": "finance",
+    "summary": "Banks, payment networks, insurers and markets.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "A designated critical infrastructure sector; losses compound through settlement."
+    },
+    "ring": 4,
+    "kind": "sector"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "digital-assets",
+    "name": "Digital-asset holders",
+    "label": "Digital assets",
+    "domain": "finance",
+    "summary": "Individuals, funds, companies and states holding cryptocurrencies.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 3,
+      "low": 2,
+      "high": 4,
+      "confidence": "low",
+      "basis": "Large but not yet systemic for the wider economy."
+    },
+    "ring": 4,
+    "kind": "sector"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "government",
+    "name": "Government and public services",
+    "label": "Government",
+    "domain": "government",
+    "summary": "Civilian government, tax, benefits, borders and courts.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "The state's ability to function and to prove identity."
+    },
+    "ring": 4,
+    "kind": "sector"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "defense",
+    "name": "Defense and intelligence",
+    "label": "Defense",
+    "domain": "government",
+    "summary": "Militaries, intelligence services and their contractors.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "National security."
+    },
+    "ring": 4,
+    "kind": "sector"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "tech-sector",
+    "name": "Technology and cloud",
+    "label": "Technology",
+    "domain": "internet",
+    "summary": "Software vendors, cloud providers and online platforms.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Every other sector runs on it."
+    },
+    "ring": 4,
+    "kind": "sector"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "telecom",
+    "name": "Telecommunications",
+    "label": "Telecom",
+    "domain": "internet",
+    "summary": "Fixed and mobile operators and internet carriers.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "The networks everything else uses."
+    },
+    "ring": 4,
+    "kind": "sector"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "energy",
+    "name": "Energy and utilities",
+    "label": "Energy",
+    "domain": "industry",
+    "summary": "Electricity, gas, oil and water.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Lifeline sector."
+    },
+    "ring": 4,
+    "kind": "sector"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "transport",
+    "name": "Transport and logistics",
+    "label": "Transport",
+    "domain": "industry",
+    "summary": "Road, rail, air, shipping and the logistics chains they carry.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Movement of people and goods."
+    },
+    "ring": 4,
+    "kind": "sector"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "manufacturing",
+    "name": "Manufacturing and industry",
+    "label": "Manufacturing",
+    "domain": "industry",
+    "summary": "Factories, chemicals and industrial production.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 3,
+      "low": 2,
+      "high": 4,
+      "confidence": "low",
+      "basis": "Production and supply chains."
+    },
+    "ring": 4,
+    "kind": "sector"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "health",
+    "name": "Health and care",
+    "label": "Health",
+    "domain": "people",
+    "summary": "Hospitals, clinics, insurers and public health.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 4,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Life and death; records sensitive for a lifetime."
+    },
+    "ring": 4,
+    "kind": "sector"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "households",
+    "name": "Households and individuals",
+    "label": "Households",
+    "domain": "people",
+    "summary": "People, in their homes and on their phones.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Everyone."
+    },
+    "ring": 4,
+    "kind": "sector"
+  },
+  {
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [],
+    "id": "civil-society",
+    "name": "Journalism and civil society",
+    "label": "Civil society",
+    "domain": "people",
+    "summary": "Reporters, sources, activists, lawyers and dissidents.",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Source protection and safety depend on confidentiality that must last decades."
+    },
+    "ring": 4,
+    "kind": "sector"
+  }
+]

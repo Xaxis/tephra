@@ -1,0 +1,146 @@
+{
+  "id": "library",
+  "title": "A dominant crypto library fails",
+  "short": "An implementation flaw in the code everyone shares, not in the mathematics.",
+  "premise": "Assume a severe implementation flaw in a dominant cryptographic library or platform verifier: keys leak from memory, forged signatures verify, or a backdoor ships through the supply chain. The algorithms are sound; the code is not.",
+  "class": "implementation",
+  "recordedPast": false,
+  "defaultScope": "memory-disclosure",
+  "defaultPath": "coordinated",
+  "defaultYear": 2027,
+  "years": [
+    2026,
+    2035
+  ],
+  "scopes": [
+    {
+      "id": "memory-disclosure",
+      "label": "Key-leaking memory disclosure",
+      "description": "A Heartbleed-class bug lets anyone read server memory, including private keys and session data.",
+      "breaks": [
+        {
+          "node": "openssl-family",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 0.8,
+            "low": 0.5,
+            "high": 1,
+            "confidence": "low",
+            "basis": "Most deployments of the affected versions are exposed until patched."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 1,
+          "low": 1,
+          "high": 1,
+          "confidence": "high",
+          "basis": "Exploitation is cheap and scriptable."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 0,
+          "low": 0,
+          "high": 0,
+          "confidence": "high",
+          "basis": "Immediate."
+        },
+        "describe": "Anyone with a script, against any reachable server."
+      }
+    },
+    {
+      "id": "verifier-bypass",
+      "label": "Signature-verification bypass",
+      "description": "A platform's verifier accepts forged signatures, as Windows CryptoAPI did (CurveBall) and Java did (Psychic Signatures).",
+      "breaks": [
+        {
+          "node": "platform-crypto",
+          "modes": [
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 0.6,
+            "low": 0.3,
+            "high": 0.9,
+            "confidence": "low",
+            "basis": "One major platform's verifier, used by most software on it."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 1,
+          "low": 1,
+          "high": 1,
+          "confidence": "high",
+          "basis": "Forging takes no special compute."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 0,
+          "low": 0,
+          "high": 0,
+          "confidence": "high",
+          "basis": "Immediate."
+        },
+        "describe": "Forgeries on demand."
+      }
+    },
+    {
+      "id": "supply-chain",
+      "label": "Supply-chain backdoor",
+      "description": "A backdoor is slipped into a widely shipped library release, as the xz-utils backdoor nearly was in 2024.",
+      "breaks": [
+        {
+          "node": "openssl-family",
+          "modes": [
+            "C",
+            "A"
+          ],
+          "severity": {
+            "kind": "assumption",
+            "value": 0.4,
+            "low": 0.1,
+            "high": 0.8,
+            "confidence": "low",
+            "basis": "Only releases and distributions that picked up the backdoored version."
+          }
+        }
+      ],
+      "capacity": {
+        "start": {
+          "kind": "assumption",
+          "value": 1,
+          "low": 1,
+          "high": 1,
+          "confidence": "high",
+          "basis": "The backdoor's owner has full use."
+        },
+        "rampMonths": {
+          "kind": "assumption",
+          "value": 0,
+          "low": 0,
+          "high": 0,
+          "confidence": "high",
+          "basis": "Immediate."
+        },
+        "describe": "Full control for whoever planted it."
+      }
+    }
+  ],
+  "narrative": [
+    "TODO"
+  ],
+  "precedents": [],
+  "cases": [],
+  "facts": [],
+  "sources": []
+}

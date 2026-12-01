@@ -99,61 +99,70 @@ export function resolve(g: Graph, p: FalloutParams): Resolved {
   return { scenario, scope, pathId, year };
 }
 
-/** Deployment share of a configuration in a (fractional) calendar year, before normalizing. */
-function shareAt(c: Config, year: number, v: Values, shiftYears: number): number {
-  const anchors = [{ year: c.asOf, share: v.q(c.share) }];
-  for (const a of c.projection) anchors.push({ year: a.year, share: v.q(a.share) });
-  anchors.sort((a, b) => a.year - b.year);
-  // Projections (anchors after the record) move with the migration-delay slider; records do not.
-  const pts = anchors.map((a) => ({ year: a.year > c.asOf ? a.year + shiftYears : a.year, share: a.share }));
+/** A configuration's share anchors, resolved: records stay put, projections move with the slider. */
+function anchors(c: Config, v: Values, shiftYears: number): { year: number; share: number }[] {
+  const pts = [{ year: c.asOf, share: v.q(c.share) }];
+  for (const a of c.projection) {
+    pts.push({ year: a.year > c.asOf ? a.year + shiftYears : a.year, share: v.q(a.share) });
+  }
+  return pts.sort((a, b) => a.year - b.year);
+}
+
+/** Linear interpolation through anchors, flat beyond the ends, never negative. */
+function interp(pts: { year: number; share: number }[], year: number): number {
   const first = pts[0] as { year: number; share: number };
   if (year <= first.year) return Math.max(0, first.share);
   for (let i = 1; i < pts.length; i++) {
     const b = pts[i] as { year: number; share: number };
-    const a = pts[i - 1] as { year: number; share: number };
-    if (year <= b.year) return Math.max(0, a.share + ((b.share - a.share) * (year - a.year)) / (b.year - a.year));
+    if (year <= b.year) {
+      const a = pts[i - 1] as { year: number; share: number };
+      return Math.max(0, a.share + ((b.share - a.share) * (year - a.year)) / (b.year - a.year));
+    }
   }
   return Math.max(0, (pts[pts.length - 1] as { share: number }).share);
 }
 
-/** Breakage of a facet in a year: parts combine by noisy-OR. */
-function facetBreak(
-  parts: FacetPart[],
-  year: number,
-  broken: (primitive: string) => number,
-  v: Values,
-  shiftYears: number,
-): number {
+/** Breakage of one configuration: hybrids (all) need every part broken; chains (any) one. */
+function configBreak(c: Config, broken: (primitive: string) => number): number {
+  if (c.rule === "all") {
+    let b = 1;
+    for (const p of c.needs) b *= broken(p);
+    return b;
+  }
   let ok = 1;
-  for (const p of parts) ok *= 1 - partBreak(p.configs, year, broken, v, shiftYears);
+  for (const p of c.needs) ok *= 1 - broken(p);
   return 1 - ok;
 }
 
-/** Share-weighted breakage of one part's configurations in a year. */
-function partBreak(
-  configs: Config[],
-  year: number,
+/**
+ * Breakage of a facet at each of the given (fractional) calendar years. Within a part, configs are
+ * share-weighted; parts combine by noisy-OR.
+ */
+function facetSeries(
+  parts: FacetPart[],
+  years: ArrayLike<number>,
   broken: (primitive: string) => number,
   v: Values,
   shiftYears: number,
-): number {
-  let total = 0;
-  let hit = 0;
-  for (const c of configs) {
-    const s = shareAt(c, year, v, shiftYears);
-    total += s;
-    let b: number;
-    if (c.rule === "all") {
-      b = 1;
-      for (const p of c.needs) b *= broken(p);
-    } else {
-      let ok = 1;
-      for (const p of c.needs) ok *= 1 - broken(p);
-      b = 1 - ok;
+): Float32Array {
+  const n = years.length;
+  const ok = new Float32Array(n).fill(1);
+  for (const part of parts) {
+    const resolved = part.configs.map((c) => ({ pts: anchors(c, v, shiftYears), b: configBreak(c, broken) }));
+    if (resolved.every((r) => r.b === 0)) continue;
+    for (let t = 0; t < n; t++) {
+      let total = 0;
+      let hit = 0;
+      for (const r of resolved) {
+        const sh = interp(r.pts, years[t] as number);
+        total += sh;
+        hit += sh * r.b;
+      }
+      if (total > 0) ok[t] = (ok[t] as number) * (1 - hit / total);
     }
-    hit += s * b;
   }
-  return total > 0 ? hit / total : 0;
+  for (let t = 0; t < n; t++) ok[t] = 1 - (ok[t] as number);
+  return ok;
 }
 
 /** Log-logistic CDF with the given median: the share remediated `m` months after it can start. */
@@ -231,6 +240,8 @@ export function runOnce(
     origin.set(b.node, cur);
   }
   const brokenIn = (f: Facet) => (p: string) => origin.get(p)?.[f] ?? 0;
+  const calendar = new Float32Array(T);
+  for (let t = 0; t < T; t++) calendar[t] = year + t / 12;
 
   const out: Trajectory[] = g.nodes.map(() => ({
     E: { C: new Float32Array(T), A: new Float32Array(T) },
@@ -254,11 +265,12 @@ export function runOnce(
       let ok = 1;
       if (o) ok *= 1 - o.C;
       if (facet) {
-        let sum = 0;
         const steps = Math.max(1, Math.round(window));
-        for (let k = 0; k < steps; k++) {
-          sum += facetBreak(facet, year - k - 0.5, brokenIn("C"), v, 0);
-        }
+        const past = new Float32Array(steps);
+        for (let k = 0; k < steps; k++) past[k] = year - k - 0.5;
+        const series = facetSeries(facet, past, brokenIn("C"), v, 0);
+        let sum = 0;
+        for (let k = 0; k < steps; k++) sum += series[k] as number;
         ok *= 1 - sum / steps;
       }
       for (const e of g.incoming[i] as Edge[]) {
@@ -271,32 +283,40 @@ export function runOnce(
     for (const f of FACETS) {
       const facet = n.facets[f];
       const deps = (g.incoming[i] as Edge[]).filter((e) => (e.as ?? e.facet) === f);
-      const weights = deps.map((e) => Math.min(1, Math.max(0, v.q(e.weight))));
-      // Without its own lag, an edge into the systems ring or beyond takes the global per-ring lag
-      // for each ring it crosses: harm reaches systems, then the institutions that run them, then
-      // society, some months apart. Breaks reach protocols directly.
-      const lags = deps.map((e) => {
-        if (e.lagMonths) return v.q(e.lagMonths);
-        const from = (g.nodes[g.index.get(e.from) as number] as Node).ring;
-        return n.ring >= 3 ? perRing * (n.ring - Math.max(from, 2)) : 0;
-      });
-      const froms = deps.map((e) => out[g.index.get(e.from) as number] as Trajectory);
+      const k = deps.length;
+      const weights = new Float64Array(k);
+      const lags = new Float64Array(k);
+      const srcs: Float32Array[] = [];
+      for (let j = 0; j < k; j++) {
+        const e = deps[j] as Edge;
+        const fromIndex = g.index.get(e.from) as number;
+        weights[j] = Math.min(1, Math.max(0, v.q(e.weight)));
+        // Without its own lag, an edge into the systems ring or beyond takes the global per-ring
+        // lag for each ring it crosses: harm reaches systems, then the institutions that run them,
+        // then society, some months apart. Breaks reach protocols directly.
+        const fromRing = (g.nodes[fromIndex] as Node).ring;
+        lags[j] = e.lagMonths ? v.q(e.lagMonths) : n.ring >= 3 ? perRing * (n.ring - Math.max(fromRing, 2)) : 0;
+        srcs.push((out[fromIndex] as Trajectory).E[e.facet]);
+      }
+      const own = facet ? facetSeries(facet, calendar, brokenIn(f), v, shift) : null;
+      const self = o ? o[f] : 0;
+      const V = tr.V[f];
+      const Ef = tr.E[f];
+      const R = tr.R;
       for (let t = 0; t < T; t++) {
-        let ok = 1;
-        if (o) ok *= 1 - o[f];
-        if (facet) ok *= 1 - facetBreak(facet, year + t / 12, brokenIn(f), v, shift);
-        for (let k = 0; k < deps.length; k++) {
-          const at = t - (lags[k] as number);
+        let ok = 1 - self;
+        if (own) ok *= 1 - (own[t] as number);
+        for (let j = 0; j < k; j++) {
+          const at = t - (lags[j] as number);
           if (at < 0) continue;
           const lo = Math.floor(at);
-          const hi = Math.min(T - 1, lo + 1);
-          const src = (froms[k] as Trajectory).E[(deps[k] as Edge).facet];
-          const e = (src[lo] as number) + ((src[hi] as number) - (src[lo] as number)) * (at - lo);
-          ok *= 1 - (weights[k] as number) * e;
+          const hi = lo + 1 < T ? lo + 1 : T - 1;
+          const src = srcs[j] as Float32Array;
+          const x = src[lo] as number;
+          ok *= 1 - (weights[j] as number) * (x + ((src[hi] as number) - x) * (at - lo));
         }
-        const vul = 1 - ok;
-        tr.V[f][t] = vul;
-        tr.E[f][t] = vul * (1 - (tr.R[t] as number));
+        V[t] = 1 - ok;
+        Ef[t] = (1 - ok) * (1 - (R[t] as number));
       }
     }
     for (let t = 0; t < T; t++) {
@@ -318,8 +338,12 @@ export interface NodeSummary {
   peakMonth: number;
   /** First month after the peak with exposure under the recovery threshold. */
   recovered: number;
+  /** Recorded-past share readable after the break (confidentiality only). */
   past: number;
-  recoverability: "weeks" | "months" | "years" | "decades" | "never";
+  /** How long until the node works safely again, going forward. */
+  recoverability: "unaffected" | "weeks" | "months" | "years" | "decades";
+  /** Losses no remediation reverses: recorded secrets read, or irreversible forged actions. */
+  permanent: ("recorded-past" | "irreversible")[];
 }
 
 export interface Band {
@@ -374,13 +398,20 @@ function summarizeNode(g: Graph, i: number, tr: Trajectory, v: Values): NodeSumm
       }
     }
   }
-  const median = n.replacementMonths ? v.q(n.replacementMonths) * v.a("replacement-multiplier") : Number.NaN;
+  const permanent: NodeSummary["permanent"] = [];
+  if (n.ring > 0 && tr.past >= ARRIVAL) permanent.push("recorded-past");
+  if (n.flags.irreversible && peak >= ARRIVAL) permanent.push("irreversible");
   let recoverability: NodeSummary["recoverability"];
-  if (tr.past >= 0.2 || (n.flags.irreversible && peak >= ARRIVAL)) recoverability = "never";
-  else if (Number.isNaN(median)) recoverability = Number.isFinite(recovered) ? (recovered < 12 ? "months" : recovered < 120 ? "years" : "decades") : peak < ARRIVAL ? "weeks" : "decades";
-  else if (n.flags.hardwareBound && median >= 36) recoverability = "decades";
-  else recoverability = median < 2 ? "weeks" : median < 12 ? "months" : median < 96 ? "years" : "decades";
-  return { id: n.id, arrival, peak, peakMonth, recovered, past: tr.past, recoverability };
+  if (peak < ARRIVAL) recoverability = "unaffected";
+  else if (n.ring === 0) recoverability = "decades";
+  else {
+    // Prefer the node's own replacement time; nodes without one recover through their dependencies.
+    const own = n.replacementMonths ? v.q(n.replacementMonths) * v.a("replacement-multiplier") : Number.NaN;
+    const months = Number.isFinite(own) ? (n.flags.hardwareBound ? own * 1.5 : own) : recovered - peakMonth;
+    recoverability =
+      months < 2 ? "weeks" : months < 12 ? "months" : months < 96 ? "years" : "decades";
+  }
+  return { id: n.id, arrival, peak, peakMonth, recovered, past: tr.past, recoverability, permanent };
 }
 
 /** Criticality-weighted mean exposure per ring for one run. */

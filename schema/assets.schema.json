@@ -6,7 +6,7 @@
   "type": "object",
   "properties": {
     "summary": {
-      "minItems": 1,
+      "default": [],
       "type": "array",
       "items": {
         "type": "string",
@@ -14,7 +14,7 @@
       }
     },
     "exposures": {
-      "minItems": 1,
+      "default": [],
       "type": "array",
       "items": {
         "type": "object",
@@ -126,6 +126,10 @@
                   "scale": {
                     "default": 1,
                     "type": "number"
+                  },
+                  "complement": {
+                    "default": false,
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -176,7 +180,7 @@
       }
     },
     "responses": {
-      "minItems": 1,
+      "default": [],
       "type": "array",
       "items": {
         "type": "object",
@@ -246,10 +250,5 @@
         "pattern": "^[a-z0-9][a-z0-9.-]*$"
       }
     }
-  },
-  "required": [
-    "summary",
-    "exposures",
-    "responses"
-  ]
+  }
 }
