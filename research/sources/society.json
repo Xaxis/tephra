@@ -1,0 +1,1486 @@
+[
+  {
+    "id": "cisa-ci-sectors-2026",
+    "title": "Critical Infrastructure Sectors",
+    "authors": "Cybersecurity and Infrastructure Security Agency",
+    "publisher": "CISA",
+    "date": "2026",
+    "url": "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "There are 16 critical infrastructure sectors",
+        "supports": "US critical infrastructure is organized into 16 sectors (page lists Chemical through Water and Wastewater)"
+      }
+    ]
+  },
+  {
+    "id": "nsm-22-2024",
+    "title": "National Security Memorandum on Critical Infrastructure Security and Resilience (NSM-22)",
+    "authors": "The White House",
+    "publisher": "The White House (archived)",
+    "date": "2024-04-30",
+    "url": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2024/04/30/national-security-memorandum-on-critical-infrastructure-security-and-resilience/",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This memorandum rescinds and replaces Presidential Policy Directive 21 of February 12, 2013 (Critical Infrastructure Security and Resilience).",
+        "supports": "NSM-22 replaced PPD-21 as the US critical infrastructure policy"
+      },
+      {
+        "text": "The Secretary of Homeland Security, acting through the Director of the Cybersecurity and Infrastructure Security Agency (CISA) as the National Coordinator for the Security and Resilience of Critical Infrastructure (National Coordinator), shall, in coordination with SRMAs",
+        "supports": "CISA is the US national coordinator for critical infrastructure security and resilience"
+      },
+      {
+        "text": "The National Coordinator shall regularly identify organizations that own, operate, or otherwise control critical infrastructure that is prioritized based on the potential for its disruption or malfunction to cause nationally significant and cascading negative impacts",
+        "supports": "Systemically important entities are identified by potential for cascading national impact"
+      }
+    ]
+  },
+  {
+    "id": "cisa-quantum-initiative-2026",
+    "title": "Post-Quantum Cryptography Initiative",
+    "authors": "Cybersecurity and Infrastructure Security Agency",
+    "publisher": "CISA",
+    "date": "2026",
+    "url": "https://www.cisa.gov/quantum",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Since July 2022, CISA has worked to address threats posed by quantum computing.",
+        "supports": "Start date of the CISA PQC initiative"
+      },
+      {
+        "text": "develops and regularly updates a list of product categories",
+        "supports": "CISA maintains a product categories list for PQC technologies (as of 2026)"
+      }
+    ]
+  },
+  {
+    "id": "cisa-insight-pqc-ci-2022",
+    "title": "CISA Insights: Preparing Critical Infrastructure for Post-Quantum Cryptography",
+    "authors": "Cybersecurity and Infrastructure Security Agency",
+    "publisher": "CISA",
+    "date": "2022-08",
+    "url": "https://www.cisa.gov/sites/default/files/2023-02/cisa_insight_post_quantum_cryptography_508.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Conducting an inventory of vulnerable critical infrastructure systems across the 55 National Critical Functions (NCFs) is the first step of this preparation and is included in the Post-Quantum Cryptography Roadmap developed by DHS and NIST.",
+        "supports": "55 NCFs; inventory is the first step"
+      },
+      {
+        "text": "There are potential risks from quantum computing to each of the 55 NCFs.",
+        "supports": "Every NCF has some quantum exposure"
+      },
+      {
+        "text": "The following four NCFs are likely to be the most important in supporting successful migration:",
+        "supports": "CISA names four enabling NCFs: Internet-based content and communication services, identity management and trust support services, IT products and services, protect sensitive information"
+      },
+      {
+        "text": "Action will be required of stakeholders across all NCFs, but only after these four create products and services that enable further updates to take place.",
+        "supports": "Dependency ordering: most sectors wait on enabling functions"
+      },
+      {
+        "text": "The dependence on industrial control systems (ICSs) is an area of concentrated vulnerability because of the long replacement life cycle of ICS hardware and wide geographic distribution of equipment.",
+        "supports": "ICS-dependent NCFs are a concentrated vulnerability"
+      },
+      {
+        "text": "NCFs with especially long secrecy lifetimes will require significant support to ensure that the nation’s most sensitive data remains fully secured.",
+        "supports": "Long secrecy lifetime NCFs are a priority area"
+      },
+      {
+        "text": "Organizations with a long secrecy lifetime for their data include those responsible for national security data, communications that contain personally identifiable information (PII), industrial trade secrets, personal health information (PHI), and sensitive justice system information.",
+        "supports": "Categories of long-lived secrets"
+      },
+      {
+        "text": "For example, organizations typically store data with a long secrecy lifetime on internal networks and rarely transmit it, which limits its vulnerability.",
+        "supports": "CISA caveat that catch-and-exploit is practically limited for most data"
+      },
+      {
+        "text": "Maintain Access to Medical Records",
+        "supports": "Listed among NCFs with long-term confidentiality needs, alongside Enforce Law and Provide Material and Operational Support to Defense"
+      }
+    ]
+  },
+  {
+    "id": "rand-ncf-quantum-2022",
+    "title": "Preparing for Post-Quantum Critical Infrastructure: Assessments of Quantum Computing Vulnerabilities of National Critical Functions",
+    "authors": "Michael J. D. Vermeer, Edward Parker, Ajay K. Kochhar",
+    "publisher": "RAND Corporation, Homeland Security Operational Analysis Center (RR-A1367-6)",
+    "date": "2022-08-18",
+    "url": "https://www.rand.org/pubs/research_reports/RRA1367-6.html",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Six NCFs are high priority for assistance, 15 as medium priority, and 34 as low priority.",
+        "supports": "Priority distribution across the 55 NCFs"
+      },
+      {
+        "text": "Three NCFs are critical enablers of the transition to the new post-quantum cryptography standard.",
+        "supports": "RAND counts three critical enablers"
+      },
+      {
+        "text": "Catch-and-exploit vulnerabilities are urgent for only a few stakeholders.",
+        "supports": "HNDL urgency is concentrated"
+      },
+      {
+        "text": "All NCFs need to prepare for the transition.",
+        "supports": "Universal exposure"
+      }
+    ]
+  },
+  {
+    "id": "cisa-acdi-strategy-2024",
+    "title": "Strategy for Migrating to Automated Post-Quantum Cryptography Discovery and Inventory Tools",
+    "authors": "Cybersecurity and Infrastructure Security Agency",
+    "publisher": "CISA",
+    "date": "2024-08-15",
+    "url": "https://www.cisa.gov/sites/default/files/2024-09/Strategy-for-Migrating-to-Automated-PQC-Discovery-and-Inventory-Tools.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "M-23-02 established requirements for agencies to inventory their active cryptographic systems.",
+        "supports": "Federal inventory requirement"
+      },
+      {
+        "text": "This criterion refers to data that if recorded now, and later decrypted by a CRQC in 2035, would still be considered mission sensitive.",
+        "supports": "2035 mission-sensitivity criterion for prioritizing systems"
+      },
+      {
+        "text": "Lifecycle characteristics of the data contained in the system, including types of data (as described by national records management categories) and how long the data and associated metadata need protection (i.e., “time to live”)",
+        "supports": "Inventory records the protection lifetime of data"
+      },
+      {
+        "text": "CISA will begin to monitor and maintain the status of Migration to PQC throughout what is known will be a long transition period.",
+        "supports": "CISA expects a long transition"
+      }
+    ]
+  },
+  {
+    "id": "cisa-nsa-nist-quantum-readiness-2023",
+    "title": "Quantum-Readiness: Migration to Post-Quantum Cryptography",
+    "authors": "CISA, NSA, NIST",
+    "publisher": "CISA",
+    "date": "2023-08-21",
+    "url": "https://www.cisa.gov/sites/default/files/2023-08/Quantum%20Readiness_Final_CLEAR_508c%20%283%29.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Early planning is necessary as cyber threat actors could be targeting data today that would still require protection in the future (or in other words, has a long secrecy lifetime), using a catch now, break later or harvest now, decrypt later operation.",
+        "supports": "US agencies state adversaries may be collecting encrypted data now"
+      },
+      {
+        "text": "Prioritization should be given to high impact systems, industrial control systems (ICSs), and systems with long-term confidentiality/secrecy needs.",
+        "supports": "US priority classes for migration"
+      }
+    ]
+  },
+  {
+    "id": "dhs-quantum-2025",
+    "title": "Preparing for Post-Quantum Cryptography",
+    "authors": "U.S. Department of Homeland Security",
+    "publisher": "DHS",
+    "date": "2025-01-28",
+    "url": "https://www.dhs.gov/quantum",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "an adversary can collect currently encrypted data and break it when quantum computation becomes available",
+        "supports": "DHS statement of the collect-now threat"
+      },
+      {
+        "text": "inventory the most sensitive and critical datasets that must be secured for an extended amount of time",
+        "supports": "DHS roadmap step on long-lived datasets"
+      }
+    ]
+  },
+  {
+    "id": "whitehouse-nsm-10-2022",
+    "title": "National Security Memorandum on Promoting United States Leadership in Quantum Computing While Mitigating Risks to Vulnerable Cryptographic Systems (NSM-10)",
+    "authors": "The White House",
+    "publisher": "The White House (archived)",
+    "date": "2022-05-04",
+    "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "When it becomes available, a CRQC could jeopardize civilian and military communications, undermine supervisory and control systems for critical infrastructure, and defeat security protocols for most Internet-based financial transactions.",
+        "supports": "Official statement of societal consequences of a CRQC"
+      },
+      {
+        "text": "with the goal of mitigating as much of the quantum risk as is feasible by 2035",
+        "supports": "US 2035 goal"
+      }
+    ]
+  },
+  {
+    "id": "oncd-pqc-report-2024",
+    "title": "Report on Post-Quantum Cryptography (as required by the Quantum Computing Cybersecurity Preparedness Act)",
+    "authors": "Office of the National Cyber Director",
+    "publisher": "The White House",
+    "date": "2024-07",
+    "url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2024/07/REF_PQC-Report_FINAL_Send.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "ONCD projects that that the total government-wide cost required to perform a migration of prioritized information systems to PQC between 2025 and 2035 will be approximately $7.1 billion in 2024 dollars.",
+        "supports": "US federal civilian migration cost estimate"
+      },
+      {
+        "text": "Initial cost estimates represent a rough order of magnitude rather than precise calculations.",
+        "supports": "Uncertainty of the estimate"
+      },
+      {
+        "text": "the Department of Defense, the Office of the Director of National Intelligence, and the National Manager for NSS are developing separate funding estimates for the migration of NSS to PQC.",
+        "supports": "National security systems are excluded from the $7.1B"
+      },
+      {
+        "text": "The cost to replace those systems constitutes a significant portion of the overall estimate.",
+        "supports": "Systems that cannot accept new algorithms drive cost"
+      },
+      {
+        "text": "This is because a malicious cyber actor could collect encrypted data in bulk today, store that data, and decrypt it if a CRQC becomes capable.",
+        "supports": "Record-now-decrypt-later premise"
+      }
+    ]
+  },
+  {
+    "id": "omb-m-26-15-2026",
+    "title": "M-26-15: Execution of the Migration to Post-Quantum Cryptography",
+    "authors": "Russell T. Vought, Office of Management and Budget",
+    "publisher": "Executive Office of the President, OMB",
+    "date": "2026-06-24",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Agencies must execute a prioritized migration of cryptographic systems used in information systems that they own or operate with the objective of mitigating as much quantum risk as feasible by December 31, 2030.",
+        "supports": "Accelerated US federal objective date"
+      },
+      {
+        "text": "Contain data expected to remain mission-sensitive in 2030.",
+        "supports": "Mission-sensitivity horizon moved from 2035 to 2030"
+      },
+      {
+        "text": "After defeating such protections, a CRQC could take control of or impersonate devices, systems, and people.",
+        "supports": "Authenticity consequences named officially"
+      },
+      {
+        "text": "Americans depend heavily on encryption to protect their individual privacy and for everyday tasks such as starting their cars, paying for groceries, and messaging friends and family.",
+        "supports": "Societal dependence on cryptography"
+      },
+      {
+        "text": "Systems incapable of supporting PQC or hybrid cryptography must be identified and given priority for replacement or decommissioning.",
+        "supports": "Non-upgradable systems must be replaced"
+      },
+      {
+        "text": "A CRQC is not yet known to exist, but steady advancements in the quantum computing field may yield a CRQC in the coming decade.",
+        "supports": "OMB timing judgement as of June 2026"
+      }
+    ]
+  },
+  {
+    "id": "whitehouse-eo-pqc-2026",
+    "title": "Securing the Nation Against Advanced Cryptographic Attacks (Executive Order)",
+    "authors": "The White House",
+    "publisher": "The White House",
+    "date": "2026-06-22",
+    "url": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Ongoing cyber activity against our Nation also presents the risk of adversaries collecting United States information now, and decrypting it later once large-scale quantum computers are operational.",
+        "supports": "Presidential statement of collect-now risk"
+      },
+      {
+        "text": "transition all HVAs and high impact systems to use PQC for key establishment by December 31, 2030",
+        "supports": "Key establishment deadline"
+      },
+      {
+        "text": "transition all HVAs and high impact systems to use PQC for digital signatures by December 31, 2031",
+        "supports": "Signature deadline"
+      },
+      {
+        "text": "shall work with the Department of Homeland Security through the Director of CISA to assist critical infrastructure owners and operators in developing their PQC migration plans.",
+        "supports": "Sector Risk Management Agencies (as defined by NSM-22 or its successor) assist critical infrastructure migration"
+      }
+    ]
+  },
+  {
+    "id": "ec-nis2-page-2026",
+    "title": "NIS2 Directive: securing network and information systems",
+    "authors": "European Commission",
+    "publisher": "European Commission, Shaping Europe's digital future",
+    "date": "2026",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The NIS2 Directive establishes a unified legal framework to uphold cybersecurity in 18 critical sectors across the EU.",
+        "supports": "NIS2 covers 18 sectors"
+      },
+      {
+        "text": "Member States had until 17 October 2024 to transpose the NIS2 Directive into national law.",
+        "supports": "Transposition deadline"
+      },
+      {
+        "text": "energy, transport, healthcare, finance, water management, and digital infrastructure",
+        "supports": "Sectors already covered under NIS 1"
+      }
+    ]
+  },
+  {
+    "id": "enisa-eu-cyclone-2026",
+    "title": "EU-CyCLONe",
+    "authors": "European Union Agency for Cybersecurity",
+    "publisher": "ENISA",
+    "date": "2026",
+    "url": "https://www.enisa.europa.eu/topics/eu-incident-response-and-cyber-crisis-management/eu-cyclone",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The EU-CyCLONe is composed of the representatives of Member States’ cyber crisis management authorities.",
+        "supports": "Composition of the EU cyber crisis network"
+      },
+      {
+        "text": "Support the coordinated management of large-scale cybersecurity incidents and crises at operational level",
+        "supports": "EU-CyCLONe mandate"
+      }
+    ]
+  },
+  {
+    "id": "eu-nis-cg-pqc-roadmap-2025",
+    "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1, Version 1.1",
+    "authors": "EU PQC Workstream (NIS Cooperation Group)",
+    "publisher": "European Commission and EU Member States",
+    "date": "2025-06-11",
+    "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "high-risk use cases should be transitioned to PQC as soon as possible, no later than the end of 2030",
+        "supports": "EU 2030 deadline for high-risk use cases"
+      },
+      {
+        "text": "By 2035, the transition should be completed for as many systems as practically feasible.",
+        "supports": "EU 2035 target"
+      },
+      {
+        "text": "This ambitious timeline is justified by the severe consequences broken cryptography would have on safeguarding data and securing sensitive communications which are vital for the EU’s and its Member States’ society, economy, security and prosperity.",
+        "supports": "EU rationale ties broken cryptography to societal consequences"
+      },
+      {
+        "text": "Judging from previous transitions this process might take well over five years.",
+        "supports": "Migration duration"
+      },
+      {
+        "text": "(for instance governmental data, sensitive personal data, trade or business secrets)",
+        "supports": "Data types exposed to store now, decrypt later"
+      },
+      {
+        "text": "this document considers a use case as high-risk if compromising confidentiality after 10 years or more would still cause significant damage.",
+        "supports": "High-risk definition"
+      },
+      {
+        "text": "If the transition effort is high (taking more than 8 years) and the impact of an attack is high, for example for securing software updates, the quantum risk level is high.",
+        "supports": "Software update signing is high risk"
+      },
+      {
+        "text": "Member States should encourage public administrations and other critical infrastructures, notably entities in scope of the NIS 2 Directive, to include the quantum threat to cryptography in their top-level risk management.",
+        "supports": "NIS2 entities are the target population"
+      },
+      {
+        "text": "The “store now, decrypt later” scenario, where adversaries store encrypted data for decryption once a cryptographically relevant quantum computer emerges.",
+        "supports": "EU roadmap names store-now-decrypt-later as a main threat scenario"
+      }
+    ]
+  },
+  {
+    "id": "ncsc-uk-pqc-timelines-2025",
+    "title": "Timelines for migration to post-quantum cryptography",
+    "authors": "National Cyber Security Centre (UK)",
+    "publisher": "NCSC",
+    "date": "2025-03-20",
+    "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Complete your highest priority migration activities to protect your most critical assets.",
+        "supports": "2031 milestone"
+      },
+      {
+        "text": "Complete your migration to PQC, taking the opportunity to build more robust general cyber resilience into your systems.",
+        "supports": "2035 milestone"
+      },
+      {
+        "text": "Carry out a full discovery exercise (assessing your estate to understand which services and infrastructure that depend on cryptography need to be upgraded to PQC)",
+        "supports": "2028 milestone activity"
+      },
+      {
+        "text": "This includes many (but not all) banking and financial services organisations, and companies in the telecoms sector.",
+        "supports": "Sectors with converged, internet-facing technology"
+      },
+      {
+        "text": "an earlier focus on migration (in line with the availability of well-implemented PQC)",
+        "supports": "Banking and telecoms expected to move earlier"
+      },
+      {
+        "text": "For other sectors, particularly those with complex physical infrastructure that rely on OT, the path for PQC migration may initially be less clear, with fewer PQC products becoming available in the near future.",
+        "supports": "OT-heavy sectors lag"
+      },
+      {
+        "text": "forming a record of the data you hold (including its expected lifetime and its value to an adversary)",
+        "supports": "Data lifetime drives priority"
+      },
+      {
+        "text": "There will be a small set of more rarely used technologies for which migration by 2035 may be more difficult.",
+        "supports": "Long tail beyond 2035"
+      },
+      {
+        "text": "this guidance is primarily aimed at technical decision-makers and risk owners of large organisations, operators of critical national infrastructure systems including industrial control systems, and companies that have bespoke IT.",
+        "supports": "Intended audience of the UK timelines"
+      }
+    ]
+  },
+  {
+    "id": "cccs-pqc-roadmap-2025",
+    "title": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (ITSM.40.001)",
+    "authors": "Canadian Centre for Cyber Security",
+    "publisher": "Communications Security Establishment Canada",
+    "date": "2025-06-23",
+    "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "April 2026: Develop an initial departmental PQC migration plan",
+        "supports": "First deliverable"
+      },
+      {
+        "text": "End of 2031: Completion of PQC migration of high priority systems",
+        "supports": "High-priority deadline"
+      },
+      {
+        "text": "End of 2035: Completion of PQC migration of remaining systems",
+        "supports": "Full migration deadline"
+      },
+      {
+        "text": "A HNDL threat is when a threat actor intercepts encrypted information, stores it and then decrypts it in the future, when sufficiently powerful quantum computers exist.",
+        "supports": "HNDL definition"
+      },
+      {
+        "text": "It is recommended that any systems susceptible to a HNDL threat be a high priority for migrating to PQC.",
+        "supports": "HNDL exposure sets priority"
+      }
+    ]
+  },
+  {
+    "id": "aivd-cwi-tno-pqc-handbook-2024",
+    "title": "The PQC Migration Handbook: Guidelines for Migrating to Post-Quantum Cryptography, Revised and Extended Second Edition",
+    "authors": "Alessandro Amadori, Thomas Attema, Maxime Bombar, Joao Diogo Duarte, Vincent Dunning, Simona Etinski, Daniel van Gent, Matthieu Lequesne, Ward van der Schoot, Marc Stevens, AIVD cryptologists and advisors",
+    "publisher": "AIVD, CWI, TNO",
+    "date": "2024-12",
+    "url": "https://ir.cwi.nl/pub/34604/34604D.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "it took many organisations over five years to migrate from the vulnerable primitive SHA-1 to its secure successor SHA-256, even after the necessary specifications and implementations were available.",
+        "supports": "Historical migration duration"
+      },
+      {
+        "text": "Today’s encrypted data is already at risk of being harvested now to be decrypted later by quantum computers.",
+        "supports": "Dutch statement on harvest now, decrypt later"
+      },
+      {
+        "text": "Examples of organisations that do fall under this persona are governments, organisations in healthcare such as hospitals, financial organisations and insurance providers.",
+        "supports": "Personal data handlers most exposed"
+      },
+      {
+        "text": "Examples of such organisations are the military, national intelligence organisations, governments, financial organisations, knowledge institutes, universities and companies producing sensitive technologies that are of interest to state actors.",
+        "supports": "Organisationally sensitive data handlers"
+      },
+      {
+        "text": "if a future quantum computer is used to decrypt data that is currently being stored, it is likely that the owners of this data will still be held accountable.",
+        "supports": "Liability for harvested data"
+      },
+      {
+        "text": "Examples are state secrets, intellectual property, confidential contracts or special personal information.",
+        "supports": "Data still impactful after 10 to 20 years"
+      },
+      {
+        "text": "This is data, that is in this case compromised, still impacts the business or individuals significantly in 10-20 years.",
+        "supports": "Highest impact score: data still sensitive in 10 to 20 years"
+      }
+    ]
+  },
+  {
+    "id": "nist-sp1800-38-draft-2023",
+    "title": "SP 1800-38 (Preliminary Draft): Migration to Post-Quantum Cryptography",
+    "authors": "NIST National Cybersecurity Center of Excellence",
+    "publisher": "NIST CSRC",
+    "date": "2023-04-24",
+    "url": "https://csrc.nist.gov/pubs/sp/1800/38/iprd",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Advances in quantum computing could compromise many of the current cryptographic algorithms",
+        "supports": "Project rationale"
+      },
+      {
+        "text": "12/19/23: SP 1800-38 (Draft)",
+        "supports": "Later draft volumes released December 2023"
+      }
+    ]
+  },
+  {
+    "id": "nist-cswp-39-crypto-agility-2025",
+    "title": "CSWP 39, Considerations for Achieving Cryptographic Agility: Strategies and Practices",
+    "authors": "Elaine Barker, Lily Chen, David Cooper, Dustin Moody, Andrew Regenscheid, Murugiah Souppaya, et al.",
+    "publisher": "NIST",
+    "date": "2025-12-19",
+    "url": "https://csrc.nist.gov/pubs/cswp/39/considerations-for-achieving-cryptographic-agility/final",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Cryptographic (crypto) agility refers to the capabilities needed to replace and adapt cryptographic algorithms in protocols, applications, software, hardware, firmware, and infrastructures while preserving security and ongoing operations.",
+        "supports": "Definition of crypto-agility"
+      }
+    ]
+  },
+  {
+    "id": "europol-qsff-2025",
+    "title": "Call for action: urgent plan needed to transition to post-quantum cryptography together",
+    "authors": "Europol Quantum Safe Financial Forum",
+    "publisher": "Europol",
+    "date": "2025-02-07",
+    "url": "https://www.europol.europa.eu/media-press/newsroom/news/call-for-action-urgent-plan-needed-to-transition-to-post-quantum-cryptography-together",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Despite these efforts, a 2023 survey of 200 financial sector leaders found that 86% of organisations feel unprepared for post-quantum cybersecurity.",
+        "supports": "Financial sector unpreparedness"
+      },
+      {
+        "text": "Additionally, 84% anticipate the need to adopt quantum-safe solutions within the next two to five years.",
+        "supports": "Expected adoption window"
+      },
+      {
+        "text": "Sensitive financial information, including long-term investment strategies and confidential agreements, could be compromised if urgent security measures are not taken.",
+        "supports": "Financial data exposed to SNDL"
+      },
+      {
+        "text": "There is no need for additional legislation to be made, a voluntary framework established between regulators and the private sector would be sufficient",
+        "supports": "QSFF position on regulation"
+      },
+      {
+        "text": "While estimates suggest that quantum computers capable of such threats could emerge within the next 10 to 15 years, the time required to transition away from vulnerable cryptographic methods is significant.",
+        "supports": "Timing estimate"
+      }
+    ]
+  },
+  {
+    "id": "bis-paper-158-2025",
+    "title": "Quantum-readiness for the financial system: a roadmap (BIS Papers No 158)",
+    "authors": "Raphael Auer, Donna Dodson, Angela Dupont, Maryam Haghighi, Nicolas Margaine, Danica Marsden, Sarah McCarthy, Andras Valko",
+    "publisher": "Bank for International Settlements",
+    "date": "2025-07-07",
+    "url": "https://www.bis.org/publications/paper-158-quantum-readiness-financial-system-roadmap.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The 2024 report indicates that 27% of experts expect the emergence of a CRQC to take place within 10 years and 50% expect it within the next 15 years.",
+        "supports": "Expert timeline cited by BIS"
+      },
+      {
+        "text": "Cyber incidents within the financial system can threaten global stability, making cybersecurity a critical concern for central banks and financial institutions",
+        "supports": "Systemic framing"
+      },
+      {
+        "text": "In September 2024, the G7 Cyber Expert Group (CEG), chaired by the US Department of the Treasury and Bank of England, published recommendations",
+        "supports": "G7 CEG statement"
+      },
+      {
+        "text": "The Bank of Italy additionally ran a G7 workshop in September 2024 with a view to developing a shared understanding of the most urgent issues",
+        "supports": "Central bank coordination"
+      },
+      {
+        "text": "We caution against regarding this change as simple algorithm replacement.",
+        "supports": "Migration is not a drop-in swap"
+      },
+      {
+        "text": "Risks to data confidentiality, integrity and authentication extend to data harvested today, intended to be decrypted later",
+        "supports": "BIS on harvest-now-decrypt-later exposure of financial data"
+      },
+      {
+        "text": "Global Risk Institute (2024) provides a range with a pessimistic interpretation and an optimistic interpretation, indicating that between 19 and 34% of experts expect the emergence of a CRQC within 10 years.",
+        "supports": "Range around the 27% central figure"
+      }
+    ]
+  },
+  {
+    "id": "bis-project-leap-2023",
+    "title": "Project Leap phase 1: quantum-proofing the financial system",
+    "authors": "BIS Innovation Hub",
+    "publisher": "Bank for International Settlements",
+    "date": "2023-06-05",
+    "url": "https://www.bis.org/publ/othp67.htm",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This makes the quantum threat one of the most important cybersecurity issues facing the financial system today, potentially exposing all financial transactions and much of our existing stored financial data to attack.",
+        "supports": "BIS framing of financial exposure"
+      },
+      {
+        "text": "Specifically, it tested the implementation of post-quantum cryptographic protocols between two central banks.",
+        "supports": "Central bank PQC test"
+      }
+    ]
+  },
+  {
+    "id": "hudson-prosperity-at-risk-2023",
+    "title": "Prosperity at Risk: The Quantum Computer Threat to the US Financial System",
+    "authors": "Arthur Herman, Alexander Butler",
+    "publisher": "Hudson Institute (Quantum Alliance Initiative)",
+    "date": "2023-04-03",
+    "url": "https://www.hudson.org/technology/prosperity-risk-quantum-computer-threat-us-financial-system",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Our analysis demonstrates that such a hack would result in declines in annual real GDP ranging from over 10 percent in the baseline scenario to 17 percent in the maximum impact attack scenario",
+        "supports": "GDP decline range"
+      },
+      {
+        "text": "such a decline in aggregate output would comprise a loss of between $2 and $3.3 trillion in indirect losses alone, as measured by GDP-at-risk.",
+        "supports": "Dollar loss range"
+      },
+      {
+        "text": "If an adversary prevents the settlement of cross-border and domestic transactions between banks operating within the Fedwire RTGS system, a cyberattack could lead to liquidity issues for receiving parties, contract breaches, and payment and obligation failures, among other issues.",
+        "supports": "Settlement failure mechanism"
+      },
+      {
+        "text": "Third, Congress needs to set a deadline for all 12 Federal Reserve banks to be quantum-secure.",
+        "supports": "Policy recommendation"
+      }
+    ]
+  },
+  {
+    "id": "fed-hndl-distributed-ledger-2025",
+    "title": "\"Harvest Now Decrypt Later\": Examining Post-Quantum Cryptography and the Data Privacy Risks for Distributed Ledger Networks (FEDS 2025-093)",
+    "authors": "Jillian Mascelli, Megan Rodden",
+    "publisher": "Board of Governors of the Federal Reserve System, Finance and Economics Discussion Series",
+    "date": "2025-09",
+    "url": "https://www.federalreserve.gov/econres/feds/harvest-now-decrypt-later-examining-post-quantum-cryptography-and-the-data-privacy-risks-for-distributed-ledger-networks.htm",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "data privacy of the network’s previously recorded transactions remains vulnerable against a future-state quantum computer due to HNDL.",
+        "supports": "Ledger history cannot be retroactively protected"
+      },
+      {
+        "text": "a bad actor can obtain a distributed ledger replica, harvest the data, and in the fullness of time reveal previously obfuscated and confidential data using a sufficiently powerful quantum computer.",
+        "supports": "Public ledgers are pre-harvested"
+      }
+    ]
+  },
+  {
+    "id": "deloitte-quantum-bitcoin",
+    "title": "Quantum computers and the Bitcoin blockchain",
+    "authors": "Deloitte Netherlands",
+    "publisher": "Deloitte",
+    "date": "2024-10-26",
+    "url": "https://www.deloitte.com/nl/en/services/consulting-risk/perspectives/quantum-computers-and-the-bitcoin-blockchain.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Nevertheless, there are still over 4 million BTC (about 25% of all Bitcoins) which are potentially vulnerable to a quantum attack. At the current price this is over 40 billion USD!",
+        "supports": "Share and value of exposed bitcoin (undated price basis)"
+      }
+    ]
+  },
+  {
+    "id": "whitehouse-notpetya-attribution-2018",
+    "title": "Statement by the Press Secretary on the \"NotPetya\" Cyber-Attack",
+    "authors": "The White House, Office of the Press Secretary",
+    "publisher": "The American Presidency Project (UC Santa Barbara)",
+    "date": "2018-02-15",
+    "url": "https://www.presidency.ucsb.edu/documents/statement-the-press-secretary-the-notpetya-cyber-attack",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In June 2017, the Russian military launched the most destructive and costly cyber-attack in history. The attack, dubbed \"NotPetya,\" quickly spread worldwide, causing billions of dollars in damage across Europe, Asia, and the Americas.",
+        "supports": "Official characterization of NotPetya"
+      }
+    ]
+  },
+  {
+    "id": "wired-notpetya-greenberg-2018",
+    "title": "The Untold Story of NotPetya, the Most Devastating Cyberattack in History",
+    "authors": "Andy Greenberg",
+    "publisher": "WIRED",
+    "date": "2018-08-21",
+    "url": "https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The result was more than $10 billion in total damages, according to a White House assessment confirmed to WIRED by former Homeland Security adviser Tom Bossert",
+        "supports": "NotPetya total damage estimate"
+      },
+      {
+        "text": "$870,000,000 Pharmaceutical company Merck",
+        "supports": "Largest reported single-company loss"
+      },
+      {
+        "text": "$300,000,000 Danish shipping company Maersk",
+        "supports": "Maersk reported loss"
+      }
+    ]
+  },
+  {
+    "id": "nao-wannacry-2018",
+    "title": "Investigation: WannaCry cyber attack and the NHS (HC 414)",
+    "authors": "National Audit Office",
+    "publisher": "National Audit Office (UK)",
+    "date": "2018-04-25",
+    "url": "https://nao.org.uk/wp-content/uploads/2017/10/Investigation-WannaCry-cyber-attack-and-the-NHS.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "On Friday 12 May 2017 a global ransomware attack, known as WannaCry, affected more than 200,000 computers in at least 100 countries.",
+        "supports": "Global scale"
+      },
+      {
+        "text": "According to NHS England, the WannaCry ransomware affected at least 80 out of the 236 trusts across England, because they were either infected by the ransomware or turned off their devices or systems as a precaution.",
+        "supports": "NHS trust impact"
+      },
+      {
+        "text": "NHS England identified 6,912 appointments had been cancelled, and estimated more than 19,000 appointments would have been cancelled in total",
+        "supports": "Cancelled appointments, documented and estimated"
+      }
+    ]
+  },
+  {
+    "id": "dhsc-cyber-resilience-2018",
+    "title": "Securing cyber resilience in health and care: Progress update October 2018",
+    "authors": "Department of Health and Social Care, Cyber Security Policy",
+    "publisher": "UK Government",
+    "date": "2018-10",
+    "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/747464/securing-cyber-resilience-in-health-and-care-september-2018-update.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The WannaCry attack disrupted services across one-third of hospital trusts and around 8% of GP practices.",
+        "supports": "Share of providers disrupted"
+      },
+      {
+        "text": "It is not possible to estimate with certainty the financial impact of the WannaCry attack.",
+        "supports": "Uncertainty caveat"
+      },
+      {
+        "text": "Total 20 72 92",
+        "supports": "Cost table row: GBP 20m during attack, 72m aftermath, 92m total"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-crowdstrike-2024",
+    "title": "Helping our customers through the CrowdStrike outage",
+    "authors": "David Weston",
+    "publisher": "Microsoft",
+    "date": "2024-07-20",
+    "url": "https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We currently estimate that CrowdStrike’s update affected 8.5 million Windows devices, or less than one percent of all Windows machines.",
+        "supports": "Device count and share"
+      },
+      {
+        "text": "While the percentage was small, the broad economic and societal impacts reflect the use of CrowdStrike by enterprises that run many critical services.",
+        "supports": "Concentration drives societal impact"
+      },
+      {
+        "text": "On July 18, CrowdStrike, an independent cybersecurity company, released a software update that began impacting IT systems globally.",
+        "supports": "Date of the faulty update (US time)"
+      }
+    ]
+  },
+  {
+    "id": "cybersecuritydive-crowdstrike-losses-2024",
+    "title": "CrowdStrike disruption direct losses to reach $5.4B for Fortune 500, study finds",
+    "authors": "David Jones",
+    "publisher": "Cybersecurity Dive",
+    "date": "2024-07-25",
+    "url": "https://www.cybersecuritydive.com/news/crowdstrike-outage-fortune-500-companies-losses/722396/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Parametrix said the global IT outage linked to Crowdstrike will likely cost the Fortune 500, excluding Microsoft, at least $5.4 billion in direct financial losses",
+        "supports": "Parametrix direct loss estimate"
+      },
+      {
+        "text": "Cyber insurance will only cover 10% to 20% of the losses, based on large risk retentions and policy limits at many companies, according to Parametrix.",
+        "supports": "Insured share"
+      },
+      {
+        "text": "CyberCube estimates the cyber insurance market will face preliminary insured losses of between $400 million and $1.5 billion",
+        "supports": "CyberCube insured loss range"
+      },
+      {
+        "text": "Parametrix expects the healthcare sector to see the biggest impact among industries with $1.94 billion in losses",
+        "supports": "Sector concentration of loss"
+      },
+      {
+        "text": "Though banking was also hard-hit, with an estimated $1.15 billion in direct losses",
+        "supports": "Banking loss"
+      }
+    ]
+  },
+  {
+    "id": "govexec-y2k-1999",
+    "title": "Y2K costs government, businesses $100 billion",
+    "authors": "Rebecca S. Weiner",
+    "publisher": "Government Executive",
+    "date": "1999-11-18",
+    "url": "https://govexec.com/federal-news/1999/11/y2k-costs-government-businesses-100-billion/5119",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "American businesses and the government will spend more than $100 billion preparing for the 2000 date change",
+        "supports": "Commerce Department Y2K cost estimate"
+      },
+      {
+        "text": "The $100 billion figure-or $365 per citizen-covers Y2K repairs started in 1995 through 2001.",
+        "supports": "Period and per-capita cost"
+      },
+      {
+        "text": "The government has spent about $8 billion, out of the $100 billion total, in its Y2K repair efforts.",
+        "supports": "Federal share"
+      }
+    ]
+  },
+  {
+    "id": "computerworld-y2k-2009",
+    "title": "Y2K: The good, the bad and the crazy",
+    "authors": "Robert Mitchell",
+    "publisher": "Computerworld",
+    "date": "2009-12-28",
+    "url": "https://www.computerworld.com/article/1557998/y2k-the-good-the-bad-and-the-crazy.html",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "IDC published a report that year calculating that the preparation and New Year’s Eve costs in the U.S. totaled $134 billion, with an additional $13 billion spent fixing minor problems in 2000 and 2001",
+        "supports": "Later, higher US Y2K estimate (IDC, 2006)"
+      },
+      {
+        "text": "Worldwide, organizations were estimated to have spent $308 billion before the millennium on remediation efforts.",
+        "supports": "Worldwide Y2K estimate"
+      }
+    ]
+  },
+  {
+    "id": "kerner-heartbleed-cost-2014",
+    "title": "Will Heartbleed Cost $500 Million (or more) to Fix?",
+    "authors": "Sean Michael Kerner",
+    "publisher": "InternetNews",
+    "date": "2014-04-24",
+    "url": "https://www.internetnews.com/security/will-heartbleed-cost-500-million-or-more-to-fix/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "To put an actual number on it, given some historical precedence, I think $500 million is a good starting point.",
+        "supports": "Heartbleed cost guess"
+      },
+      {
+        "text": "Back in 2001, eWEEK reported that the estimated cost of W.32 Nimda worm cleanup would hit $500 million.",
+        "supports": "Basis of the guess is an analogy"
+      }
+    ]
+  },
+  {
+    "id": "pew-heartbleed-2014",
+    "title": "Heartbleed's Impact",
+    "authors": "Lee Rainie, Maeve Duggan",
+    "publisher": "Pew Research Center",
+    "date": "2014-04-30",
+    "url": "https://www.pewresearch.org/internet/2014/04/30/heartbleeds-impact/",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "39% of internet users have changed passwords or canceled accounts; 6% think their personal information was swiped",
+        "supports": "Public behavioral response to Heartbleed"
+      },
+      {
+        "text": "It was conducted among 1,501 adults between April 23-27 on landline and cell phones and in English and Spanish.",
+        "supports": "Survey method"
+      }
+    ]
+  },
+  {
+    "id": "ria-roca-eid-lessons-pdf-2018",
+    "title": "ROCA Vulnerability and eID: Lessons Learned",
+    "authors": "Estonian Information System Authority (RIA)",
+    "publisher": "Riigi Infosusteemi Amet",
+    "date": "2018-05",
+    "url": "https://www.ria.ee/sites/default/files/content-editors/kuberturve/roca-vulnerability-and-eid-lessons-learned.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "it made the ID card theoretically vulnerable and affected approximately 800,000 cards issued since October 2014",
+        "supports": "Affected Estonian cards"
+      },
+      {
+        "text": "Certificates on a total of 740,000 affected Estonian ID cards are blocked, but the cards can be updated online to make them electronically usable again.",
+        "supports": "3 November 2017 suspension"
+      },
+      {
+        "text": "revoking the cards would have meant extensive impact to the availability of or access to digital services – such step would have disrupted the use of e-health systems, the digital services of Tax and Customs Board and government document exchange platform as well as financial transactions.",
+        "supports": "Availability cost of revocation"
+      },
+      {
+        "text": "Card holders are called on to update their cards. Demand for the service is high, resulting in downtime of the remote updating solution. Systems stabilise by 2 November.",
+        "supports": "Public demand overwhelmed update service"
+      },
+      {
+        "text": "For example, a record number of Estonian people (31.7% of all voters) i-Voted in the October 2017 local elections.",
+        "supports": "Election participation during crisis"
+      },
+      {
+        "text": "To compare: 6 million digital signatures were given in February 2017 and 10 million were given in the same month in 2018.",
+        "supports": "Trust in eID not corroded"
+      },
+      {
+        "text": "In Estonia, ID card is means of authentication and electronic signing for close to 5,000 public and private sector services.",
+        "supports": "Dependency breadth"
+      },
+      {
+        "text": "The security flaw did not affect mobile ID, but that alternative token was used by only slightly more than 100,000 people at that time",
+        "supports": "Thin fallback"
+      },
+      {
+        "text": "94% of ID-cards that had been electronically used have been updated.",
+        "supports": "Recovery rate by 1 April 2018"
+      },
+      {
+        "text": "Spain revokes a total of 17 million affected cards.",
+        "supports": "Spain response"
+      },
+      {
+        "text": "Slovakia revokes 60,000 certificates with the ROCA vulnerability, and the card holders have to apply for new cards.",
+        "supports": "Slovakia response"
+      },
+      {
+        "text": "The identity documents of at least 10 countries were affected.",
+        "supports": "Cross-border identity document exposure"
+      },
+      {
+        "text": "Estonia would have been much more severely impacted if there were not several crypto libraries embedded in the firmware of the ID card.",
+        "supports": "Crypto-agility in the card firmware mattered"
+      },
+      {
+        "text": "The anticipated sources of information – international notification mechanisms and notification from vendors – failed Estonia this time",
+        "supports": "Notification failure"
+      },
+      {
+        "text": "The 2017 Emergency Act specifies authentication by ID card and digital signature as a vital services",
+        "supports": "Legal status as vital service"
+      },
+      {
+        "text": "As of the end of 2017, 160,000 people were using mobile ID and 140,000 were using Smart-ID",
+        "supports": "Shift to alternatives"
+      },
+      {
+        "text": "A member of an international cryptography research group sends CERT-EE an official notification",
+        "supports": "Notification on 30 August 2017"
+      },
+      {
+        "text": "The Government of the Republic holds an extraordinary meeting.",
+        "supports": "Cabinet-level crisis response on 4 September 2017"
+      },
+      {
+        "text": "The international partners are notified of the vulnerability.",
+        "supports": "International notification on 5 September 2017"
+      },
+      {
+        "text": "Those voting over the internet make up 31.7 per cent of all participants",
+        "supports": "Election timeline entry"
+      },
+      {
+        "text": "Over six days of testing, close to 20,000 ID cards affected by the vulnerability are updated.",
+        "supports": "Remote update pilot"
+      },
+      {
+        "text": "Certificates that have not been updated are revoked and can no longer be used electronically.",
+        "supports": "Final revocation on 1 April 2018"
+      }
+    ]
+  },
+  {
+    "id": "mozilla-diginotar-2011",
+    "title": "DigiNotar Removal Follow Up",
+    "authors": "Johnathan Nightingale",
+    "publisher": "Mozilla Security Blog",
+    "date": "2011-09-02",
+    "url": "https://blog.mozilla.org/security/2011/09/02/diginotar-removal-follow-up/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "DigiNotar issues certificates as part of the Dutch government’s PKIoverheid (PKIgovernment) program.",
+        "supports": "DigiNotar served Dutch e-government"
+      },
+      {
+        "text": "The Dutch government therefore requested that we exempt these certificates from the removal of trust, which we agreed to do in our initial security update early this week.",
+        "supports": "Initial exemption for government certificates"
+      },
+      {
+        "text": "The Dutch government has since audited DigiNotar’s performance and rescinded this assessment. We are now removing the exemption for these certificates, meaning that all DigiNotar certificates will be untrusted by Mozilla products.",
+        "supports": "Government certificates distrusted"
+      }
+    ]
+  },
+  {
+    "id": "enisa-black-tulip-2011",
+    "title": "Operation Black Tulip: Certificate authorities lose authority",
+    "authors": "European Network and Information Security Agency",
+    "publisher": "ENISA",
+    "date": "2011",
+    "url": "https://www.enisa.europa.eu/media/news-items/operation-black-tulip",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "DigiNotar, a digital certificate authority (CA), recently suffered a cyber-attack which led to its bankruptcy.",
+        "supports": "Outcome for the CA"
+      },
+      {
+        "text": "Fox-IT suggests in their investigation report that the cyber-attack had already started in mid-June and that for almost two months false certificates were used to eavesdrop on email and web browsing in Iran.",
+        "supports": "Duration and use of the breach"
+      },
+      {
+        "text": "This suggests that around 300.000 Iranian users were victims of MITM attacks.",
+        "supports": "Indicative victim count"
+      },
+      {
+        "text": "But the OCSP requests are only an indication, because not all browsers or clients make OSCP requests",
+        "supports": "Uncertainty of the 300,000 figure"
+      },
+      {
+        "text": "Diginotar did not have a record of all the rogue certificates that were created by the attacker, so the only remedy was to remove the root certificate of Diginotar from all the browsers. This was a major issue for many websites in the Netherlands.",
+        "supports": "Recovery required total distrust"
+      },
+      {
+        "text": "It can even be argued that CAs of this size are too large to fail.",
+        "supports": "Concentration risk in large CAs"
+      },
+      {
+        "text": "Van Dam, a Dutch MP said the actions of Diginotar had put lives at risk",
+        "supports": "Political reaction"
+      }
+    ]
+  },
+  {
+    "id": "cisa-ed-21-01-2020",
+    "title": "ED 21-01: Mitigate SolarWinds Orion Code Compromise",
+    "authors": "Cybersecurity and Infrastructure Security Agency",
+    "publisher": "CISA",
+    "date": "2020-12-13",
+    "url": "https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "On December 13, 2020, CISA issued ED 21-01 to mitigate the SolarWinds Orion code compromise.",
+        "supports": "Date of emergency directive"
+      },
+      {
+        "text": "poses an unacceptable risk to Federal Civilian Executive Branch agencies and requires emergency action.",
+        "supports": "Severity framing"
+      },
+      {
+        "text": "disconnect or power down SolarWinds Orion products, versions 2019.4 through 2020.2.1 HF1, from their network",
+        "supports": "Response required removing a trusted update channel product"
+      }
+    ]
+  },
+  {
+    "id": "gao-solarwinds-2022",
+    "title": "Cybersecurity: Federal Response to SolarWinds and Microsoft Exchange Incidents (GAO-22-104746)",
+    "authors": "U.S. Government Accountability Office",
+    "publisher": "GAO",
+    "date": "2022-01-13",
+    "url": "https://www.gao.gov/products/gao-22-104746",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "this incident allowed the threat actor to breach several federal agencies' networks that used the software",
+        "supports": "Compromise via signed software updates reached federal agencies"
+      }
+    ]
+  },
+  {
+    "id": "eo-13526-2009",
+    "title": "Executive Order 13526: Classified National Security Information",
+    "authors": "The President of the United States",
+    "publisher": "National Archives, Information Security Oversight Office",
+    "date": "2009-12-29",
+    "url": "https://www.archives.gov/isoo/policy-documents/cnsi-eo.html",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "information shall be marked for declassification 10 years from the date of the original decision, unless the original classification authority otherwise determines that the sensitivity of the information requires that it be marked for declassification for up to 25 years",
+        "supports": "Default 10-year and up to 25-year classification"
+      },
+      {
+        "text": "All classified records shall be automatically declassified on December 31 of the year that is 25 years from the date of origin",
+        "supports": "25-year automatic declassification"
+      },
+      {
+        "text": "Records that contain information the release of which should clearly and demonstrably be expected to reveal the following are exempt from automatic declassification at 50 years: (A) the identity of a confidential human source or a human intelligence source",
+        "supports": "Human source identities protected beyond 50 years"
+      },
+      {
+        "text": "Records exempted from automatic declassification under this paragraph shall be automatically declassified on December 31 of a year that is no more than 75 years from the date of origin",
+        "supports": "75-year ceiling for exempted records"
+      },
+      {
+        "text": "No information may remain classified indefinitely.",
+        "supports": "No indefinite classification"
+      }
+    ]
+  },
+  {
+    "id": "ecfr-42-cfr-482-24",
+    "title": "42 CFR 482.24 Condition of participation: Medical record services",
+    "authors": "Centers for Medicare and Medicaid Services",
+    "publisher": "Electronic Code of Federal Regulations",
+    "date": "2026",
+    "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-42?part=482&section=482.24",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Medical records must be retained in their original or legally reproduced form for a period of at least 5 years.",
+        "supports": "US federal minimum hospital record retention"
+      }
+    ]
+  },
+  {
+    "id": "ecfr-31-cfr-1010-430",
+    "title": "31 CFR 1010.430 Nature of records and retention period",
+    "authors": "Financial Crimes Enforcement Network",
+    "publisher": "Electronic Code of Federal Regulations",
+    "date": "2026",
+    "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-31?part=1010&section=1010.430",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "All records that are required to be retained by this chapter shall be retained for a period of five years.",
+        "supports": "Bank Secrecy Act record retention"
+      }
+    ]
+  },
+  {
+    "id": "ecfr-17-cfr-240-17a-4",
+    "title": "17 CFR 240.17a-4 Records to be preserved by certain exchange members, brokers and dealers",
+    "authors": "U.S. Securities and Exchange Commission",
+    "publisher": "Electronic Code of Federal Regulations",
+    "date": "2026",
+    "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-17?part=240&section=240.17a-4",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Every member, broker or dealer subject to § 240.17a-3 must preserve for a period of not less than 6 years, the first two years in an easily accessible place",
+        "supports": "Broker-dealer record retention"
+      }
+    ]
+  },
+  {
+    "id": "pclob-702-2014",
+    "title": "Report on the Surveillance Program Operated Pursuant to Section 702 of the Foreign Intelligence Surveillance Act",
+    "authors": "Privacy and Civil Liberties Oversight Board",
+    "publisher": "PCLOB",
+    "date": "2014-07-02",
+    "url": "https://documents.pclob.gov/prod/Documents/OversightReport/823399ae-92ea-447a-ab60-0da28b555437/702-Report-2.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Upstream collection is different from PRISM collection because the acquisition occurs not with the compelled assistance of the United States ISPs, but instead with the compelled assistance (through a Section 702 directive) of the providers that control the telecommunications backbone over which communications transit.",
+        "supports": "Collection at the internet backbone is documented"
+      },
+      {
+        "text": "as of 2011, the NSA was acquiring approximately 250 million Internet communications annually",
+        "supports": "Scale of acquisition"
+      }
+    ]
+  },
+  {
+    "id": "uk-ipa-2016-s136",
+    "title": "Investigatory Powers Act 2016, section 136: Bulk interception warrants",
+    "authors": "UK Parliament",
+    "publisher": "legislation.gov.uk",
+    "date": "2016",
+    "url": "https://www.legislation.gov.uk/ukpga/2016/25/section/136",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "For the purposes of this Act a “bulk interception warrant” is a warrant issued under this Chapter which meets conditions A and B.",
+        "supports": "Bulk interception is a statutory power in the UK"
+      },
+      {
+        "text": "the interception of overseas-related communications",
+        "supports": "Purpose of bulk interception warrants"
+      }
+    ]
+  },
+  {
+    "id": "signal-pqxdh-2023",
+    "title": "Quantum Resistance and the Signal Protocol",
+    "authors": "ehrenkret",
+    "publisher": "Signal",
+    "date": "2023-09-19",
+    "url": "https://signal.org/blog/pqxdh/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Signal Protocol is a set of cryptographic specifications that provides end-to-end encryption for private communications exchanged daily by billions of people around the world.",
+        "supports": "Scale of private messaging dependence"
+      },
+      {
+        "text": "This kind of threat is known as Harvest Now, Decrypt Later (HNDL).",
+        "supports": "Messaging providers responding to HNDL"
+      }
+    ]
+  },
+  {
+    "id": "isaca-quantum-pulse-poll-2025",
+    "title": "Despite Rising Concerns, 95% of Organizations Lack a Quantum Computing Roadmap, ISACA Finds",
+    "authors": "ISACA",
+    "publisher": "ISACA",
+    "date": "2025-04-28",
+    "url": "https://www.isaca.org/about-us/newsroom/press-releases/2025/organizations-lack-a-quantum-computing-roadmap-isaca-finds",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "While 62 percent of technology and cybersecurity professionals are worried that quantum computing will break today’s internet encryption, only 5 percent say it’s a high priority for the near future, and just 5 percent say their organizations have a defined quantum computing strategy.",
+        "supports": "Concern versus action gap"
+      },
+      {
+        "text": "More than 2,600 global professionals in digital trust, cybersecurity, IT audit, governance and risk were surveyed",
+        "supports": "Sample size"
+      },
+      {
+        "text": "with 56 percent citing the practice, known as “harvest now, decrypt later,” as a concern.",
+        "supports": "HNDL concern"
+      },
+      {
+        "text": "More than half (55 percent) of enterprises have not taken steps to prepare for quantum computing",
+        "supports": "No preparation"
+      },
+      {
+        "text": "Forty-four percent admit they have never heard of them.",
+        "supports": "Awareness of NIST PQC standards"
+      }
+    ]
+  },
+  {
+    "id": "capgemini-pr-future-encrypted-2025",
+    "title": "Nearly two-thirds of organizations consider quantum computing as the most critical cybersecurity threat in 3-5 years",
+    "authors": "Capgemini Research Institute",
+    "publisher": "Capgemini",
+    "date": "2025-07-10",
+    "url": "https://www.capgemini.com/news/press-releases/nearly-two-thirds-of-organizations-consider-quantum-computing-as-the-most-critical-cybersecurity-threat-in-3-5-years/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "According to the report, around two-thirds (65%) of organizations are concerned about the rise of ‘harvest-now, decrypt-later’ attacks.",
+        "supports": "HNDL concern"
+      },
+      {
+        "text": "The Capgemini Research Institute conducted a survey of 1,000 organizations with annual revenue of at least $1 billion across 13 sectors and 13 countries in Asia–Pacific, Europe, and North America.",
+        "supports": "Method"
+      },
+      {
+        "text": "high-risk industries such as defense and banking are leading the adoption of quantum-safe solutions. In contrast, consumer-focused sectors like consumer products and retail sectors are showing less urgency.",
+        "supports": "Sector differences"
+      },
+      {
+        "text": "a few organizations (30%) are still ignoring the quantum threat.",
+        "supports": "Share ignoring the threat"
+      },
+      {
+        "text": "One in six early adopters believe that ‘Q-day’ will be within five years, while around six in ten believe it will arrive within a decade.",
+        "supports": "Respondent timing beliefs"
+      }
+    ]
+  },
+  {
+    "id": "capgemini-future-encrypted-2025",
+    "title": "Future encrypted: Why post-quantum cryptography tops the new cybersecurity agenda",
+    "authors": "Capgemini Research Institute",
+    "publisher": "Capgemini",
+    "date": "2025-07",
+    "url": "https://www.capgemini.com/wp-content/uploads/2025/07/CRI_PQC_Research-draft_5th-draft_15072025_Web.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Only 35% of executives say their organizations maintain a centralized inventory of all cryptographic keys, algorithms, and certificates in use, and 23% agree that their IT infrastructure is designed to support quick updates or replacements of cryptographic algorithms, when needed.",
+        "supports": "Inventory and agility shares"
+      },
+      {
+        "text": "Just 40% of organizations can respond effectively to the discovery of a critical vulnerability in a widely used cryptographic library (e.g., OpenSSL), while 36% say they can respond to the emergence of credible evidence that quantum computers can break current public-key algorithms.",
+        "supports": "Response capacity to a sudden break"
+      },
+      {
+        "text": "Figure 6 shows that banking (47%) and telecom (45%) sectors are leading the charge in planning for PQC adoption within the next two years",
+        "supports": "Sector planning shares"
+      },
+      {
+        "text": "Credit rating agency, Moody’s also notes the likely protracted and expensive nature of the transition to PQC, forecasting that implementing new cryptographic standards across devices could take 10–15 years.",
+        "supports": "Moody's duration estimate (secondary)"
+      },
+      {
+        "text": "only 39% of the organizations say their board discusses the implications of quantum computing for their security posture.",
+        "supports": "Board attention"
+      },
+      {
+        "text": "Only a minority (15% of early adopters and 11% of the overall sample) qualify as “quantum-safe champions,” who combine mature governance with strong technical execution.",
+        "supports": "Mature share"
+      }
+    ]
+  },
+  {
+    "id": "keyfactor-quantum-readiness-2025",
+    "title": "Keyfactor Finds Nearly Half of Enterprises Unprepared for Quantum Cybersecurity Threats",
+    "authors": "Keyfactor (with Wakefield Research)",
+    "publisher": "Keyfactor",
+    "date": "2025-07-30",
+    "url": "https://www.keyfactor.com/press-releases/keyfactor-finds-nearly-half-of-enterprises-unprepared-for-quantum-cybersecurity-threats/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Insights from 450 cybersecurity leaders reveal urgent PQC readiness gaps",
+        "supports": "Sample size"
+      },
+      {
+        "text": "finding nearly half of organizations (48%) are not prepared to confront the urgent challenges posed by quantum computing",
+        "supports": "Unpreparedness"
+      },
+      {
+        "text": "Mid-sized organizations are particularly vulnerable, with 56% saying they are not ready.",
+        "supports": "Mid-size gap"
+      },
+      {
+        "text": "While 42% are actively addressing quantum risk now, 33% plan to respond when the risks are more immediate, 24% are waiting to see what actions other companies take, and 2% have no plans to address the risks at all.",
+        "supports": "Response posture"
+      },
+      {
+        "text": "reduced cyber insurance premiums (49%)",
+        "supports": "Insurance cited as a driver"
+      }
+    ]
+  },
+  {
+    "id": "keyfactor-finma-2026",
+    "title": "FINMA Quantum Readiness: Three Questions Every Swiss Financial Institution Needs to Answer",
+    "authors": "Keyfactor",
+    "publisher": "Keyfactor",
+    "date": "2026-10-28",
+    "url": "https://www.keyfactor.com/blog/finma-quantum-readiness-three-questions-every-swiss-financial-institution-needs-to-answer/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "FINMA Guidance 05/2026, issued on July 9, 2026, gives supervised Swiss financial institutions until mid-2027 to have a board-approved post-quantum cryptography (PQC) roadmap in place.",
+        "supports": "Swiss supervisory deadline (vendor-reported)"
+      }
+    ]
+  },
+  {
+    "id": "wef-gco-2025",
+    "title": "Global Cybersecurity Outlook 2025",
+    "authors": "World Economic Forum, with Accenture",
+    "publisher": "World Economic Forum",
+    "date": "2025-01",
+    "url": "https://reports.weforum.org/docs/WEF_Global_Cybersecurity_Outlook_2025.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In a focus group at the 2024 Annual Meeting on Cybersecurity, 40% of organizations indicated that they have started to take proactive steps by conducting risk assessment to understand the quantum threat.",
+        "supports": "Share starting quantum risk assessment"
+      }
+    ]
+  },
+  {
+    "id": "wef-gco-2026",
+    "title": "Global Cybersecurity Outlook 2026",
+    "authors": "World Economic Forum, with Accenture",
+    "publisher": "World Economic Forum",
+    "date": "2026-01",
+    "url": "https://reports.weforum.org/docs/WEF_Global_Cybersecurity_Outlook_2026.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In 2026, 37% of Global Cybersecurity Outlook survey respondents believe quantum technologies will affect cybersecurity within the next 12 months.",
+        "supports": "Near-term expectation"
+      },
+      {
+        "text": "The greatest systemic exposure will come from legacy encryption in embedded and industrial systems that cannot easily migrate.",
+        "supports": "Where systemic exposure concentrates"
+      },
+      {
+        "text": "Those who delay will find that quantum readiness has become the next frontier of systemic cyber risk.",
+        "supports": "Systemic-risk framing"
+      }
+    ]
+  }
+]
