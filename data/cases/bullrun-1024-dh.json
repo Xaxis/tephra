@@ -1,0 +1,130 @@
+{
+  "id": "bullrun-1024-dh",
+  "title": "BULLRUN and the 1024-bit Diffie-Hellman hypothesis",
+  "year": 2015,
+  "class": "primitive-break",
+  "path": "allied-held",
+  "summary": "Snowden-era reporting in 2013 and 2014 described BULLRUN, NSA's effort against widely used Internet encryption, with goals for large-scale VPN and HTTPS decryption [@propublica-nsa-encryption-2013; @spiegel-nsa-war-internet-security-2014]. In 2015 the weak Diffie-Hellman researchers estimated that breaking a few widely shared 1024-bit Diffie-Hellman groups was within nation-state reach, and argued this best fits the leaked descriptions while saying they could not prove it [@adrian-imperfect-forward-secrecy-2015; @halderman-heninger-nsa-crypto-2015].",
+  "impact": "If the hypothesis holds, breaking the single most common group would expose about 18% of popular HTTPS sites, and a second group about 66% of IPsec VPNs and 26% of SSH servers [@adrian-imperfect-forward-secrecy-2015]. Halderman and Heninger put the cost at a few hundred million dollars for a machine able to break one such group a year [@halderman-heninger-nsa-crypto-2015].",
+  "lessons": "The capability is the researchers' inference, matched against leaked documents; no official confirmation or denial has been found [@adrian-imperfect-forward-secrecy-2015; @halderman-heninger-nsa-crypto-2015]. Reusing a few fixed groups across millions of servers concentrates risk, because one expensive break pays off against a large share of traffic [@adrian-imperfect-forward-secrecy-2015].",
+  "scenarios": [
+    "crqc",
+    "ecc-classical"
+  ],
+  "facts": [
+    "c-bullrun-1024-dh-bullrun-report-to-hypothesis",
+    "c-bullrun-1024-dh-spiegel-to-hypothesis",
+    "c-bullrun-1024-dh-cost-estimate",
+    "c-bullrun-1024-dh-https-share",
+    "c-bullrun-1024-dh-vpn-share",
+    "c-bullrun-1024-dh-ssh-share",
+    "c-bullrun-1024-dh-nsa-hypothesis",
+    "c-bullrun-1024-dh-vpn-requests-2009",
+    "c-bullrun-1024-dh-vpn-requests-2011-plan",
+    "c-bullrun-1024-dh-https-target-2012"
+  ],
+  "sources": [
+    "spiegel-nsa-war-internet-security-2014",
+    "propublica-nsa-encryption-2013",
+    "halderman-heninger-nsa-crypto-2015",
+    "weakdh-site-2015",
+    "adrian-imperfect-forward-secrecy-2015"
+  ],
+  "events": [
+    {
+      "date": "2009-10-01",
+      "precision": "approx",
+      "kind": "other",
+      "actors": [
+        "nsa"
+      ],
+      "text": "An NSA document describes processing 1,000 VPN decryption requests an hour (late 2009).",
+      "sources": [
+        "spiegel-nsa-war-internet-security-2014"
+      ],
+      "quote": "According to an NSA document dating from late 2009, the agency was processing 1,000 requests an hour to decrypt VPN connections."
+    },
+    {
+      "date": "2010-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "gchq",
+        "nsa"
+      ],
+      "text": "A 2010 British memo says vast amounts of encrypted Internet data are now exploitable.",
+      "sources": [
+        "propublica-nsa-encryption-2013"
+      ],
+      "quote": "Referring to the NSA’s efforts, a 2010 British document stated: “Vast amounts of encrypted Internet data are now exploitable.”"
+    },
+    {
+      "date": "2012-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "wired"
+      ],
+      "text": "James Bamford reports anonymous former NSA officials describing a computing breakthrough against public encryption.",
+      "sources": [
+        "halderman-heninger-nsa-crypto-2015"
+      ],
+      "quote": "In 2012, James Bamford published an article quoting anonymous former NSA officials stating that the agency had achieved a “computing breakthrough” that gave them “the ability to crack current public encryption.”",
+      "disputed": true
+    },
+    {
+      "date": "2013-09-05",
+      "precision": "day",
+      "kind": "leaked",
+      "actors": [
+        "nyt",
+        "propublica",
+        "guardian"
+      ],
+      "text": "BULLRUN is first reported from Snowden documents.",
+      "sources": [
+        "propublica-nsa-encryption-2013"
+      ],
+      "quote": "“For the past decade, N.S.A. has led an aggressive, multipronged effort to break widely used Internet encryption technologies,” said a 2010 memo"
+    },
+    {
+      "date": "2014-12-28",
+      "precision": "day",
+      "kind": "leaked",
+      "actors": [
+        "der-spiegel"
+      ],
+      "text": "Der Spiegel publishes NSA documents on large-scale VPN and HTTPS decryption targets.",
+      "sources": [
+        "spiegel-nsa-war-internet-security-2014"
+      ],
+      "quote": "Von SPIEGEL Staff 28.12.2014"
+    },
+    {
+      "date": "2015-05-20",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "weakdh-team"
+      ],
+      "text": "The weak Diffie-Hellman researchers publish results estimating 1024-bit groups are within nation-state reach.",
+      "sources": [
+        "weakdh-site-2015"
+      ],
+      "quote": "These results were first made public on May 20, 2015; peer-reviewed conference paper published October 13, 2015."
+    },
+    {
+      "date": "2015-10-14",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "weakdh-team"
+      ],
+      "text": "After the CCS 2015 presentation, Halderman and Heninger publicly argue a 1024-bit Diffie-Hellman break best explains NSA's capability, while saying they cannot prove it.",
+      "sources": [
+        "halderman-heninger-nsa-crypto-2015"
+      ],
+      "quote": "Based on the evidence we have, we can’t prove for certain that NSA is doing this."
+    }
+  ]
+}

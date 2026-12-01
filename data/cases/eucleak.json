@@ -1,0 +1,216 @@
+{
+  "id": "eucleak",
+  "title": "EUCLEAK (CVE-2024-45678)",
+  "year": 2024,
+  "class": "implementation",
+  "path": "coordinated",
+  "summary": "EUCLEAK is a side-channel weakness in Infineon's cryptographic library that lets someone with physical possession of a device and specialised equipment recover an ECDSA private key from an affected secure element, for example to clone a FIDO key [@yubico-ysa-2024-03; @ninjalab-eucleak-2024]. NinjaLab's Thomas Roche notified Infineon, Yubico, Feitian, ANSSI and BSI on 19 April 2024 and published on 3 September 2024 [@roche-eucleak-2024; @yubico-ysa-2024-03].",
+  "impact": "All YubiKey 5 Series devices below firmware 5.7 are affected, and NinjaLab says all Infineon security microcontrollers running the library, including TPMs, are too [@ninjalab-eucleak-2024]. YubiKey firmware cannot be updated, so affected keys stay affected until they are replaced [@yubico-ysa-2024-03].",
+  "lessons": "The flaw is estimated to be more than 14 years old and passed about 80 top-level Common Criteria evaluations unnoticed [@roche-eucleak-2024; @ninjalab-eucleak-2024]. NinjaLab disputes that the CVE was scoped to YubiKeys alone, and reports that replacement certificates issued later in 2024 still covered the vulnerable library [@roche-eucleak-2024].",
+  "scenarios": [
+    "pki"
+  ],
+  "facts": [
+    "c-eucleak-introduced-to-public",
+    "c-eucleak-cc-evaluations",
+    "c-eucleak-discovered-to-notified",
+    "c-eucleak-notified-to-public",
+    "c-eucleak-public-to-patch",
+    "c-eucleak-public-to-patch-ninjalab",
+    "c-eucleak-infineon-patch-before-public",
+    "c-eucleak-cvss",
+    "c-eucleak-physical-access",
+    "c-eucleak-no-field-update",
+    "c-eucleak-cve-scope-disputed"
+  ],
+  "sources": [
+    "roche-eucleak-2024",
+    "yubico-ysa-2024-03",
+    "ninjalab-eucleak-2024"
+  ],
+  "events": [
+    {
+      "date": "2010-01-01",
+      "precision": "approx",
+      "kind": "introduced",
+      "actors": [
+        "infineon"
+      ],
+      "text": "The vulnerable part of Infineon's cryptographic library is in use; NinjaLab estimates the flaw is more than 14 years old and dates the relevant certification evaluations from 2010.",
+      "sources": [
+        "roche-eucleak-2024"
+      ],
+      "quote": "We estimate that the vulnerability exists for more than 14 years in Infineon top secure chips."
+    },
+    {
+      "date": "2024-03-21",
+      "precision": "day",
+      "kind": "discovered",
+      "actors": [
+        "ninjalab"
+      ],
+      "text": "NinjaLab validates its attack on a Feitian A22 JavaCard built on a similar Infineon chip.",
+      "sources": [
+        "roche-eucleak-2024"
+      ],
+      "quote": "March 21st , 2024: – Attack validated on Feitian A22 JavaCard."
+    },
+    {
+      "date": "2024-04-05",
+      "precision": "day",
+      "kind": "discovered",
+      "actors": [
+        "ninjalab"
+      ],
+      "text": "NinjaLab validates the attack on a YubiKey 5Ci.",
+      "sources": [
+        "roche-eucleak-2024"
+      ],
+      "quote": "April 5th , 2024: – Attack validated on YubiKey 5Ci."
+    },
+    {
+      "date": "2024-04-19",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "ninjalab",
+        "infineon",
+        "yubico",
+        "feitian",
+        "anssi",
+        "bsi"
+      ],
+      "text": "NinjaLab contacts Infineon, Yubico, Feitian, CERT-FR (ANSSI) and CERT-Bund (BSI), proposing disclosure at the beginning of September 2024.",
+      "sources": [
+        "roche-eucleak-2024",
+        "yubico-ysa-2024-03"
+      ],
+      "quote": "April 19th , 2024: – Contact Infineon, Yubico, Feitian , CERT-FR (ANSSI), CERT-BUND (BSI), with a short technical description of our work and our coordinated responsible disclosure plan (expected to end at the beginning of September 2024)."
+    },
+    {
+      "date": "2024-04-25",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "yubico"
+      ],
+      "text": "Yubico acknowledges that all YubiKey 5 Series devices are affected.",
+      "sources": [
+        "roche-eucleak-2024"
+      ],
+      "quote": "Meeting with Yubico security team, they acknowledge that all YubiKey 5 Series are impacted by the attack."
+    },
+    {
+      "date": "2024-05-06",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "yubico"
+      ],
+      "text": "YubiKey firmware 5.7 replaces the Infineon library with Yubico's own (NinjaLab's date; Yubico dates the release 21 May).",
+      "sources": [
+        "roche-eucleak-2024"
+      ],
+      "quote": "May 6th , 2024: – YubiKey firmware 5.7 update 8 , Yubico switches to its own cryptolib.",
+      "disputed": true
+    },
+    {
+      "date": "2024-05-21",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "yubico"
+      ],
+      "text": "Yubico releases YubiKey 5.7 (Yubico's date). Existing keys cannot be updated.",
+      "sources": [
+        "yubico-ysa-2024-03"
+      ],
+      "quote": "Timeline April 19, 2024 NinjaLab informs Yubico of their research May 21, 2024 Yubico releases YubiKey 5.7 September 2, 2024 Yubico announces YubiHSM 2.4 September 3, 2024 Yubico releases advisory YSA-2024-03",
+      "disputed": true
+    },
+    {
+      "date": "2024-05-30",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "ninjalab",
+        "infineon"
+      ],
+      "text": "NinjaLab notifies Infineon that its Optiga TPM is also affected.",
+      "sources": [
+        "roche-eucleak-2024"
+      ],
+      "quote": "May 30th , 2024: – Notification to Infineon that Optiga TPM is also impacted."
+    },
+    {
+      "date": "2024-07-26",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "infineon"
+      ],
+      "text": "Infineon tells NinjaLab it has implemented and tested a library patch.",
+      "sources": [
+        "roche-eucleak-2024"
+      ],
+      "quote": "The responsible disclosure started on April the 19th 2024 and Infineon confirmed (July 26th , 2024) that they have implemented and tested a patch to their library, eliminating the attack threat."
+    },
+    {
+      "date": "2024-09-02",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "yubico"
+      ],
+      "text": "Yubico announces YubiHSM 2.4.",
+      "sources": [
+        "yubico-ysa-2024-03"
+      ],
+      "quote": "Timeline April 19, 2024 NinjaLab informs Yubico of their research May 21, 2024 Yubico releases YubiKey 5.7 September 2, 2024 Yubico announces YubiHSM 2.4 September 3, 2024 Yubico releases advisory YSA-2024-03"
+    },
+    {
+      "date": "2024-09-03",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "ninjalab",
+        "yubico"
+      ],
+      "text": "NinjaLab publishes EUCLEAK; Yubico publishes advisory YSA-2024-03.",
+      "sources": [
+        "roche-eucleak-2024",
+        "yubico-ysa-2024-03",
+        "ninjalab-eucleak-2024"
+      ],
+      "quote": "September 3rd , 2024: – publication of this report on the NinjaLab website."
+    },
+    {
+      "date": "2024-09-04",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "mitre",
+        "ninjalab"
+      ],
+      "text": "CVE-2024-45678 is assigned with a scope limited to YubiKey 5 Series, which NinjaLab disputes.",
+      "sources": [
+        "roche-eucleak-2024"
+      ],
+      "quote": "They refuse to acknowledge that the vulnerabilty impacts other products than YubiKey 5 Series.",
+      "disputed": true
+    },
+    {
+      "date": "2024-09-09",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "bsi"
+      ],
+      "text": "Germany's BSI publishes a short public note on EUCLEAK (per NinjaLab).",
+      "sources": [
+        "roche-eucleak-2024"
+      ],
+      "quote": "September 9th , 2024: – The BSI produces a short public post (in German) about EUCLEAK"
+    }
+  ]
+}

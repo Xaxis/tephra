@@ -1,0 +1,330 @@
+{
+  "id": "zcash-counterfeiting-2019",
+  "title": "Zcash counterfeiting vulnerability (CVE-2019-7167)",
+  "year": 2019,
+  "class": "protocol",
+  "path": "coordinated",
+  "summary": "The published setup of the BCTV14 zk-SNARK, which Zcash's original Sprout system used, produced extra elements that would let their holder forge proofs and create shielded coins from nothing [@bctv-succinct-nizk-eprint-2013; @ecc-zcash-counterfeiting-remediated-2019]. A Zcash Company cryptographer found it on 1 March 2018; the company fixed it covertly in the Sapling upgrade in October 2018 and disclosed it on 5 February 2019 [@ecc-zcash-counterfeiting-remediated-2019].",
+  "impact": "The company found no evidence of counterfeiting, but shielded pools are private, so that conclusion rests on turnstile accounting of value leaving them [@ecc-zcash-counterfeiting-remediated-2019; @ecc-turnstile-enforcement-2019]. Horizen and Komodo were notified under embargo, while smaller affected projects were not told before disclosure [@ecc-zcash-counterfeiting-remediated-2019; @fortune-zcash-vulnerability-2019].",
+  "lessons": "A vendor can keep a secret for a long time: knowledge stayed with four people until the covert fix, and the flaw stayed undisclosed for {c-zcash-counterfeiting-2019-covert-period} [@ecc-zcash-counterfeiting-remediated-2019]. Notifying forks by market value protected most exposed value first, but press coverage questioned leaving smaller projects exposed [@fortune-zcash-vulnerability-2019]. Zcash made the turnstile a consensus rule, which contains counterfeit value rather than proving there is none [@ecc-turnstile-enforcement-2019; @zip-0209-turnstile].",
+  "scenarios": [],
+  "facts": [
+    "c-zcash-counterfeiting-2019-flaw-in-bctv14",
+    "c-zcash-counterfeiting-2019-discovered",
+    "c-zcash-counterfeiting-2019-years-undetected",
+    "c-zcash-counterfeiting-2019-four-people",
+    "c-zcash-counterfeiting-2019-transcript-cover-story",
+    "c-zcash-counterfeiting-2019-covert-fix-strategy",
+    "c-zcash-counterfeiting-2019-sapling-activation-height",
+    "c-zcash-counterfeiting-2019-two-projects-notified",
+    "c-zcash-counterfeiting-2019-embargo-90-days",
+    "c-zcash-counterfeiting-2019-details-redacted",
+    "c-zcash-counterfeiting-2019-horizen-fixed",
+    "c-zcash-counterfeiting-2019-market-value-kmd",
+    "c-zcash-counterfeiting-2019-market-value-zen",
+    "c-zcash-counterfeiting-2019-market-value-zec-discovery",
+    "c-zcash-counterfeiting-2019-unnotified-still-vulnerable",
+    "c-zcash-counterfeiting-2019-disputed-selective-disclosure",
+    "c-zcash-counterfeiting-2019-no-counterfeiting-detected",
+    "c-zcash-counterfeiting-2019-turnstile-reasoning",
+    "c-zcash-counterfeiting-2019-detection-limit",
+    "c-zcash-counterfeiting-2019-turnstile-enforced",
+    "c-zcash-counterfeiting-2019-cve-assigned",
+    "c-zcash-counterfeiting-2019-paper-corrected",
+    "c-zcash-counterfeiting-2019-orchard-successor-2025",
+    "c-zcash-counterfeiting-2019-introduced-to-discovered",
+    "c-zcash-counterfeiting-2019-paper-to-discovered",
+    "c-zcash-counterfeiting-2019-discovered-to-fix-activation",
+    "c-zcash-counterfeiting-2019-discovered-to-notified",
+    "c-zcash-counterfeiting-2019-notified-to-public",
+    "c-zcash-counterfeiting-2019-public-to-patch",
+    "c-zcash-counterfeiting-2019-covert-period",
+    "c-zcash-counterfeiting-2019-horizen-notified-to-fix",
+    "c-zcash-counterfeiting-2019-public-to-turnstile-announcement",
+    "c-zcash-counterfeiting-2019-public-to-nvd"
+  ],
+  "sources": [
+    "bctv-succinct-nizk-eprint-2013",
+    "ecc-zcash-begins-2016",
+    "ecc-zcash-counterfeiting-remediated-2019",
+    "fortune-zcash-vulnerability-2019",
+    "gabizon-bctv-soundness-eprint-2019",
+    "ecc-turnstile-enforcement-2019",
+    "nvd-cve-2019-7167",
+    "zip-0209-turnstile",
+    "zip-2006-restrict-orchard"
+  ],
+  "events": [
+    {
+      "date": "2013-12-30",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "bctv14-authors"
+      ],
+      "text": "BCTV14 paper, whose setup description contains the flaw, first posted to IACR ePrint (2013/879).",
+      "sources": [
+        "bctv-succinct-nizk-eprint-2013"
+      ],
+      "quote": "2019-02-05: last of 8 revisions 2013-12-30: received"
+    },
+    {
+      "date": "2016-10-28",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "electric-coin-company"
+      ],
+      "text": "Zcash launches with the Sprout system built on BCTV14 and parameters from the 2016 ceremony.",
+      "sources": [
+        "ecc-zcash-begins-2016",
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "The Zcash blockchain is live! We released the genesis block this morning"
+    },
+    {
+      "date": "2018-03-01",
+      "precision": "day",
+      "kind": "discovered",
+      "actors": [
+        "ariel-gabizon",
+        "electric-coin-company"
+      ],
+      "text": "Ariel Gabizon discovers the flaw at Financial Cryptography 2018; Sean Bowe confirms; CEO and CTO briefed.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "On March 1, 2018, Ariel Gabizon, a cryptographer employed by the Zcash Company at the time, discovered a subtle cryptographic flaw in the [BCTV14] paper that describes the zk-SNARK construction used in the original launch of Zcash."
+    },
+    {
+      "date": "2018-03-02",
+      "precision": "approx",
+      "kind": "mitigated",
+      "actors": [
+        "electric-coin-company"
+      ],
+      "text": "The ceremony transcript is removed from public availability under a cover story of accidental deletion.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "Nathan deleted the transcript under a coinciding operational security cover story."
+    },
+    {
+      "date": "2018-10-28",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "electric-coin-company"
+      ],
+      "text": "Sapling network upgrade activates at block 419200, covertly removing the vulnerability from Zcash.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "The counterfeiting vulnerability was fixed by the Sapling network upgrade that activated on October 28th, 2018."
+    },
+    {
+      "date": "2018-11-01",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "electric-coin-company"
+      ],
+      "text": "Circle widens: director of product security briefed to prepare third-party disclosure packages.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "The director of product security at the Zcash Company, Benjamin Winston, was briefed on the vulnerability and worked with the existing team to prepare disclosure packages for other affected projects."
+    },
+    {
+      "date": "2018-11-13",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "electric-coin-company",
+        "horizen",
+        "komodo"
+      ],
+      "text": "Horizen and Komodo notified by PGP-encrypted email of impact and fix path, without the cause; 90-day maximum embargo.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "The Zcash Company disclosed the impact and fix path of this issue to Horizen’s (previously known as ZenCash) security team"
+    },
+    {
+      "date": "2018-11-13",
+      "precision": "day",
+      "kind": "embargo",
+      "actors": [
+        "electric-coin-company",
+        "horizen",
+        "komodo"
+      ],
+      "text": "Ninety-day maximum public disclosure timeline agreed with both projects.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "We established a ninety-day maximum public disclosure timeline with both parties, and provided the conditions required for a workable solution."
+    },
+    {
+      "date": "2018-11-16",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "komodo"
+      ],
+      "text": "Komodo acknowledges the notification.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "Komodo responded to say that they’d received the notification."
+    },
+    {
+      "date": "2018-11-18",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "electric-coin-company"
+      ],
+      "text": "Transcript reconstructed from participants' DVDs and reposted.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "Sean reconstructed the transcript from the DVDs collected from the participants of the original ceremony. Sean posted the reconstituted transcript."
+    },
+    {
+      "date": "2018-12-10",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "electric-coin-company",
+        "horizen"
+      ],
+      "text": "Horizen asks for full details before publication; request refused.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "The Horizen team asked to be given the details of the full disclosure prior to posting. We did not agree to provide them these details."
+    },
+    {
+      "date": "2019-01-05",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "electric-coin-company",
+        "bctv14-authors"
+      ],
+      "text": "Founding scientists and BCTV14 authors briefed.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "Zooko notified and briefed Zcash founding scientists Eli-Ben Sasson, Eran Tromer, Madars Virza and Matthew Green."
+    },
+    {
+      "date": "2019-01-18",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "horizen"
+      ],
+      "text": "Horizen's software upgrade completed (as reported by Horizen to Fortune).",
+      "sources": [
+        "fortune-zcash-vulnerability-2019"
+      ],
+      "quote": "noting that a software upgrade completed by January 18 resolved the issue."
+    },
+    {
+      "date": "2019-01-29",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "electric-coin-company",
+        "mitre"
+      ],
+      "text": "CVE-2019-7167 obtained from MITRE.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "Benjamin filed for a CVE number for this issue, and received CVE-2019-7167 from mitre.org."
+    },
+    {
+      "date": "2019-02-04",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "electric-coin-company",
+        "zcash-foundation"
+      ],
+      "text": "Zcash Foundation and its board briefed, along with all Zcash Company staff.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019"
+      ],
+      "quote": "The Zcash Foundation and its board members were briefed."
+    },
+    {
+      "date": "2019-02-05",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "electric-coin-company"
+      ],
+      "text": "Public disclosure via blog, social media and direct contacts; CVE text released.",
+      "sources": [
+        "ecc-zcash-counterfeiting-remediated-2019",
+        "fortune-zcash-vulnerability-2019"
+      ],
+      "quote": "The Zcash Company public disclosure through the blog post, social media channels and direct contacts with other 3rd parties."
+    },
+    {
+      "date": "2019-02-05",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "bctv14-authors"
+      ],
+      "text": "BCTV14 ePrint revised to fix the error in Appendix B.",
+      "sources": [
+        "bctv-succinct-nizk-eprint-2013"
+      ],
+      "quote": "Note: The updated version fixes an error in Appendix B, found by Ariel Gabizon."
+    },
+    {
+      "date": "2019-02-13",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "ariel-gabizon"
+      ],
+      "text": "Gabizon posts his analysis of the BCTV14 flaw to IACR ePrint (2019/119).",
+      "sources": [
+        "gabizon-bctv-soundness-eprint-2019"
+      ],
+      "quote": "2019-02-13: received"
+    },
+    {
+      "date": "2019-03-22",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "electric-coin-company"
+      ],
+      "text": "Turnstile enforcement (ZIP 209) announced as a consensus rule, planned for zcashd 2.0.5 on mainnet.",
+      "sources": [
+        "ecc-turnstile-enforcement-2019"
+      ],
+      "quote": "We intend to deploy this as a backwards compatible consensus rule in the Zcashd v2.0.5 release, scheduled for the beginning of May."
+    },
+    {
+      "date": "2019-03-27",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "nist-nvd"
+      ],
+      "text": "NVD publishes its CVE-2019-7167 record.",
+      "sources": [
+        "nvd-cve-2019-7167"
+      ],
+      "quote": "2019-03-27T02:29:00.250"
+    }
+  ]
+}

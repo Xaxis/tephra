@@ -6,6 +6,7 @@
  * must equal) or an assumption (a chosen value with a low/high range, a confidence and a basis).
  */
 import { z } from "zod";
+import { DOMAINS } from "./names.ts";
 
 export const SCHEMA_VERSION = "1.0.0";
 
@@ -125,25 +126,11 @@ export type Assumption = z.infer<typeof Assumption>;
 // ---------------------------------------------------------------------------------------------
 // The dependency graph.
 
-export const RING_NAMES = [
-  "Primitives",
-  "Foundations",
-  "Protocols",
-  "Systems",
-  "Sectors",
-  "Society",
-] as const;
+export { DOMAIN_NAMES, RING_NAMES } from "./names.ts";
 export const Ring = z.number().int().min(0).max(5);
 
-export const Domain = z.enum(["internet", "finance", "government", "industry", "people"]);
+export const Domain = z.enum(DOMAINS);
 export type Domain = z.infer<typeof Domain>;
-export const DOMAIN_NAMES: Record<Domain, string> = {
-  internet: "Internet and software",
-  finance: "Finance and assets",
-  government: "Government and identity",
-  industry: "Industry and the physical world",
-  people: "People",
-};
 
 export const Facet = z.enum(["C", "A"]);
 export type Facet = z.infer<typeof Facet>;
@@ -493,6 +480,8 @@ export const ResponseOption = z.object({
 });
 
 export const Assets = z.object({
+  /** The graph nodes this layer is about, in the order the page lists them. */
+  nodes: z.array(Id).default([]),
   summary: z.array(Prose).default([]),
   exposures: z.array(Exposure).default([]),
   responses: z.array(ResponseOption).default([]),

@@ -1,0 +1,350 @@
+{
+  "id": "juniper-screenos",
+  "title": "Juniper ScreenOS Dual EC and backdoor",
+  "year": 2015,
+  "class": "supply-chain",
+  "path": "adversary-held",
+  "summary": "In 2008 Juniper added Dual EC with its own point to ScreenOS, and in 2012 unknown parties changed that point in Juniper's source code; a separate administrative-access backdoor appeared in a late 2013 release [@checkoway-juniper-dual-ec-2016; @rapid7-juniper-cve-2015-7755-2015]. Juniper found the code in an internal review and disclosed it with patched releases on 17 December 2015 [@juniper-important-announcement-screenos-2015; @juniper-jsa10713-2015].",
+  "impact": "Whoever chose the altered point could passively decrypt VPN traffic on affected devices, and Juniper said there was no way to detect whether that had happened [@checkoway-juniper-dual-ec-2016; @juniper-jsa10713-2015]. Rapid7 counted about 26,000 internet-facing NetScreen devices with SSH open, and honeypots saw login attempts with the published backdoor password {c-juniper-screenos-public-to-exploitation} after disclosure [@rapid7-juniper-cve-2015-7755-2015; @sans-isc-juniper-honeypot-2015]. No victim beyond Juniper has been publicly identified [@bloomberg-juniper-2021].",
+  "lessons": "A back door built for one party can be taken over by another: Juniper told members of Congress that an unnamed national government had converted a mechanism first created by NSA [@reuters-nsa-backdoors-wyden-2020]. In 2013 CERT/CC had listed Juniper as not affected by Dual EC, so a vendor's assurance did not rule out exposure [@certcc-vu274923-dual-ec-2013; @checkoway-juniper-dual-ec-2016]. Attribution remains unofficial: Bloomberg's account naming APT 5 rests on anonymous sources, and China rejected it [@bloomberg-juniper-2021].",
+  "scenarios": [
+    "rng",
+    "library"
+  ],
+  "facts": [
+    "c-juniper-screenos-introduced-to-public",
+    "c-juniper-screenos-public-to-patch",
+    "c-juniper-screenos-public-to-password-published",
+    "c-juniper-screenos-public-to-exploitation",
+    "c-juniper-screenos-2013-assurance-to-disclosure",
+    "c-juniper-screenos-public-to-removal-announced",
+    "c-juniper-screenos-public-to-dual-ec-removed",
+    "c-juniper-screenos-dual-ec-exposure",
+    "c-juniper-screenos-public-to-attribution-report",
+    "c-juniper-screenos-exposed-devices",
+    "c-juniper-screenos-password-rediscovery-hours",
+    "c-juniper-screenos-admin-backdoor-date-rapid7",
+    "c-juniper-screenos-admin-backdoor-date-bloomberg",
+    "c-juniper-screenos-apt5-attribution",
+    "c-juniper-screenos-china-denial",
+    "c-juniper-screenos-dod-requirement",
+    "c-juniper-screenos-nsa-lessons-learned-lost",
+    "c-juniper-screenos-juniper-2020-statement",
+    "c-juniper-screenos-netscreen-price",
+    "c-juniper-screenos-bloomberg-standard-year",
+    "c-juniper-screenos-fips-delisted",
+    "c-juniper-screenos-no-detection"
+  ],
+  "sources": [
+    "bloomberg-juniper-2021",
+    "checkoway-juniper-dual-ec-2016",
+    "rapid7-juniper-cve-2015-7755-2015",
+    "certcc-vu274923-dual-ec-2013",
+    "juniper-important-announcement-screenos-2015",
+    "juniper-jsa10713-2015",
+    "sans-isc-juniper-honeypot-2015",
+    "certcc-vu640184-juniper-2015",
+    "juniper-advancing-security-2016",
+    "reuters-nsa-backdoors-wyden-2020",
+    "bernstein-dual-ec-backdoor-2015"
+  ],
+  "events": [
+    {
+      "date": "2004-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "juniper"
+      ],
+      "text": "Juniper acquires NetScreen, maker of the firewalls that run ScreenOS.",
+      "sources": [
+        "bloomberg-juniper-2021"
+      ],
+      "quote": "NetScreen was an innovative company that Juniper acquired for $4 billion in 2004."
+    },
+    {
+      "date": "2008-01-01",
+      "precision": "year",
+      "kind": "introduced",
+      "actors": [
+        "juniper"
+      ],
+      "text": "ScreenOS 6.2.0 adds Dual EC with a Juniper-chosen point, cascaded into ANSI X9.31.",
+      "sources": [
+        "checkoway-juniper-dual-ec-2016"
+      ],
+      "quote": "The 2012 change took advantage of Juniper’s 2008 overhaul of the ScreenOS randomness which introduced the NSA-designed Dual EC random number generator"
+    },
+    {
+      "date": "2008-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "us-dod",
+        "juniper"
+      ],
+      "text": "Alleged: the Department of Defense insisted on Dual EC's inclusion (Bloomberg, anonymous sources; DoD declined comment).",
+      "sources": [
+        "bloomberg-juniper-2021"
+      ],
+      "quote": "The reason was that the Department of Defense, a major customer and NSA’s parent agency, insisted on its inclusion despite the availability of other, more trusted alternatives, according to the official and the three employees.",
+      "disputed": true
+    },
+    {
+      "date": "2012-01-01",
+      "precision": "year",
+      "kind": "introduced",
+      "actors": [
+        "unknown-intruder"
+      ],
+      "text": "Unauthorized parties alter ScreenOS source code, replacing the Dual EC point; first affected release (6.2.0r15) ships in 2012.",
+      "sources": [
+        "checkoway-juniper-dual-ec-2016",
+        "rapid7-juniper-cve-2015-7755-2015"
+      ],
+      "quote": "Much attention has been paid to the 2012 compromise of Juniper’s ScreenOS source code by unknown parties."
+    },
+    {
+      "date": "2012-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "juniper"
+      ],
+      "text": "Juniper investigates a 2012 intrusion and finds ScreenOS source code stolen, but does not detect the code change (per Bloomberg).",
+      "sources": [
+        "bloomberg-juniper-2021"
+      ],
+      "quote": "In its 2012 probe, Juniper learned that the hackers had stolen a file containing NetScreen’s ScreenOS source code from an engineer’s computer.",
+      "disputed": true
+    },
+    {
+      "date": "2012-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "apt5"
+      ],
+      "text": "Alleged: Bloomberg attributes the 2012 change to APT 5, a group linked to the Chinese government; China rejects the claim.",
+      "sources": [
+        "bloomberg-juniper-2021"
+      ],
+      "quote": "Members of a hacking group linked to the Chinese government called APT 5 hijacked the NSA algorithm in 2012, according to two people involved with Juniper’s investigation and an internal document detailing its findings that Bloomberg reviewed.",
+      "disputed": true
+    },
+    {
+      "date": "2013-10-01",
+      "precision": "approx",
+      "kind": "introduced",
+      "actors": [
+        "unknown-intruder"
+      ],
+      "text": "An administrative-access backdoor appears in a late 2013 ScreenOS release (Rapid7); Bloomberg dates the intrusion that added it to 2014.",
+      "sources": [
+        "rapid7-juniper-cve-2015-7755-2015"
+      ],
+      "quote": "although the first affected version was released in 2012, the authentication backdoor did not seem to get added until a release in late 2013 (either 6.3.0r15, 6.3.0r16, or 6.3.0r17).",
+      "disputed": true
+    },
+    {
+      "date": "2013-10-03",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "cert-cc",
+        "juniper"
+      ],
+      "text": "CERT/CC contacts Juniper about Dual_EC_DRBG; Juniper is listed as not affected, describing ScreenOS countermeasures.",
+      "sources": [
+        "certcc-vu274923-dual-ec-2013",
+        "checkoway-juniper-dual-ec-2016"
+      ],
+      "quote": "Juniper Networks, Inc. Not Affected Notified: October 03, 2013 Updated: November 07, 2013 Status Not Affected"
+    },
+    {
+      "date": "2015-12-17",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "juniper"
+      ],
+      "text": "Juniper discloses unauthorized code found in an internal code review (CVE-2015-7755, CVE-2015-7756).",
+      "sources": [
+        "juniper-important-announcement-screenos-2015",
+        "juniper-jsa10713-2015"
+      ],
+      "quote": "During a recent internal code review, Juniper discovered unauthorized code in ScreenOS that could allow a knowledgeable attacker to gain administrative access to NetScreen® devices and to decrypt VPN connections."
+    },
+    {
+      "date": "2015-12-17",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "juniper"
+      ],
+      "text": "Patched ScreenOS releases are issued the same day.",
+      "sources": [
+        "juniper-important-announcement-screenos-2015"
+      ],
+      "quote": "At this time, we have not received any reports of these vulnerabilities being exploited; however, we strongly recommend that customers update their systems and apply the patched releases with the highest priority."
+    },
+    {
+      "date": "2015-12-18",
+      "precision": "day",
+      "kind": "rediscovered",
+      "actors": [
+        "fox-it"
+      ],
+      "text": "A Fox-IT employee reports finding the backdoor password within six hours of the advisory.",
+      "sources": [
+        "rapid7-juniper-cve-2015-7755-2015"
+      ],
+      "quote": "Shortly after Juniper posted the advisory, an employee of Fox-IT stated that they were able to identify the backdoor password in six hours."
+    },
+    {
+      "date": "2015-12-20",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "rapid7"
+      ],
+      "text": "Rapid7 (HD Moore) publishes analysis including the backdoor password.",
+      "sources": [
+        "rapid7-juniper-cve-2015-7755-2015"
+      ],
+      "quote": "HD Moore Dec 20, 2015"
+    },
+    {
+      "date": "2015-12-20",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "sans-isc"
+      ],
+      "text": "SANS honeypots record the first login attempts using the backdoor password.",
+      "sources": [
+        "sans-isc-juniper-honeypot-2015"
+      ],
+      "quote": "We saw the first attempt at 17:43:43 UTC about an hour after I adjusted the kippo honeypot to return the Netscreen banner."
+    },
+    {
+      "date": "2015-12-21",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "cert-cc"
+      ],
+      "text": "CERT/CC publishes VU#640184.",
+      "sources": [
+        "certcc-vu640184-juniper-2015"
+      ],
+      "quote": "Original Release Date: 2015-12-21"
+    },
+    {
+      "date": "2016-01-08",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "juniper"
+      ],
+      "text": "Juniper commits to replacing Dual EC and ANSI X9.31 in ScreenOS 6.3 in the first half of 2016.",
+      "sources": [
+        "juniper-advancing-security-2016"
+      ],
+      "quote": "POSTED BY BOB WORRALL, SVP CHIEF INFORMATION OFFICER ON JANUARY 8, 2016"
+    },
+    {
+      "date": "2016-02-01",
+      "precision": "month",
+      "kind": "deprecated",
+      "actors": [
+        "nist-cmvp"
+      ],
+      "text": "ScreenOS FIPS certificates are delisted.",
+      "sources": [
+        "checkoway-juniper-dual-ec-2016"
+      ],
+      "quote": "ScreenOS FIPS certification certificates have indeed been de-listed as of February 2016."
+    },
+    {
+      "date": "2016-02-09",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "odni"
+      ],
+      "text": "DNI James Clapper cites the incident in his worldwide threat assessment to the Senate Armed Services Committee.",
+      "sources": [
+        "checkoway-juniper-dual-ec-2016"
+      ],
+      "quote": "In his statement for the record before the Senate Armed Services Committee on February 9, 2016, James Clapper, the U.S. Director of National Intelligence"
+    },
+    {
+      "date": "2016-04-01",
+      "precision": "month",
+      "kind": "patched",
+      "actors": [
+        "juniper"
+      ],
+      "text": "ScreenOS update removes the Dual EC weakness.",
+      "sources": [
+        "checkoway-juniper-dual-ec-2016"
+      ],
+      "quote": "Our analysis shows that from 2008 until it was patched in April 2016, Juniper’s ScreenOS PRNG implementation was vulnerable to efficient state recovery attacks conducted by an attacker who could select the Q value."
+    },
+    {
+      "date": "2016-10-01",
+      "precision": "month",
+      "kind": "disclosed",
+      "actors": [
+        "checkoway-et-al"
+      ],
+      "text": "Checkoway et al. publish a systematic analysis at ACM CCS 2016 showing ScreenOS was exposed since 2008 to whoever chose the Dual EC point.",
+      "sources": [
+        "checkoway-juniper-dual-ec-2016"
+      ],
+      "quote": "Juniper had claimed in 2013 that ScreenOS included countermeasures against this type of attack."
+    },
+    {
+      "date": "2018-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "nsa",
+        "us-senate-wyden-office"
+      ],
+      "text": "NSA tells Senator Wyden's staff a 'lessons learned' report on the incident exists; it later says it cannot locate it.",
+      "sources": [
+        "reuters-nsa-backdoors-wyden-2020"
+      ],
+      "quote": "The NSA told Wyden staffers in 2018 that there was a \"lessons learned\" report about the Juniper incident and others, according to Wyden spokesman Keith Chu."
+    },
+    {
+      "date": "2020-07-01",
+      "precision": "month",
+      "kind": "acknowledged",
+      "actors": [
+        "juniper",
+        "us-congress"
+      ],
+      "text": "Juniper tells members of Congress an unnamed national government converted the mechanism first created by NSA.",
+      "sources": [
+        "reuters-nsa-backdoors-wyden-2020"
+      ],
+      "quote": "In a previously unreported statement to members of Congress in July seen by Reuters, Juniper said an unnamed national government had converted the mechanism first created by the NSA."
+    },
+    {
+      "date": "2021-09-02",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "bloomberg"
+      ],
+      "text": "Bloomberg reports APT 5 attribution, the 2014 return, Mandiant's role and the alleged DoD requirement.",
+      "sources": [
+        "bloomberg-juniper-2021"
+      ],
+      "quote": "The company hired FireEye’s Mandiant division, a leader in digital forensics, to help investigate, according to the people and the document."
+    }
+  ]
+}

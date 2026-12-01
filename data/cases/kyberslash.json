@@ -1,0 +1,210 @@
+{
+  "id": "kyberslash",
+  "title": "KyberSlash timing flaws in Kyber implementations",
+  "year": 2023,
+  "class": "implementation",
+  "path": "open",
+  "summary": "KyberSlash is a pair of timing side channels in software implementations of Kyber, the scheme standardized as ML-KEM, including the official reference code; the weakness is in implementations, not in the scheme [@kyberslash-site; @bernstein-kyberslash-tches-2025]. Cryspen reported it privately, and the reference code was patched on 1 December 2023. Daniel J. Bernstein, who found it independently, announced it publicly on 15 December [@kyberslash-papers; @kyberslash-libraries-2025].",
+  "impact": "In lab demonstrations on embedded platforms, secret keys were recovered within minutes to a few hours; no exploitation in the wild is reported [@bernstein-kyberslash-tches-2025; @kyberslash-libraries-2025]. Downstream fixes took weeks to months, and one PQClean variant was patched only {c-kyberslash-public-to-last-pqclean-variant} after the announcement [@kyberslash-libraries-2025].",
+  "lessons": "The authors and the Kyber team chose not to hold an embargo, because deployment was still small and delay was judged more dangerous [@bernstein-kyberslash-tches-2025]. Even so, the tracker still listed two libraries with secret-dependent divisions in August 2025 [@kyberslash-libraries-2025].",
+  "scenarios": [
+    "pqc-break"
+  ],
+  "facts": [
+    "c-kyberslash-public-to-patch",
+    "c-kyberslash-ks2-public-to-patch",
+    "c-kyberslash-public-to-pqclean-patch",
+    "c-kyberslash-public-to-signal-patch",
+    "c-kyberslash-ks2-public-to-pqm4-patch",
+    "c-kyberslash-public-to-last-pqclean-variant",
+    "c-kyberslash-public-to-fips203",
+    "c-kyberslash-public-to-2025-unpatched",
+    "c-kyberslash-unpatched-libraries-2025",
+    "c-kyberslash-independent-discovery",
+    "c-kyberslash-no-embargo",
+    "c-kyberslash-key-recovery-time",
+    "c-kyberslash-public-to-exploitation"
+  ],
+  "sources": [
+    "kyberslash-papers",
+    "bernstein-kyberslash-tches-2025",
+    "kyberslash-libraries-2025",
+    "nist-fips-203-2024",
+    "kyberslash-site"
+  ],
+  "events": [
+    {
+      "date": "2023-11-01",
+      "precision": "approx",
+      "kind": "discovered",
+      "actors": [
+        "cryspen"
+      ],
+      "text": "Tamvada, Bhargavan and Kiefer (Cryspen) notice KyberSlash while writing a verified Kyber in Rust and report it privately to the Kyber maintainers (exact date not published).",
+      "sources": [
+        "kyberslash-papers",
+        "bernstein-kyberslash-tches-2025"
+      ],
+      "quote": "KyberSlash was first noticed by Goutam Tamvada, Karthikeyan Bhargavan, and Franziskus Kiefer as part of writing a formally verified implementation of Kyber in Rust."
+    },
+    {
+      "date": "2023-12-01",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "kyber-team"
+      ],
+      "text": "The official Kyber reference code is patched for KyberSlash1.",
+      "sources": [
+        "kyberslash-papers",
+        "kyberslash-libraries-2025"
+      ],
+      "quote": "Tamvada, Bhargavan, and Kiefer reported their findings to the maintainer of the official pq-crystals/kyber repository. The repository was patched on 1 December 2023 to remove the KyberSlash1 code"
+    },
+    {
+      "date": "2023-12-15",
+      "precision": "day",
+      "kind": "rediscovered",
+      "actors": [
+        "daniel-j-bernstein"
+      ],
+      "text": "Bernstein, who found the issue independently, publicly announces it as possibly exploitable.",
+      "sources": [
+        "kyberslash-papers"
+      ],
+      "quote": "Bernstein announced divisions in Kyber software on 15 December 2023 as a \"possibly exploitable\" security issue,"
+    },
+    {
+      "date": "2023-12-15",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "open-quantum-safe"
+      ],
+      "text": "liboqs patches KyberSlash1.",
+      "sources": [
+        "kyberslash-libraries-2025"
+      ],
+      "quote": "liboqs/src/kem/kyber: patched 15 December 2023 for KyberSlash1; patched 8 January 2024 for KyberSlash2; security announcement 16 January 2024"
+    },
+    {
+      "date": "2023-12-30",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "prasanna-ravi",
+        "matthias-kannwischer"
+      ],
+      "text": "Ravi and Kannwischer announce further secret divisions (KyberSlash2); the reference code is patched the same day.",
+      "sources": [
+        "kyberslash-papers",
+        "kyberslash-libraries-2025"
+      ],
+      "quote": "On 30 December 2023, Prasanna Ravi and Matthias J. Kannwischer announced that further divisions in the Kyber reference code also take secret inputs. These are the KyberSlash2 divisions."
+    },
+    {
+      "date": "2023-12-30",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "daniel-j-bernstein"
+      ],
+      "text": "A lab demo shows KyberSlash1 can recover a complete secret key on a small device.",
+      "sources": [
+        "kyberslash-papers"
+      ],
+      "quote": "On 30 December 2023, Daniel J. Bernstein posted a demo exploiting KyberSlash1 to often recover Kyber's complete secret key"
+    },
+    {
+      "date": "2024-01-01",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "cloudflare"
+      ],
+      "text": "Cloudflare CIRCL patches KyberSlash2 (announced 8 January).",
+      "sources": [
+        "kyberslash-libraries-2025"
+      ],
+      "quote": "cloudflare/circl: patched 1 January 2024 for KyberSlash2 (says KyberSlash1 wasn't applicable); security announcement 8 January 2024"
+    },
+    {
+      "date": "2024-01-05",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "signal"
+      ],
+      "text": "Signal ships a downstream patch.",
+      "sources": [
+        "kyberslash-libraries-2025"
+      ],
+      "quote": "had also been patched downstream in Signal on 5 January 2024"
+    },
+    {
+      "date": "2024-01-25",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "pqclean"
+      ],
+      "text": "PQClean patches both variants and issues a security announcement.",
+      "sources": [
+        "kyberslash-libraries-2025"
+      ],
+      "quote": "PQClean/PQClean/crypto_kem/kyber*/clean: patched 25 January 2024 for KyberSlash1 and KyberSlash2; security announcement 25 January 2024"
+    },
+    {
+      "date": "2024-06-01",
+      "precision": "month",
+      "kind": "disclosed",
+      "actors": [
+        "kyberslash-team"
+      ],
+      "text": "Paper and improved demos for both variants are published.",
+      "sources": [
+        "kyberslash-papers"
+      ],
+      "quote": "In June 2024, improved demos exploiting KyberSlash1 and KyberSlash2 were posted along with the KyberSlash paper."
+    },
+    {
+      "date": "2024-08-13",
+      "precision": "day",
+      "kind": "standardized",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST publishes FIPS 203 (ML-KEM).",
+      "sources": [
+        "nist-fips-203-2024"
+      ],
+      "quote": "Date Published: August 13, 2024"
+    },
+    {
+      "date": "2024-09-19",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "pqclean"
+      ],
+      "text": "The PQClean aarch64 Kyber variant is patched.",
+      "sources": [
+        "kyberslash-libraries-2025"
+      ],
+      "quote": "PQClean/PQClean/crypto_kem/kyber*/aarch64: patched 19 September 2024 for KyberSlash1 and KyberSlash2;"
+    },
+    {
+      "date": "2025-08-22",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "kyberslash-team"
+      ],
+      "text": "Tracker still lists two libraries with secret divisions.",
+      "sources": [
+        "kyberslash-libraries-2025"
+      ],
+      "quote": "Kyber libraries that have divisions with secret inputs as of 22 August 2025 (libraries are listed in alphabetical order):"
+    }
+  ]
+}

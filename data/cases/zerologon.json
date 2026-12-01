@@ -1,0 +1,159 @@
+{
+  "id": "zerologon",
+  "title": "Zerologon (CVE-2020-1472)",
+  "year": 2020,
+  "class": "protocol",
+  "path": "coordinated",
+  "summary": "Zerologon was a flaw in the cryptographic authentication of Microsoft's Netlogon protocol that let anyone with network access to a domain controller take over a Windows domain without credentials [@secura-zerologon-blog-2020; @cisa-ed-20-04-2020]. Tom Tervoort of Secura found it, Microsoft patched it on 11 August 2020, and Secura published details a month later by agreement with Microsoft [@secura-zerologon-blog-2020; @tenable-zerologon-one-year-2021].",
+  "impact": "Public exploits appeared within days of the write-up, and Microsoft confirmed in-the-wild exploitation on 23 September 2020 [@rapid7-zerologon-analysis-2020; @ncsc-uk-zerologon-alert-2020]. By October, APT actors and ransomware groups were chaining it with older flaws against government, critical infrastructure and elections organizations [@cisa-aa20-283a-2020; @tenable-zerologon-one-year-2021].",
+  "lessons": "Tenable argues that a quiet same-day change to the flaw's severity rating helped it go unnoticed until the write-up [@tenable-zerologon-one-year-2021]. Exploitation began {c-zerologon-patch-to-exploitation} after the fix, and CISA gave federal civilian agencies three days to patch [@rapid7-zerologon-analysis-2020; @cisa-ed-20-04-2020]. The fix rolled out in two phases, with enforcement {c-zerologon-patch-to-enforcement} after the first patch [@microsoft-netlogon-cve-2020-1472-guidance].",
+  "scenarios": [
+    "library"
+  ],
+  "facts": [
+    "c-zerologon-public-to-patch",
+    "c-zerologon-advisory-to-details",
+    "c-zerologon-public-to-exploitation",
+    "c-zerologon-patch-to-exploitation",
+    "c-zerologon-public-to-emergency-directive",
+    "c-zerologon-directive-to-deadline",
+    "c-zerologon-patch-to-enforcement",
+    "c-zerologon-public-to-apt-advisory",
+    "c-zerologon-cvss",
+    "c-zerologon-initial-rating",
+    "c-zerologon-writeup-date-disagreement",
+    "c-zerologon-public-poc"
+  ],
+  "sources": [
+    "microsoft-netlogon-cve-2020-1472-guidance",
+    "tenable-zerologon-one-year-2021",
+    "secura-zerologon-blog-2020",
+    "rapid7-zerologon-analysis-2020",
+    "cisa-ed-20-04-2020",
+    "ncsc-uk-zerologon-alert-2020",
+    "cisa-aa20-283a-2020",
+    "msrc-netlogon-attacks-2020",
+    "secura-zerologon-whitepaper-2020"
+  ],
+  "events": [
+    {
+      "date": "2020-08-11",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft ships the initial-phase fix on Patch Tuesday.",
+      "sources": [
+        "microsoft-netlogon-cve-2020-1472-guidance"
+      ],
+      "quote": "The updates will be released in two phases: the initial phase for updates released on or after August 11, 2020 and the enforcement phase for updates released on or after February 9, 2021."
+    },
+    {
+      "date": "2020-08-11",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "CVE published at CVSS 8.8, raised the same day to 10.0.",
+      "sources": [
+        "tenable-zerologon-one-year-2021"
+      ],
+      "quote": "The same day of the Patch Tuesday release, Microsoft updated the CVSSv3 score for CVE-2020-1472 to 10.0 and upgraded it to \"Exploitation More Likely.\""
+    },
+    {
+      "date": "2020-09-11",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "secura"
+      ],
+      "text": "Secura publishes its write-up, whitepaper and test tool after a one-month delay agreed with Microsoft.",
+      "sources": [
+        "secura-zerologon-blog-2020",
+        "tenable-zerologon-one-year-2021"
+      ],
+      "quote": "Blog post 11 September 2020 by Tom Tervoort",
+      "disputed": true
+    },
+    {
+      "date": "2020-09-15",
+      "precision": "day",
+      "kind": "other",
+      "actors": [],
+      "text": "Multiple public proof-of-concept exploits are available.",
+      "sources": [
+        "rapid7-zerologon-analysis-2020"
+      ],
+      "quote": "Update September 15, 2020: There are now multiple public PoC exploits available"
+    },
+    {
+      "date": "2020-09-18",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "cisa"
+      ],
+      "text": "CISA Emergency Directive 20-04 orders federal civilian agencies to patch by 21 September.",
+      "sources": [
+        "cisa-ed-20-04-2020"
+      ],
+      "quote": "Emergency Directive 20-04 - Mitigate Netlogon Elevation of Privilege Vulnerability from August 2020 Patch Tuesday September 18, 2020"
+    },
+    {
+      "date": "2020-09-23",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft confirms exploitation in the wild.",
+      "sources": [
+        "rapid7-zerologon-analysis-2020",
+        "ncsc-uk-zerologon-alert-2020"
+      ],
+      "quote": "Update September 23, 2020: Microsoft has confirmed that Zerologon is being exploited in the wild."
+    },
+    {
+      "date": "2020-10-09",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "cisa",
+        "fbi"
+      ],
+      "text": "CISA and FBI report APT actors chaining Zerologon with legacy flaws.",
+      "sources": [
+        "cisa-aa20-283a-2020"
+      ],
+      "quote": "CISA has recently observed advanced persistent threat (APT) actors exploiting multiple legacy vulnerabilities in combination with a newer privilege escalation vulnerability"
+    },
+    {
+      "date": "2020-10-29",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft reports continued exploitation and repeats guidance.",
+      "sources": [
+        "msrc-netlogon-attacks-2020"
+      ],
+      "quote": "Microsoft has received a small number of reports from customers and others about continued activity exploiting a vulnerability affecting the Netlogon protocol (CVE-2020-1472) which was previously addressed in security updates starting on August 11, 2020."
+    },
+    {
+      "date": "2021-02-09",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Enforcement phase makes secure channel mandatory.",
+      "sources": [
+        "microsoft-netlogon-cve-2020-1472-guidance"
+      ],
+      "quote": "The updates will be released in two phases: the initial phase for updates released on or after August 11, 2020 and the enforcement phase for updates released on or after February 9, 2021."
+    }
+  ]
+}

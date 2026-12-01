@@ -205,6 +205,7 @@ export function check(d: Dataset): Problem[] {
   for (const t of d.assets.summary) prose("assets", t);
   for (const t of d.assets.precedents) prose("assets", t);
   fct("assets", d.assets.facts);
+  for (const id of d.assets.nodes) if (!nodes.has(id)) bad("assets", `unknown node ${id}`);
   for (const x of d.assets.exposures) {
     qty(`assets ${x.id}`, x.amount);
     for (const u of x.under)

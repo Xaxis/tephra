@@ -1,0 +1,222 @@
+{
+  "id": "crypto-ag",
+  "title": "Crypto AG (Operation Thesaurus / Rubicon)",
+  "year": 2020,
+  "class": "design-backdoor",
+  "path": "allied-held",
+  "summary": "Crypto AG, a Swiss maker of cipher machines sold to more than 120 countries, was secretly owned by the CIA and West Germany's BND from 1970, and they rigged its devices so their codebreakers could read the traffic [@wapo-crypto-ag-2020]. The BND left in 1993 and the CIA continued alone until the company was liquidated in 2018 [@wapo-crypto-ag-2020]. It became public on 11 February 2020, when The Washington Post, ZDF and SRF published the agencies' internal histories [@wapo-crypto-ag-2020; @nsarchive-minerva-2020].",
+  "impact": "Customer states had their diplomatic and military communications read for decades; at times Crypto devices accounted for roughly 40 percent of the foreign government transmissions NSA decoded [@wapo-crypto-ag-2020]. Switzerland suspended export licences for the successor firms, and its parliamentary oversight found that Swiss intelligence had known since 1993 and benefited, while the political leadership was told only at the end of 2019 [@gpdel-crypto-press-2020].",
+  "lessons": "A trusted, neutral vendor can be the weakness: the rigging held for about {c-crypto-ag-holding-period} and surfaced through the agencies' own histories, not through analysis of the devices [@wapo-crypto-ag-2020]. A third country's intelligence service knew for decades before its government did [@gpdel-crypto-press-2020].",
+  "scenarios": [
+    "aes"
+  ],
+  "facts": [
+    "c-crypto-ag-bnd-partnership-duration",
+    "c-crypto-ag-holding-period",
+    "c-crypto-ag-sale-to-exposure",
+    "c-crypto-ag-swiss-intel-knew",
+    "c-crypto-ag-exposure-to-gpdel-report",
+    "c-crypto-ag-export-suspension-to-exposure",
+    "c-crypto-ag-purchase-price",
+    "c-crypto-ag-bnd-exit-price",
+    "c-crypto-ag-sale-value-2018",
+    "c-crypto-ag-customer-countries",
+    "c-crypto-ag-share-of-nsa-decodes",
+    "c-crypto-ag-code-names",
+    "c-crypto-ag-1951-agreement",
+    "c-crypto-ag-1992-iran-arrest",
+    "c-crypto-ag-swiss-knowledge-claim",
+    "c-crypto-ag-gpdel-finding",
+    "c-crypto-ag-gpdel-recommendations",
+    "c-crypto-ag-export-licence-timing",
+    "c-crypto-ag-wapo-licence-date"
+  ],
+  "sources": [
+    "wapo-crypto-ag-2020",
+    "gpdel-crypto-press-2020",
+    "nsarchive-minerva-2020"
+  ],
+  "events": [
+    {
+      "date": "1951-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "cia",
+        "boris-hagelin"
+      ],
+      "text": "First secret agreement between Boris Hagelin and US intelligence, restricting sales of strongest models.",
+      "sources": [
+        "wapo-crypto-ag-2020"
+      ],
+      "quote": "over dinner at the Cosmos Club in Washington in 1951."
+    },
+    {
+      "date": "1970-06-01",
+      "precision": "month",
+      "kind": "introduced",
+      "actors": [
+        "cia",
+        "bnd",
+        "crypto-ag"
+      ],
+      "text": "CIA and BND agree to buy Crypto AG jointly for about USD 5.75 million; from 1970 they control the company and rig its devices.",
+      "sources": [
+        "wapo-crypto-ag-2020"
+      ],
+      "quote": "a deal between the two spy agencies was recorded in a June 1970 memo"
+    },
+    {
+      "date": "1979-01-01",
+      "precision": "year",
+      "kind": "exploited",
+      "actors": [
+        "nsa",
+        "cia"
+      ],
+      "text": "Example of use: the US monitors Iran during the 1979 hostage crisis via Crypto devices.",
+      "sources": [
+        "wapo-crypto-ag-2020"
+      ],
+      "quote": "They monitored Iran’s mullahs during the 1979 hostage crisis, fed intelligence about Argentina’s military to Britain during the Falklands War"
+    },
+    {
+      "date": "1992-01-01",
+      "precision": "year",
+      "kind": "leaked",
+      "actors": [
+        "crypto-ag"
+      ],
+      "text": "Arrest of a Crypto AG salesman in Iran triggers a 'storm of publicity', a near-exposure.",
+      "sources": [
+        "wapo-crypto-ag-2020"
+      ],
+      "quote": "And the 1992 arrest of a Crypto salesman in Iran, who did not realize he was selling rigged equipment, triggered a devastating “storm of publicity,” according to the CIA history."
+    },
+    {
+      "date": "1993-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "swiss-snd"
+      ],
+      "text": "Swiss Strategic Intelligence Service (SND) knows from 1993 that foreign services are behind Crypto AG.",
+      "sources": [
+        "gpdel-crypto-press-2020"
+      ],
+      "quote": "dass der Strategische Nachrichtendienst (SND), eine Vorgängerorganisation des Nachrichtendienstes des Bundes (NDB), ab dem Jahr 1993 wusste, dass ausländische Nachrichtendienste hinter der Crypto AG standen."
+    },
+    {
+      "date": "1993-09-09",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "cia",
+        "bnd"
+      ],
+      "text": "BND exits: CIA agrees to buy Germany's shares for USD 17 million.",
+      "sources": [
+        "wapo-crypto-ag-2020"
+      ],
+      "quote": "On Sept. 9, the CIA station chief in Germany, Milton Bearden, reached an agreement with BND officials for the CIA to purchase Germany’s shares for $17 million, according to the CIA history."
+    },
+    {
+      "date": "2018-01-01",
+      "precision": "year",
+      "kind": "retired",
+      "actors": [
+        "cia",
+        "crypto-ag",
+        "cyone-security",
+        "crypto-international"
+      ],
+      "text": "CIA's involvement ends as Crypto AG is liquidated and its assets sold to CyOne Security and Crypto International.",
+      "sources": [
+        "wapo-crypto-ag-2020"
+      ],
+      "quote": "But the CIA bought the Germans’ stake and simply kept going, wringing Crypto for all its espionage worth until 2018, when the agency sold off the company’s assets, according to current and former officials."
+    },
+    {
+      "date": "2019-12-01",
+      "precision": "month",
+      "kind": "mitigated",
+      "actors": [
+        "seco"
+      ],
+      "text": "SECO suspends general export licences for the successor firms' cipher devices; the Swiss political leadership is informed only around this time (end of 2019).",
+      "sources": [
+        "gpdel-crypto-press-2020"
+      ],
+      "quote": "Im Dezember 2019 sistierte das Staatssekretariat für Wirtschaft (SECO) die Generalausfuhrbewilligungen für Chiffriergeräte der involvierten Firmen.",
+      "disputed": true
+    },
+    {
+      "date": "2020-02-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "seco"
+      ],
+      "text": "SECO files a criminal complaint against persons unknown under the Goods Control Act.",
+      "sources": [
+        "gpdel-crypto-press-2020"
+      ],
+      "quote": "Im Februar 2020 reichte das SECO bei der Bundesanwaltschaft Strafanzeige gegen Unbekannt wegen Widerhandlungen gegen das Güterkontrollgesetz ein."
+    },
+    {
+      "date": "2020-02-11",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "washington-post",
+        "zdf",
+        "srf"
+      ],
+      "text": "The Washington Post, ZDF and SRF publish the CIA and BND internal histories; the Swiss government announces an investigation.",
+      "sources": [
+        "wapo-crypto-ag-2020",
+        "nsarchive-minerva-2020"
+      ],
+      "quote": "Swiss encryption company secretly owned by U.S. and German intelligence agencies, according to records obtained by the German public broadcaster, ZDF and Washington Post Published: Feb 11, 2020"
+    },
+    {
+      "date": "2020-06-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "swiss-federal-council"
+      ],
+      "text": "Swiss Federal Council suspends decisions on the successor firms' individual export applications pending criminal proceedings.",
+      "sources": [
+        "gpdel-crypto-press-2020"
+      ],
+      "quote": "In der Folge setzte der Bundesrat im Juni 2020 den Entscheid über Einzelausfuhrgesuche der Nachfolgefirmen der Crypto AG bis zum Abschluss des Strafverfahrens aus."
+    },
+    {
+      "date": "2020-11-02",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "swiss-gpdel"
+      ],
+      "text": "Swiss parliamentary oversight delegation (GPDel) adopts its inspection report.",
+      "sources": [
+        "gpdel-crypto-press-2020"
+      ],
+      "quote": "Die Geschäftsprüfungsdelegation (GPDel) hat ihren Inspektionsbericht zum Fall Crypto AG am 2. November 2020 verabschiedet."
+    },
+    {
+      "date": "2020-11-10",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "swiss-gpdel"
+      ],
+      "text": "GPDel publishes its report: Swiss intelligence benefited, and the Federal Council shares political responsibility.",
+      "sources": [
+        "gpdel-crypto-press-2020"
+      ],
+      "quote": "Laut den Abklärungen der GPDel war auch der Schweizer Nachrichtendienst Nutzniesser von der Operation der amerikanischen Dienste mit der Crypto AG."
+    }
+  ]
+}

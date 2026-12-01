@@ -1,0 +1,136 @@
+{
+  "id": "rainbow",
+  "title": "Rainbow signature break",
+  "year": 2022,
+  "class": "pqc",
+  "path": "open",
+  "summary": "Rainbow, a multivariate signature scheme from 2005, was one of three signature finalists in NIST's post-quantum process [@nist-ir-8413-third-round-2022; @nist-news-pqc-round3-2020]. Ward Beullens showed in 2020 that its parameters fell short of NIST's targets, and on 25 February 2022 posted a key recovery that takes about a weekend on a laptop [@beullens-uov-rainbow-eprint-2020; @beullens-rainbow-2022].",
+  "impact": "NIST did not select Rainbow, citing a lack of confidence in its security, {c-rainbow-break-to-rejection} after the practical break [@nist-ir-8413-third-round-2022; @nist-news-pqc-selection-2022]. The loss was a finalist and years of evaluation effort [@nist-ir-8413-third-round-2022].",
+  "lessons": "Open cryptanalysis of a public candidate worked as intended: the break came in public, in two steps, before standardization [@beullens-uov-rainbow-eprint-2020; @beullens-rainbow-2022]. UOV, the older scheme Rainbow generalized, is a candidate in round 3 of NIST's additional signature process [@nist-pqc-dig-sig-round3].",
+  "scenarios": [
+    "pqc-break"
+  ],
+  "facts": [
+    "c-rainbow-introduced-to-break",
+    "c-rainbow-submission-to-break",
+    "c-rainbow-finalist-to-break",
+    "c-rainbow-finalist-to-first-attack",
+    "c-rainbow-first-to-second-attack",
+    "c-rainbow-break-to-rejection",
+    "c-rainbow-break-time",
+    "c-rainbow-first-attack-bits-lost",
+    "c-rainbow-not-selected",
+    "c-rainbow-was-finalist",
+    "c-rainbow-uov-round3-2026"
+  ],
+  "sources": [
+    "nist-ir-8413-third-round-2022",
+    "nist-news-pqc-round3-2020",
+    "beullens-rainbow-2022",
+    "beullens-uov-rainbow-eprint-2020",
+    "nist-news-pqc-selection-2022",
+    "nist-pqc-dig-sig-project",
+    "nist-pqc-dig-sig-round3"
+  ],
+  "events": [
+    {
+      "date": "2005-01-01",
+      "precision": "year",
+      "kind": "introduced",
+      "actors": [
+        "jintai-ding",
+        "dieter-schmidt"
+      ],
+      "text": "Ding and Schmidt publish Rainbow at ACNS 2005.",
+      "sources": [
+        "nist-ir-8413-third-round-2022"
+      ],
+      "quote": "[283] Ding J, Schmidt D (2005) Rainbow, a new multivariable polynomial signature scheme."
+    },
+    {
+      "date": "2017-11-30",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "rainbow-team",
+        "nist"
+      ],
+      "text": "Rainbow is among 82 submissions at the NIST PQC deadline.",
+      "sources": [
+        "nist-ir-8413-third-round-2022"
+      ],
+      "quote": "Prior to the November 2017 deadline a total of 82 candidate algorithms were submitted."
+    },
+    {
+      "date": "2020-07-22",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST names seven round 3 finalists, Rainbow among the three signature finalists.",
+      "sources": [
+        "nist-news-pqc-round3-2020",
+        "beullens-rainbow-2022"
+      ],
+      "quote": "Released July 22, 2020, Updated April 10, 2025"
+    },
+    {
+      "date": "2020-10-26",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "ku-leuven-cosic"
+      ],
+      "text": "Beullens posts a first attack showing Rainbow parameters fall short of NIST targets.",
+      "sources": [
+        "beullens-uov-rainbow-eprint-2020",
+        "nist-ir-8413-third-round-2022"
+      ],
+      "quote": "This means all these parameter sets fall short of the security requirements set out by NIST."
+    },
+    {
+      "date": "2022-02-25",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "ibm-research",
+        "iacr-eprint"
+      ],
+      "text": "Beullens posts 'Breaking Rainbow Takes a Weekend on a Laptop'.",
+      "sources": [
+        "beullens-rainbow-2022"
+      ],
+      "quote": "2022-02-25: received"
+    },
+    {
+      "date": "2022-07-05",
+      "precision": "day",
+      "kind": "retired",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST announces its selections; Rainbow is not selected for standardization.",
+      "sources": [
+        "nist-ir-8413-third-round-2022",
+        "nist-news-pqc-selection-2022"
+      ],
+      "quote": "This was followed by a more severe attack late in the third round that yielded private key recovery for security category 1 parameters in a little over two days of computation time on a single laptop. Lacking confidence in its security, NIST did not select Rainbow for standardization."
+    },
+    {
+      "date": "2026-05-14",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "nist",
+        "ibm-research"
+      ],
+      "text": "UOV, Rainbow's parent scheme, enters round 3 of NIST's additional signature process with Beullens and Ding among its submitters.",
+      "sources": [
+        "nist-pqc-dig-sig-project",
+        "nist-pqc-dig-sig-round3"
+      ],
+      "quote": "The Round 3 candidates were announced May 14, 2026."
+    }
+  ]
+}

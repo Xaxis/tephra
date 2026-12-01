@@ -1,0 +1,239 @@
+{
+  "id": "storm-0558",
+  "title": "Storm-0558 Microsoft signing key theft",
+  "year": 2023,
+  "class": "pki-compromise",
+  "path": "adversary-held",
+  "summary": "A Microsoft consumer-account signing key created in 2016, which should have been retired in 2021, was used by the China-based actor Storm-0558 from May 2023 to forge access to Exchange Online and Outlook.com mailboxes [@csrb-storm-0558-report-2024; @msrc-storm-0558-mitigates-2023]. The US State Department, not Microsoft, detected it on 15 June 2023 [@csrb-storm-0558-report-2024].",
+  "impact": "About 60,000 emails were taken from the State Department alone, and the Cyber Safety Review Board counted 22 enterprise organizations and 503 personal accounts affected [@csrb-storm-0558-report-2024]. The board found the intrusion succeeded because of a cascade of security failures at Microsoft [@csrb-storm-0558-report-2024].",
+  "lessons": "Detection depended on a log available only with a premium licence tier [@csrb-storm-0558-report-2024]. Microsoft's crash-dump explanation of how the key was taken stood for {c-storm-0558-hypothesis-to-correction} before Microsoft corrected it, and the board concluded Microsoft does not know how the key was obtained [@msrc-storm-0558-key-acquisition-2023; @csrb-storm-0558-report-2024].",
+  "scenarios": [
+    "pki"
+  ],
+  "facts": [
+    "c-storm-0558-key-created-to-misuse",
+    "c-storm-0558-planned-retirement-to-invalidation",
+    "c-storm-0558-intrusion-to-detection",
+    "c-storm-0558-detection-to-vendor-notified",
+    "c-storm-0558-notified-to-key-invalidated",
+    "c-storm-0558-notified-to-public",
+    "c-storm-0558-key-invalidated-to-public",
+    "c-storm-0558-hypothesis-to-correction",
+    "c-storm-0558-detection-to-csrb-release",
+    "c-storm-0558-2021-compromise-end-to-intrusion",
+    "c-storm-0558-state-emails",
+    "c-storm-0558-enterprise-orgs",
+    "c-storm-0558-personal-accounts",
+    "c-storm-0558-us-personal-accounts",
+    "c-storm-0558-orgs-microsoft-initial",
+    "c-storm-0558-access-duration",
+    "c-storm-0558-crash-dump-hypothesis",
+    "c-storm-0558-root-cause-unknown",
+    "c-storm-0558-premium-logging",
+    "c-storm-0558-csrb-verdict",
+    "c-storm-0558-csrb-terminated"
+  ],
+  "sources": [
+    "csrb-storm-0558-report-2024",
+    "msrc-storm-0558-mitigates-2023",
+    "microsoft-storm-0558-analysis-2023",
+    "cisa-aa23-193a-2023",
+    "msrc-storm-0558-key-acquisition-2023",
+    "dhs-csrb-storm-0558-release-2024",
+    "techcrunch-csrb-disbanded-2025"
+  ],
+  "events": [
+    {
+      "date": "2016-01-01",
+      "precision": "year",
+      "kind": "introduced",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft creates the consumer signing key later used to forge tokens.",
+      "sources": [
+        "csrb-storm-0558-report-2024"
+      ],
+      "quote": "accessed the accounts using authentication tokens that were signed by a key Microsoft had created in 2016."
+    },
+    {
+      "date": "2021-03-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Planned retirement of the 2016 key is delayed.",
+      "sources": [
+        "csrb-storm-0558-report-2024"
+      ],
+      "quote": "Finally, this 2016 MSA key was originally intended to be retired in March 2021, but its removal was delayed"
+    },
+    {
+      "date": "2021-04-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "microsoft",
+        "storm-0558"
+      ],
+      "text": "Microsoft corporate network compromised via an engineer's account (April to August 2021), per Microsoft to the CSRB.",
+      "sources": [
+        "csrb-storm-0558-report-2024"
+      ],
+      "quote": "Microsoft told the Board that Storm-0558 had compromised Microsoft's corporate network via an engineer's account, which occurred between April and August 2021.",
+      "disputed": true
+    },
+    {
+      "date": "2023-05-15",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "storm-0558"
+      ],
+      "text": "Storm-0558 begins accessing mailboxes with forged tokens.",
+      "sources": [
+        "msrc-storm-0558-mitigates-2023"
+      ],
+      "quote": "our investigation revealed that beginning on May 15, 2023, Storm-0558 gained access to email accounts affecting approximately 25 organizations in the publ"
+    },
+    {
+      "date": "2023-06-15",
+      "precision": "day",
+      "kind": "discovered",
+      "actors": [
+        "us-state-department"
+      ],
+      "text": "State Department SOC detects anomalous mailbox access using premium logs.",
+      "sources": [
+        "csrb-storm-0558-report-2024"
+      ],
+      "quote": "State Department was the first victim to discover the intrusion when, on June 15, 2023, State's security operations center (SOC) detected anomalies in access to its mail systems."
+    },
+    {
+      "date": "2023-06-16",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "us-state-department",
+        "microsoft"
+      ],
+      "text": "State contacts Microsoft.",
+      "sources": [
+        "csrb-storm-0558-report-2024",
+        "microsoft-storm-0558-analysis-2023"
+      ],
+      "quote": "on Friday, June 16, 2023, its security team contacted Microsoft."
+    },
+    {
+      "date": "2023-06-24",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft invalidates the stolen key.",
+      "sources": [
+        "csrb-storm-0558-report-2024"
+      ],
+      "quote": "On June 24, Microsoft invalidated the stolen key the threat actor was using."
+    },
+    {
+      "date": "2023-07-11",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft discloses the intrusion.",
+      "sources": [
+        "msrc-storm-0558-mitigates-2023"
+      ],
+      "quote": "Microsoft mitigates China-based threat actor Storm-0558 targeting of customer email MSRC / By MSRC / July 11, 2023"
+    },
+    {
+      "date": "2023-07-12",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "cisa",
+        "fbi"
+      ],
+      "text": "CISA and FBI advisory AA23-193A.",
+      "sources": [
+        "cisa-aa23-193a-2023"
+      ],
+      "quote": "Release Date July 12, 2023 Alert Code AA23-193A"
+    },
+    {
+      "date": "2023-08-11",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "dhs",
+        "csrb"
+      ],
+      "text": "DHS announces a CSRB review.",
+      "sources": [
+        "csrb-storm-0558-report-2024"
+      ],
+      "quote": "On August 11, 2023, Secretary of Homeland Security Alejandro Mayorkas announced that the Cyber Safety Review Board (CSRB, or the Board) would"
+    },
+    {
+      "date": "2023-09-06",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft publishes its crash-dump key-acquisition hypothesis.",
+      "sources": [
+        "msrc-storm-0558-key-acquisition-2023"
+      ],
+      "quote": "Results of Major Technical Investigations for Storm-0558 Key Acquisition MSRC / By MSRC / September 6, 2023 March 12, 2024 update",
+      "disputed": true
+    },
+    {
+      "date": "2024-03-12",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft corrects the post: no crash dump containing the key was found.",
+      "sources": [
+        "msrc-storm-0558-key-acquisition-2023"
+      ],
+      "quote": "The blog below states that the actor access may have resulted from a crash dump in 2021, but we have not found a crash dump containing the impacted key material."
+    },
+    {
+      "date": "2024-04-02",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "dhs",
+        "csrb"
+      ],
+      "text": "DHS releases the CSRB report (dated 2024-03-20).",
+      "sources": [
+        "dhs-csrb-storm-0558-release-2024",
+        "csrb-storm-0558-report-2024"
+      ],
+      "quote": "Release Date: April 2, 2024 WASHINGTON"
+    },
+    {
+      "date": "2025-01-21",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "dhs",
+        "csrb"
+      ],
+      "text": "DHS terminates advisory committee memberships, including the CSRB.",
+      "sources": [
+        "techcrunch-csrb-disbanded-2025"
+      ],
+      "quote": "On Tuesday, a day after Donald Trump's inauguration as the new U.S. president, the Department of Homeland Security told members of several advisory committees that they were effectively fired."
+    }
+  ]
+}

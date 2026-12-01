@@ -1,0 +1,449 @@
+{
+  "id": "dual-ec-drbg",
+  "title": "Dual EC DRBG",
+  "year": 2013,
+  "class": "design-backdoor",
+  "path": "allied-held",
+  "summary": "Dual_EC_DRBG is a random number generator whose output becomes predictable to whoever holds a secret tied to its fixed elliptic curve points. It entered an ANSI draft in 2004 and NIST's SP 800-90 in 2006, and RSA made it the default in its BSAFE toolkits [@bernstein-dual-ec-backdoor-2015; @rsa-response-nsa-relationship-2013]. Microsoft researchers warned of a possible back door in 2007, but only the September 2013 Snowden reporting, which said NSA memos appear to confirm NSA engineered the weakness, led NIST to advise against it [@shumow-ferguson-dual-ec-2007; @propublica-nsa-encryption-2013; @nist-sp800-90-historical-info].",
+  "impact": "NIST told its reviewers that over 50 validated cryptographic modules implemented Dual EC [@nist-vcat-report-2014]. Reuters reported a $10 million NSA deal that made it the BSAFE default, which RSA denied was a secret contract, and later reported that RSA lost credibility and customers [@reuters-nsa-rsa-contract-2013; @rsa-response-nsa-relationship-2013; @reuters-nsa-backdoors-wyden-2020]. The most concrete harm came through Juniper ScreenOS, where unknown parties replaced the Dual EC point in 2012 [@checkoway-juniper-dual-ec-2016].",
+  "lessons": "NIST advised against Dual EC {c-dual-ec-drbg-snowden-to-nist-advice} after the leak, but {c-dual-ec-drbg-public-to-nist-advice} after the 2007 public warning: a leak, not the research, removed it [@nist-sp800-90-historical-info; @bernstein-dual-ec-backdoor-2015]. NIST's own review found it had asked whether there was a trapdoor instead of whether it should standardize something that could have one [@nist-vcat-report-2014]. The review recommended that NIST be able to assess and reject NSA advice [@nist-vcat-report-2014].",
+  "scenarios": [
+    "rng"
+  ],
+  "facts": [
+    "c-dual-ec-drbg-introduced-to-discovered",
+    "c-dual-ec-drbg-introduced-to-public-discovery",
+    "c-dual-ec-drbg-discovered-to-notified",
+    "c-dual-ec-drbg-notified-to-public",
+    "c-dual-ec-drbg-public-to-nist-advice",
+    "c-dual-ec-drbg-snowden-to-nist-advice",
+    "c-dual-ec-drbg-snowden-to-rsa-advisory",
+    "c-dual-ec-drbg-snowden-to-draft-removal",
+    "c-dual-ec-drbg-standard-to-withdrawal",
+    "c-dual-ec-drbg-holding-period",
+    "c-dual-ec-drbg-rsa-default-to-advisory",
+    "c-dual-ec-drbg-rsa-payment",
+    "c-dual-ec-drbg-rsa-payment-share",
+    "c-dual-ec-drbg-rsa-denial",
+    "c-dual-ec-drbg-rsa-default-2004",
+    "c-dual-ec-drbg-bsafe-revenue-2005",
+    "c-dual-ec-drbg-nsa-engineered",
+    "c-dual-ec-drbg-george-remarks",
+    "c-dual-ec-drbg-certicom-independent",
+    "c-dual-ec-drbg-nist-2007-refusal",
+    "c-dual-ec-drbg-cmvp-modules",
+    "c-dual-ec-drbg-nist-self-assessment",
+    "c-dual-ec-drbg-nist-kept-parameters",
+    "c-dual-ec-drbg-vcat-nsa-recommendation",
+    "c-dual-ec-drbg-sigint-enabling-budget",
+    "c-dual-ec-drbg-no-transition"
+  ],
+  "sources": [
+    "rsa-response-nsa-relationship-2013",
+    "bernstein-dual-ec-backdoor-2015",
+    "shumow-ferguson-dual-ec-2007",
+    "schneier-wired-dual-ec-2007",
+    "nist-sp800-90a-r1-2015",
+    "propublica-nsa-encryption-2013",
+    "nist-sp800-90-historical-info",
+    "wired-rsa-advisory-2013",
+    "nist-vcat-report-2014",
+    "certcc-vu274923-dual-ec-2013",
+    "reuters-nsa-rsa-contract-2013",
+    "nist-dual-ec-removal-2014",
+    "reuters-nsa-backdoors-wyden-2020",
+    "checkoway-juniper-dual-ec-2016"
+  ],
+  "events": [
+    {
+      "date": "2004-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "rsa-security"
+      ],
+      "text": "RSA makes Dual EC the default generator in its BSAFE toolkits, before NIST approval.",
+      "sources": [
+        "rsa-response-nsa-relationship-2013"
+      ],
+      "quote": "We made the decision to use Dual EC DRBG as the default in BSAFE toolkits in 2004, in the context of an industry-wide effort to develop newer, stronger methods of encryption."
+    },
+    {
+      "date": "2004-06-01",
+      "precision": "month",
+      "kind": "introduced",
+      "actors": [
+        "ansi-x9f1",
+        "nsa"
+      ],
+      "text": "Dual EC appears in full in the June 2004 ANSI X9.82 draft, with the fixed points later standardized by NIST.",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "Dual EC appeared in full detail in the June 2004 ANSI X9.82 draft."
+    },
+    {
+      "date": "2004-07-01",
+      "precision": "month",
+      "kind": "announced",
+      "actors": [
+        "nist"
+      ],
+      "text": "Dual EC is presented publicly at a NIST random number generation workshop.",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "Dual EC was publicly presented at a NIST workshop on random number generation in July 2004."
+    },
+    {
+      "date": "2004-10-27",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST's John Kelsey asks where the Dual EC point Q comes from; the answer cites NSA.",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "Kelsey had already been asking questions about P and Q as early as October 2004"
+    },
+    {
+      "date": "2005-01-01",
+      "precision": "year",
+      "kind": "reported",
+      "actors": [
+        "microsoft",
+        "ansi-x9f1"
+      ],
+      "text": "Niels Ferguson reports the issue to the ANSI X9 committee during 2005 (per NIST's Kelsey).",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "According to Kelsey [18, page 24], Ferguson reported the Shumow–Ferguson attack to ANSI in 2005."
+    },
+    {
+      "date": "2005-01-01",
+      "precision": "year",
+      "kind": "standardized",
+      "actors": [
+        "iso-iec-jtc1-sc27"
+      ],
+      "text": "ISO/IEC 18031:2005 includes Dual EC.",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "After two years it released standard ISO 18031:2005, including Dual EC."
+    },
+    {
+      "date": "2005-01-21",
+      "precision": "approx",
+      "kind": "discovered",
+      "actors": [
+        "certicom"
+      ],
+      "text": "Certicom researchers have privately identified the back door possibility by this date (patent filing).",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "Two other participants in the ANSI discussions, Dan Brown and Scott Vanstone from Certicom, had discovered the same attack before 21 January 2005"
+    },
+    {
+      "date": "2005-04-01",
+      "precision": "approx",
+      "kind": "reported",
+      "actors": [
+        "certicom",
+        "nsa"
+      ],
+      "text": "NSA has been informed of the back door possibility by April 2005 through Certicom's patent process.",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "NSA was informed of the Dual EC back door by April 2005 (even if they did not know it earlier)"
+    },
+    {
+      "date": "2005-12-16",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST publishes draft SP 800-90 with a comment deadline of 1 February 2006.",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "NIST published a draft of SP 800-90 on 16 December 2005, asking for comments by 1 February 2006, six and a half weeks later."
+    },
+    {
+      "date": "2006-03-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "ntnu"
+      ],
+      "text": "Kristian Gjosteen sends NIST a paper calling Dual EC flawed (output bias).",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "sent NIST a paper [10] in March 2006 objecting to Dual EC as being “flawed”."
+    },
+    {
+      "date": "2006-06-01",
+      "precision": "month",
+      "kind": "standardized",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST publishes SP 800-90 including Dual_EC_DRBG.",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "NIST standardized SP 800-90 in June 2006."
+    },
+    {
+      "date": "2007-03-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "nist"
+      ],
+      "text": "A March 2007 revision of SP 800-90 changes Dual EC in a way that Bernstein et al. say improved its exploitability.",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "including a March 2007 modification to the NIST standard that improved Dual EC’s exploitability."
+    },
+    {
+      "date": "2007-08-01",
+      "precision": "month",
+      "kind": "disclosed",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Dan Shumow and Niels Ferguson (Microsoft) publicly present the possibility of a back door at the CRYPTO 2007 rump session.",
+      "sources": [
+        "shumow-ferguson-dual-ec-2007",
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "Dan Shumow and Niels Ferguson, cryptographic researchers at Microsoft, announced at the Crypto rump session in August 2007 that there was a"
+    },
+    {
+      "date": "2007-11-15",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "bruce-schneier",
+        "wired"
+      ],
+      "text": "Bruce Schneier's Wired column brings the possible NSA back door to a general audience; NIST declines to withdraw the algorithm.",
+      "sources": [
+        "schneier-wired-dual-ec-2007"
+      ],
+      "quote": "In an informal presentation (.pdf) at the CRYPTO 2007 conference in August, Dan Shumow and Niels Ferguson showed that the algorithm contains a weakness that can only be described a backdoor."
+    },
+    {
+      "date": "2012-01-23",
+      "precision": "day",
+      "kind": "standardized",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST reissues the standard as SP 800-90A, still including Dual_EC_DRBG.",
+      "sources": [
+        "nist-sp800-90a-r1-2015"
+      ],
+      "quote": "Date Published: June 2015 Supersedes: SP 800-90A (01/23/2012)"
+    },
+    {
+      "date": "2013-09-05",
+      "precision": "day",
+      "kind": "leaked",
+      "actors": [
+        "nyt",
+        "propublica",
+        "guardian",
+        "nsa"
+      ],
+      "text": "Snowden-based reporting on BULLRUN and the SIGINT Enabling Project says NSA memos appear to confirm it engineered the Dual EC weakness.",
+      "sources": [
+        "propublica-nsa-encryption-2013"
+      ],
+      "quote": "Classified N.S.A. memos appear to confirm that the fatal weakness, discovered by two Microsoft cryptographers in 2007, was engineered by the agency.",
+      "disputed": true
+    },
+    {
+      "date": "2013-09-10",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST reopens SP 800-90A for comment and recommends against using Dual_EC_DRBG.",
+      "sources": [
+        "nist-sp800-90-historical-info"
+      ],
+      "quote": "September 10, 2013: In light of recent reports, NIST is reopening the public comment period for Special Publication 800-90A and draft Special Publications 800-90B and 800-90C."
+    },
+    {
+      "date": "2013-09-19",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "rsa-security"
+      ],
+      "text": "RSA tells BSAFE developer customers to stop using Dual EC, its default generator.",
+      "sources": [
+        "wired-rsa-advisory-2013"
+      ],
+      "quote": "RSA Security released an advisory to developer customers today noting that the algorithm is the default in one of its toolkits and strongly advising them to stop using the algorithm."
+    },
+    {
+      "date": "2013-11-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST begins a review of its cryptographic standards development process.",
+      "sources": [
+        "nist-vcat-report-2014"
+      ],
+      "quote": "This is an additional step in the overall review that NIST initiated in Nov 2013 of its cryptographic standards development process."
+    },
+    {
+      "date": "2013-11-07",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "cert-cc"
+      ],
+      "text": "CERT/CC publishes VU#274923 on Dual_EC_DRBG, listing affected and unaffected vendors.",
+      "sources": [
+        "certcc-vu274923-dual-ec-2013"
+      ],
+      "quote": "Original Release Date: 2013-11-07"
+    },
+    {
+      "date": "2013-12-20",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "reuters",
+        "rsa-security",
+        "nsa"
+      ],
+      "text": "Reuters reports a secret $10 million NSA contract with RSA tied to making Dual EC the BSAFE default.",
+      "sources": [
+        "reuters-nsa-rsa-contract-2013"
+      ],
+      "quote": "the U.S. National Security Agency arranged a secret $10 million contract with RSA, one of the most influential firms in the computer security industry, Reuters has learned.",
+      "disputed": true
+    },
+    {
+      "date": "2013-12-22",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "rsa-security"
+      ],
+      "text": "RSA categorically denies a secret contract, confirming the 2004 default decision.",
+      "sources": [
+        "rsa-response-nsa-relationship-2013"
+      ],
+      "quote": "We categorically deny this allegation."
+    },
+    {
+      "date": "2013-12-28",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "certicom"
+      ],
+      "text": "Certicom's 2005 patent application covering Dual EC escrow is publicized at the 30th Chaos Communication Congress.",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "Their actions went generally unnoticed until 28 December 2013, when Certicom’s patent application was announced by Lange in a presentation"
+    },
+    {
+      "date": "2014-02-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST releases draft NISTIR 7977 on its cryptographic standards process.",
+      "sources": [
+        "nist-dual-ec-removal-2014"
+      ],
+      "quote": "In February 2014, NIST released NIST IR7977: DRAFT NIST Cryptographic Standards and Guidelines Development Process for public comment."
+    },
+    {
+      "date": "2014-04-21",
+      "precision": "day",
+      "kind": "deprecated",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST publishes draft SP 800-90A Rev. 1 that omits Dual_EC_DRBG and urges users to move off it.",
+      "sources": [
+        "nist-dual-ec-removal-2014"
+      ],
+      "quote": "It omits an algorithm known as Dual_EC_DRBG, or Dual Elliptic Curve Deterministic Random Bit Generator."
+    },
+    {
+      "date": "2014-05-01",
+      "precision": "month",
+      "kind": "acknowledged",
+      "actors": [
+        "nsa"
+      ],
+      "text": "Former NSA Information Assurance Technical Director Richard George describes NSA's interest in Dual EC parameters at Infiltrate.",
+      "sources": [
+        "bernstein-dual-ec-backdoor-2015"
+      ],
+      "quote": "Richard George, who was Technical Director of the Information Assurance Directorate at NSA from 2003 until his retirement in 2011, made the following claims regarding Dual EC in a talk [9] at the Infiltrate conference in May 2014"
+    },
+    {
+      "date": "2014-07-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "nist",
+        "nist-vcat"
+      ],
+      "text": "NIST's Visiting Committee on Advanced Technology reports on the Dual EC process failure and the NSA relationship.",
+      "sources": [
+        "nist-vcat-report-2014"
+      ],
+      "quote": "Report and Recommendations of the Visiting Committee on Advanced Technology of the National Institute of Standards and Technology July 2014"
+    },
+    {
+      "date": "2014-11-21",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST issues a second draft of SP 800-90A Rev. 1 without Dual_EC_DRBG.",
+      "sources": [
+        "nist-sp800-90-historical-info"
+      ],
+      "quote": "November 21, 2014: NIST requests comments on the latest revision of NIST SP 800-90A"
+    },
+    {
+      "date": "2015-06-01",
+      "precision": "month",
+      "kind": "retired",
+      "actors": [
+        "nist"
+      ],
+      "text": "Final SP 800-90A Rev. 1 is published, superseding the 2012 edition and withdrawing Dual_EC_DRBG.",
+      "sources": [
+        "nist-sp800-90a-r1-2015"
+      ],
+      "quote": "Date Published: June 2015 Supersedes: SP 800-90A (01/23/2012)"
+    }
+  ]
+}

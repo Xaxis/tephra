@@ -1,0 +1,166 @@
+{
+  "id": "logjam",
+  "title": "Logjam and Imperfect Forward Secrecy",
+  "year": 2015,
+  "class": "protocol",
+  "path": "coordinated",
+  "summary": "TLS still carried export-grade Diffie-Hellman from 1990s US export rules, and in 2015 researchers showed a man-in-the-middle could downgrade vulnerable connections to it and then read or modify them [@adrian-imperfect-forward-secrecy-2015; @weakdh-site-2015]. The same paper found that a few fixed 1024-bit groups were widely reused [@adrian-imperfect-forward-secrecy-2015]. Public disclosure came on 20 May 2015, after major developers had been notified [@adrian-imperfect-forward-secrecy-2015; @mozilla-bug-1138554-logjam-2015].",
+  "impact": "At disclosure 8.4% of the Alexa Top 1 Million domains were initially vulnerable [@weakdh-site-2015]. No in-the-wild exploitation of the downgrade was documented, but the authors estimated that breaking one common 1024-bit group would expose 18% of top HTTPS domains [@adrian-imperfect-forward-secrecy-2015; @weakdh-site-2015].",
+  "lessons": "Options kept for compatibility stayed exploitable long after the export policy behind them ended [@adrian-imperfect-forward-secrecy-2015]. The embargo circle was narrow: Microsoft patched eight days before disclosure, while Ubuntu learned at disclosure and Firefox's fix came {c-logjam-public-to-patch-firefox} later [@microsoft-ms15-055-2015; @ubuntu-logjam-2015; @mozilla-mfsa-2015-70].",
+  "scenarios": [
+    "ecc-classical"
+  ],
+  "facts": [
+    "c-logjam-introduced-to-notified",
+    "c-logjam-notified-to-public",
+    "c-logjam-public-to-patch",
+    "c-logjam-public-to-patch-openssl",
+    "c-logjam-public-to-patch-firefox",
+    "c-logjam-export-dhe-share",
+    "c-logjam-1024-https-exposure",
+    "c-logjam-1024-vpn-exposure",
+    "c-logjam-nation-state-1024",
+    "c-logjam-nsa-vpn-allegation",
+    "c-logjam-server-notifications",
+    "c-logjam-ubuntu-not-notified",
+    "c-logjam-cve"
+  ],
+  "sources": [
+    "ietf-rfc2246-tls10-1999",
+    "adrian-imperfect-forward-secrecy-2015",
+    "mozilla-bug-1138554-logjam-2015",
+    "microsoft-ms15-055-2015",
+    "ubuntu-logjam-2015",
+    "openssl-logjam-blog-2015",
+    "oss-security-cve-2015-4000-2015",
+    "openssl-secadv-20150611",
+    "mozilla-mfsa-2015-70",
+    "weakdh-site-2015"
+  ],
+  "events": [
+    {
+      "date": "1999-01-01",
+      "precision": "month",
+      "kind": "standardized",
+      "actors": [
+        "ietf"
+      ],
+      "text": "TLS 1.0 (RFC 2246) is published; like SSL 3.0 it includes export-grade ephemeral Diffie-Hellman key exchange, the legacy of 1990s US export rules.",
+      "sources": [
+        "ietf-rfc2246-tls10-1999",
+        "adrian-imperfect-forward-secrecy-2015"
+      ],
+      "quote": "To comply with 1990s-era U.S. export restrictions on cryptography, SSL 3.0 and TLS 1.0 supported reduced-strength"
+    },
+    {
+      "date": "2015-03-01",
+      "precision": "month",
+      "kind": "discovered",
+      "actors": [
+        "weakdh-team"
+      ],
+      "text": "Researchers run Internet-wide scans measuring Diffie-Hellman and export-grade support.",
+      "sources": [
+        "adrian-imperfect-forward-secrecy-2015"
+      ],
+      "quote": "The scans took place in March 2015."
+    },
+    {
+      "date": "2015-03-02",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "weakdh-team",
+        "mozilla"
+      ],
+      "text": "Mozilla opens its tracking bug for the Logjam issue in NSS (created by Eric Rescorla), the earliest dated vendor record found; the paper says major client and server developers were notified before publication.",
+      "sources": [
+        "mozilla-bug-1138554-logjam-2015",
+        "adrian-imperfect-forward-secrecy-2015"
+      ],
+      "quote": "\"creation_time\":\"2015-03-02T18:11:35Z\",\"creator\":\"ekr@rtfm.com\""
+    },
+    {
+      "date": "2015-05-12",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft ships MS15-055 for Schannel, eight days before public disclosure.",
+      "sources": [
+        "microsoft-ms15-055-2015"
+      ],
+      "quote": "Vulnerability in Schannel Could Allow Information Disclosure (3061518) Published: May 12, 2015"
+    },
+    {
+      "date": "2015-05-20",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "weakdh-team",
+        "openssl-project",
+        "mitre"
+      ],
+      "text": "Public disclosure via weakdh.org and the paper; OpenSSL posts its response the same day and MITRE assigns CVE-2015-4000.",
+      "sources": [
+        "ubuntu-logjam-2015",
+        "openssl-logjam-blog-2015",
+        "oss-security-cve-2015-4000-2015"
+      ],
+      "quote": "2015 May 20: Wide public disclosure via https://weakdh.org/"
+    },
+    {
+      "date": "2015-06-01",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "canonical"
+      ],
+      "text": "Ubuntu ships OpenSSL updates disabling export-grade suites; Ubuntu says it first learned of the issue at public disclosure.",
+      "sources": [
+        "ubuntu-logjam-2015"
+      ],
+      "quote": "2015 Jun 01: Ubuntu publishes OpenSSL updates (USN-2624-1) to disable export-grade cipher suites"
+    },
+    {
+      "date": "2015-06-11",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "openssl-project"
+      ],
+      "text": "OpenSSL 1.0.2b and 1.0.1n reject small DH groups in clients.",
+      "sources": [
+        "openssl-secadv-20150611"
+      ],
+      "quote": "OpenSSL has added protection for TLS clients by rejecting handshakes with DH parameters shorter than 768 bits."
+    },
+    {
+      "date": "2015-07-02",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "mozilla"
+      ],
+      "text": "Mozilla ships the NSS fix in Firefox 39 (MFSA 2015-70), crediting Matthew Green and the paper authors.",
+      "sources": [
+        "mozilla-mfsa-2015-70"
+      ],
+      "quote": "Announced July 2, 2015 Reporter Matthew Green, authors of the paper"
+    },
+    {
+      "date": "2015-10-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "weakdh-team"
+      ],
+      "text": "Full paper \"Imperfect Forward Secrecy\" appears at ACM CCS 2015.",
+      "sources": [
+        "adrian-imperfect-forward-secrecy-2015"
+      ],
+      "quote": "We notified major client and server developers about the vulnerabilities discussed in this paper before we made our findings public."
+    }
+  ]
+}

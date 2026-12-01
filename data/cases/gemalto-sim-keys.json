@@ -1,0 +1,107 @@
+{
+  "id": "gemalto-sim-keys",
+  "title": "Gemalto SIM key theft (NSA/GCHQ)",
+  "year": 2015,
+  "class": "pki-compromise",
+  "path": "allied-held",
+  "summary": "In February 2015 The Intercept, using Snowden documents, reported that a joint NSA and GCHQ unit had targeted Gemalto, then making some 2 billion SIM cards a year, and that GCHQ documents showed millions of keys harvested in three months of 2010 [@intercept-great-sim-heist-2015]. Gemalto said an NSA and GCHQ operation probably happened but could not have resulted in a massive theft of SIM encryption keys [@gemalto-sim-investigation-2015].",
+  "impact": "With the keys, the agencies could monitor mobile communications without approval from operators or foreign governments [@intercept-great-sim-heist-2015]. Gemalto said any stolen keys would expose only 2G networks, not 3G or 4G [@gemalto-sim-investigation-2015]. The scale of theft remains disputed, and neither agency confirmed or denied it [@intercept-great-sim-heist-2015; @gemalto-sim-investigation-2015].",
+  "lessons": "Stealing keys at the supplier bypasses every operator that buys from it, and the supplier did not know: Gemalto had detected intrusions in 2010 but linked them to the operation only after publication [@gemalto-sim-investigation-2015]. The operation stayed secret for about {c-gemalto-sim-keys-holding-period} and became public through a leak, not through the agencies or the vendor [@intercept-great-sim-heist-2015].",
+  "scenarios": [
+    "pki"
+  ],
+  "facts": [
+    "c-gemalto-sim-keys-detection-to-public",
+    "c-gemalto-sim-keys-holding-period",
+    "c-gemalto-sim-keys-public-to-vendor-response",
+    "c-gemalto-sim-keys-millions-harvested",
+    "c-gemalto-sim-keys-gemalto-denies-mass-theft",
+    "c-gemalto-sim-keys-2g-only",
+    "c-gemalto-sim-keys-volume"
+  ],
+  "sources": [
+    "intercept-great-sim-heist-2015",
+    "gemalto-sim-investigation-2015"
+  ],
+  "events": [
+    {
+      "date": "2009-12-01",
+      "precision": "month",
+      "kind": "exploited",
+      "actors": [
+        "gchq"
+      ],
+      "text": "GCHQ begins trials to obtain SIM encryption keys (December 2009 to March 2010), per Snowden documents.",
+      "sources": [
+        "intercept-great-sim-heist-2015"
+      ],
+      "quote": "From December 2009 through March 2010, a month before the Mobile Handset Exploitation Team was formed, GCHQ conducted a number of trials aimed at extracting encryption keys and other personalized data for individual phones."
+    },
+    {
+      "date": "2010-04-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "gchq",
+        "nsa"
+      ],
+      "text": "Joint NSA and GCHQ Mobile Handset Exploitation Team formed.",
+      "sources": [
+        "intercept-great-sim-heist-2015"
+      ],
+      "quote": "The hack was perpetrated by a joint unit consisting of operatives from the NSA and its British counterpart Government Communications Headquarters, or GCHQ."
+    },
+    {
+      "date": "2010-06-01",
+      "precision": "month",
+      "kind": "discovered",
+      "actors": [
+        "gemalto"
+      ],
+      "text": "Gemalto detects suspicious activity on the office network of a French site.",
+      "sources": [
+        "gemalto-sim-investigation-2015"
+      ],
+      "quote": "In June 2010, we noticed suspicious activity in one of our French sites where a third party was trying to spy on the office network."
+    },
+    {
+      "date": "2010-07-01",
+      "precision": "month",
+      "kind": "discovered",
+      "actors": [
+        "gemalto"
+      ],
+      "text": "Gemalto identifies a second incident involving spoofed emails to an operator customer.",
+      "sources": [
+        "gemalto-sim-investigation-2015"
+      ],
+      "quote": "In July 2010, a second incident was identified by our Security Team."
+    },
+    {
+      "date": "2015-02-19",
+      "precision": "day",
+      "kind": "leaked",
+      "actors": [
+        "the-intercept"
+      ],
+      "text": "The Intercept publishes 'The Great SIM Heist' from Snowden documents.",
+      "sources": [
+        "intercept-great-sim-heist-2015"
+      ],
+      "quote": "Jeremy Scahill, Josh Begley February 19 2015, 2:25 p.m. ET"
+    },
+    {
+      "date": "2015-02-25",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "gemalto"
+      ],
+      "text": "Gemalto says an NSA and GCHQ operation probably happened but disputes any massive key theft.",
+      "sources": [
+        "gemalto-sim-investigation-2015"
+      ],
+      "quote": "give us reasonable grounds to believe that an operation by NSA and GCHQ probably happened"
+    }
+  ]
+}

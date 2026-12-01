@@ -1,0 +1,409 @@
+{
+  "id": "ms-mapp-leak",
+  "title": "Microsoft MAPP pre-release leaks (MS12-020, ProxyLogon, ToolShell)",
+  "year": 2012,
+  "class": "leak",
+  "path": "coordinated",
+  "summary": "Microsoft's Active Protections Program (MAPP) gives security vendors vulnerability details before Patch Tuesday under a non-disclosure agreement, and each partner is another place the details can leak from [@msrc-ms12-020-poc-2012]. In 2012 proof-of-concept code for MS12-020 appeared two days after the patch, and Microsoft removed Hangzhou DPTech from the program for breaching its agreement [@msrc-ms12-020-poc-2012; @msrc-mapp-update-dptech-2012]. Leaks were suspected again, but not confirmed, around the 2021 ProxyLogon and 2025 SharePoint ToolShell patches [@wsj-mapp-leak-probe-2021; @register-sharepoint-leak-2025].",
+  "impact": "ProxyLogon was exploited before its patch, and in late February 2021 targeted attacks turned into global mass scanning and backdooring [@krebs-exchange-timeline-2021]. At least 30,000 US organizations were reported compromised within days [@krebs-exchange-30000-2021]. In 2025 the SharePoint flaws were exploited a day before the patch, and servers of more than 400 organizations were compromised [@microsoft-toolshell-sharepoint-2025; @register-microsoft-mapp-china-2025].",
+  "lessons": "Early-warning channels widen the circle of who knows before a fix ships; in 2025 Microsoft was reported to have stopped sending proof-of-concept code to partners in countries that require vulnerability reporting to the government, including China [@register-microsoft-mapp-china-2025]. ProxyLogon was exploited before DEVCORE reported it, so the leak question concerns how more groups joined before the patch, not the first use [@volexity-exchange-zero-day-2021; @eset-exchange-apt-groups-2021].",
+  "scenarios": [],
+  "facts": [
+    "c-ms-mapp-leak-2012-patch-to-leak",
+    "c-ms-mapp-leak-2012-leak-to-removal",
+    "c-ms-mapp-leak-2012-dptech",
+    "c-ms-mapp-leak-proxylogon-review-to-discovered",
+    "c-ms-mapp-leak-proxylogon-discovered-to-notified",
+    "c-ms-mapp-leak-proxylogon-exploitation-to-notified",
+    "c-ms-mapp-leak-proxylogon-notified-to-patch",
+    "c-ms-mapp-leak-proxylogon-volexity-to-patch",
+    "c-ms-mapp-leak-proxylogon-first-exploitation-to-patch",
+    "c-ms-mapp-leak-proxylogon-mass-exploitation-to-patch",
+    "c-ms-mapp-leak-proxylogon-multi-actor-to-patch",
+    "c-ms-mapp-leak-proxylogon-planned-vs-actual-patch",
+    "c-ms-mapp-leak-proxylogon-public-to-ed",
+    "c-ms-mapp-leak-proxylogon-public-to-attribution",
+    "c-ms-mapp-leak-proxylogon-deadline",
+    "c-ms-mapp-leak-proxylogon-us-orgs",
+    "c-ms-mapp-leak-proxylogon-unpatched",
+    "c-ms-mapp-leak-proxylogon-eset-servers",
+    "c-ms-mapp-leak-proxylogon-apt-count",
+    "c-ms-mapp-leak-proxylogon-suspected-leak",
+    "c-ms-mapp-leak-proxylogon-eset-inference",
+    "c-ms-mapp-leak-proxylogon-exploitation-date-revision",
+    "c-ms-mapp-leak-proxylogon-doj-victims",
+    "c-ms-mapp-leak-proxylogon-arrest",
+    "c-ms-mapp-leak-toolshell-mapp-to-exploitation",
+    "c-ms-mapp-leak-toolshell-exploitation-to-patch",
+    "c-ms-mapp-leak-toolshell-pwn2own-to-patch",
+    "c-ms-mapp-leak-toolshell-patch-to-working-patch",
+    "c-ms-mapp-leak-toolshell-exploitation-to-mapp-restriction",
+    "c-ms-mapp-leak-toolshell-victims",
+    "c-ms-mapp-leak-toolshell-actors",
+    "c-ms-mapp-leak-toolshell-suspected-leak",
+    "c-ms-mapp-leak-2025-restriction"
+  ],
+  "sources": [
+    "msrc-ms12-020-poc-2012",
+    "msrc-mapp-update-dptech-2012",
+    "devcore-proxylogon-site-2021",
+    "volexity-exchange-zero-day-2021",
+    "krebs-exchange-timeline-2021",
+    "eset-exchange-apt-groups-2021",
+    "microsoft-hafnium-exchange-2021",
+    "cisa-ed-21-02-2021",
+    "wsj-mapp-leak-probe-2021",
+    "whitehouse-prc-attribution-2021",
+    "register-sharepoint-leak-2025",
+    "doj-xu-zewei-arrest-2025",
+    "microsoft-toolshell-sharepoint-2025",
+    "register-microsoft-mapp-china-2025",
+    "krebs-exchange-30000-2021"
+  ],
+  "events": [
+    {
+      "date": "2012-03-13",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "MS12-020 released; details had been shared in advance with MAPP partners under NDA.",
+      "sources": [
+        "msrc-ms12-020-poc-2012"
+      ],
+      "quote": "we released details related to the vulnerabilities addressed in MS12-020 to MAPP partners under a strict Non-Disclosure Agreement in advance of releasing the security bulletin."
+    },
+    {
+      "date": "2012-03-15",
+      "precision": "day",
+      "kind": "leaked",
+      "actors": [
+        "hangzhou-dptech"
+      ],
+      "text": "Public proof-of-concept code appears that matches MAPP-shared details.",
+      "sources": [
+        "msrc-ms12-020-poc-2012"
+      ],
+      "quote": "The details of the proof-of-concept code appear to match the vulnerability information shared with Microsoft Active Protections Program (MAPP) partners."
+    },
+    {
+      "date": "2012-05-03",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "microsoft",
+        "hangzhou-dptech"
+      ],
+      "text": "Microsoft names Hangzhou DPTech as the NDA breacher and removes it from MAPP.",
+      "sources": [
+        "msrc-mapp-update-dptech-2012"
+      ],
+      "quote": "Microsoft takes breaches of our NDAs very seriously and has removed this partner from the MAPP Program."
+    },
+    {
+      "date": "2020-10-01",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "devcore"
+      ],
+      "text": "DEVCORE begins an Exchange security review.",
+      "sources": [
+        "devcore-proxylogon-site-2021"
+      ],
+      "quote": "October 01, 2020 DEVCORE started reviewing the security on Microsoft Exchange Server"
+    },
+    {
+      "date": "2020-12-10",
+      "precision": "day",
+      "kind": "discovered",
+      "actors": [
+        "devcore"
+      ],
+      "text": "DEVCORE finds the first ProxyLogon bug.",
+      "sources": [
+        "devcore-proxylogon-site-2021"
+      ],
+      "quote": "December 10, 2020 DEVCORE discovered the first pre-auth proxy bug (CVE-2021-26855)"
+    },
+    {
+      "date": "2021-01-03",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "hafnium"
+      ],
+      "text": "Earliest observed in-the-wild exploitation (Volexity, revised).",
+      "sources": [
+        "volexity-exchange-zero-day-2021"
+      ],
+      "quote": "Volexity has now observed that cyber espionage operations using the SSRF vulnerability CVE-2021-26855 started occurring on January 3, 2021, three days earlier than initially posted."
+    },
+    {
+      "date": "2021-01-05",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "devcore",
+        "microsoft"
+      ],
+      "text": "DEVCORE reports to MSRC.",
+      "sources": [
+        "devcore-proxylogon-site-2021"
+      ],
+      "quote": "January 05, 2021 DEVCORE sent (18:41 GMT+8) the advisory and exploit to Microsoft through the MSRC portal directly"
+    },
+    {
+      "date": "2021-01-11",
+      "precision": "day",
+      "kind": "embargo",
+      "actors": [
+        "devcore",
+        "microsoft"
+      ],
+      "text": "DEVCORE sets a 120-day disclosure deadline.",
+      "sources": [
+        "devcore-proxylogon-site-2021"
+      ],
+      "quote": "DEVCORE attached a 120-days public disclosure deadline to MSRC and checked for bug collision"
+    },
+    {
+      "date": "2021-01-27",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "dubex",
+        "microsoft"
+      ],
+      "text": "Dubex reports incident findings to Microsoft.",
+      "sources": [
+        "krebs-exchange-timeline-2021"
+      ],
+      "quote": "Danish security firm Dubex says it first saw clients hit on Jan. 18, and reported their incident response findings to Microsoft on Jan. 27."
+    },
+    {
+      "date": "2021-02-02",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "volexity",
+        "microsoft"
+      ],
+      "text": "Volexity informs Microsoft of active attacks.",
+      "sources": [
+        "krebs-exchange-timeline-2021"
+      ],
+      "quote": "Reston, Va.-based Volexity first identified attacks on the flaws on Jan. 6, and officially informed Microsoft about it on Feb. 2."
+    },
+    {
+      "date": "2021-02-18",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "microsoft",
+        "devcore"
+      ],
+      "text": "Microsoft confirms 9 March as the patch date.",
+      "sources": [
+        "devcore-proxylogon-site-2021"
+      ],
+      "quote": "MSRC pointed out a minor typo in our draft and confirmed the patch date is 3/9"
+    },
+    {
+      "date": "2021-02-26",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [],
+      "text": "Targeted exploitation turns into global mass scanning and backdooring.",
+      "sources": [
+        "krebs-exchange-timeline-2021"
+      ],
+      "quote": "Feb. 26-27: Targeted exploitation gradually turns into a global mass-scan; attackers start rapidly backdooring vulnerable servers."
+    },
+    {
+      "date": "2021-02-28",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "tick",
+        "luckymouse",
+        "calypso",
+        "winnti-group"
+      ],
+      "text": "Additional APT groups begin exploiting before the patch.",
+      "sources": [
+        "eset-exchange-apt-groups-2021"
+      ],
+      "quote": "On 2021-02-28, we noticed that the vulnerabilities were used by other threat actors, starting with Tick and quickly joined by LuckyMouse, Calypso and the Winnti Group."
+    },
+    {
+      "date": "2021-03-02",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Out-of-band patch, one week ahead of plan; Microsoft attributes pre-patch attacks to HAFNIUM.",
+      "sources": [
+        "krebs-exchange-timeline-2021",
+        "microsoft-hafnium-exchange-2021"
+      ],
+      "quote": "Mar. 2: A week earlier than previously planned, Microsoft releases updates to plug 4 zero-day flaws in Exchange."
+    },
+    {
+      "date": "2021-03-03",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "cisa"
+      ],
+      "text": "CISA Emergency Directive 21-02.",
+      "sources": [
+        "cisa-ed-21-02-2021"
+      ],
+      "quote": "ED 21-02: Mitigate Microsoft Exchange On-Premises Product Vulnerabilities March 03, 2021"
+    },
+    {
+      "date": "2021-03-12",
+      "precision": "day",
+      "kind": "leaked",
+      "actors": [
+        "wsj",
+        "microsoft"
+      ],
+      "text": "WSJ reports Microsoft probing whether partner disclosures leaked (alleged).",
+      "sources": [
+        "wsj-mapp-leak-probe-2021"
+      ],
+      "quote": "Microsoft Corp. is investigating whether the hackers behind a world-wide cyberattack may have obtained sensitive information necessary to launch the attack from private disclosures it made with some of its security partners, according to people familiar with the matter.",
+      "disputed": true
+    },
+    {
+      "date": "2021-07-19",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "us-government"
+      ],
+      "text": "US and allies attribute the Exchange campaign to China's MSS.",
+      "sources": [
+        "whitehouse-prc-attribution-2021"
+      ],
+      "quote": "Attributing with a high degree of confidence that malicious cyber actors affiliated with PRC's MSS conducted cyber espionage operations utilizing the zero-day vulnerabilities in Microsoft Exchange Server disclosed in early March 2021."
+    },
+    {
+      "date": "2025-05-16",
+      "precision": "day",
+      "kind": "discovered",
+      "actors": [
+        "dinh-ho-anh-khoa",
+        "zdi",
+        "microsoft"
+      ],
+      "text": "ToolShell precursor: a Viettel researcher demonstrates a SharePoint exploit chain at Pwn2Own Berlin (day 2) and wins USD 100,000; details go privately to Microsoft.",
+      "sources": [
+        "register-sharepoint-leak-2025"
+      ],
+      "quote": "The most recent contest occurred in Berlin, beginning May 15. On day 2 of the event, Vietnamese researcher Dinh Ho Anh Khoa combined an auth bypass and an insecure deserialization bug to exploit Microsoft SharePoint and win $100,000."
+    },
+    {
+      "date": "2025-06-24",
+      "precision": "day",
+      "kind": "embargo",
+      "actors": [
+        "microsoft",
+        "mapp-partners"
+      ],
+      "text": "Microsoft's first MAPP drop for the July 2025 release goes to partners two weeks before Patch Tuesday (per ZDI).",
+      "sources": [
+        "register-sharepoint-leak-2025"
+      ],
+      "quote": "\"The first MAPP drop occurs at what we call r minus 14, which is two weeks ahead of the [Patch Tuesday] release,\" Childs said – that is, beginning on June 24."
+    },
+    {
+      "date": "2025-07-03",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "us-doj",
+        "xu-zewei"
+      ],
+      "text": "Alleged HAFNIUM operator arrested in Milan at US request.",
+      "sources": [
+        "doj-xu-zewei-arrest-2025"
+      ],
+      "quote": "was arrested on July 3 in Italy at the request of the United States."
+    },
+    {
+      "date": "2025-07-07",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "linen-typhoon",
+        "violet-typhoon",
+        "storm-2603"
+      ],
+      "text": "Exploitation of the SharePoint flaws begins, one day before the patch.",
+      "sources": [
+        "microsoft-toolshell-sharepoint-2025"
+      ],
+      "quote": "As early as July 7, 2025, Microsoft analysis suggests threat actors were attempting to exploit CVE-2025-49706 and CVE-2025-49704 to gain initial access to target organizations."
+    },
+    {
+      "date": "2025-07-08",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Patch Tuesday discloses and patches CVE-2025-49704 and CVE-2025-49706; the fixes later prove incomplete.",
+      "sources": [
+        "register-sharepoint-leak-2025"
+      ],
+      "quote": "But mass exploitation had already started the day before, on July 7."
+    },
+    {
+      "date": "2025-07-21",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft issues working patches after mass exploitation of the incomplete fixes.",
+      "sources": [
+        "register-microsoft-mapp-china-2025"
+      ],
+      "quote": "The Windows giant issued working patches on July 21 to address its earlier flawed fixes, but by then the bugs were already under mass exploitation."
+    },
+    {
+      "date": "2025-07-26",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "zdi",
+        "microsoft"
+      ],
+      "text": "Alleged: ZDI's Dustin Childs says a leak must have occurred; Microsoft declines to say what role MAPP played.",
+      "sources": [
+        "register-sharepoint-leak-2025"
+      ],
+      "quote": "\"A leak happened here somewhere,\" Dustin Childs, head of threat awareness at Trend Micro's Zero Day Initiative (ZDI), told The Register.",
+      "disputed": true
+    },
+    {
+      "date": "2025-08-21",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "microsoft",
+        "bloomberg"
+      ],
+      "text": "Microsoft is reported to have stopped sending proof-of-concept code to MAPP partners in countries that require vulnerability reporting to the government, including China.",
+      "sources": [
+        "register-microsoft-mapp-china-2025"
+      ],
+      "quote": "MAPP has begun limiting access to companies in \"countries where they're required to report vulnerabilities to their governments,\" including China."
+    }
+  ]
+}

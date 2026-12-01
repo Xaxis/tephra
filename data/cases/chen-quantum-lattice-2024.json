@@ -1,0 +1,101 @@
+{
+  "id": "chen-quantum-lattice-2024",
+  "title": "Chen quantum lattice algorithm claim and retraction",
+  "year": 2024,
+  "class": "pqc",
+  "path": "open",
+  "summary": "On 10 April 2024 Yilei Chen posted a claimed polynomial-time quantum algorithm for the learning with errors problem in certain parameter regimes [@chen-quantum-lattice-2024]. Hongxun Wu and Thomas Vidick independently found a bug on 18 April, and the revised preprint of 19 April states that the main claim does not hold [@chen-quantum-lattice-2024; @aaronson-iacr-preprint-2024].",
+  "impact": "No systems changed, and even the original claim did not directly break Kyber or Dilithium [@olejnik-pqc-not-broken-2024]. Matthew Green wrote that an improved version of the result could make a whole generation of lattice-based post-quantum schemes obsolete [@green-chen-algorithm-2024]. Commentators noted the episode somewhat reduced the sense of security while the claim stood [@olejnik-pqc-not-broken-2024].",
+  "lessons": "Open review checked a credible break claim in {c-chen-quantum-lattice-2024-claim-to-retraction} [@chen-quantum-lattice-2024; @aaronson-iacr-preprint-2024]. Not every objection was right: a separate note claiming an error was itself withdrawn [@shmueli-chen-error-2024].",
+  "scenarios": [
+    "pqc-break"
+  ],
+  "facts": [
+    "c-chen-quantum-lattice-2024-claim-to-bug",
+    "c-chen-quantum-lattice-2024-claim-to-retraction",
+    "c-chen-quantum-lattice-2024-independent-finders",
+    "c-chen-quantum-lattice-2024-claim-withdrawn",
+    "c-chen-quantum-lattice-2024-shmueli-objection",
+    "c-chen-quantum-lattice-2024-no-direct-break"
+  ],
+  "sources": [
+    "chen-quantum-lattice-2024",
+    "aaronson-iacr-preprint-2024",
+    "shmueli-chen-error-2024",
+    "olejnik-pqc-not-broken-2024",
+    "green-chen-algorithm-2024"
+  ],
+  "events": [
+    {
+      "date": "2024-04-10",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "yilei-chen",
+        "iacr-eprint"
+      ],
+      "text": "Yilei Chen posts a claimed polynomial-time quantum algorithm for LWE on ePrint (2024/555).",
+      "sources": [
+        "chen-quantum-lattice-2024"
+      ],
+      "quote": "2024-04-19: revised 2024-04-10: received"
+    },
+    {
+      "date": "2024-04-16",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "scott-aaronson"
+      ],
+      "text": "Scott Aaronson opens a public discussion thread on the preprint.",
+      "sources": [
+        "aaronson-iacr-preprint-2024"
+      ],
+      "quote": "This entry was posted on Tuesday, April 16th, 2024 at 12:12 pm"
+    },
+    {
+      "date": "2024-04-16",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "omri-shmueli",
+        "iacr-eprint"
+      ],
+      "text": "Omri Shmueli posts a note claiming an error in the paper (withdrawn 19 April).",
+      "sources": [
+        "shmueli-chen-error-2024"
+      ],
+      "quote": "2024-04-19: withdrawn 2024-04-16: received"
+    },
+    {
+      "date": "2024-04-18",
+      "precision": "day",
+      "kind": "discovered",
+      "actors": [
+        "hongxun-wu",
+        "thomas-vidick",
+        "yilei-chen"
+      ],
+      "text": "Hongxun Wu and, independently, Thomas Vidick find a bug in Step 9; Chen acknowledges it.",
+      "sources": [
+        "chen-quantum-lattice-2024"
+      ],
+      "quote": "I sincerely thank Hongxun Wu and (independently) Thomas Vidick for finding the bug today."
+    },
+    {
+      "date": "2024-04-19",
+      "precision": "day",
+      "kind": "retired",
+      "actors": [
+        "yilei-chen",
+        "iacr-eprint"
+      ],
+      "text": "Revised ePrint states the main claim does not hold.",
+      "sources": [
+        "chen-quantum-lattice-2024",
+        "aaronson-iacr-preprint-2024"
+      ],
+      "quote": "Update (April 19): Apparently a bug has been found, and the author has withdrawn the claim (see the comments)."
+    }
+  ]
+}

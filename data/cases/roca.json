@@ -1,0 +1,282 @@
+{
+  "id": "roca",
+  "title": "ROCA (CVE-2017-15361)",
+  "year": 2017,
+  "class": "implementation",
+  "path": "coordinated",
+  "summary": "Infineon's RSA key generation library produced keys whose private half could be computed from the public key at feasible cost, and it sat in smartcards, tokens and TPMs, including certified devices, since at least 2012 [@crocs-roca-disclosure-2017]. Researchers told Infineon on 1 February 2017 under an eight-month embargo and published on 16 October 2017 [@crocs-roca-disclosure-2017].",
+  "impact": "About 760,000 vulnerable keys were confirmed at disclosure, with possibly two to three orders of magnitude more [@crocs-roca-disclosure-2017]. Estonia suspended the certificates of nearly 760,000 ID cards and later voided those of nearly 300,000 cards that were not renewed [@err-suspend-certificates-2017; @err-300000-not-renewed-2018]. Its Information System Authority put its own cost at EUR 1,115,616, and the Police and Border Guard Board demanded EUR 20 million from Gemalto [@err-crisis-cost-2018].",
+  "lessons": "Notice travelled down the supply chain slowly: Estonia's Information System Authority says it first learned from the researchers about seven months after Infineon was told, and who should have warned it is disputed [@err-gemalto-june-2017; @err-producers-delay-2017; @err-lehmann-hints-2017]. A flaw in key generation cannot be patched in place: every affected key had to be replaced, and Estonia moved its cards from RSA to elliptic-curve keys [@err-suspend-certificates-2017; @parsovs-estonian-eid-2020]. FIPS 140-2 and Common Criteria certification did not catch it [@crocs-roca-disclosure-2017].",
+  "scenarios": [
+    "rng",
+    "pki"
+  ],
+  "facts": [
+    "c-roca-introduced-to-discovered",
+    "c-roca-discovered-to-notified",
+    "c-roca-notified-to-public",
+    "c-roca-embargo-length",
+    "c-roca-public-to-patch",
+    "c-roca-public-to-full-paper",
+    "c-roca-vulnerable-keys",
+    "c-roca-estonia-cards",
+    "c-roca-infineon-to-estonia-notified",
+    "c-roca-estonia-june-notice-disputed",
+    "c-roca-infineon-gemalto-responsibility",
+    "c-roca-estonia-notified-to-announcement",
+    "c-roca-estonia-notified-to-suspension",
+    "c-roca-public-to-estonia-suspension",
+    "c-roca-estonia-cards-suspended",
+    "c-roca-estonia-renewed-2017-11-20",
+    "c-roca-estonia-renewed-2018-03",
+    "c-roca-estonia-voided",
+    "c-roca-estonia-suspension-to-void",
+    "c-roca-estonia-ria-cost",
+    "c-roca-estonia-gemalto-claim",
+    "c-roca-estonia-ecc-switch"
+  ],
+  "sources": [
+    "crocs-roca-disclosure-2017",
+    "err-estonia-id-risk-2017",
+    "err-producers-delay-2017",
+    "err-gemalto-june-2017",
+    "err-ratas-not-notified-2017",
+    "err-lehmann-hints-2017",
+    "err-solving-as-planned-2017",
+    "msrc-adv170012-2017",
+    "yubico-ysa-2017-01",
+    "err-suspend-certificates-2017",
+    "err-272000-renew-2017",
+    "parsovs-estonian-eid-2020",
+    "err-crisis-cost-2018",
+    "err-300000-not-renewed-2018",
+    "err-cracking-one-card-2017"
+  ],
+  "events": [
+    {
+      "date": "2012-01-01",
+      "precision": "year",
+      "kind": "introduced",
+      "actors": [
+        "infineon"
+      ],
+      "text": "Infineon's RSA key generation library is present in certified devices since at least 2012.",
+      "sources": [
+        "crocs-roca-disclosure-2017"
+      ],
+      "quote": "The vulnerability is present in NIST FIPS 140-2 and CC EAL 5+ certified devices since at least the year 2012."
+    },
+    {
+      "date": "2014-10-17",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "estonia-ppa",
+        "gemalto"
+      ],
+      "text": "Estonia begins issuing ID cards on the affected chip platform.",
+      "sources": [
+        "err-estonia-id-risk-2017"
+      ],
+      "quote": "Estonian experts have determined that the potential risk does indeed exist, affecting 750,000 currently valid ID cards issued after Oct. 17, 2014."
+    },
+    {
+      "date": "2017-01-31",
+      "precision": "approx",
+      "kind": "discovered",
+      "actors": [
+        "crocs-masaryk"
+      ],
+      "text": "Researchers from Masaryk University, Enigma Bridge and Ca' Foscari find the flaw (end of January 2017).",
+      "sources": [
+        "crocs-roca-disclosure-2017"
+      ],
+      "quote": "1st of February - The vulnerability disclosed to Infineon Technologies AG End of January - The vulnerability found"
+    },
+    {
+      "date": "2017-02-01",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "crocs-masaryk",
+        "infineon"
+      ],
+      "text": "Researchers disclose the flaw to Infineon.",
+      "sources": [
+        "crocs-roca-disclosure-2017"
+      ],
+      "quote": "1st of February - The vulnerability disclosed to Infineon Technologies AG End of January - The vulnerability found"
+    },
+    {
+      "date": "2017-02-01",
+      "precision": "day",
+      "kind": "embargo",
+      "actors": [
+        "crocs-masaryk",
+        "infineon"
+      ],
+      "text": "An eight-month embargo before public disclosure is agreed; Infineon informs its customers during the period.",
+      "sources": [
+        "crocs-roca-disclosure-2017",
+        "err-producers-delay-2017"
+      ],
+      "quote": "The vulnerability was disclosed to Infineon Technologies AG, following the responsible disclosure principle, in the first week of February with agreement of an 8 month period before a public disclosure."
+    },
+    {
+      "date": "2017-06-15",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "trub-baltic",
+        "gemalto",
+        "ria-estonia",
+        "estonia-ppa"
+      ],
+      "text": "Alleged: Gemalto's Estonian representative says he informed PPA and RIA; the government says this was not notification and RIA describes only vague hints in a phone call.",
+      "sources": [
+        "err-gemalto-june-2017",
+        "err-ratas-not-notified-2017",
+        "err-lehmann-hints-2017"
+      ],
+      "quote": "Lehmann wrote on LinkedIn, however, that he informed the Police and Border Guard Board (PPA) and the RIA of the vulnerability on June 15.",
+      "disputed": true
+    },
+    {
+      "date": "2017-08-30",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "crocs-masaryk",
+        "ria-estonia"
+      ],
+      "text": "Estonia's Information System Authority (RIA) is informed by the researchers, by its own account its first notice.",
+      "sources": [
+        "err-gemalto-june-2017"
+      ],
+      "quote": "The RIA has asserted that it first received information regarding the security flaw affecting the chips used in ID cards issued since October 2014 from a group of international researchers late on the night of Aug. 30."
+    },
+    {
+      "date": "2017-09-05",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "estonia-government"
+      ],
+      "text": "Estonia's Prime Minister announces a security risk in about 750,000 ID cards, without technical details, and recommends Mobile-ID.",
+      "sources": [
+        "err-solving-as-planned-2017",
+        "err-estonia-id-risk-2017"
+      ],
+      "quote": "Prime Minister Jüri Ratas (Center) announced at a press conference on Sept. 5 that a security risk involving Estonia's national ID cards had been exposed and recommended that people start using the SIM card-based Mobile-ID instead."
+    },
+    {
+      "date": "2017-10-10",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft publishes advisory ADV170012 with Windows updates to work around affected TPMs.",
+      "sources": [
+        "msrc-adv170012-2017"
+      ],
+      "quote": "Revision 1.0 2017-10-10T07:00:00Z Information published."
+    },
+    {
+      "date": "2017-10-16",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "crocs-masaryk",
+        "yubico"
+      ],
+      "text": "Researchers publish the disclosure and a detection tool; Yubico and other vendors publish advisories.",
+      "sources": [
+        "crocs-roca-disclosure-2017",
+        "yubico-ysa-2017-01"
+      ],
+      "quote": "16th of October 2017 - The initial version of the public disclosure published, detector of vulnerable keys published"
+    },
+    {
+      "date": "2017-10-30",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "crocs-masaryk"
+      ],
+      "text": "The full paper is made public.",
+      "sources": [
+        "crocs-roca-disclosure-2017"
+      ],
+      "quote": "30th October 2017 - Full paper made public"
+    },
+    {
+      "date": "2017-11-03",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "estonia-government",
+        "estonia-ppa"
+      ],
+      "text": "After a Cabinet decision on the night of 2 November, Estonia suspends the certificates of nearly 760,000 affected ID cards from midnight on Friday 3 November.",
+      "sources": [
+        "err-suspend-certificates-2017"
+      ],
+      "quote": "The Estonian government decided at a Cabinet meeting on Thursday night to suspend the certificates of Estonian ID cards vulnerable to a detected security risk on Friday night at midnight."
+    },
+    {
+      "date": "2017-11-20",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "ria-estonia"
+      ],
+      "text": "More than 272,000 people have renewed their ID card certificates.",
+      "sources": [
+        "err-272000-renew-2017"
+      ],
+      "quote": "By late Monday evening more than 272,000 people had updated the certificates of their ID cards, the Information System Authority (RIA) reported."
+    },
+    {
+      "date": "2017-12-01",
+      "precision": "approx",
+      "kind": "mitigated",
+      "actors": [
+        "estonia-ppa"
+      ],
+      "text": "The affected Estonian card platform switches from RSA to elliptic-curve keys (end of 2017).",
+      "sources": [
+        "parsovs-estonian-eid-2020"
+      ],
+      "quote": "Initially, the jTOP SLE78 platform used 2048-bit RSA keys, but due to the ROCA flaw (see Section 3), at the end of 2017, the switch to ECC keys using curve P-384 was made."
+    },
+    {
+      "date": "2018-03-09",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "ria-estonia",
+        "estonia-ppa",
+        "gemalto"
+      ],
+      "text": "RIA puts its cost at EUR 1,115,616; PPA demands EUR 20 million from Gemalto.",
+      "sources": [
+        "err-crisis-cost-2018"
+      ],
+      "quote": "The Police and Border Guard Board (PPA) is furthermore demanding ID card manufacturer Gemalto to pay €20 million in connection with the security risk."
+    },
+    {
+      "date": "2018-04-01",
+      "precision": "day",
+      "kind": "retired",
+      "actors": [
+        "estonia-ppa"
+      ],
+      "text": "Unrenewed certificates of nearly 300,000 Estonian ID cards are declared void.",
+      "sources": [
+        "err-300000-not-renewed-2018"
+      ],
+      "quote": "On April 1, the unrenewed certificates of nearly 300,000 Estonian ID cards were declared void, one tenth of which had been used electronically at least once."
+    }
+  ]
+}

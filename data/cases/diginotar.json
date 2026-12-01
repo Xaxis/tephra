@@ -1,0 +1,280 @@
+{
+  "id": "diginotar",
+  "title": "DigiNotar CA compromise",
+  "year": 2011,
+  "class": "pki-compromise",
+  "path": "adversary-held",
+  "summary": "An intruder breached the Dutch certificate authority DigiNotar in June 2011 and issued at least 531 rogue certificates, including one for *.google.com [@foxit-black-tulip-final-2012]. DigiNotar detected rogue certificates on 19 July but did not tell browser vendors, and the Google certificate was found publicly in late August when Chrome blocked it for a Gmail user [@foxit-black-tulip-final-2012; @mozilla-diginotar-removal-followup-2011; @google-diginotar-mitm-blog-2011].",
+  "impact": "The rogue Google certificate was checked from 298,140 unique IP addresses, 95% of them in Iran, a rough proxy for about 300,000 users exposed to interception [@foxit-black-tulip-final-2012]. Browsers and Microsoft removed trust in DigiNotar, the Dutch state took over its operations, and the company was declared bankrupt on 20 September 2011 [@mozilla-diginotar-removal-followup-2011; @microsoft-advisory-2607712-2011; @foxit-black-tulip-final-2012].",
+  "lessons": "DigiNotar kept its breach to itself for {c-diginotar-holding-period} and was declared bankrupt {c-diginotar-public-to-bankruptcy} after it became public [@foxit-black-tulip-final-2012]. Distrust also took down the Dutch government's PKIoverheid certificates, which Mozilla first exempted and then removed [@mozilla-diginotar-removal-followup-2011]. A browser check caught what the CA missed [@google-diginotar-mitm-blog-2011].",
+  "scenarios": [
+    "pki"
+  ],
+  "facts": [
+    "c-diginotar-breach-to-first-rogue-cert",
+    "c-diginotar-introduced-to-discovered",
+    "c-diginotar-holding-period",
+    "c-diginotar-exploitation-window",
+    "c-diginotar-public-to-exploitation",
+    "c-diginotar-public-to-patch",
+    "c-diginotar-public-to-patch-microsoft",
+    "c-diginotar-public-to-state-takeover",
+    "c-diginotar-public-to-bankruptcy",
+    "c-diginotar-rogue-certs",
+    "c-diginotar-victim-ips",
+    "c-diginotar-iran-share",
+    "c-diginotar-comodo-link",
+    "c-diginotar-iran-perpetrator",
+    "c-diginotar-iran-government-allegation",
+    "c-diginotar-no-notification",
+    "c-diginotar-pkioverheid-revoked",
+    "c-diginotar-chrome-detection",
+    "c-diginotar-forum-date-disagreement"
+  ],
+  "sources": [
+    "foxit-black-tulip-final-2012",
+    "mozilla-diginotar-removal-followup-2011",
+    "google-diginotar-mitm-blog-2011",
+    "mozilla-fraudulent-google-cert-2011",
+    "microsoft-advisory-2607712-2011",
+    "foxit-black-tulip-2011"
+  ],
+  "events": [
+    {
+      "date": "2011-03-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "comodohacker"
+      ],
+      "text": "Comodo breach; Fox-IT later finds the same intruder fingerprint on a DigiNotar CA server.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "A fingerprint that was left by the intruder was recovered on a Certificate Authority server, which was also identified after the breach of the Certificate Service Provider Comodo in March of 2011."
+    },
+    {
+      "date": "2011-06-17",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "diginotar-intruder"
+      ],
+      "text": "Intruder first breaches DigiNotar's outer network.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "traces were recovered that indicated that the outer limits of DigiNotar's network were first breached on June 17, 2011."
+    },
+    {
+      "date": "2011-07-01",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "diginotar-intruder"
+      ],
+      "text": "Intruder reaches the Secure-net segment holding the CA servers.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "the intruder gained access to the Secure-net network segment on July 1, 2011. The first attempts to create rogue certificates were made on July 2 and the first rogue certificate was successfully issued on July 10, 2011."
+    },
+    {
+      "date": "2011-07-10",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "diginotar-intruder"
+      ],
+      "text": "First rogue certificate successfully issued.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "the intruder gained access to the Secure-net network segment on July 1, 2011. The first attempts to create rogue certificates were made on July 2 and the first rogue certificate was successfully issued on July 10, 2011."
+    },
+    {
+      "date": "2011-07-19",
+      "precision": "day",
+      "kind": "discovered",
+      "actors": [
+        "diginotar"
+      ],
+      "text": "DigiNotar detects rogue certificates when a restored routine test flags a mismatch; it revokes known rogue certificates but does not notify browser vendors.",
+      "sources": [
+        "foxit-black-tulip-final-2012",
+        "mozilla-diginotar-removal-followup-2011"
+      ],
+      "quote": "The rogue certificates that had been generated on July 10, 2011 were first discovered when an automated routine test that had failed to work was restored on July 19, 2011."
+    },
+    {
+      "date": "2011-07-30",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "diginotar-intruder"
+      ],
+      "text": "First OCSP checks of the rogue *.google.com certificate, from an IP address linked to the intrusion.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "the first three requests were made within one hour on July 30, 2011 from an IP address that was also discovered in the examination of the DigiNotar intrusion (AttIP6)."
+    },
+    {
+      "date": "2011-08-04",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "diginotar-intruder"
+      ],
+      "text": "Large-scale man-in-the-middle use of the *.google.com certificate against users mainly in Iran begins to grow fast.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "It was noted that the number of affected IP addresses seemed to have grown fast from August 4, 2011 onwards."
+    },
+    {
+      "date": "2011-08-28",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "gmail-user-iran",
+        "google"
+      ],
+      "text": "A Gmail user posts the Chrome warning and certificate on a Google support forum (the Pastebin title cited by Fox-IT is dated 27/8/2011, a one-day discrepancy).",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "On August 28, 2011, a concerned Gmail user posted a warning that his web browser had displayed on a Google support forum.",
+      "disputed": true
+    },
+    {
+      "date": "2011-08-29",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "google",
+        "mozilla",
+        "microsoft",
+        "diginotar"
+      ],
+      "text": "Google, Mozilla and Microsoft publish warnings and remove or plan to remove trust in DigiNotar; DigiNotar revokes the *.google.com certificate at 19:09 CEST.",
+      "sources": [
+        "google-diginotar-mitm-blog-2011",
+        "mozilla-fraudulent-google-cert-2011",
+        "microsoft-advisory-2607712-2011",
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "the serial number was revoked effectively on August 29, 2011 at 19:09:05 (CEST)."
+    },
+    {
+      "date": "2011-08-30",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "fox-it",
+        "diginotar"
+      ],
+      "text": "DigiNotar engages Fox-IT to investigate.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "On August 30, 2011, Fox-IT was asked by DigiNotar to investigate the intrusion of its network."
+    },
+    {
+      "date": "2011-09-01",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "diginotar",
+        "fox-it"
+      ],
+      "text": "OCSP responder behaviour changed, effectively revoking all remaining rogue certificates.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "the behavior of the Online Certificate Status Protocol (OCSP) responder1 at DigiNotar was changed on September 1, 2011 as a precautionary measure, which effectively revoked all remaining rogue certificates that had been issued by the intruder."
+    },
+    {
+      "date": "2011-09-02",
+      "precision": "day",
+      "kind": "retired",
+      "actors": [
+        "mozilla",
+        "dutch-government"
+      ],
+      "text": "Mozilla removes the PKIoverheid exemption after the Dutch government rescinds its assessment: all DigiNotar certificates untrusted.",
+      "sources": [
+        "mozilla-diginotar-removal-followup-2011"
+      ],
+      "quote": "We are now removing the exemption for these certificates, meaning that all DigiNotar certificates will be untrusted by Mozilla products."
+    },
+    {
+      "date": "2011-09-03",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "dutch-government"
+      ],
+      "text": "The Dutch state announces it is taking over operational control of DigiNotar.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "On September 3 of 2011 the Dutch state publicly expressed the intention to take over the operational control of DigiNotar"
+    },
+    {
+      "date": "2011-09-05",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "fox-it",
+        "dutch-government"
+      ],
+      "text": "Fox-IT interim report published by the Dutch state.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "The interim report with the preliminary findings of Fox-IT was provided to DigiNotar and was published on September 5, 2011 by the Dutch state."
+    },
+    {
+      "date": "2011-09-06",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft releases a Windows update revoking trust in DigiNotar roots.",
+      "sources": [
+        "microsoft-advisory-2607712-2011"
+      ],
+      "quote": "V3.0 (September 6, 2011): Revised to announce the release of an update that addresses this issue."
+    },
+    {
+      "date": "2011-09-20",
+      "precision": "day",
+      "kind": "retired",
+      "actors": [
+        "diginotar",
+        "court-of-haarlem"
+      ],
+      "text": "DigiNotar B.V. declared bankrupt by the court of Haarlem.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "The bankruptcy of DigiNotar B.V. was declared by the court of Haarlem on September 20, 2011."
+    },
+    {
+      "date": "2012-08-13",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "fox-it",
+        "dutch-government"
+      ],
+      "text": "Fox-IT final \"Black Tulip\" report published.",
+      "sources": [
+        "foxit-black-tulip-final-2012"
+      ],
+      "quote": "In total, a non-exhaustive list of 531 rogue certificates with 140 unique distinguished names (DNs) and 53 unique common names (CNs) could be identified."
+    }
+  ]
+}

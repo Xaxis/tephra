@@ -1,0 +1,151 @@
+{
+  "id": "curveball",
+  "title": "CurveBall (CVE-2020-0601)",
+  "year": 2020,
+  "class": "implementation",
+  "path": "allied-held",
+  "summary": "CVE-2020-0601 was a certificate-validation flaw in the Windows CryptoAPI that let spoofed certificates appear trusted on Windows 10 and Windows Server 2016 and 2019 [@nsa-csa-curveball-2020]. NSA found it and reported it to Microsoft, which patched it on 14 January 2020 with credit to NSA, while NSA published its own advisory [@msrc-cvrf-cve-2020-0601; @nsa-csa-curveball-2020].",
+  "impact": "A researcher demonstrated a working proof of concept less than a day after disclosure, and CISA ordered federal agencies to patch within 10 business days [@ars-curveball-exploit-2020; @cisa-ed-20-02-2020]. No exploitation was reported at release, and CISA added the flaw to its Known Exploited Vulnerabilities catalog in November 2021 [@wapo-nsa-microsoft-flaw-2020; @cisa-kev-cve-2020-0601].",
+  "lessons": "An agency can choose to disclose, and to do so in public: The Washington Post called NSA's public credit a major shift, since its earlier reports to vendors were unattributed [@wapo-nsa-microsoft-flaw-2020]. Reports that Microsoft shipped the fix early to US military branches and infrastructure operators show early-access channels decide who is protected first; Microsoft said early versions go out only for lab validation [@krebs-cryptic-rumblings-2020].",
+  "scenarios": [
+    "library"
+  ],
+  "facts": [
+    "c-curveball-introduced-to-public",
+    "c-curveball-public-to-patch",
+    "c-curveball-public-to-poc",
+    "c-curveball-public-to-exploitation",
+    "c-curveball-federal-patch-deadline",
+    "c-curveball-finder-nsa",
+    "c-curveball-not-exploited-at-release",
+    "c-curveball-nsa-reporting-speed",
+    "c-curveball-public-credit-shift",
+    "c-curveball-early-patch-allegation",
+    "c-curveball-microsoft-suvp-response",
+    "c-curveball-nsa-weaponization-forecast",
+    "c-curveball-affected"
+  ],
+  "sources": [
+    "microsoft-lifecycle-windows-10",
+    "msrc-cvrf-cve-2020-0601",
+    "krebs-cryptic-rumblings-2020",
+    "nsa-csa-curveball-2020",
+    "wapo-nsa-microsoft-flaw-2020",
+    "cisa-ed-20-02-2020",
+    "ars-curveball-exploit-2020",
+    "cisa-kev-cve-2020-0601",
+    "krebs-patch-tuesday-jan-2020"
+  ],
+  "events": [
+    {
+      "date": "2015-07-29",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Windows 10 (version 1507) is released; the original Windows 10 release is listed among products affected by CVE-2020-0601.",
+      "sources": [
+        "microsoft-lifecycle-windows-10",
+        "msrc-cvrf-cve-2020-0601"
+      ],
+      "quote": "Version 1507 7/29/2015 8:00:00 AM"
+    },
+    {
+      "date": "2020-01-13",
+      "precision": "day",
+      "kind": "leaked",
+      "actors": [
+        "krebsonsecurity",
+        "us-military",
+        "microsoft"
+      ],
+      "text": "KrebsOnSecurity reports the coming fix and that, per sources, Microsoft had quietly shipped it early to US military branches and key infrastructure operators under agreements; Microsoft says it only gives advance versions for lab validation (SUVP).",
+      "sources": [
+        "krebs-cryptic-rumblings-2020"
+      ],
+      "quote": "Those sources say Microsoft has quietly shipped a patch for the bug to branches of the U.S. military and to other high-value customers/targets that manage key Internet infrastructure, and that those organizations have been asked to sign agreements preventing them from disclosing details of the flaw prior to Jan. 14",
+      "disputed": true
+    },
+    {
+      "date": "2020-01-14",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "microsoft",
+        "nsa"
+      ],
+      "text": "Microsoft patches CVE-2020-0601 on Patch Tuesday, crediting the National Security Agency; exploitation status \"Exploited:No\".",
+      "sources": [
+        "msrc-cvrf-cve-2020-0601"
+      ],
+      "quote": "\"Value\": \"National Security Agency\""
+    },
+    {
+      "date": "2020-01-14",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "nsa"
+      ],
+      "text": "NSA publishes its own Cybersecurity Advisory naming itself as discoverer, a public step described as a shift in approach.",
+      "sources": [
+        "nsa-csa-curveball-2020",
+        "wapo-nsa-microsoft-flaw-2020"
+      ],
+      "quote": "NSA has discovered a critical vulnerability (CVE-2020-0601) affecting Microsoft Windows"
+    },
+    {
+      "date": "2020-01-14",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "cisa"
+      ],
+      "text": "CISA issues Emergency Directive 20-02 requiring federal agencies to patch within 10 business days.",
+      "sources": [
+        "cisa-ed-20-02-2020"
+      ],
+      "quote": "Emergency Directive 20-02 January 14, 2020 Mitigate Windows Vulnerabilities from January 2020 Patch Tuesday"
+    },
+    {
+      "date": "2020-01-15",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "saleem-rashid"
+      ],
+      "text": "A researcher publicly demonstrates a working proof of concept less than a day after disclosure.",
+      "sources": [
+        "ars-curveball-exploit-2020"
+      ],
+      "quote": "Less than a day after Microsoft disclosed one of the most critical Windows vulnerabilities ever, a security researcher has demonstrated how attackers can exploit it to cryptographically impersonate any website or server on the Internet."
+    },
+    {
+      "date": "2020-01-29",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "cisa"
+      ],
+      "text": "ED 20-02 federal patch deadline.",
+      "sources": [
+        "cisa-ed-20-02-2020"
+      ],
+      "quote": "Within 10 business days (by 5:00pm EST, January 29, 2020), ensure the January 2020 Security Updates patch is applied to all affected endpoints on agency information systems."
+    },
+    {
+      "date": "2021-11-03",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "cisa"
+      ],
+      "text": "CISA adds CVE-2020-0601 to its Known Exploited Vulnerabilities catalog (first date of in-the-wild use not public).",
+      "sources": [
+        "cisa-kev-cve-2020-0601"
+      ],
+      "quote": "\"dateAdded\": \"2021-11-03\""
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "id": "heartbleed",
+  "title": "Heartbleed (CVE-2014-0160)",
+  "year": 2014,
+  "class": "implementation",
+  "path": "coordinated",
+  "summary": "A missing bounds check in OpenSSL's TLS heartbeat code let a connected peer read the other side's process memory, which could include private keys and credentials [@openssl-secadv-20140407]. It shipped in OpenSSL 1.0.1 in March 2012 and was found independently by Google's Neel Mehta and by Codenomicon in 2014 [@codenomicon-heartbleed-com-2014; @smh-heartbleed-timeline-2014]. The duplicate find cut OpenSSL's embargo short, and the advisory and fix came out on 7 April 2014 [@smh-heartbleed-timeline-2014; @openssl-secadv-20140407].",
+  "impact": "An estimated 24 to 55 percent of popular HTTPS sites were initially vulnerable, and the first observed exploitation attempt came less than a day after disclosure [@durumeric-matter-of-heartbleed-2014]. The Canada Revenue Agency announced a week later that about 900 social insurance numbers had been taken [@smh-heartbleed-timeline-2014]. Only 10 percent of sites still vulnerable at 48 hours replaced their certificates within a month [@durumeric-matter-of-heartbleed-2014].",
+  "lessons": "The private phase ran through several channels at once and nobody held a complete list, so some large providers patched early while others learned at release [@smh-heartbleed-timeline-2014]. Patching the code did not undo leaked keys, and certificate replacement lagged far behind [@durumeric-matter-of-heartbleed-2014]. Bloomberg's report that NSA knew of the flaw for two years was denied by ODNI, and the White House used the episode to describe its disclosure policy [@bloomberg-nsa-heartbleed-2014; @odni-heartbleed-statement-2014; @whitehouse-daniel-vep-heartbleed-2014].",
+  "scenarios": [
+    "library"
+  ],
+  "facts": [
+    "c-heartbleed-introduced-to-discovered",
+    "c-heartbleed-release-to-public",
+    "c-heartbleed-discovered-to-notified",
+    "c-heartbleed-notified-to-public",
+    "c-heartbleed-discovered-to-public",
+    "c-heartbleed-discovered-to-cloudflare",
+    "c-heartbleed-rediscovery-to-public",
+    "c-heartbleed-embargo-cut-short",
+    "c-heartbleed-public-to-patch",
+    "c-heartbleed-public-to-exploitation",
+    "c-heartbleed-public-to-first-announced-theft",
+    "c-heartbleed-share-popular-sites",
+    "c-heartbleed-share-trusted-servers",
+    "c-heartbleed-unpatched-day-2",
+    "c-heartbleed-unpatched-2-months",
+    "c-heartbleed-cert-replacement",
+    "c-heartbleed-attack-sources",
+    "c-heartbleed-cra-sins",
+    "c-heartbleed-chs-breach-alleged",
+    "c-heartbleed-early-warning-set",
+    "c-heartbleed-akamai-source-disputed",
+    "c-heartbleed-holding-period",
+    "c-heartbleed-odni-denial",
+    "c-heartbleed-pre-disclosure-exploitation-alleged",
+    "c-heartbleed-duplicate-cve",
+    "c-heartbleed-bounty",
+    "c-heartbleed-vep-statement"
+  ],
+  "sources": [
+    "openssl-commit-heartbeat-2011",
+    "codenomicon-heartbleed-com-2014",
+    "eff-heartbleed-november-2013",
+    "smh-heartbleed-timeline-2014",
+    "openssl-secadv-20140407",
+    "cloudflare-heartbleed-2014",
+    "durumeric-matter-of-heartbleed-2014",
+    "netcraft-heartbleed-2014",
+    "bloomberg-nsa-heartbleed-2014",
+    "odni-heartbleed-statement-2014",
+    "whitehouse-daniel-vep-heartbleed-2014",
+    "trustedsec-chs-heartbleed-2014"
+  ],
+  "events": [
+    {
+      "date": "2011-12-31",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "openssl-project"
+      ],
+      "text": "Heartbeat extension support, containing the missing bounds check, is committed to OpenSSL (commit 4817504, submitted by Robin Seggelmann; dated 2011-12-31 in repository metadata).",
+      "sources": [
+        "openssl-commit-heartbeat-2011",
+        "codenomicon-heartbleed-com-2014"
+      ],
+      "quote": "Bug was introduced to OpenSSL in December 2011 and has been out in the wild since OpenSSL release 1.0.1 on 14th of March 2012. OpenSSL 1.0.1g released on 7th of April 2014 fixes the bug."
+    },
+    {
+      "date": "2012-03-14",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "openssl-project"
+      ],
+      "text": "OpenSSL 1.0.1, the first release carrying the flaw, ships.",
+      "sources": [
+        "codenomicon-heartbleed-com-2014"
+      ],
+      "quote": "Bug was introduced to OpenSSL in December 2011 and has been out in the wild since OpenSSL release 1.0.1 on 14th of March 2012. OpenSSL 1.0.1g released on 7th of April 2014 fixes the bug."
+    },
+    {
+      "date": "2013-11-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "eff"
+      ],
+      "text": "Alleged: logs from November 2013 may show Heartbleed-style traffic before disclosure (reported April 2014 by Ars Technica and EFF; not confirmed, and one of two reports was a likely false positive).",
+      "sources": [
+        "eff-heartbleed-november-2013"
+      ],
+      "quote": "Yesterday afternoon, Ars Technica published a story reporting two possible logs of Heartbleed attacks occurring in the wild, months before Monday's public disclosure of the vulnerability.",
+      "disputed": true
+    },
+    {
+      "date": "2014-03-21",
+      "precision": "approx",
+      "kind": "discovered",
+      "actors": [
+        "google",
+        "neel-mehta"
+      ],
+      "text": "Neel Mehta of Google Security discovers the flaw (on or before 21 March); Google patches its own services from that day.",
+      "sources": [
+        "smh-heartbleed-timeline-2014",
+        "openssl-secadv-20140407"
+      ],
+      "quote": "Friday, March 21 or before - Neel Mehta of Google Security discovers Heartbleed vulnerability."
+    },
+    {
+      "date": "2014-03-31",
+      "precision": "approx",
+      "kind": "reported",
+      "actors": [
+        "cloudflare"
+      ],
+      "text": "CloudFlare is privately told (by an undisclosed party, under a non-disclosure agreement) and patches, on or before 31 March.",
+      "sources": [
+        "smh-heartbleed-timeline-2014",
+        "cloudflare-heartbleed-2014"
+      ],
+      "quote": "Monday, March 31 or before - Someone tells content distribution network CloudFlare about Heartbleed and they patch against it."
+    },
+    {
+      "date": "2014-04-01",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "google",
+        "openssl-project"
+      ],
+      "text": "Google notifies OpenSSL team members; Google says it has also notified some infrastructure providers under embargo.",
+      "sources": [
+        "smh-heartbleed-timeline-2014"
+      ],
+      "quote": "Tuesday, April 1 - Google Security notifies \"OpenSSL team members\" about the flaw it has found in OpenSSL"
+    },
+    {
+      "date": "2014-04-01",
+      "precision": "day",
+      "kind": "embargo",
+      "actors": [
+        "openssl-project"
+      ],
+      "text": "OpenSSL plans to release the fix on 9 April to allow coordination.",
+      "sources": [
+        "smh-heartbleed-timeline-2014"
+      ],
+      "quote": "\"Original plan was to push [a fix] that week, but it was postponed until April 9 to give time for proper processes.\""
+    },
+    {
+      "date": "2014-04-02",
+      "precision": "day",
+      "kind": "rediscovered",
+      "actors": [
+        "codenomicon"
+      ],
+      "text": "Codenomicon independently discovers the same bug (about 23:30 PDT 2 April, 09:30 EEST 3 April).",
+      "sources": [
+        "smh-heartbleed-timeline-2014",
+        "codenomicon-heartbleed-com-2014"
+      ],
+      "quote": "Wednesday, April 2 ~23:30 - Finnish IT security testing firm Codenomicon separately discovers the same bug that Neel Mehta of Google found in OpenSSL."
+    },
+    {
+      "date": "2014-04-03",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "codenomicon",
+        "ncsc-fi"
+      ],
+      "text": "Codenomicon reports the bug to the National Cyber Security Centre Finland (NCSC-FI).",
+      "sources": [
+        "smh-heartbleed-timeline-2014",
+        "codenomicon-heartbleed-com-2014"
+      ],
+      "quote": "Codenomicon team found heartbleed bug while improving the SafeGuard feature in Codenomicon's Defensics security testing tools and reported this bug to the NCSC-FI for vulnerability coordination and reporting to OpenSSL team."
+    },
+    {
+      "date": "2014-04-04",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "akamai"
+      ],
+      "text": "Akamai patches its servers after a tip from an individual in the OpenSSL community (Akamai first attributed the tip to OpenSSL, which OpenSSL denied).",
+      "sources": [
+        "smh-heartbleed-timeline-2014"
+      ],
+      "quote": "Friday, April 4 - Content distribution network Akamai patches its servers. They initially say OpenSSL told them about bug but the OpenSSL core team denies this in an email interview with Fairfax.",
+      "disputed": true
+    },
+    {
+      "date": "2014-04-06",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "openssl-project",
+        "red-hat",
+        "suse",
+        "debian",
+        "freebsd",
+        "altlinux"
+      ],
+      "text": "OpenSSL's Mark Cox notifies Red Hat, which offers details under embargo to a private distributions list; SuSE, Debian, FreeBSD and AltLinux receive them hours before release, while Ubuntu, Gentoo and Chromium ask but get no answer in time.",
+      "sources": [
+        "smh-heartbleed-timeline-2014"
+      ],
+      "quote": "Those who got a response included SuSE (Monday, April 7 at 01:15), Debian (01:16), FreeBSD (01:49) and AltLinux (03:00)."
+    },
+    {
+      "date": "2014-04-07",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "ncsc-fi",
+        "openssl-project"
+      ],
+      "text": "NCSC-FI forwards Codenomicon's report to OpenSSL core team members; the duplicate finding leads OpenSSL to release the same day instead of 9 April.",
+      "sources": [
+        "smh-heartbleed-timeline-2014"
+      ],
+      "quote": "the coincidence of the two finds of the same issue at the same time increases the risk while this issue remained unpatched."
+    },
+    {
+      "date": "2014-04-07",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "openssl-project"
+      ],
+      "text": "OpenSSL publishes the advisory for CVE-2014-0160 and the fixed release 1.0.1g.",
+      "sources": [
+        "openssl-secadv-20140407",
+        "smh-heartbleed-timeline-2014"
+      ],
+      "quote": "Affected users should upgrade to OpenSSL 1.0.1g."
+    },
+    {
+      "date": "2014-04-07",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "openssl-project"
+      ],
+      "text": "Fixed OpenSSL 1.0.1g is available at disclosure.",
+      "sources": [
+        "openssl-secadv-20140407",
+        "codenomicon-heartbleed-com-2014"
+      ],
+      "quote": "Affected users should upgrade to OpenSSL 1.0.1g."
+    },
+    {
+      "date": "2014-04-07",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "codenomicon",
+        "cloudflare"
+      ],
+      "text": "Codenomicon publicises heartbleed.com; CloudFlare announces it had already fixed the flaw the previous week.",
+      "sources": [
+        "cloudflare-heartbleed-2014",
+        "codenomicon-heartbleed-com-2014"
+      ],
+      "quote": "We fixed this vulnerability last week before it was made public. All sites that use CloudFlare for SSL have received this fix and are automatically protected."
+    },
+    {
+      "date": "2014-04-08",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "university-of-michigan"
+      ],
+      "text": "First observed exploitation attempt, 21 hours 29 minutes after disclosure, at LBNL.",
+      "sources": [
+        "durumeric-matter-of-heartbleed-2014"
+      ],
+      "quote": "The first activity we observed originated from a host at the University of Latvia on April 8, starting at 15:18 UTC (21 hours 29 minutes after public disclosure), targeting 13 hosts at LBNL."
+    },
+    {
+      "date": "2014-04-08",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "netcraft"
+      ],
+      "text": "Netcraft measures about 17 percent of trusted SSL web servers (about half a million sites) as vulnerable.",
+      "sources": [
+        "netcraft-heartbleed-2014"
+      ],
+      "quote": "A serious overrun vulnerability in the OpenSSL cryptographic library affects around 17% of SSL web servers which use certificates issued by trusted certificate authorities."
+    },
+    {
+      "date": "2014-04-11",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "bloomberg",
+        "nsa"
+      ],
+      "text": "Alleged: Bloomberg reports, citing two unnamed people, that the NSA knew of the flaw for at least two years and used it.",
+      "sources": [
+        "bloomberg-nsa-heartbleed-2014"
+      ],
+      "quote": "The U.S. National Security Agency knew for at least two years about a flaw in the way that many websites send sensitive information, now dubbed the Heartbleed bug, and regularly used it to gather critical intelligence, two people familiar with the matter said.",
+      "disputed": true
+    },
+    {
+      "date": "2014-04-11",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "odni",
+        "nsa"
+      ],
+      "text": "ODNI and NSA deny any prior US government knowledge of Heartbleed before April 2014.",
+      "sources": [
+        "odni-heartbleed-statement-2014"
+      ],
+      "quote": "NSA was not aware of the recently identified vulnerability in OpenSSL, the so-called Heartbleed vulnerability, until it was made public in a private sector cybersecurity report."
+    },
+    {
+      "date": "2014-04-14",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "canada-revenue-agency"
+      ],
+      "text": "The Canada Revenue Agency announces that about 900 social insurance numbers were taken by someone exploiting Heartbleed.",
+      "sources": [
+        "smh-heartbleed-timeline-2014"
+      ],
+      "quote": "Monday, April 14 - the Canada Revenue Agency announces social insurance numbers of approximately 900 taxpayers were removed from its systems by someone exploiting the Heartbleed vulnerability."
+    },
+    {
+      "date": "2014-04-28",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "white-house"
+      ],
+      "text": "The White House cybersecurity coordinator describes the US vulnerability disclosure decision process in response to Heartbleed.",
+      "sources": [
+        "whitehouse-daniel-vep-heartbleed-2014"
+      ],
+      "quote": "in the majority of cases, responsibly disclosing a newly discovered vulnerability is clearly in the national interest."
+    },
+    {
+      "date": "2014-08-19",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "trustedsec",
+        "community-health-systems"
+      ],
+      "text": "Alleged: TrustedSec reports, citing an anonymous source, that the Community Health Systems breach of about 4.5 million patient records began with Heartbleed on a VPN device.",
+      "sources": [
+        "trustedsec-chs-heartbleed-2014"
+      ],
+      "quote": "This confirmation of the initial attack vector was obtained from a trusted and anonymous source close to the CHS investigation.",
+      "disputed": true
+    }
+  ]
+}

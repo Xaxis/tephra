@@ -1,0 +1,295 @@
+{
+  "id": "shattered",
+  "title": "SHAttered (first practical SHA-1 collision)",
+  "year": 2017,
+  "class": "primitive-break",
+  "path": "open",
+  "summary": "On 23 February 2017 CWI Amsterdam and Google announced the first practical collision for the full SHA-1 hash, a standard NIST had deprecated in 2011 and that theoretical attacks had threatened since 2005 [@google-shattered-blog-2017; @shattered-io-2017]. In January 2020 Leurent and Peyrin followed with the first SHA-1 chosen-prefix collision, disclosed in coordination with GnuPG [@leurent-peyrin-shambles-site-2020; @leurent-peyrin-shambles-eprint-2020].",
+  "impact": "The collision took about 6,500 CPU-years of computation, and the team knew of no abuse in the wild at announcement [@shattered-io-2017]. Committing the colliding files corrupted WebKit's Subversion repository [@shattered-io-2017]. NIST later set 31 December 2030 as the deadline to phase out SHA-1 [@nist-sha1-retire-2022].",
+  "lessons": "Deprecation ran ahead of the break: Chrome already treated SHA-1 certificates as insecure, and the team shipped detection with the announcement while holding attack code for 90 days [@shattered-io-2017; @google-shattered-blog-2017]. Retirement still runs long, with {c-shattered-nist-retirement-runway} between NIST's announcement and its deadline [@nist-sha1-retire-2022].",
+  "scenarios": [
+    "sha256-collision"
+  ],
+  "facts": [
+    "c-shattered-theory-to-practical-collision",
+    "c-shattered-introduced-to-discovered",
+    "c-shattered-deprecation-to-collision",
+    "c-shattered-freestart-to-collision",
+    "c-shattered-code-hold-announced",
+    "c-shattered-public-to-code-repo",
+    "c-shattered-collision-to-nist-retirement",
+    "c-shattered-nist-retirement-runway",
+    "c-shattered-shambles-notified-to-public",
+    "c-shattered-shambles-first-contact-to-public",
+    "c-shattered-shambles-public-to-patch",
+    "c-shattered-sha1-computations",
+    "c-shattered-cpu-years",
+    "c-shattered-gpu-years-site",
+    "c-shattered-gpu-years-paper",
+    "c-shattered-speedup",
+    "c-shattered-no-known-abuse",
+    "c-shattered-webkit-svn",
+    "c-shattered-gmail-protection",
+    "c-shattered-shambles-cost",
+    "c-shattered-federal-procurement"
+  ],
+  "sources": [
+    "stevens-first-sha1-collision-2017",
+    "stevens-karpman-peyrin-freestart-2015",
+    "shattered-io-2017",
+    "google-shattered-blog-2017",
+    "github-sha1-gpu-nearcollisionattacks-repo",
+    "leurent-peyrin-shambles-site-2020",
+    "leurent-peyrin-shambles-eprint-2020",
+    "nist-sha1-retire-2022"
+  ],
+  "events": [
+    {
+      "date": "1995-01-01",
+      "precision": "year",
+      "kind": "standardized",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST standardizes SHA-1.",
+      "sources": [
+        "stevens-first-sha1-collision-2017"
+      ],
+      "quote": "SHA-1 is a widely used 1995 NIST cryptographic hash function standard that was officially deprecated by NIST in 2011 due to fundamental security weaknesses demonstrated in various analyses and theoretical attacks."
+    },
+    {
+      "date": "2005-01-01",
+      "precision": "year",
+      "kind": "discovered",
+      "actors": [
+        "academic-cryptanalysts"
+      ],
+      "text": "Theoretical collision attack on full SHA-1 published.",
+      "sources": [
+        "stevens-karpman-peyrin-freestart-2015",
+        "shattered-io-2017"
+      ],
+      "quote": "This work builds on a continuous series of cryptanalytic advancements on SHA-1 since the theoretical collision attack breakthrough of 2005."
+    },
+    {
+      "date": "2011-01-01",
+      "precision": "year",
+      "kind": "deprecated",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST officially deprecates SHA-1.",
+      "sources": [
+        "shattered-io-2017"
+      ],
+      "quote": "Today, many applications still rely on SHA-1, even though theoretical attacks have been known since 2005, and SHA-1 was officially deprecated by NIST in 2011."
+    },
+    {
+      "date": "2013-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "cwi-amsterdam"
+      ],
+      "text": "Marc Stevens publishes the theoretical approach later used for the practical collision.",
+      "sources": [
+        "google-shattered-blog-2017"
+      ],
+      "quote": "In 2013, Marc Stevens published a paper that outlined a theoretical approach to create a SHA-1 collision."
+    },
+    {
+      "date": "2014-01-01",
+      "precision": "year",
+      "kind": "deprecated",
+      "actors": [
+        "google"
+      ],
+      "text": "Chrome team announces a gradual phase-out of SHA-1 certificates.",
+      "sources": [
+        "google-shattered-blog-2017"
+      ],
+      "quote": "As early as 2014, the Chrome team announced that they would gradually phase out using SHA-1."
+    },
+    {
+      "date": "2015-01-01",
+      "precision": "approx",
+      "kind": "other",
+      "actors": [
+        "cwi-amsterdam",
+        "google"
+      ],
+      "text": "CWI and Google begin collaborating to make the attack practical (\"two years ago\" relative to February 2017).",
+      "sources": [
+        "shattered-io-2017"
+      ],
+      "quote": "Two years ago Marc Stevens and Elie Bursztein, who leads the Google's anti-abuse research team, began collaborating on making Marc's cryptanalytic attacks against SHA-1 practical"
+    },
+    {
+      "date": "2015-10-09",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "cwi-amsterdam",
+        "inria",
+        "ntu-singapore"
+      ],
+      "text": "Freestart collision for full SHA-1 posted to ePrint; authors urge browsers and CAs to retract SHA-1 quickly.",
+      "sources": [
+        "stevens-karpman-peyrin-freestart-2015"
+      ],
+      "quote": "2015-10-09: received"
+    },
+    {
+      "date": "2017-01-01",
+      "precision": "month",
+      "kind": "deprecated",
+      "actors": [
+        "google"
+      ],
+      "text": "Chrome 56 treats sites with SHA-1 certificates as insecure.",
+      "sources": [
+        "shattered-io-2017"
+      ],
+      "quote": "Starting from version 56, released in January 2017, Chrome will consider any website protected with a SHA-1 certificate as insecure."
+    },
+    {
+      "date": "2017-02-23",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "cwi-amsterdam",
+        "google"
+      ],
+      "text": "CWI and Google announce the first practical full SHA-1 collision (two PDFs); Gmail and G Suite protections and a public detector ship at announcement; attack code held under Google's 90-day policy.",
+      "sources": [
+        "google-shattered-blog-2017",
+        "shattered-io-2017"
+      ],
+      "quote": "Announcing the first SHA1 collision February 23, 2017"
+    },
+    {
+      "date": "2017-02-24",
+      "precision": "day",
+      "kind": "deprecated",
+      "actors": [
+        "mozilla"
+      ],
+      "text": "Firefox deprecates SHA-1 certificates.",
+      "sources": [
+        "shattered-io-2017"
+      ],
+      "quote": "deprecated SHA-1 as of February 24th, 2017."
+    },
+    {
+      "date": "2017-02-28",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "cwi-amsterdam",
+        "google"
+      ],
+      "text": "Paper posted to ePrint (later CRYPTO 2017).",
+      "sources": [
+        "stevens-first-sha1-collision-2017"
+      ],
+      "quote": "2017-02-28: received"
+    },
+    {
+      "date": "2017-05-24",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "google"
+      ],
+      "text": "End of the announced 90-day hold on collision-generation code.",
+      "sources": [
+        "google-shattered-blog-2017"
+      ],
+      "quote": "we will wait 90 days before releasing code that allows anyone to create a pair of PDFs that hash to the same SHA-1 sum given two distinct images with some pre-conditions."
+    },
+    {
+      "date": "2017-11-21",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "cwi-amsterdam"
+      ],
+      "text": "GitHub repository holding the GPU attack code for the first collision is created.",
+      "sources": [
+        "github-sha1-gpu-nearcollisionattacks-repo"
+      ],
+      "quote": "\"created_at\": \"2017-11-21T14:26:02Z\","
+    },
+    {
+      "date": "2019-05-09",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "inria",
+        "ntu-singapore",
+        "gnupg"
+      ],
+      "text": "Leurent and Peyrin first discuss a chosen-prefix attack with GnuPG developers.",
+      "sources": [
+        "leurent-peyrin-shambles-site-2020"
+      ],
+      "quote": "We have first discussed this attack with the GnuPG developers the 9th of May 2019 and eventually informed them of the newly found chosen-prefix collision the 1st of October 2019."
+    },
+    {
+      "date": "2019-10-01",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "inria",
+        "ntu-singapore",
+        "gnupg"
+      ],
+      "text": "GnuPG informed that a SHA-1 chosen-prefix collision has been found.",
+      "sources": [
+        "leurent-peyrin-shambles-site-2020"
+      ],
+      "quote": "We have first discussed this attack with the GnuPG developers the 9th of May 2019 and eventually informed them of the newly found chosen-prefix collision the 1st of October 2019."
+    },
+    {
+      "date": "2019-11-25",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "gnupg"
+      ],
+      "text": "GnuPG 2.2.18 ships a countermeasure before publication.",
+      "sources": [
+        "leurent-peyrin-shambles-site-2020"
+      ],
+      "quote": "A countermeasure has been implemented in commit edc36f5, included in GnuPG version 2.2.18 (released on the 25th of November 2019)"
+    },
+    {
+      "date": "2020-01-07",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "inria",
+        "ntu-singapore"
+      ],
+      "text": "First SHA-1 chosen-prefix collision (\"SHA-1 is a Shambles\") posted to ePrint.",
+      "sources": [
+        "leurent-peyrin-shambles-eprint-2020",
+        "leurent-peyrin-shambles-site-2020"
+      ],
+      "quote": "2020-01-07: received"
+    },
+    {
+      "date": "2022-12-15",
+      "precision": "day",
+      "kind": "deprecated",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST announces SHA-1 retirement with a 31 December 2030 deadline.",
+      "sources": [
+        "nist-sha1-retire-2022"
+      ],
+      "quote": "NIST is announcing that SHA-1 should be phased out by Dec. 31, 2030, in favor of the more secure SHA-2 and SHA-3 groups of algorithms."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "debian-openssl",
+  "title": "Debian OpenSSL predictable PRNG (CVE-2008-0166)",
+  "year": 2008,
+  "class": "randomness",
+  "path": "coordinated",
+  "summary": "In September 2006 a Debian-specific change to OpenSSL, made to silence memory-checker warnings, removed almost all the entropy feeding its random number generator on Debian and derived systems such as Ubuntu [@debian-dsa-1571-2008; @cox-debian-openssl-fiasco-2008]. Luciano Bello noticed in May 2008, and Debian and Ubuntu published advisories with fixed packages on 13 May 2008 [@yilek-debian-keys-2009; @debian-dsa-1571-2008; @ubuntu-usn-612-1-2008].",
+  "impact": "SSH, OpenVPN, DNSSEC and X.509 keys generated on affected systems were guessable, and DSA keys merely used on them were considered compromised [@debian-dsa-1571-2008]. Remediation was slow: 30 percent of hosts seen vulnerable on day 4 were still vulnerable almost six months later [@yilek-debian-keys-2009].",
+  "lessons": "Fixing the code did not fix the keys it had made: every affected key had to be found and regenerated [@debian-dsa-1571-2008]. A small downstream change to cryptographic code went unnoticed for {c-debian-openssl-introduced-to-public}, although the maintainer had raised it on the upstream list first [@roeckx-openssl-dev-2006; @cox-debian-openssl-fiasco-2008]. Sites later patched Heartbleed faster than they replaced Debian weak keys [@durumeric-matter-of-heartbleed-2014].",
+  "scenarios": [
+    "rng"
+  ],
+  "facts": [
+    "c-debian-openssl-introduced-to-discovered",
+    "c-debian-openssl-introduced-to-public",
+    "c-debian-openssl-upstream-query-to-public",
+    "c-debian-openssl-public-to-patch",
+    "c-debian-openssl-debian-to-ubuntu",
+    "c-debian-openssl-keyspace",
+    "c-debian-openssl-slow-remediation",
+    "c-debian-openssl-vulnerable-certs",
+    "c-debian-openssl-key-scope"
+  ],
+  "sources": [
+    "roeckx-openssl-dev-2006",
+    "cox-debian-openssl-fiasco-2008",
+    "debian-dsa-1571-2008",
+    "yilek-debian-keys-2009",
+    "ubuntu-usn-612-1-2008",
+    "durumeric-matter-of-heartbleed-2014"
+  ],
+  "events": [
+    {
+      "date": "2006-05-01",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "debian",
+        "openssl-project"
+      ],
+      "text": "Debian's OpenSSL maintainer asks the openssl-dev mailing list about removing code that triggers Valgrind warnings.",
+      "sources": [
+        "roeckx-openssl-dev-2006",
+        "cox-debian-openssl-fiasco-2008"
+      ],
+      "quote": "Random number generator, uninitialised data and valgrind. Kurt Roeckx Mon, 01 May 2006 12:14:11 -0700"
+    },
+    {
+      "date": "2006-09-17",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "debian"
+      ],
+      "text": "The first vulnerable package, openssl 0.9.8c-1, is uploaded to Debian unstable and later propagates to testing and stable (etch) and to Ubuntu.",
+      "sources": [
+        "debian-dsa-1571-2008"
+      ],
+      "quote": "The first vulnerable version, 0.9.8c-1, was uploaded to the unstable distribution on 2006-09-17, and has since that date propagated to the testing and current stable (etch) distributions."
+    },
+    {
+      "date": "2008-05-01",
+      "precision": "month",
+      "kind": "discovered",
+      "actors": [
+        "luciano-bello"
+      ],
+      "text": "Luciano Bello notices that Debian's OpenSSL random number generator is predictable (May 2008).",
+      "sources": [
+        "yilek-debian-keys-2009",
+        "debian-dsa-1571-2008"
+      ],
+      "quote": "Until the problem was noticed by Luciano Bello [18] in May of 2008, the entropy available to applications running on Debian (and Debian-derived distributions, such as Ubuntu) was severely constrained."
+    },
+    {
+      "date": "2008-05-13",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "debian"
+      ],
+      "text": "Debian publishes DSA-1571-1 and advises regenerating all affected key material.",
+      "sources": [
+        "debian-dsa-1571-2008"
+      ],
+      "quote": "Luciano Bello discovered that the random number generator in Debian's openssl package is predictable. This is caused by an incorrect Debian-specific change to the openssl package (CVE-2008-0166)."
+    },
+    {
+      "date": "2008-05-13",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "debian"
+      ],
+      "text": "Fixed packages (0.9.8c-4etch3 for stable) ship with the advisory.",
+      "sources": [
+        "debian-dsa-1571-2008"
+      ],
+      "quote": "For the stable distribution (etch), these problems have been fixed in version 0.9.8c-4etch3."
+    },
+    {
+      "date": "2008-05-13",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "canonical"
+      ],
+      "text": "Ubuntu publishes USN-612-1 the same day.",
+      "sources": [
+        "ubuntu-usn-612-1-2008"
+      ],
+      "quote": "USN-612-1: OpenSSL vulnerability Publication date 13 May 2008"
+    }
+  ]
+}

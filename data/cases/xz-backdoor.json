@@ -1,0 +1,234 @@
+{
+  "id": "xz-backdoor",
+  "title": "xz Utils backdoor (CVE-2024-3094)",
+  "year": 2024,
+  "class": "supply-chain",
+  "path": "coordinated",
+  "summary": "Over more than two years a contributor persona, Jia Tan, earned the trust of the volunteer maintainer of the xz Utils compression library, which sits underneath the SSH server on several Linux distributions, and in February and March 2024 shipped two releases carrying a backdoor [@cox-xz-timeline-2024; @collin-tukaani-xz-backdoor-2024]. Andres Freund found it by accident while chasing slow SSH logins, reported it privately on 28 March 2024, and disclosed it the next day [@freund-xz-oss-security-2024; @cox-xz-timeline-2024].",
+  "impact": "The backdoor reached development and pre-release channels such as Debian unstable and testing, Fedora Rawhide and Fedora 40 beta, while no RHEL version was affected [@redhat-xz-alert-2024; @cox-xz-timeline-2024]. NVD scored it CVSS 10.0 [@nvd-cve-2024-3094].",
+  "lessons": "Trust can be built patiently: the campaign ran {c-xz-backdoor-first-contribution-to-introduced} from first patch to backdoored release, and was caught {c-xz-backdoor-introduced-to-discovered} after release by one engineer's curiosity [@cox-xz-timeline-2024; @freund-xz-oss-security-2024]. The one-day distros embargo was contested in public, between letting distributions ship fixes first and letting everyone react at once [@oss-sec-xz-2024-03-29-21; @oss-sec-xz-2024-03-29-25].",
+  "scenarios": [
+    "library"
+  ],
+  "facts": [
+    "c-xz-backdoor-first-contribution-to-commit-access",
+    "c-xz-backdoor-first-contribution-to-introduced",
+    "c-xz-backdoor-introduced-to-discovered",
+    "c-xz-backdoor-5-6-1-to-discovered",
+    "c-xz-backdoor-discovered-to-notified",
+    "c-xz-backdoor-notified-to-public",
+    "c-xz-backdoor-public-to-patch",
+    "c-xz-backdoor-public-to-clean-upstream-release",
+    "c-xz-backdoor-affected-versions",
+    "c-xz-backdoor-cvss",
+    "c-xz-backdoor-rhel-unaffected",
+    "c-xz-backdoor-parallel-coordination",
+    "c-xz-backdoor-embargo-objection",
+    "c-xz-backdoor-discovery-incidental"
+  ],
+  "sources": [
+    "cox-xz-timeline-2024",
+    "freund-xz-oss-security-2024",
+    "oss-sec-xz-2024-03-29-21",
+    "cisa-xz-alert-2024",
+    "redhat-xz-alert-2024",
+    "collin-tukaani-xz-backdoor-2024",
+    "nvd-cve-2024-3094",
+    "oss-sec-xz-2024-03-29-25"
+  ],
+  "events": [
+    {
+      "date": "2021-10-29",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "jia-tan"
+      ],
+      "text": "The Jia Tan persona sends a first, innocuous patch to xz-devel.",
+      "sources": [
+        "cox-xz-timeline-2024"
+      ],
+      "quote": "2021-10-29: Jia Tan sends first, innocuous patch to the xz-devel mailing list"
+    },
+    {
+      "date": "2022-12-30",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "jia-tan",
+        "tukaani-project"
+      ],
+      "text": "First evidence that Jia Tan has direct commit access.",
+      "sources": [
+        "cox-xz-timeline-2024"
+      ],
+      "quote": "2022-12-30: Jia Tan merges a batch of commits directly into the xz repo"
+    },
+    {
+      "date": "2023-03-18",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "jia-tan"
+      ],
+      "text": "Jia Tan builds a first release (5.4.2).",
+      "sources": [
+        "cox-xz-timeline-2024"
+      ],
+      "quote": "2023-03-18: Jia Tan tags and builds their first release, v5.4.2."
+    },
+    {
+      "date": "2024-02-24",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "jia-tan"
+      ],
+      "text": "Backdoored release 5.6.0 published.",
+      "sources": [
+        "cox-xz-timeline-2024"
+      ],
+      "quote": "2024-02-24: Jia Tan tags and builds v5.6.0 and publishes an xz-5.6.0.tar.gz distribution"
+    },
+    {
+      "date": "2024-03-09",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "jia-tan"
+      ],
+      "text": "Backdoored release 5.6.1 published.",
+      "sources": [
+        "cox-xz-timeline-2024"
+      ],
+      "quote": "2024-03-09: Jia Tan tags and build v5.6.1 and publishes xz 5.6.1 distribution, containing a new backdoor."
+    },
+    {
+      "date": "2024-03-28",
+      "precision": "day",
+      "kind": "discovered",
+      "actors": [
+        "andres-freund"
+      ],
+      "text": "Andres Freund identifies the backdoor while investigating ssh CPU use and valgrind errors.",
+      "sources": [
+        "cox-xz-timeline-2024",
+        "freund-xz-oss-security-2024"
+      ],
+      "quote": "2024-03-28: Andres Freund discovers bug, privately notifies Debian and distros@openwall. RedHat assigns CVE-2024-3094."
+    },
+    {
+      "date": "2024-03-28",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "andres-freund",
+        "debian",
+        "openwall",
+        "red-hat"
+      ],
+      "text": "Private report to Debian and the distros@openwall list; Red Hat assigns CVE-2024-3094.",
+      "sources": [
+        "cox-xz-timeline-2024"
+      ],
+      "quote": "2024-03-28: Andres Freund discovers bug, privately notifies Debian and distros@openwall. RedHat assigns CVE-2024-3094."
+    },
+    {
+      "date": "2024-03-28",
+      "precision": "day",
+      "kind": "embargo",
+      "actors": [
+        "openwall",
+        "cert-cc",
+        "cisa"
+      ],
+      "text": "One-day embargo; CERT/CC and CISA coordinate in parallel.",
+      "sources": [
+        "oss-sec-xz-2024-03-29-21"
+      ],
+      "quote": "We were aware of concurrent coordination efforts by other groups (CERT/CC, CISA) and we didn't want to interfere with their plans."
+    },
+    {
+      "date": "2024-03-28",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "debian"
+      ],
+      "text": "Debian rolls back to a 5.4.5-based package before public disclosure.",
+      "sources": [
+        "cox-xz-timeline-2024"
+      ],
+      "quote": "2024-03-28: Debian rolls back 5.6.1, introducing 5.6.1+really5.4.5-1."
+    },
+    {
+      "date": "2024-03-29",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "andres-freund",
+        "openwall"
+      ],
+      "text": "Public disclosure on oss-security.",
+      "sources": [
+        "freund-xz-oss-security-2024"
+      ],
+      "quote": "Date: Fri, 29 Mar 2024 08:51:26 -0700 From: Andres Freund"
+    },
+    {
+      "date": "2024-03-29",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "cisa"
+      ],
+      "text": "CISA alert advises downgrading to an uncompromised version.",
+      "sources": [
+        "cisa-xz-alert-2024"
+      ],
+      "quote": "Release Date March 29, 2024 CISA and the open source community are responding to reports of malicious code being embedded in XZ Utils versions 5.6.0 and 5.6.1."
+    },
+    {
+      "date": "2024-03-29",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "red-hat",
+        "fedora"
+      ],
+      "text": "Red Hat warns Fedora Rawhide and Fedora 40 beta users; RHEL unaffected.",
+      "sources": [
+        "redhat-xz-alert-2024",
+        "cox-xz-timeline-2024"
+      ],
+      "quote": "2024-03-29: RedHat announces that the backdoored xz shipped in Fedora Rawhide and Fedora Linux 40 beta."
+    },
+    {
+      "date": "2024-03-30",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "debian"
+      ],
+      "text": "Debian halts builds to rebuild its build machines.",
+      "sources": [
+        "cox-xz-timeline-2024"
+      ],
+      "quote": "2024-03-30: Debian shuts down builds to rebuild their build machines using Debian stable"
+    },
+    {
+      "date": "2024-05-29",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "tukaani-project",
+        "lasse-collin"
+      ],
+      "text": "Clean upstream XZ Utils releases.",
+      "sources": [
+        "collin-tukaani-xz-backdoor-2024"
+      ],
+      "quote": "New, clean XZ Utils releases were made on 2024-05-29."
+    }
+  ]
+}

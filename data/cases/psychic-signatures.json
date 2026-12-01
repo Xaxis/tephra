@@ -1,0 +1,174 @@
+{
+  "id": "psychic-signatures",
+  "title": "Psychic Signatures (CVE-2022-21449)",
+  "year": 2022,
+  "class": "implementation",
+  "path": "coordinated",
+  "summary": "Java's ECDSA signature verification, rewritten in Java 15, accepted signatures it should have rejected, so services on Java 15 to 18 could accept forged signatures in TLS, signed tokens and WebAuthn [@madden-psychic-signatures-2022; @openjdk-jdk15-project]. Neil Madden of ForgeRock reported it on 11 November 2021, and Oracle fixed it in its April 2022 Critical Patch Update [@madden-psychic-signatures-2022; @oracle-cpu-apr-2022].",
+  "impact": "No exploitation in the wild is documented, and the flaw is not in CISA's Known Exploited Vulnerabilities catalog [@cisa-kev-catalog-2026]. Oracle scored it CVSS 7.5, while ForgeRock graded it 10.0 internally [@madden-psychic-signatures-2022].",
+  "lessons": "The vendor held the fix for {c-psychic-signatures-notified-to-public} to fit its quarterly patch cycle, and the reporter's employer warned its own customers privately in the meantime [@madden-psychic-signatures-2022]. The reporter set a disclosure deadline before the April update, which shipped the fix [@madden-psychic-signatures-2022; @oracle-cpu-apr-2022].",
+  "scenarios": [
+    "library"
+  ],
+  "facts": [
+    "c-psychic-signatures-introduced-to-discovered",
+    "c-psychic-signatures-discovered-to-notified",
+    "c-psychic-signatures-notified-to-public",
+    "c-psychic-signatures-public-to-patch",
+    "c-psychic-signatures-notified-to-ack",
+    "c-psychic-signatures-deadline-to-public",
+    "c-psychic-signatures-cvss-oracle",
+    "c-psychic-signatures-cvss-forgerock",
+    "c-psychic-signatures-affected-versions",
+    "c-psychic-signatures-advisory-scope-dispute",
+    "c-psychic-signatures-early-warning-customers",
+    "c-psychic-signatures-kev-absent"
+  ],
+  "sources": [
+    "openjdk-jdk15-project",
+    "madden-psychic-signatures-2022",
+    "oracle-cpu-apr-2022",
+    "openjdk-advisory-2022-04-19",
+    "cisa-kev-catalog-2026"
+  ],
+  "events": [
+    {
+      "date": "2020-09-15",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "oracle",
+        "openjdk"
+      ],
+      "text": "JDK 15 ships with the rewritten EC code that introduced the flaw.",
+      "sources": [
+        "openjdk-jdk15-project",
+        "madden-psychic-signatures-2022"
+      ],
+      "quote": "JDK 15 reached General Availability on 15 September 2020."
+    },
+    {
+      "date": "2021-11-11",
+      "precision": "day",
+      "kind": "discovered",
+      "actors": [
+        "neil-madden",
+        "forgerock"
+      ],
+      "text": "Neil Madden (ForgeRock) finds the flaw and reports it to OpenJDK the same day.",
+      "sources": [
+        "madden-psychic-signatures-2022"
+      ],
+      "quote": "11 Nov 2021 – Issue found and disclosed to OpenJDK vulnerability report email address."
+    },
+    {
+      "date": "2021-11-12",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "oracle"
+      ],
+      "text": "Oracle acknowledges the report.",
+      "sources": [
+        "madden-psychic-signatures-2022"
+      ],
+      "quote": "12 Nov 2021 – Initial acknowledgement from Oracle."
+    },
+    {
+      "date": "2021-11-18",
+      "precision": "day",
+      "kind": "embargo",
+      "actors": [
+        "oracle"
+      ],
+      "text": "Oracle confirms the bug and schedules it for a future Critical Patch Update.",
+      "sources": [
+        "madden-psychic-signatures-2022"
+      ],
+      "quote": "18 Nov 2021 – Oracle confirms the bug and indicates it will be patched in a future Critical Patch Update (CPU). It is assigned tracking ID S1559193."
+    },
+    {
+      "date": "2021-11-18",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "forgerock"
+      ],
+      "text": "ForgeRock privately advises its customers not to deploy affected Java versions.",
+      "sources": [
+        "madden-psychic-signatures-2022"
+      ],
+      "quote": "18 Nov 2021 – ForgeRock issues a security advisory informing our customers not to deploy affected versions of Java into production."
+    },
+    {
+      "date": "2022-01-14",
+      "precision": "day",
+      "kind": "embargo",
+      "actors": [
+        "oracle",
+        "neil-madden"
+      ],
+      "text": "Oracle confirms the fix targets the 19 April 2022 CPU.",
+      "sources": [
+        "madden-psychic-signatures-2022"
+      ],
+      "quote": "14 Jan 2022 – Ask Oracle for status update. Told that the fix is targeting the April 2022 CPU, scheduled for 19th April."
+    },
+    {
+      "date": "2022-03-25",
+      "precision": "day",
+      "kind": "embargo",
+      "actors": [
+        "neil-madden",
+        "oracle"
+      ],
+      "text": "Reporter tells Oracle ForgeRock will fully disclose if the fix misses April.",
+      "sources": [
+        "madden-psychic-signatures-2022"
+      ],
+      "quote": "25 Mar 2022 – Confirm again with Oracle that the fix will be in April CPU. Inform them that ForgeRock will proceed to full disclosure if the bug is not fixed by then."
+    },
+    {
+      "date": "2022-04-19",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "oracle",
+        "openjdk"
+      ],
+      "text": "Oracle's April 2022 CPU and the OpenJDK advisory ship the fix.",
+      "sources": [
+        "oracle-cpu-apr-2022",
+        "openjdk-advisory-2022-04-19",
+        "madden-psychic-signatures-2022"
+      ],
+      "quote": "19 Apr 2022 – Fix released by Oracle in April CPU. 19 Apr 2022 – Article published."
+    },
+    {
+      "date": "2022-04-19",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "neil-madden"
+      ],
+      "text": "Madden publishes the write-up the same day.",
+      "sources": [
+        "madden-psychic-signatures-2022"
+      ],
+      "quote": "19 Apr 2022 – Fix released by Oracle in April CPU. 19 Apr 2022 – Article published."
+    },
+    {
+      "date": "2022-04-21",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "oracle"
+      ],
+      "text": "Oracle revises the advisory's affected-versions list.",
+      "sources": [
+        "oracle-cpu-apr-2022"
+      ],
+      "quote": "2022-April-21 Rev 2. Updated the affected versions for CVE-2022-21449 2022-April-19 Rev 1. Initial Release."
+    }
+  ]
+}

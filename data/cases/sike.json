@@ -1,0 +1,201 @@
+{
+  "id": "sike",
+  "title": "SIKE / SIDH key-recovery break",
+  "year": 2022,
+  "class": "pqc",
+  "path": "open",
+  "summary": "SIKE, an isogeny-based key encapsulation mechanism valued for its small keys, was advanced by NIST to the fourth round of its post-quantum process on 5 July 2022 [@nist-ir-8413-third-round-2022; @nist-news-pqc-selection-2022]. On 30 July 2022 Castryck and Decru published a classical attack that recovers SIDH keys on an ordinary computer, after telling the SIKE team privately eight days earlier [@castryck-decru-sidh-2022; @cacm-sike-cracked-2022].",
+  "impact": "There was nothing to patch: the SIKE team declared SIKE and SIDH insecure, and NIST removed SIKE from consideration [@sike-team-note-insecure-2022; @nist-ir-8545-2025]. SIKE had run in a 2019 Cloudflare and Google TLS experiment, but always paired with X25519, so those sessions kept classical protection [@cloudflare-tls-pq-experiment-2019].",
+  "lessons": "A post-quantum candidate fell to classical mathematics late in standardization, {c-sike-round4-to-break} after NIST advanced it [@cacm-sike-cracked-2022; @nist-news-pqc-selection-2022]. Hybrid deployment contained the damage [@cloudflare-tls-pq-experiment-2019]. The team kept a visible insecurity notice in NIST's record for potential users instead of withdrawing quietly [@sike-team-note-insecure-2022; @nist-pqc-round4-submissions].",
+  "scenarios": [
+    "pqc-break"
+  ],
+  "facts": [
+    "c-sike-introduced-to-break",
+    "c-sike-submission-to-break",
+    "c-sike-round4-to-break",
+    "c-sike-notified-to-public",
+    "c-sike-challenge-to-solution",
+    "c-sike-public-to-patch",
+    "c-sike-break-time-original",
+    "c-sike-break-time-revised",
+    "c-sike-challenge-award",
+    "c-sike-challenge-award-date-discrepancy",
+    "c-sike-posting-date-disputed",
+    "c-sike-rounds-survived",
+    "c-sike-nist-removed",
+    "c-sike-team-chose-record-over-withdrawal",
+    "c-sike-hybrid-deployment-2019",
+    "c-sike-nist-assessment-before-break"
+  ],
+  "sources": [
+    "jao-defeo-sidh-eprint-2011",
+    "sike-team-statement",
+    "cloudflare-tls-pq-experiment-2019",
+    "microsoft-msrc-sike-challenge",
+    "nist-news-pqc-selection-2022",
+    "nist-ir-8413-third-round-2022",
+    "cacm-sike-cracked-2022",
+    "castryck-decru-sidh-2022",
+    "sike-team-note-insecure-2022",
+    "nist-pqc-round4-submissions",
+    "nist-ir-8545-2025"
+  ],
+  "events": [
+    {
+      "date": "2011-09-18",
+      "precision": "day",
+      "kind": "introduced",
+      "actors": [
+        "sidh-authors"
+      ],
+      "text": "SIDH, the protocol underlying SIKE, is posted to ePrint by De Feo, Jao and Plut.",
+      "sources": [
+        "jao-defeo-sidh-eprint-2011"
+      ],
+      "quote": "2012-07-04: revised 2011-09-18: received"
+    },
+    {
+      "date": "2017-11-30",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "sike-team",
+        "nist"
+      ],
+      "text": "SIKE is submitted to the NIST PQC process.",
+      "sources": [
+        "sike-team-statement"
+      ],
+      "quote": "2017-11-30: SIKE proposal submitted to NIST PQC process."
+    },
+    {
+      "date": "2019-10-30",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "cloudflare",
+        "google"
+      ],
+      "text": "Cloudflare and Google report a TLS experiment that ran SIKE in hybrid with X25519.",
+      "sources": [
+        "cloudflare-tls-pq-experiment-2019"
+      ],
+      "quote": "We enabled both CECPQ2 (HRSS + X25519) and CECPQ2b (SIKE/p434 + X25519) key-agreement algorithms on all TLS-terminating edge servers."
+    },
+    {
+      "date": "2021-06-09",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft launches the $IKE challenge with USD 5,000 and USD 50,000 awards.",
+      "sources": [
+        "microsoft-msrc-sike-challenge",
+        "sike-team-statement"
+      ],
+      "quote": "The two challenge instances were generated during a live and recorded talk at NIST’s 3rd standardization conference on June 9, 2021."
+    },
+    {
+      "date": "2022-07-05",
+      "precision": "day",
+      "kind": "announced",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST advances SIKE to round 4 and calls it an attractive candidate.",
+      "sources": [
+        "nist-news-pqc-selection-2022",
+        "nist-ir-8413-third-round-2022"
+      ],
+      "quote": "The candidates BIKE, Classic McEliece, HQC, and SIKE will all continue for further study in a fourth round of evaluation."
+    },
+    {
+      "date": "2022-07-22",
+      "precision": "day",
+      "kind": "reported",
+      "actors": [
+        "ku-leuven-cosic",
+        "sike-team"
+      ],
+      "text": "Castryck and Decru privately inform the SIKE team of their attack.",
+      "sources": [
+        "cacm-sike-cracked-2022"
+      ],
+      "quote": "\"On July 22, we informed the SIKE team about our attack, and on July 30, we posted our corresponding paper online,\" says Castryck."
+    },
+    {
+      "date": "2022-07-22",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "ku-leuven-cosic",
+        "microsoft"
+      ],
+      "text": "Castryck and Decru claim Microsoft's USD 50,000 $IKEp217 award.",
+      "sources": [
+        "microsoft-msrc-sike-challenge"
+      ],
+      "quote": "The award for solving the $IKEp217 challenge was $50,000 USD and was claimed on July 22, 2022. $IKEp217 was solved by Wouter Castryck and Thomas Decru."
+    },
+    {
+      "date": "2022-07-30",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "ku-leuven-cosic",
+        "iacr-eprint"
+      ],
+      "text": "The attack paper is posted on ePrint (2022/975).",
+      "sources": [
+        "castryck-decru-sidh-2022",
+        "cacm-sike-cracked-2022"
+      ],
+      "quote": "2022-07-30: received"
+    },
+    {
+      "date": "2022-08-05",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "sike-team"
+      ],
+      "text": "Disputed date: the SIKE team's statement gives 5 August 2022 as the posting date of the preprint.",
+      "sources": [
+        "sike-team-note-insecure-2022"
+      ],
+      "quote": "SIKE and SIDH are insecure and should not be used. On August 5, 2022, Castryck and Decru posted a preprint",
+      "disputed": true
+    },
+    {
+      "date": "2022-09-15",
+      "precision": "approx",
+      "kind": "acknowledged",
+      "actors": [
+        "sike-team",
+        "nist"
+      ],
+      "text": "The SIKE team files a round 4 postscript declaring SIKE and SIDH insecure (undated note; PDF metadata suggests mid-September 2022).",
+      "sources": [
+        "sike-team-note-insecure-2022",
+        "nist-pqc-round4-submissions",
+        "nist-ir-8545-2025"
+      ],
+      "quote": "During this time, the submitters of SIKE acknowledged its insecurity and recommended against its further use."
+    },
+    {
+      "date": "2025-03-01",
+      "precision": "month",
+      "kind": "retired",
+      "actors": [
+        "nist"
+      ],
+      "text": "NIST's fourth-round report records SIKE's removal from consideration.",
+      "sources": [
+        "nist-ir-8545-2025"
+      ],
+      "quote": "Early in the fourth round, published cryptanalytic results demonstrated that SIKE was insecure [17, 24, 25], resulting in its removal from consideration [9]."
+    }
+  ]
+}

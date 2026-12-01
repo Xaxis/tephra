@@ -1,0 +1,149 @@
+{
+  "id": "terrapin",
+  "title": "Terrapin (CVE-2023-48795)",
+  "year": 2023,
+  "class": "protocol",
+  "path": "coordinated",
+  "summary": "Terrapin is a flaw in the SSH transport protocol that lets an on-path attacker silently remove early messages and weaken some connection security when certain widely used encryption modes are in use [@terrapin-attack-site; @baumer-terrapin-paper-2024]. Researchers at Ruhr University Bochum notified 33 SSH vendors in October and November 2023 and disclosed on 18 December 2023, the day OpenSSH 9.6 shipped a countermeasure [@baumer-terrapin-paper-2024; @openssh-release-9.6].",
+  "impact": "Sixteen days after disclosure Shadowserver counted nearly 11 million vulnerable SSH servers [@bleepingcomputer-terrapin-11m-2024]. Practical impact was limited: OpenSSH called it very limited, and the CVE is scored CVSS 5.9 [@openssh-release-9.6; @baumer-terrapin-paper-2024].",
+  "lessons": "A countermeasure that works only when both client and server support it spreads slowly, which makes patching notoriously difficult [@terrapin-attack-site; @terrapin-patches]. By February 2024, 28 of the 33 notified vendors had published patches [@baumer-terrapin-paper-2024].",
+  "scenarios": [],
+  "facts": [
+    "c-terrapin-introduced-to-discovered",
+    "c-terrapin-discovered-to-notified",
+    "c-terrapin-notified-to-public",
+    "c-terrapin-public-to-patch",
+    "c-terrapin-public-to-11m-vulnerable",
+    "c-terrapin-vendors-notified",
+    "c-terrapin-vendors-patched-feb-2024",
+    "c-terrapin-share-servers-vulnerable-paper",
+    "c-terrapin-share-servers-vulnerable-site",
+    "c-terrapin-share-servers-prefer-vulnerable",
+    "c-terrapin-servers-patched-jan-2024",
+    "c-terrapin-servers-vulnerable-jan-2024",
+    "c-terrapin-share-vulnerable-shadowserver",
+    "c-terrapin-ssh-population",
+    "c-terrapin-cvss",
+    "c-terrapin-severity-low-shadowserver",
+    "c-terrapin-microsoft-no-windows-update",
+    "c-terrapin-kev-absent"
+  ],
+  "sources": [
+    "baumer-terrapin-paper-2024",
+    "register-terrapin-2023",
+    "openssh-release-9.6",
+    "bleepingcomputer-terrapin-11m-2024",
+    "terrapin-attack-site",
+    "terrapin-patches",
+    "shadowserver-accessible-ssh-report",
+    "cisa-kev-catalog-2026"
+  ],
+  "events": [
+    {
+      "date": "2012-01-01",
+      "precision": "year",
+      "kind": "introduced",
+      "actors": [
+        "openssh-project"
+      ],
+      "text": "Encrypt-then-MAC modes are added to SSH by OpenSSH (2012); ChaCha20-Poly1305 follows in 2013.",
+      "sources": [
+        "baumer-terrapin-paper-2024"
+      ],
+      "quote": "The attack works best with the AEAD cipher ChaCha20Poly1305 (added in 2013). The attack also works with any EtM mode (added in 2012)"
+    },
+    {
+      "date": "2023-10-01",
+      "precision": "month",
+      "kind": "discovered",
+      "actors": [
+        "ruhr-university-bochum"
+      ],
+      "text": "Baumer, Brinkmann and Schwenk discover the flaw and begin private disclosure to SSH developers.",
+      "sources": [
+        "register-terrapin-2023"
+      ],
+      "quote": "In October, after discovering the vulnerability, they privately disclosed the details to SSH client and server developers to address."
+    },
+    {
+      "date": "2023-11-01",
+      "precision": "month",
+      "kind": "reported",
+      "actors": [
+        "ruhr-university-bochum",
+        "openssh-project",
+        "asyncssh"
+      ],
+      "text": "Notifications reach 33 SSH vendors across October and November 2023.",
+      "sources": [
+        "baumer-terrapin-paper-2024"
+      ],
+      "quote": "We disclosed our findings to 33 vendors of SSH implementations, including OpenSSH and AsyncSSH, in October and November 2023, followed by a public disclosure on December 18th, 2023."
+    },
+    {
+      "date": "2023-12-18",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "ruhr-university-bochum"
+      ],
+      "text": "Public disclosure of Terrapin.",
+      "sources": [
+        "baumer-terrapin-paper-2024"
+      ],
+      "quote": "We disclosed our findings to 33 vendors of SSH implementations, including OpenSSH and AsyncSSH, in October and November 2023, followed by a public disclosure on December 18th, 2023."
+    },
+    {
+      "date": "2023-12-18",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "openssh-project"
+      ],
+      "text": "OpenSSH 9.6 ships the strict key exchange countermeasure.",
+      "sources": [
+        "openssh-release-9.6"
+      ],
+      "quote": "OpenSSH 9.6 was released on 2023-12-18."
+    },
+    {
+      "date": "2024-01-03",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "shadowserver"
+      ],
+      "text": "Shadowserver data shows nearly 11 million vulnerable SSH servers.",
+      "sources": [
+        "bleepingcomputer-terrapin-11m-2024"
+      ],
+      "quote": "A recent report by security threat monitoring platform Shadowserver warns that there are nearly 11 million SSH servers on the public web - identified by unique IP addresses, that are vulnerable to Terrapin attacks."
+    },
+    {
+      "date": "2024-01-05",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "ruhr-university-bochum"
+      ],
+      "text": "IPv4 scan finds more than 3.4 million servers with the countermeasure.",
+      "sources": [
+        "baumer-terrapin-paper-2024"
+      ],
+      "quote": "we scanned the IPv4 address space on January 5th, 2024, indicating that more than 3.4M servers were patched."
+    },
+    {
+      "date": "2024-02-01",
+      "precision": "month",
+      "kind": "mitigated",
+      "actors": [
+        "ssh-vendors"
+      ],
+      "text": "28 of 33 notified vendors have published patches.",
+      "sources": [
+        "baumer-terrapin-paper-2024"
+      ],
+      "quote": "As of February 2024, 28 vendors have published patches implementing a backward-compatible countermeasure proposed by OpenSSH."
+    }
+  ]
+}

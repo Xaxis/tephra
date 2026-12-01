@@ -1,0 +1,179 @@
+{
+  "id": "flame-md5",
+  "title": "Flame and the MD5 collision against Microsoft Terminal Server Licensing",
+  "year": 2012,
+  "class": "primitive-break",
+  "path": "adversary-held",
+  "summary": "Flame, espionage malware revealed in May 2012, spread by posing as Windows Update with a forged Microsoft signature [@kaspersky-flame-qa-2012; @fillinger-stevens-flame-2015]. Its certificate came from an MD5 collision against Microsoft's Terminal Server Licensing Service, using a previously unknown variant of the chosen-prefix attack [@msrc-flame-collision-explained-2012; @stevens-counter-cryptanalysis-2013].",
+  "impact": "Flame was in the wild by early 2010, about {c-flame-md5-exploitation-to-discovered} before public discovery, and Kaspersky estimated probably thousands of victims worldwide [@kaspersky-flame-qa-2012]. Microsoft confirmed two unauthorized Microsoft-issued certificates in active attacks and moved the affected intermediate CAs to its Untrusted store {c-flame-md5-public-to-patch} after Flame became public [@microsoft-advisory-2718704-2012; @msrc-blog-advisory-2718704-2012].",
+  "lessons": "MD5 collisions had been public since 2004 and a rogue CA certificate built with them was shown in 2009, yet one Microsoft service still used MD5 to issue certificates able to sign code [@wang-md5-collisions-eprint-2004; @fillinger-stevens-flame-2015; @msrc-blog-advisory-2718704-2012]. The attacker held cryptanalysis the open literature did not have, and it surfaced only through malware analysis [@stevens-counter-cryptanalysis-2013]. Attribution to a joint US and Israeli effort rests on unnamed officials [@fillinger-stevens-flame-2015].",
+  "scenarios": [
+    "sha256-collision",
+    "pki"
+  ],
+  "facts": [
+    "c-flame-md5-exploitation-to-discovered",
+    "c-flame-md5-exploitation-to-discovered-crysys",
+    "c-flame-md5-public-to-patch",
+    "c-flame-md5-public-to-exploitation",
+    "c-flame-md5-rogue-ca-demo-to-exploitation",
+    "c-flame-md5-public-to-cryptanalysis-paper",
+    "c-flame-md5-unauthorized-certs",
+    "c-flame-md5-ts-licensing-weakness",
+    "c-flame-md5-new-variant",
+    "c-flame-md5-victims",
+    "c-flame-md5-activity-span",
+    "c-flame-md5-attribution-us-israel",
+    "c-flame-md5-independent-discovery"
+  ],
+  "sources": [
+    "fillinger-stevens-flame-2015",
+    "crysys-skywiper-2012",
+    "kaspersky-flame-qa-2012",
+    "microsoft-advisory-2718704-2012",
+    "msrc-blog-advisory-2718704-2012",
+    "msrc-flame-collision-explained-2012",
+    "stevens-counter-cryptanalysis-2013",
+    "wang-md5-collisions-eprint-2004"
+  ],
+  "events": [
+    {
+      "date": "1991-01-01",
+      "precision": "year",
+      "kind": "introduced",
+      "actors": [
+        "ron-rivest"
+      ],
+      "text": "MD5 is introduced.",
+      "sources": [
+        "fillinger-stevens-flame-2015"
+      ],
+      "quote": "The cryptographic hash function MD5 found widespread use for many years since its inception in 1991 by Ron Rivest"
+    },
+    {
+      "date": "2007-12-05",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "flame-operators"
+      ],
+      "text": "Disputed earliest trace: a Flame component filename is first seen by the Webroot community in Europe (CrySyS).",
+      "sources": [
+        "crysys-skywiper-2012"
+      ],
+      "quote": "The filename WAVESUP3.DRV was first seen on Dec 5 2007 in Europe by the Webroot community.",
+      "disputed": true
+    },
+    {
+      "date": "2009-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "academic-cryptanalysts",
+        "microsoft"
+      ],
+      "text": "Rogue CA certificate via MD5 collision demonstrated publicly; Microsoft updates its Root CA Program to disallow MD5.",
+      "sources": [
+        "fillinger-stevens-flame-2015"
+      ],
+      "quote": "It enabled the first truly convincing attack scenario using MD5 collisions, namely the construction of a rogue Certificate Authority (CA) certificate presented in 2009"
+    },
+    {
+      "date": "2010-02-01",
+      "precision": "approx",
+      "kind": "exploited",
+      "actors": [
+        "flame-operators"
+      ],
+      "text": "Kaspersky is certain Flame was in the wild by February to March 2010.",
+      "sources": [
+        "kaspersky-flame-qa-2012"
+      ],
+      "quote": "we can be sure that Flame was out in the wild as early as in February to March 2010."
+    },
+    {
+      "date": "2012-05-28",
+      "precision": "day",
+      "kind": "discovered",
+      "actors": [
+        "kaspersky",
+        "itu",
+        "crysys-lab",
+        "maher-iran-cert"
+      ],
+      "text": "Flame is publicly revealed by Kaspersky (searching at the ITU's request), with CrySyS Lab and Iran's MAHER CERT reporting the same malware independently.",
+      "sources": [
+        "kaspersky-flame-qa-2012",
+        "crysys-skywiper-2012"
+      ],
+      "quote": "Posted May 28, 13:00 GMT"
+    },
+    {
+      "date": "2012-05-31",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "crysys-lab"
+      ],
+      "text": "CrySyS publishes v1.05 of its sKyWIper technical report.",
+      "sources": [
+        "crysys-skywiper-2012"
+      ],
+      "quote": "v1.05 (May 31, 2012)"
+    },
+    {
+      "date": "2012-06-03",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft issues out-of-band Security Advisory 2718704 on a Sunday night, moving the Terminal Server Licensing intermediate CAs to the Untrusted store and stopping code-signing certificates from that service.",
+      "sources": [
+        "microsoft-advisory-2718704-2012",
+        "msrc-blog-advisory-2718704-2012",
+        "msrc-flame-collision-explained-2012"
+      ],
+      "quote": "Published: June 03, 2012 | Updated: June 13, 2012"
+    },
+    {
+      "date": "2012-06-06",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft confirms a collision attack was needed to forge a certificate valid on Windows Vista and later.",
+      "sources": [
+        "msrc-flame-collision-explained-2012"
+      ],
+      "quote": "They had to perform a collision attack to forge a certificate that would be valid for code signing on Windows Vista or more recent versions of Windows."
+    },
+    {
+      "date": "2013-06-10",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "cwi-amsterdam"
+      ],
+      "text": "Stevens' counter-cryptanalysis paper documents that Flame used a previously unknown variant of the chosen-prefix MD5 attack.",
+      "sources": [
+        "stevens-counter-cryptanalysis-2013"
+      ],
+      "quote": "2013-06-10: received"
+    },
+    {
+      "date": "2015-12-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "cwi-amsterdam"
+      ],
+      "text": "Fillinger and Stevens publish a reverse-engineering of Flame's collision attack at ASIACRYPT 2015.",
+      "sources": [
+        "fillinger-stevens-flame-2015"
+      ],
+      "quote": "This reverse-engineering of a non-academic cryptanalytic attack exploited in the real world seems to be without precedent."
+    }
+  ]
+}

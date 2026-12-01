@@ -1,0 +1,499 @@
+{
+  "id": "eternalblue",
+  "title": "EternalBlue (MS17-010), Shadow Brokers, WannaCry and NotPetya",
+  "year": 2017,
+  "class": "leak",
+  "path": "allied-held",
+  "summary": "EternalBlue was an NSA exploit for Windows SMBv1 flaws that, according to former NSA employees, the agency used for more than five years [@wapo-nsa-eternalblue-2017]. Microsoft patched the flaws in MS17-010 on 14 March 2017 without crediting a reporter, and the Shadow Brokers dumped EternalBlue a month later [@microsoft-ms17-010-2017; @ars-mysterious-patch-2017; @ars-shadowbrokers-lost-in-translation-2017]. Equation Group tools had already reached other states: Buckeye used them from March 2016, and APT31 cloned a different exploit, EpMe, as Jian [@symantec-buckeye-2019; @checkpoint-jian-2021].",
+  "impact": "WannaCry spread worldwide {c-eternalblue-leak-to-wannacry} after the dump and affected at least 81 NHS trusts in England, with 6,912 cancelled appointments identified [@nao-wannacry-nhs-2017]. NotPetya followed in June 2017, and a White House assessment put its damage above USD 10 billion [@cisa-petya-ta17-181a-2017; @wired-notpetya-greenberg-2018]. CVE-2017-0144 remains in CISA's Known Exploited Vulnerabilities catalog with known ransomware use [@cisa-kev-catalog-2026].",
+  "lessons": "A retained exploit is only as safe as its holder's storage: once stolen, it was turned against hospitals and companies worldwide within weeks, and Microsoft's president compared the loss to stolen Tomahawk missiles [@nao-wannacry-nhs-2017; @microsoft-brad-smith-wannacry-2017]. The patch came before the leak, yet mass exploitation began {c-eternalblue-public-to-exploitation} after it, and Microsoft took the unusual step of patching out-of-support Windows [@microsoft-msrc-wannacrypt-guidance-2017]. The US published its Vulnerabilities Equities Policy charter that November [@whitehouse-vep-charter-2017].",
+  "scenarios": [],
+  "facts": [
+    "c-eternalblue-holding-period",
+    "c-eternalblue-first-dump-to-patch",
+    "c-eternalblue-january-listing-to-patch",
+    "c-eternalblue-january-listing-to-dump",
+    "c-eternalblue-public-to-patch",
+    "c-eternalblue-patch-to-leak",
+    "c-eternalblue-leak-to-wannacry",
+    "c-eternalblue-public-to-exploitation",
+    "c-eternalblue-leak-to-notpetya",
+    "c-eternalblue-patch-to-notpetya",
+    "c-eternalblue-buckeye-before-patch",
+    "c-eternalblue-buckeye-before-first-dump",
+    "c-eternalblue-wannacry-to-us-attribution",
+    "c-eternalblue-notpetya-to-attribution",
+    "c-eternalblue-patch-to-kev",
+    "c-eternalblue-jian-before-leak",
+    "c-eternalblue-jian-reporter",
+    "c-eternalblue-epme-framework-date",
+    "c-eternalblue-epmo-silent-patch",
+    "c-eternalblue-buckeye-zero-day",
+    "c-eternalblue-buckeye-acquisition-unknown",
+    "c-eternalblue-ms17-010-status-at-release",
+    "c-eternalblue-ms17-010-uncredited",
+    "c-eternalblue-nsa-warned-microsoft",
+    "c-eternalblue-microsoft-no-nsa-contact",
+    "c-eternalblue-feb-patch-tuesday-link",
+    "c-eternalblue-nsa-disclosure-debate",
+    "c-eternalblue-shadowbrokers-auction",
+    "c-eternalblue-first-dump-age",
+    "c-eternalblue-dump-size",
+    "c-eternalblue-msrc-most-patched",
+    "c-eternalblue-wannacry-scale-us",
+    "c-eternalblue-wannacry-computers-uk",
+    "c-eternalblue-wannacry-scale-uscert-early",
+    "c-eternalblue-wannacry-nhs-trusts-nao",
+    "c-eternalblue-wannacry-nhs-trusts-fco",
+    "c-eternalblue-wannacry-nhs-appointments",
+    "c-eternalblue-wannacry-cost",
+    "c-eternalblue-wannacry-ransom",
+    "c-eternalblue-notpetya-cost-whitehouse",
+    "c-eternalblue-notpetya-doj-three-victims",
+    "c-eternalblue-notpetya-merck",
+    "c-eternalblue-notpetya-fedex",
+    "c-eternalblue-notpetya-saint-gobain",
+    "c-eternalblue-notpetya-maersk",
+    "c-eternalblue-notpetya-uses-eternalblue",
+    "c-eternalblue-brad-smith-stockpiling",
+    "c-eternalblue-vep-disclosure-rate",
+    "c-eternalblue-vep-charter",
+    "c-eternalblue-wannacry-attribution",
+    "c-eternalblue-notpetya-attribution",
+    "c-eternalblue-kev-status"
+  ],
+  "sources": [
+    "wapo-nsa-eternalblue-2017",
+    "checkpoint-jian-2021",
+    "kaspersky-equation-giveaway-2016",
+    "symantec-buckeye-2019",
+    "ars-shadowbrokers-lost-in-translation-2017",
+    "ars-mysterious-patch-2017",
+    "microsoft-ms17-010-2017",
+    "microsoft-msrc-shadowbrokers-2017",
+    "nao-wannacry-nhs-2017",
+    "cisa-wannacry-ta17-132a-2017",
+    "microsoft-msrc-wannacrypt-guidance-2017",
+    "malwaretech-wannacry-killswitch-2017",
+    "microsoft-brad-smith-wannacry-2017",
+    "cisa-petya-ta17-181a-2017",
+    "doj-gru-notpetya-indictment-2020",
+    "whitehouse-vep-charter-2017",
+    "whitehouse-wannacry-attribution-2017",
+    "ukgov-wannacry-attribution-2017",
+    "whitehouse-notpetya-attribution-2018",
+    "ukgov-notpetya-attribution-2018",
+    "doj-park-jin-hyok-2018",
+    "cisa-kev-catalog-2026",
+    "wired-notpetya-greenberg-2018"
+  ],
+  "events": [
+    {
+      "date": "2012-05-01",
+      "precision": "approx",
+      "kind": "exploited",
+      "actors": [
+        "nsa"
+      ],
+      "text": "Reported: the NSA is using EternalBlue, more than five years before the May 2017 leak fallout (start date not public).",
+      "sources": [
+        "wapo-nsa-eternalblue-2017"
+      ],
+      "quote": "But for more than five years, the NSA kept using it",
+      "disputed": true
+    },
+    {
+      "date": "2013-01-01",
+      "precision": "year",
+      "kind": "other",
+      "actors": [
+        "equation-group"
+      ],
+      "text": "Equation Group's DanderSpritz framework containing the EpMe exploit (later cloned as Jian) dates to 2013.",
+      "sources": [
+        "checkpoint-jian-2021"
+      ],
+      "quote": "The framework containing the EpMe exploit is dated to 2013, and contains 4 Windows Privilege Escalation exploits overall, two of which were 0-Days at the time of the framework’s development."
+    },
+    {
+      "date": "2013-10-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "equation-group"
+      ],
+      "text": "Newest file timestamp in the material the Shadow Brokers later released in August 2016.",
+      "sources": [
+        "kaspersky-equation-giveaway-2016"
+      ],
+      "quote": "Most files are at least three years old, with change entries pointing to August 2013 the newest timestamp dating to October 2013."
+    },
+    {
+      "date": "2014-01-01",
+      "precision": "year",
+      "kind": "leaked",
+      "actors": [
+        "apt31"
+      ],
+      "text": "China-linked APT31 replicates Equation Group's EpMe exploit as 'Jian' (CVE-2017-0005), per Check Point.",
+      "sources": [
+        "checkpoint-jian-2021"
+      ],
+      "quote": "The exploit was replicated by the APT during 2014 to form “Jian”, and used since at least 2015, until finally caught and patched in March 2017."
+    },
+    {
+      "date": "2015-01-01",
+      "precision": "year",
+      "kind": "exploited",
+      "actors": [
+        "apt31"
+      ],
+      "text": "APT31 uses Jian in the wild from at least 2015.",
+      "sources": [
+        "checkpoint-jian-2021"
+      ],
+      "quote": "The exploit was replicated by the APT during 2014 to form “Jian”, and used since at least 2015, until finally caught and patched in March 2017."
+    },
+    {
+      "date": "2016-03-31",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "buckeye-apt3"
+      ],
+      "text": "Earliest known use of Equation Group tools by Buckeye (APT3), including an exploit for CVE-2017-0143, against a target in Hong Kong.",
+      "sources": [
+        "symantec-buckeye-2019"
+      ],
+      "quote": "The earliest known use of Equation Group tools by Buckeye is March 31, 2016, during an attack on a target in Hong Kong."
+    },
+    {
+      "date": "2016-08-13",
+      "precision": "day",
+      "kind": "leaked",
+      "actors": [
+        "shadow-brokers"
+      ],
+      "text": "The Shadow Brokers first appear, releasing firewall exploits and auctioning a further archive.",
+      "sources": [
+        "kaspersky-equation-giveaway-2016"
+      ],
+      "quote": "August 13, 2016 saw the beginning of a truly bizarre episode. A new identity going under the name ‘ShadowBrokers’ came onto the scene claiming to possess files belonging to the apex predator of the APT world"
+    },
+    {
+      "date": "2016-08-16",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "kaspersky"
+      ],
+      "text": "Kaspersky links the Shadow Brokers dump to Equation Group.",
+      "sources": [
+        "kaspersky-equation-giveaway-2016"
+      ],
+      "quote": "The Equation giveaway By GReAT on August 16, 2016."
+    },
+    {
+      "date": "2017-01-08",
+      "precision": "day",
+      "kind": "leaked",
+      "actors": [
+        "shadow-brokers"
+      ],
+      "text": "Shadow Brokers listing references some of the Windows exploits later dumped in April.",
+      "sources": [
+        "ars-shadowbrokers-lost-in-translation-2017"
+      ],
+      "quote": "The highly secretive agency reportedly had at least 96 days to warn Microsoft about the weaponized Windows exploits released today, according to this account from Emptywheel. It points to a January 8 Shadow Brokers leak that references some of the same exploits."
+    },
+    {
+      "date": "2017-02-01",
+      "precision": "month",
+      "kind": "other",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft cancels its February 2017 Patch Tuesday; Ars later speculates this may relate to the leaked bugs (unconfirmed).",
+      "sources": [
+        "ars-mysterious-patch-2017"
+      ],
+      "quote": "The extra time Microsoft needed to patch the bugs might possibly have something to do with February’s unprecedented canceling of Patch Tuesday.",
+      "disputed": true
+    },
+    {
+      "date": "2017-03-01",
+      "precision": "month",
+      "kind": "patched",
+      "actors": [
+        "microsoft",
+        "lockheed-martin-cirt",
+        "apt31"
+      ],
+      "text": "Jian (CVE-2017-0005), reported by Lockheed Martin's CIRT, is caught in the wild and patched.",
+      "sources": [
+        "checkpoint-jian-2021"
+      ],
+      "quote": "The APT31 exploit was reported to Microsoft by Lockheed Martin’s Computer Incident Response Team, hinting at a possible attack against an American target."
+    },
+    {
+      "date": "2017-03-14",
+      "precision": "day",
+      "kind": "patched",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft publishes MS17-010 fixing the SMBv1 flaws behind EternalBlue, EternalRomance and EternalSynergy, with no reporter credited.",
+      "sources": [
+        "microsoft-ms17-010-2017",
+        "ars-mysterious-patch-2017"
+      ],
+      "quote": "Security Update for Microsoft Windows SMB Server (4013389) Published: March 14, 2017 Version: 1.0"
+    },
+    {
+      "date": "2017-04-14",
+      "precision": "day",
+      "kind": "leaked",
+      "actors": [
+        "shadow-brokers"
+      ],
+      "text": "Shadow Brokers 'Lost in Translation' dump releases EternalBlue and other Windows exploits.",
+      "sources": [
+        "ars-shadowbrokers-lost-in-translation-2017",
+        "checkpoint-jian-2021"
+      ],
+      "quote": "Friday’s dump contains potent exploits and hacking tools that target most versions of Microsoft Windows and evidence of sophisticated hacks on the SWIFT banking system of several banks across the world."
+    },
+    {
+      "date": "2017-04-14",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft triages the dump the same day and states EternalBlue is addressed by MS17-010.",
+      "sources": [
+        "microsoft-msrc-shadowbrokers-2017"
+      ],
+      "quote": "Today, Microsoft triaged a large release of exploits made publicly available by Shadow Brokers."
+    },
+    {
+      "date": "2017-05-01",
+      "precision": "month",
+      "kind": "patched",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft silently patches EpMo, another Equation Group zero-day, with no apparent CVE.",
+      "sources": [
+        "checkpoint-jian-2021"
+      ],
+      "quote": "One of the 0-Days in the framework, code-named “EpMo”, was never publicly discussed, and was patched by Microsoft with no apparent CVE-ID in May 2017."
+    },
+    {
+      "date": "2017-05-12",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "lazarus-group"
+      ],
+      "text": "WannaCry ransomware spreads worldwide using EternalBlue, hitting the NHS among others.",
+      "sources": [
+        "nao-wannacry-nhs-2017",
+        "cisa-wannacry-ta17-132a-2017"
+      ],
+      "quote": "On Friday 12 May 2017 a computer virus, known as WannaCry, which encrypts data on infected computers and demands a ransom payment to allow users access, was released worldwide."
+    },
+    {
+      "date": "2017-05-12",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft releases emergency patches for out-of-support Windows XP, Windows 8 and Server 2003 (US-CERT dates this 13 May).",
+      "sources": [
+        "microsoft-msrc-wannacrypt-guidance-2017",
+        "cisa-wannacry-ta17-132a-2017"
+      ],
+      "quote": "Additionally, we are taking the highly unusual step of providing a security update for all customers to protect Windows platforms that are in custom support only, including Windows XP, Windows 8, and Windows Server 2003."
+    },
+    {
+      "date": "2017-05-12",
+      "precision": "day",
+      "kind": "mitigated",
+      "actors": [
+        "malwaretech"
+      ],
+      "text": "A researcher's sinkhole of a domain in WannaCry halts its spread.",
+      "sources": [
+        "malwaretech-wannacry-killswitch-2017"
+      ],
+      "quote": "So why did our sinkhole cause an international ransomware epidemic to stop?"
+    },
+    {
+      "date": "2017-05-14",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "microsoft"
+      ],
+      "text": "Microsoft President Brad Smith says WannaCry used exploits stolen from the NSA and criticises government stockpiling.",
+      "sources": [
+        "microsoft-brad-smith-wannacry-2017"
+      ],
+      "quote": "The WannaCrypt exploits used in the attack were drawn from the exploits stolen from the National Security Agency, or NSA, in the United States."
+    },
+    {
+      "date": "2017-05-16",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "washington-post"
+      ],
+      "text": "The Washington Post reports the NSA used EternalBlue for more than five years and warned Microsoft after the theft.",
+      "sources": [
+        "wapo-nsa-eternalblue-2017"
+      ],
+      "quote": "The agency eventually warned Microsoft after learning about EternalBlue’s theft, allowing the company to prepare a software patch issued in March.",
+      "disputed": true
+    },
+    {
+      "date": "2017-06-27",
+      "precision": "day",
+      "kind": "exploited",
+      "actors": [
+        "gru-unit-74455"
+      ],
+      "text": "NotPetya spreads worldwide using EternalBlue and EternalRomance among other techniques.",
+      "sources": [
+        "cisa-petya-ta17-181a-2017",
+        "doj-gru-notpetya-indictment-2020"
+      ],
+      "quote": "On June 27, 2017, NCCIC [13] was notified of Petya malware events occurring in multiple countries and affecting multiple sectors."
+    },
+    {
+      "date": "2017-10-27",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "uk-national-audit-office"
+      ],
+      "text": "UK National Audit Office publishes its WannaCry and NHS investigation.",
+      "sources": [
+        "nao-wannacry-nhs-2017"
+      ],
+      "quote": "Date: 27 Oct 2017"
+    },
+    {
+      "date": "2017-11-15",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "white-house"
+      ],
+      "text": "US government publishes its Vulnerabilities Equities Policy and Process charter.",
+      "sources": [
+        "whitehouse-vep-charter-2017"
+      ],
+      "quote": "Vulnerabilities Equities Policy and Process for the United States Government November 15, 2017"
+    },
+    {
+      "date": "2017-12-19",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "white-house",
+        "uk-fco",
+        "ncsc-uk"
+      ],
+      "text": "US and UK publicly attribute WannaCry to North Korea (Lazarus Group).",
+      "sources": [
+        "whitehouse-wannacry-attribution-2017",
+        "ukgov-wannacry-attribution-2017"
+      ],
+      "quote": "After careful investigation, the United States is publicly attributing the massive WannaCry cyberattack to North Korea."
+    },
+    {
+      "date": "2018-02-15",
+      "precision": "day",
+      "kind": "acknowledged",
+      "actors": [
+        "white-house",
+        "uk-fco",
+        "ncsc-uk"
+      ],
+      "text": "US and UK attribute NotPetya to the Russian military.",
+      "sources": [
+        "whitehouse-notpetya-attribution-2018",
+        "ukgov-notpetya-attribution-2018"
+      ],
+      "quote": "In June 2017, the Russian military launched the most destructive and costly cyber-attack in history."
+    },
+    {
+      "date": "2018-09-06",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "doj",
+        "fbi"
+      ],
+      "text": "US Department of Justice unseals a complaint against North Korean programmer Park Jin Hyok covering WannaCry.",
+      "sources": [
+        "doj-park-jin-hyok-2018"
+      ],
+      "quote": "The Conspiracy’s malicious activities include the creation of the malware used in the 2017 WannaCry 2.0 global ransomware attack"
+    },
+    {
+      "date": "2019-05-06",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "symantec"
+      ],
+      "text": "Symantec discloses Buckeye's use of Equation Group tools a year before the Shadow Brokers leak.",
+      "sources": [
+        "symantec-buckeye-2019"
+      ],
+      "quote": "How Buckeye obtained Equation Group tools at least a year prior to the Shadow Brokers leak remains unknown."
+    },
+    {
+      "date": "2020-10-19",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "doj"
+      ],
+      "text": "US Department of Justice announces indictment of six GRU Unit 74455 officers including for NotPetya.",
+      "sources": [
+        "doj-gru-notpetya-indictment-2020"
+      ],
+      "quote": "On Oct. 15, 2020, a federal grand jury in Pittsburgh returned an indictment charging six computer hackers, all of whom were residents and nationals of the Russian Federation (Russia) and officers in Unit 74455 of the Russian Main Intelligence Directorate (GRU)"
+    },
+    {
+      "date": "2021-02-22",
+      "precision": "day",
+      "kind": "disclosed",
+      "actors": [
+        "check-point-research"
+      ],
+      "text": "Check Point publishes 'The Story of Jian': APT31 cloned an Equation Group exploit more than two years before the Shadow Brokers leak.",
+      "sources": [
+        "checkpoint-jian-2021"
+      ],
+      "quote": "APT31 had access to EpMe’s files, both their 32-bits and 64-bits versions, more than 2 years before the Shadow Brokers leak."
+    },
+    {
+      "date": "2022-02-10",
+      "precision": "day",
+      "kind": "other",
+      "actors": [
+        "cisa"
+      ],
+      "text": "CISA adds CVE-2017-0144 (EternalBlue) to the Known Exploited Vulnerabilities catalog, flagged for known ransomware use.",
+      "sources": [
+        "cisa-kev-catalog-2026"
+      ],
+      "quote": "\"cveID\": \"CVE-2017-0144\", \"vendorProject\": \"Microsoft\", \"product\": \"SMBv1\", \"vulnerabilityName\": \"Microsoft SMBv1 Remote Code Execution Vulnerability\", \"dateAdded\": \"2022-02-10\""
+    }
+  ]
+}
