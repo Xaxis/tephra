@@ -1,0 +1,3362 @@
+[
+  {
+    "id": "boudot-rsa240-dlp240-2020",
+    "title": "Comparing the difficulty of factorization and discrete logarithm: a 240-digit experiment",
+    "authors": "Fabrice Boudot, Pierrick Gaudry, Aurore Guillevic, Nadia Heninger, Emmanuel Thomé, Paul Zimmermann",
+    "publisher": "CRYPTO 2020 (arXiv:2006.06197)",
+    "date": "2020-06-11",
+    "url": "https://arxiv.org/abs/2006.06197",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We report on two new records: the factorization of RSA-240, a 795-bit number, and a discrete logarithm computation over a 795-bit prime field. Previous records were the factorization of RSA-768 in 2009 and a 768-bit discrete logarithm computation in 2016.",
+        "supports": "RSA-240 and DLP-240 records, sizes, previous records"
+      },
+      {
+        "text": "The total cost of our computation is about 1000 core-years for RSA-240, and 3200 core-years for DLP-240.",
+        "supports": "core-year cost of RSA-240 and DLP-240"
+      },
+      {
+        "text": "the core-years we mention are relative to the computing platform that we used most, namely Intel Xeon Gold 6130 CPUs with 16 physical cores (32 hyperthreaded cores) running at 2.10GHz.",
+        "supports": "reference hardware for core-years"
+      },
+      {
+        "text": "the total computation time for RSA-250 was roughly 2700 core-years, including 2450 core-years for the sieving step and 250 core-years for the linear algebra step.",
+        "supports": "RSA-250 cost"
+      },
+      {
+        "text": "between November 11, 2019 and December 11, 2019, the ICSI Certificate Notary [21] observed that 90% of the TLS certificates used RSA signatures, and 7% of the TLS connections used RSA for key exchange.",
+        "supports": "RSA prevalence in TLS in late 2019"
+      },
+      {
+        "text": "Our experiments show that this difference is not as striking as commonly thought.",
+        "supports": "finite-field DL not much harder than factoring"
+      },
+      {
+        "text": "only 3.3 with identical hardware: 3177 versus 953 core-years.",
+        "supports": "ratio of DLP-240 to RSA-240 cost on identical hardware"
+      }
+    ]
+  },
+  {
+    "id": "zimmermann-factoring-records-2026",
+    "title": "Integer Factoring Records",
+    "authors": "Paul Zimmermann",
+    "publisher": "LORIA / Inria (members.loria.fr)",
+    "date": "2020",
+    "url": "https://members.loria.fr/PZimmermann/records/factor.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the largest integer factored with a general-purpose algorithm is RSA-250 (250 decimal digits), which was factored on February 28, 2020 by Fabrice Boudot, Pierrick Gaudry, Aurore Guillevic, Nadia Heninger, Emmanuel Thomé and Paul Zimmermann.",
+        "supports": "RSA-250 date; page not updated for 2026 records as of access"
+      },
+      {
+        "text": "The previous record was RSA-240 (240 decimal digits), which was factored on December 2nd, 2019",
+        "supports": "RSA-240 date"
+      },
+      {
+        "text": "The previous record was RSA768 (232 decimal digits), which was factored on December 12, 2009",
+        "supports": "RSA-768 date"
+      },
+      {
+        "text": "The previous record was RSA200 (200 digits), which was factored on May 9, 2005 by Bahr, Boehm, Franke and Kleinjung.",
+        "supports": "RSA-200 date"
+      },
+      {
+        "text": "RSA-576 (174 digits), which was factored on December 3rd, 2003",
+        "supports": "RSA-576 date"
+      }
+    ]
+  },
+  {
+    "id": "zimmermann-factoring-records-previous",
+    "title": "Integer Factoring Records: previous records",
+    "authors": "Paul Zimmermann",
+    "publisher": "LORIA / Inria (members.loria.fr)",
+    "date": "2005",
+    "url": "https://members.loria.fr/PZimmermann/records/factor-previous.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The previous record was RSA-155 (22 August 1999) with 512 bits (155 digits).",
+        "supports": "first 512-bit RSA modulus factored, 1999"
+      },
+      {
+        "text": "The previous record was RSA-130 (10 April 1996) with 130 digits.",
+        "supports": "RSA-130 date"
+      },
+      {
+        "text": "from August 1993 to April 1994 by a \"factor-by-mail\" project, using about 5000 mips years, 600 volunteers from more than 20 countries",
+        "supports": "RSA-129 factored 1993 to 1994"
+      }
+    ]
+  },
+  {
+    "id": "caramba-rsa250-announce-2020",
+    "title": "Factorization of RSA-250",
+    "authors": "Fabrice Boudot, Pierrick Gaudry, Aurore Guillevic, Nadia Heninger, Emmanuel Thomé, Paul Zimmermann",
+    "publisher": "CARAMBA team, LORIA (announcement text)",
+    "date": "2020-02-28",
+    "url": "https://caramba.loria.fr/rsa250.txt",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "For the past three months, ever since the DLP-240 record announced in December 2019 [1], we have been in a historically unique state of affairs: the discrete logarithm record (in a prime field) has been larger than the integer factorization record.",
+        "supports": "DLP-240 announced December 2019"
+      },
+      {
+        "text": "The total computation time was roughly 2700 core-years, using Intel Xeon Gold 6130 CPUs as a reference (2.1GHz):",
+        "supports": "RSA-250 cost"
+      }
+    ]
+  },
+  {
+    "id": "caramba-rsa240-dlp240-announce-2019",
+    "title": "795-bit factoring and discrete logarithms",
+    "authors": "Fabrice Boudot, Pierrick Gaudry, Aurore Guillevic, Nadia Heninger, Emmanuel Thomé, Paul Zimmermann",
+    "publisher": "CARAMBA team, LORIA (announcement text)",
+    "date": "2019-12-02",
+    "url": "https://caramba.loria.fr/dlp240-rsa240.txt",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The previous records were RSA-768 (768 bits) in December 2009 [2], and a 768-bit prime discrete logarithm in June 2016 [3].",
+        "supports": "previous factoring and DL records"
+      },
+      {
+        "text": "Taking this into account, and still using identical hardware, our computation was 3 times faster than the expected time that would have been extrapolated from previous records.",
+        "supports": "algorithmic and software gains, not only hardware"
+      }
+    ]
+  },
+  {
+    "id": "ucsd-rsa250-press-2020",
+    "title": "New record set for cryptographic challenge",
+    "authors": "UC San Diego Jacobs School of Engineering",
+    "publisher": "UC San Diego",
+    "date": "2020-03-11",
+    "url": "https://jacobs.ucsd.edu/news/release/2991",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The key broken with this record computation is smaller than keys that would typically be used in practice by modern cryptographic applications: it has 829 binary bits, where current practice dictates that RSA keys should be at least 2048 binary bits long.",
+        "supports": "RSA-250 is 829 bits; practice is 2048 bits or more"
+      }
+    ]
+  },
+  {
+    "id": "lu-cognition-rsa260-2026",
+    "title": "Factoring RSA-260",
+    "authors": "Eric Lu",
+    "publisher": "Cognition",
+    "date": "2026-09-09",
+    "url": "https://cognition.com/blog/factoring-rsa-260",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "RSA-260 (a 260 digit number) sets a new record for the largest publicly solved RSA Factoring Challenge problem, which benchmarks the feasibility of breaking the RSA cryptosystem. The previous record, RSA-250, was set in February 2020.",
+        "supports": "RSA-260 record"
+      },
+      {
+        "text": "In total, I estimate that this factorization cost about 4,900 GPU-days, or 13.5 GPU-years, which is about $400k at current market prices.",
+        "supports": "RSA-260 cost"
+      },
+      {
+        "text": "I estimate the cost of factoring RSA-1024 at market GPU prices to be roughly $30M, which can trade off against wall clock time.",
+        "supports": "RSA-1024 cost estimate"
+      },
+      {
+        "text": "On the other hand, RSA-2048 remains roughly a billion times harder than RSA-1024 and does not appear to be meaningfully affected by this work.",
+        "supports": "RSA-2048 margin"
+      },
+      {
+        "text": "I report essentially no algorithmic advancements",
+        "supports": "gain is engineering, not algorithmic"
+      },
+      {
+        "text": "Factors were produced at 2026-09-03 01:48:57 UTC.",
+        "supports": "RSA-260 completion date"
+      },
+      {
+        "text": "About three weeks elapsed from first prompt to RSA-260 factors found.",
+        "supports": "elapsed time"
+      },
+      {
+        "text": "RSA-1024 77.9× 546,000* 383M* 1,050* 32.3M*",
+        "supports": "Appendix 1 estimate for RSA-1024: CPU core-years, CPU cost, GPU-years, GPU cost (asterisk = estimated)"
+      }
+    ]
+  },
+  {
+    "id": "weis-rsa896-2026",
+    "title": "RSA-896",
+    "authors": "Stephen A. Weis",
+    "publisher": "saweis.net",
+    "date": "2026-09-19",
+    "url": "https://saweis.net/posts/rsa-896.html",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "RSA-896 is a RSA challenge number I factored with Claude on September 19, 2026.",
+        "supports": "RSA-896 factored"
+      },
+      {
+        "text": "It orchestrated running on a fleet of up to 2048 GPUs as a low-priority job during unused idle time between regular jobs. The computation ran over a 10-day period and performed about 30 GPU-years of compute time at Anthropic.",
+        "supports": "RSA-896 compute"
+      },
+      {
+        "text": "It does not impact the security of deployed RSA-2048 keys. However, it does demonstrates that RSA-1024 keys are vulnerable to many actors with data center-level fleets of GPUs.",
+        "supports": "author's assessment of RSA-1024 and RSA-2048"
+      }
+    ]
+  },
+  {
+    "id": "ivezic-postquantum-rsa896-2026",
+    "title": "RSA-896 Factored With Claude, 16 Days After RSA-260",
+    "authors": "Marin Ivezic",
+    "publisher": "PostQuantum.com",
+    "date": "2026-09-19",
+    "url": "https://postquantum.com/security-pqc/rsa-896-factored-claude-gpus/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The classical factoring record went from 829 bits to 862 bits to 896 bits in 16 days.",
+        "supports": "pace of 2026 records"
+      },
+      {
+        "text": "Each one still cost about what the standard GNFS scaling curve predicts, and nothing about that curve has changed.",
+        "supports": "records follow GNFS scaling"
+      },
+      {
+        "text": "Under the same scaling heuristic, RSA-2048 requires about 35 billion times the work of RSA-896.",
+        "supports": "RSA-2048 margin estimate"
+      },
+      {
+        "text": "RSA-1024 costs about 30 times RSA-896 under the same heuristic. At Weis’s efficiency, that is about 900 GPU-years, or roughly $28 million at $3.50 per GPU-hour.",
+        "supports": "independent RSA-1024 cost estimate"
+      },
+      {
+        "text": "I multiplied his two primes and got RSA-896, and both pass a primality test.",
+        "supports": "independent check of factors"
+      },
+      {
+        "text": "NIST disallowed 1,024-bit RSA for new protection in 2014.",
+        "supports": "RSA-1024 status"
+      }
+    ]
+  },
+  {
+    "id": "shea-nsnfs-rsa1024-forgery-2026",
+    "title": "Forging 1024-bit RSA signatures in nearly SNFS time (repository README, companion to IACR ePrint 2026/2131)",
+    "authors": "Laura Shea, Miro Haller, Adam Suhl, Nadia Heninger, Emmanuel Thomé",
+    "publisher": "GitHub (ucsd-hacc/NSNFSSSFSFN)",
+    "date": "2026-09",
+    "url": "https://github.com/ucsd-hacc/NSNFSSSFSFN",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "It shows that an attacker can use *temporary* access to a raw, unpadded RSA signing/decryption oracle to gain the *permanent* ability to forge signatures / decrypt ciphertexts.",
+        "supports": "headline result"
+      },
+      {
+        "text": "Factoring a 1024-bit modulus is predicted to take 500,000-1,000,000 core-years. Running this algorithm on a 1024-bit modulus took us 1,380 core-years.",
+        "supports": "cost of forgery vs factoring at 1024 bits"
+      },
+      {
+        "text": "Most RSA usage in practice (that is, RSA signatures using PKCS\\#1v1.5 or RSA-PSS padding) do not expose such an oracle, and thus this attack does not pose a practical risk.",
+        "supports": "scope limitation"
+      },
+      {
+        "text": "Even in the scenarios that might be vulnerable, we estimate that the attack cost for 2048-bit RSA is $2^{90}$.",
+        "supports": "2048-bit estimate"
+      },
+      {
+        "text": "This attack shows that RSA key sizes up to 4096 bits do not meet modern cryptographic security levels.",
+        "supports": "authors' opinion on RSA key sizes"
+      },
+      {
+        "text": "The 1024-bit size took us several months. It finished on August 31, 2026.",
+        "supports": "date"
+      }
+    ]
+  },
+  {
+    "id": "valenta-faas-2016",
+    "title": "Factoring as a Service",
+    "authors": "Luke Valenta, Shaanan Cohney, Alex Liao, Joshua Fried, Satya Bodduluri, Nadia Heninger",
+    "publisher": "Financial Cryptography and Data Security 2016",
+    "date": "2016",
+    "url": "http://seclab.upenn.edu/projects/faas/faas.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "allowing a non-expert to factor 512-bit RSA public keys in under four hours for $75.",
+        "supports": "RSA-512 cost circa 2015 to 2016"
+      },
+      {
+        "text": "finding hundreds or thousands of deployed 512-bit RSA keys in DNSSEC, HTTPS, IMAP, POP3, SMTP, DKIM, SSH, and PGP.",
+        "supports": "512-bit keys still deployed"
+      },
+      {
+        "text": "which took about seven calendar months in a distributed computation using hundreds of computers and at least one supercomputer",
+        "supports": "1999 RSA-155 effort"
+      },
+      {
+        "text": "In 2009, Benjamin Moody factored a 512-bit RSA code signing key used on the TI-83+ graphing calculator using 2.5 calendar months of time on a single computer",
+        "supports": "2009 single-computer 512-bit factorization"
+      },
+      {
+        "text": "In 2012, Zachary Harris factored the 512-bit DKIM RSA keys used by Google and several other major companies in 72 hours per key using CADO-NFS and Amazon’s Elastic Compute Cloud (EC2) service",
+        "supports": "2012 DKIM keys"
+      },
+      {
+        "text": "This setup was reported to factor a 512-bit key in approximately 7 hours on EC2, with a few additional hours for startup and shutdown [5].",
+        "supports": "FREAK proof of concept 2015"
+      },
+      {
+        "text": "13% of IMAPS and POP3S servers and 30% of SMTP servers supported RSA_EXPORT cipher suites with 512-bit ephemeral RSA",
+        "supports": "export RSA support in mail servers, 2015 scans"
+      }
+    ]
+  },
+  {
+    "id": "green-freak-2015",
+    "title": "Attack of the week: FREAK (or 'factoring the NSA for fun and profit')",
+    "authors": "Matthew Green",
+    "publisher": "A Few Thoughts on Cryptographic Engineering",
+    "date": "2015-03-03",
+    "url": "https://blog.cryptographyengineering.com/2015/03/03/attack-of-week-freak-or-factoring-nsa/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "each in about 7.5 hours for $104 in EC2 time.",
+        "supports": "FREAK-era RSA-512 cost"
+      }
+    ]
+  },
+  {
+    "id": "nist-sp800-57p1r5-2020",
+    "title": "Recommendation for Key Management: Part 1 - General (SP 800-57 Part 1 Rev. 5)",
+    "authors": "Elaine Barker",
+    "publisher": "NIST",
+    "date": "2020-05",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "if SHA-256 is used with RSA and a 2048-bit key, the combination can provide no more than 112 bits of security because a 2048-bit RSA key cannot provide more than 112 bits of security strength",
+        "supports": "RSA-2048 equals 112-bit strength"
+      },
+      {
+        "text": "algorithm/key-size combinations that have been estimated at a maximum security strength of less than 112 bits (i.e., at ≤ 80, as shown in orange above) are no longer approved for applying cryptographic protection on federal government information",
+        "supports": "below 112 bits not approved"
+      },
+      {
+        "text": "provides a projected time frame for applying cryptographic protection at a minimum security strength (e.g., at least 128 bits in 2031).",
+        "supports": "128-bit minimum from 2031"
+      },
+      {
+        "text": "The security-strength estimates will be significantly affected when quantum computing becomes a practical consideration.",
+        "supports": "table caveat"
+      },
+      {
+        "text": "Although 3TDEA is listed as providing 112 bits of security strength, its use has been deprecated (see SP 800-131A) through 2023, after which it will be disallowed for applying cryptographic protection.",
+        "supports": "3TDEA rated at 112-bit strength but deprecated then disallowed."
+      }
+    ]
+  },
+  {
+    "id": "nist-sp800-131ar2-2019",
+    "title": "Transitioning the Use of Cryptographic Algorithms and Key Lengths (SP 800-131A Rev. 2)",
+    "authors": "Elaine Barker, Allen Roginsky",
+    "publisher": "NIST",
+    "date": "2019-03",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "RSA: The length of the modulus n shall be 2048 bits or more to meet the minimum security-strength requirement of 112 bits for Federal Government use.",
+        "supports": "RSA minimum 2048"
+      },
+      {
+        "text": "Therefore, the length of n shall be at least 224 bits to meet the minimum security-strength requirement of 112 bits for Federal Government use.",
+        "supports": "ECDSA/EdDSA minimum 224-bit order"
+      },
+      {
+        "text": "After December 31, 2023, the use of PKCS1-v 1_5 padding scheme is disallowed.",
+        "supports": "PKCS#1 v1.5 key transport disallowed after 2023"
+      },
+      {
+        "text": "For all other applications, SHA-1 is disallowed for digital signature generation.",
+        "supports": "SHA-1 signature generation disallowed."
+      },
+      {
+        "text": "When used for digital signature verification, SHA-1 is allowed for legacy use.",
+        "supports": "Legacy verification allowed."
+      },
+      {
+        "text": "For non-digital-signature applications, the use of SHA-1 is acceptable for applications that do not require collision resistance.",
+        "supports": "Non-signature uses."
+      },
+      {
+        "text": "SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224, and SHA-512/256: The use of these hash functions is acceptable for all hash function applications.",
+        "supports": "SHA-2 acceptable."
+      },
+      {
+        "text": "SHA3-224, SHA3-256, SHA3-384, and SHA3-512: The use of these hash functions is acceptable for all hash function applications.",
+        "supports": "SHA-3 acceptable."
+      },
+      {
+        "text": "Encryption using two-key TDEA is disallowed.",
+        "supports": "Two-key 3DES encryption disallowed."
+      },
+      {
+        "text": "After December 31, 2023, three-key TDEA is disallowed for encryption unless specifically allowed by other NIST guidance.",
+        "supports": "Three-key 3DES encryption disallowed after 2023."
+      },
+      {
+        "text": "The use of AES-128, AES-192, AES-256 is acceptable for encryption and decryption using the approved modes in the SP 800-38 series of publications.",
+        "supports": "All AES key sizes acceptable."
+      }
+    ]
+  },
+  {
+    "id": "nist-sp800-131a-2011",
+    "title": "Transitions: Recommendation for Transitioning the Use of Cryptographic Algorithms and Key Lengths (SP 800-131A)",
+    "authors": "Elaine Barker, Allen Roginsky",
+    "publisher": "NIST",
+    "date": "2011-01",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-131a.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "However, with the acceptance of a certain amount of risk, the minimum of 80 bits of security strength may be used until the end of 2013.",
+        "supports": "80-bit (RSA-1024 class) allowed only to end of 2013"
+      },
+      {
+        "text": "the transition to the 112-bit security strength shall be accomplished by 2014, except where specifically indicated.",
+        "supports": "112-bit by 2014"
+      }
+    ]
+  },
+  {
+    "id": "nist-sp800-131ar3-ipd-2024",
+    "title": "Transitioning the Use of Cryptographic Algorithms and Key Lengths (SP 800-131A Rev. 3, Initial Public Draft)",
+    "authors": "Elaine Barker, Allen Roginsky",
+    "publisher": "NIST",
+    "date": "2024-10-21",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar3.ipd.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This revision proposes a) the retirement of ECB as a confidentiality mode of operation (see Sec. 2.2) and the use of DSA for digital signature generation (Sec. 3) and b) a schedule for the retirement of SHA-1 and the 224-bit hash functions (Sec. 3 and 10).",
+        "supports": "draft proposals"
+      },
+      {
+        "text": "This draft revision also discusses the transition from a security strength of 112 bits to a 128-bit security strength and to quantum-resistant algorithms for digital signatures and key establishment.",
+        "supports": "112 to 128 transition"
+      },
+      {
+        "text": "TDEA is disallowed as of 2024",
+        "supports": "Draft Rev. 3 records TDEA as disallowed from 2024."
+      },
+      {
+        "text": "Transition to the 128-bit security strength for block ciphers and hash functions (for collision resistance) on January 1, 2031, as planned.",
+        "supports": "Planned move from 112-bit to 128-bit minimum for block ciphers on 2031-01-01."
+      },
+      {
+        "text": "Encryption using TDEA is disallowed.",
+        "supports": "TDEA encryption status in draft Rev. 3."
+      }
+    ]
+  },
+  {
+    "id": "nist-ir8547-2026",
+    "title": "Transition to Post-Quantum Cryptography Standards (NIST IR 8547)",
+    "authors": "Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper",
+    "publisher": "NIST",
+    "date": "2026-10",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035.",
+        "supports": "deprecation and disallowance dates"
+      },
+      {
+        "text": "NIST will instead deprecate all quantum-vulnerable digital signature algorithms after 2030 and disallow their use under NIST standards and guidelines after 2035.",
+        "supports": "all RSA, ECDSA, EdDSA signatures deprecated after 2030 regardless of size"
+      },
+      {
+        "text": "These systems must adopt post-quantum cryptography for key establishment by December 31, 2030, and for digital signatures by December 31, 2031.",
+        "supports": "federal high value asset deadlines"
+      },
+      {
+        "text": "These algorithms are vulnerable to Shor’s Algorithm on a cryptanalytically relevant quantum computer.",
+        "supports": "RSA, ECDSA, EdDSA quantum vulnerable"
+      },
+      {
+        "text": "NIST does not expect to need to transition away from these standards as part of the PQC migration.",
+        "supports": "symmetric standards stay"
+      },
+      {
+        "text": "The SHA-1 hash function is currently deprecated for all remaining technical applications and will be disallowed for use in FIPS-validated cryptographic modules after 2030.",
+        "supports": "SHA-1 status as of October 2026."
+      },
+      {
+        "text": "In particular, all NIST-approved symmetric primitives that provide at least 128 bits of classical security are believed to meet the requirements of at least Category 1 security",
+        "supports": "SHA-2/SHA-3 at 128-bit classical strength or above remain acceptable against known quantum attacks."
+      },
+      {
+        "text": "all NIST-approved symmetric primitives that provide at least 128 bits of classical security are believed to meet the requirements of at least Category 1 security",
+        "supports": "AES-128 and other 128-bit symmetric primitives are considered quantum-adequate (Category 1)."
+      },
+      {
+        "text": "NIST has a few symmetric cryptography standards at the 112-bit security level, which will be disallowed in 2030.",
+        "supports": "112-bit symmetric standards are disallowed in 2030."
+      },
+      {
+        "text": "Measured against the 10 to 20 years that previous cryptographic transitions have taken, these deadlines leave little margin",
+        "supports": "NIST's own estimate of how long past cryptographic transitions took (10 to 20 years)."
+      }
+    ]
+  },
+  {
+    "id": "nist-ir8547-ipd-2024",
+    "title": "Transition to Post-Quantum Cryptography Standards (NIST IR 8547, Initial Public Draft)",
+    "authors": "Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper",
+    "publisher": "NIST",
+    "date": "2024-11-12",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "However, based on the need to migrate to quantum-resistant algorithms during this timeframe, NIST intends to instead deprecate classical digital signatures at the 112-bit security level.",
+        "supports": "draft deprecated only the 112-bit level after 2030"
+      },
+      {
+        "text": "the existing algorithm standards for symmetric cryptography are less vulnerable to attacks by quantum computers. NIST does not expect to need to transition away from these standards as part of the PQC migration.",
+        "supports": "The 2024 draft already stated that symmetric standards are outside the PQC migration (same position as the 2026 final)."
+      },
+      {
+        "text": "Withdrawal Date October 27, 2026",
+        "supports": "The draft was withdrawn on 2026-10-27 when the final IR 8547 was published."
+      }
+    ]
+  },
+  {
+    "id": "adrian-imperfect-forward-secrecy-2015",
+    "title": "Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice",
+    "authors": "David Adrian, Karthikeyan Bhargavan, Zakir Durumeric, Pierrick Gaudry, Matthew Green, J. Alex Halderman, Nadia Heninger, Drew Springall, Emmanuel Thomé, Luke Valenta, Benjamin VanderSloot, Eric Wustrow, Santiago Zanella-Béguelin, Paul Zimmermann",
+    "publisher": "ACM CCS 2015",
+    "date": "2015-10-13",
+    "url": "https://weakdh.org/imperfect-forward-secrecy-ccs15.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "After a week-long precomputation for a specified 512-bit group, we can compute arbitrary discrete logs in that group in about a minute. We find that 82% of vulnerable servers use a single 512-bit group, allowing us to compromise connections to 7% of Alexa Top Million HTTPS sites.",
+        "supports": "Logjam headline"
+      },
+      {
+        "text": "We estimate that even in the 1024-bit case, the computations are plausible given nation-state resources.",
+        "supports": "1024-bit DH within nation-state reach"
+      },
+      {
+        "text": "performing precomputation for a single 1024-bit group would allow passive eavesdropping on 18% of popular HTTPS sites, and a second group would allow decryption of traffic to 66% of IPsec VPNs and 26% of SSH servers.",
+        "supports": "share of servers on common 1024-bit groups"
+      },
+      {
+        "text": "Hence, for DH-1024, we get a total cost for the precomputation of about 45M core-years.",
+        "supports": "DH-1024 precomputation cost"
+      },
+      {
+        "text": "This suggests that an $8M investment would buy enough ASICs to complete the DH-1024 sieving precomputation in one year.",
+        "supports": "sieving hardware cost"
+      },
+      {
+        "text": "the hardware cost to perform the linear algebra for DH-1024 in one year is plausibly on the order of hundreds of millions of dollars.",
+        "supports": "linear algebra hardware cost"
+      },
+      {
+        "text": "Our calculations suggest that it is plausibly within NSA’s resources to have performed number field sieve precomputations for at least a small number of 1024-bit Diffie-Hellman groups.",
+        "supports": "nation-state assessment"
+      }
+    ]
+  },
+  {
+    "id": "weakdh-site-2015",
+    "title": "Weak Diffie-Hellman and the Logjam Attack",
+    "authors": "David Adrian et al.",
+    "publisher": "weakdh.org",
+    "date": "2015-05-20",
+    "url": "https://weakdh.org/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We further estimate that an academic team can break a 768-bit prime and that a nation-state can break a 1024-bit prime.",
+        "supports": "768-bit academic, 1024-bit nation-state"
+      },
+      {
+        "text": "These results were first made public on May 20, 2015; peer-reviewed conference paper published October 13, 2015.",
+        "supports": "Logjam disclosure date"
+      }
+    ]
+  },
+  {
+    "id": "bleichenbacher-pkcs1-1998",
+    "title": "Chosen Ciphertext Attacks Against Protocols Based on the RSA Encryption Standard PKCS #1",
+    "authors": "Daniel Bleichenbacher",
+    "publisher": "CRYPTO 1998",
+    "date": "1998",
+    "url": "https://archiv.infsec.ethz.ch/education/fs08/secsem/bleichenbacher98.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We show that an RSA private-key operation can be performed if the attacker has access to an oracle that, for any chosen ciphertext, returns only one bit telling whether the ciphertext corresponds to some unknown block of data encrypted using PKCS #1. An example of a protocol susceptible to our attack is SSL V.3.0.",
+        "supports": "Bleichenbacher 1998 headline"
+      }
+    ]
+  },
+  {
+    "id": "bock-robot-2018",
+    "title": "Return Of Bleichenbacher's Oracle Threat (ROBOT)",
+    "authors": "Hanno Böck, Juraj Somorovsky, Craig Young",
+    "publisher": "27th USENIX Security Symposium",
+    "date": "2018-08-15",
+    "url": "https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-bock.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We show that this vulnerability is still very prevalent in the Internet and affected almost a third of the top 100 domains in the Alexa Top 1 Million list, including Facebook and Paypal.",
+        "supports": "ROBOT share of top 100"
+      },
+      {
+        "text": "If we combine the results 27,965 hosts (2.8 %) were vulnerable on either the www or the non-www host.",
+        "supports": "ROBOT share of top 1M"
+      },
+      {
+        "text": "recommend to deprecate the RSA encryption key exchange in TLS and the RSA PKCS #1 v1.5 standard.",
+        "supports": "recommendation"
+      }
+    ]
+  },
+  {
+    "id": "robotattack-org-2017",
+    "title": "The ROBOT Attack: Return Of Bleichenbacher's Oracle Threat",
+    "authors": "Hanno Böck, Juraj Somorovsky, Craig Young",
+    "publisher": "robotattack.org",
+    "date": "2017-12",
+    "url": "https://robotattack.org/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "ROBOT is the return of a 19-year-old vulnerability that allows performing RSA decryption and signing operations with the private key of a TLS server.",
+        "supports": "ROBOT summary"
+      },
+      {
+        "text": "In total, we found vulnerable subdomains on 27 of the top 100 domains as ranked by Alexa.",
+        "supports": "27 of top 100"
+      },
+      {
+        "text": "For hosts that are vulnerable and only support RSA encryption key exchanges it's pretty bad. It means an attacker can passively record traffic and later decrypt it.",
+        "supports": "consequence"
+      },
+      {
+        "text": "Cloudflare shared with us that around one percent of their connections use the RSA encryption modes.",
+        "supports": "share of RSA key exchange at Cloudflare, 2017"
+      }
+    ]
+  },
+  {
+    "id": "kario-marvin-2023",
+    "title": "The Marvin Attack",
+    "authors": "Hubert Kario",
+    "publisher": "Red Hat (people.redhat.com)",
+    "date": "2023-09",
+    "url": "https://people.redhat.com/~hkario/marvin/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Marvin Attack is a return of a 25 year old vulnerability that allows performing RSA decryption and signing operations as an attacker with the ability to observe only the time of the decryption operation performed with the private key.",
+        "supports": "Marvin summary"
+      },
+      {
+        "text": "We have identified the vulnerability in multiple implementations and confirmed fixes in few of them, but belive that most of cryptographic implementations are vulnerable in practice.",
+        "supports": "breadth"
+      }
+    ]
+  },
+  {
+    "id": "rfc8446-tls13-2018",
+    "title": "The Transport Layer Security (TLS) Protocol Version 1.3 (RFC 8446)",
+    "authors": "Eric Rescorla",
+    "publisher": "IETF",
+    "date": "2018-08",
+    "url": "https://www.rfc-editor.org/rfc/rfc8446",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Static RSA and Diffie-Hellman cipher suites have been removed; all public-key based key exchange mechanisms now provide forward secrecy.",
+        "supports": "TLS 1.3 removes RSA key transport"
+      },
+      {
+        "text": "A TLS-compliant application MUST implement the TLS_AES_128_GCM_SHA256 [GCM] cipher suite and SHOULD implement the TLS_AES_256_GCM_SHA384 [GCM] and TLS_CHACHA20_POLY1305_SHA256 [RFC8439] cipher suites",
+        "supports": "TLS 1.3 mandatory and recommended AEADs."
+      },
+      {
+        "text": "A TLS-compliant application MUST support digital signatures with rsa_pkcs1_sha256 (for certificates), rsa_pss_rsae_sha256 (for CertificateVerify and certificates), and ecdsa_secp256r1_sha256.",
+        "supports": "TLS 1.3 mandatory signature algorithms."
+      },
+      {
+        "text": "MUST support key exchange with secp256r1 (NIST P-256) and SHOULD support key exchange with X25519 [RFC7748].",
+        "supports": "TLS 1.3 mandatory and recommended key exchange groups."
+      }
+    ]
+  },
+  {
+    "id": "heninger-mining-ps-qs-2012",
+    "title": "Mining Your Ps and Qs: Detection of Widespread Weak Keys in Network Devices",
+    "authors": "Nadia Heninger, Zakir Durumeric, Eric Wustrow, J. Alex Halderman",
+    "publisher": "21st USENIX Security Symposium",
+    "date": "2012-08",
+    "url": "https://factorable.net/weakkeys12.extended.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we are able to obtain RSA private keys for 0.50% of TLS hosts and 0.03% of SSH hosts, because their public keys shared nontrivial common factors due to entropy problems, and DSA private keys for 1.03% of SSH hosts, because of insufficient signature randomness.",
+        "supports": "key-generation and nonce failures at Internet scale"
+      }
+    ]
+  },
+  {
+    "id": "bernstein-sect113r2-ecdl-2016",
+    "title": "Faster elliptic-curve discrete logarithms on FPGAs",
+    "authors": "Daniel J. Bernstein, Susanne Engels, Tanja Lange, Ruben Niederhagen, Christof Paar, Peter Schwabe, Ralf Zimmermann",
+    "publisher": "cr.yp.to (preprint)",
+    "date": "2016-08-06",
+    "url": "https://cr.yp.to/dlog/sect113r2-20160806.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "As a toy example, this paper successfully attacks the SECG standard curve sect113r2, a binary elliptic curve that was not removed from the SECG standard until 2010 and was not disabled in OpenSSL until June 2015. This is a new size record for completed ECDL computations",
+        "supports": "ECDL record 2016"
+      },
+      {
+        "text": "The prime order here was slightly above 2112 , not much larger than the prime order from the previous ECDL record (approximately 2111.78 ; see [7] and [8]), but the previous ECDL record used PlayStations",
+        "supports": "record sizes around 2^112 (exponents rendered inline by PDF extraction)"
+      },
+      {
+        "text": "We used 120 XC6SLX150 FPGAs to successfully compute an ECDL of a random target point on",
+        "supports": "hardware"
+      },
+      {
+        "text": "The computation nevertheless finished in under 2 months.",
+        "supports": "duration"
+      },
+      {
+        "text": "We are now running this design on 128 of these FPGAs to compute an ECDL on a curve over F2127 in a subgroup of prime order approximately 2117.35 ; this is expected to take only 123 days.",
+        "supports": "larger computation in progress in 2016"
+      }
+    ]
+  },
+  {
+    "id": "certicom-ecc-challenge",
+    "title": "The Certicom ECC Challenge",
+    "authors": "Certicom Corp. (BlackBerry)",
+    "publisher": "Certicom",
+    "date": "2025",
+    "url": "https://www.certicom.com/content/certicom/en/the-certicom-ecc-challenge.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Certicom introduced the Elliptic Curve Cryptosystem (ECC) Challenge in November 1997.",
+        "supports": "challenge start"
+      },
+      {
+        "text": "[ECCp-109 SOLVEDNov. 2002 ] [ECC2-109 SOLVEDApril 2004 ]",
+        "supports": "109-bit challenges solved"
+      },
+      {
+        "text": "The 109-bit challenges have been solved, while the 131-bit challenges will require significantly more resources to solve. All Level II challenges are believed to be computationally infeasible.",
+        "supports": "131-bit unsolved; 163-bit and up infeasible"
+      }
+    ]
+  },
+  {
+    "id": "safecurves-rho",
+    "title": "SafeCurves: The rho method",
+    "authors": "Daniel J. Bernstein, Tanja Lange",
+    "publisher": "safecurves.cr.yp.to",
+    "date": "2013",
+    "url": "https://safecurves.cr.yp.to/rho.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The rho method breaks ECDLP using, on average, approximately 0.886 sqrt(ℓ) additions.",
+        "supports": "generic ECDLP cost"
+      },
+      {
+        "text": "Curve25519 True✔ 2^125.8",
+        "supports": "Curve25519 rho cost (table row)"
+      },
+      {
+        "text": "NIST P-256 True✔ 2^127.8 secp256k1 True✔ 2^127.8",
+        "supports": "P-256 and secp256k1 rho cost (table rows)"
+      },
+      {
+        "text": "breaking 1000000 keys with the rho method costs only about 1000 times as much as breaking a single key, not 1000000 times as much.",
+        "supports": "multi-target effect"
+      }
+    ]
+  },
+  {
+    "id": "safecurves-rigid",
+    "title": "SafeCurves: Rigidity",
+    "authors": "Daniel J. Bernstein, Tanja Lange",
+    "publisher": "safecurves.cr.yp.to",
+    "date": "2013",
+    "url": "https://safecurves.cr.yp.to/rigid.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST P-256 manipulatable Coefficients generated by hashing the unexplained seed c49d3608 86e70493 6a6678e1 139d26b7 819f7e90.",
+        "supports": "P-256 rigidity verdict (table row)"
+      },
+      {
+        "text": "secp256k1 somewhat rigid✔ GLV curve with 256 bits and prime order group; prime and coefficients not fully explained but might be minimal",
+        "supports": "secp256k1 rigidity verdict (table row)"
+      },
+      {
+        "text": "The possibility of attackers manipulating standard curve choices was raised in the late 1990s, when NSA volunteered to \"contribute\" elliptic curves to the committee producing ANSI X9.62.",
+        "supports": "origin of seed debate"
+      }
+    ]
+  },
+  {
+    "id": "safecurves-disc",
+    "title": "SafeCurves: CM field discriminants",
+    "authors": "Daniel J. Bernstein, Tanja Lange",
+    "publisher": "safecurves.cr.yp.to",
+    "date": "2013",
+    "url": "https://safecurves.cr.yp.to/disc.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Is ECDLP broken for curves with small |D|? Slightly. Specifically, there are speedups to the rho method for some curves where |D| is very small, using fast \"endomorphisms\" derived from D. This is not a complete break.",
+        "supports": "small-discriminant curves such as secp256k1"
+      },
+      {
+        "text": "secp256k1 False -3 = -1 * 3",
+        "supports": "secp256k1 discriminant (table row)"
+      },
+      {
+        "text": "To summarize, there is no evidence of serious problems with either small |D| or large |D|, but the security story is more complicated for small |D|.",
+        "supports": "assessment"
+      }
+    ]
+  },
+  {
+    "id": "valsorda-nist-seeds-bounty-2023",
+    "title": "Announcing a $12k Bounty for the NIST Elliptic Curves Seeds",
+    "authors": "Filippo Valsorda",
+    "publisher": "words.filippo.io",
+    "date": "2023-10-05",
+    "url": "https://words.filippo.io/dispatches/seeds-bounty/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The NIST elliptic curves that power much of modern cryptography were generated in the late ‘90s by hashing seeds provided by the NSA. How were the seeds generated?",
+        "supports": "seed provenance"
+      },
+      {
+        "text": "Do I think those fears are well-founded? No. Koblitz and Menezes make a good argument in A riddle wrapped in an enigma that even with full control over the seed, the NSA would have had to be aware of a class of weak curves so large that it’s not plausible that no one in academia or industry discovered them in 25 years.",
+        "supports": "counter-argument to backdoor fears"
+      },
+      {
+        "text": "They are in the Commercial National Security Algorithm Suite (the successor of Suite B), and are the curves used by the ECDSA X.509 certificates that secure much of the web.",
+        "supports": "P-256 and P-384 importance"
+      },
+      {
+        "text": "The bounty expires if the seeds become publicly known, otherwise it’s valid until announced otherwise on this page.",
+        "supports": "status as of access"
+      }
+    ]
+  },
+  {
+    "id": "nist-sp800-186-2023",
+    "title": "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters (SP 800-186)",
+    "authors": "Lily Chen, Dustin Moody, Karen Randall, Andrew Regenscheid, Angela Robinson",
+    "publisher": "NIST",
+    "date": "2023-02",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Although the specifications for elliptic curves over binary fields are included, these curves are now deprecated. It is strongly recommended to use the other prime curves.",
+        "supports": "binary curves deprecated"
+      },
+      {
+        "text": "A reference for the curve secp256k1 specified in [SEC_2]. This curve is allowed to be used for blockchain-related applications.",
+        "supports": "secp256k1 status at NIST"
+      },
+      {
+        "text": "Specification of new Montgomery and Edwards curves, which are detailed in Elliptic Curves for Security [RFC_7748].",
+        "supports": "Curve25519 family added"
+      }
+    ]
+  },
+  {
+    "id": "nist-fips186-5-2023",
+    "title": "Digital Signature Standard (DSS) (FIPS 186-5)",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2023-02-03",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "FIPS 186-5 approves the use of EdDSA and specifies additional requirements.",
+        "supports": "EdDSA approved"
+      },
+      {
+        "text": "The Digital Signature Algorithm (DSA) is no longer specified in this standard and may only be used to verify previously generated digital signatures.",
+        "supports": "DSA retired for generation"
+      },
+      {
+        "text": "A new secret random number k, 0 < 𝑘𝑘 < 𝑛𝑛, shall be generated prior to the generation of each digital signature for use during the signature generation process.",
+        "supports": "ECDSA per-signature secret requirement (PDF text extraction doubles italic glyphs)"
+      },
+      {
+        "text": "The use of deterministic ECDSA may be desirable for devices that do not have a good source of quality random numbers.",
+        "supports": "deterministic ECDSA rationale"
+      }
+    ]
+  },
+  {
+    "id": "secg-sec2-v2-2010",
+    "title": "SEC 2: Recommended Elliptic Curve Domain Parameters, Version 2.0",
+    "authors": "Certicom Research (Standards for Efficient Cryptography Group)",
+    "publisher": "SECG",
+    "date": "2010-01-27",
+    "url": "https://www.secg.org/sec2-v2.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Here it is generalized to refer also to curves over Fp which possess an efficiently computable endomorphism [GLV01]. The recommended parameters associated with a Koblitz curve were chosen by repeatedly selecting parameters admitting an efficiently computable endomorphism until a prime order curve was found.",
+        "supports": "secp256k1 is a Koblitz (GLV) curve"
+      }
+    ]
+  },
+  {
+    "id": "rfc7748-curves-2016",
+    "title": "Elliptic Curves for Security (RFC 7748)",
+    "authors": "Adam Langley, Mike Hamburg, Sean Turner",
+    "publisher": "IRTF / RFC Editor",
+    "date": "2016-01",
+    "url": "https://www.rfc-editor.org/rfc/rfc7748",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "These curves are intended to operate at the ~128-bit and ~224-bit security level, respectively, and are generated deterministically based on a list of required properties.",
+        "supports": "Curve25519 and Curve448 security levels"
+      }
+    ]
+  },
+  {
+    "id": "rfc8032-eddsa-2017",
+    "title": "Edwards-Curve Digital Signature Algorithm (EdDSA) (RFC 8032)",
+    "authors": "Simon Josefsson, Ilari Liusvaara",
+    "publisher": "IRTF / RFC Editor",
+    "date": "2017-01",
+    "url": "https://www.rfc-editor.org/rfc/rfc8032",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The use of a unique random number for each signature is not required;",
+        "supports": "EdDSA deterministic nonces"
+      },
+      {
+        "text": "EdDSA provides collision resilience, meaning that hash-function collisions do not break this system (only holds for PureEdDSA).",
+        "supports": "EdDSA collision resilience"
+      },
+      {
+        "text": "Ed25519 is intended to operate at around the 128-bit security level and Ed448 at around the 224-bit security level. A sufficiently large quantum computer would be able to break both. Reasonable projections of the abilities of classical computers conclude that Ed25519 is perfectly safe.",
+        "supports": "Ed25519 classical status"
+      }
+    ]
+  },
+  {
+    "id": "mystenlabs-ed25519-unsafe-libs-2022",
+    "title": "ed25519-unsafe-libs: Double Public Key Signing Function Oracle Attack on Ed25519",
+    "authors": "Konstantinos Chalkias et al. (Mysten Labs)",
+    "publisher": "GitHub (MystenLabs)",
+    "date": "2022-06",
+    "url": "https://github.com/MystenLabs/ed25519-unsafe-libs",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "A list of potentially unsafe ed25519 signature libraries that allow a public api where secret and public key can be provided independently as signing function inputs. Misuse of these public apis can result to private key exposure.",
+        "supports": "issue summary"
+      },
+      {
+        "text": "Number of impacted libraries: 45",
+        "supports": "count of affected libraries"
+      },
+      {
+        "text": "Number of libraries that fixed the issue after the announcement: 8",
+        "supports": "count fixed"
+      },
+      {
+        "text": "Of course, this does not mean that all applications with dependencies to these libraries are prone to key exposure attacks; actually, most are probably safe due to usually not publicly exposing the affected api to their users",
+        "supports": "scope caveat"
+      }
+    ]
+  },
+  {
+    "id": "bernstein-lange-nistecc-2016",
+    "title": "Failures in NIST's ECC standards",
+    "authors": "Daniel J. Bernstein, Tanja Lange",
+    "publisher": "cr.yp.to",
+    "date": "2016-01-06",
+    "url": "https://cr.yp.to/newelliptic/nistecc-20160106.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "EdDSA generates r by deterministically hashing a secret together with M , so randomness is not used after key generation.",
+        "supports": "EdDSA design response"
+      },
+      {
+        "text": "many years before poor generation of r revealed the Sony PlayStation 3 ECDSA signing key [26] and Bitcoin secret keys [22].",
+        "supports": "PS3 and Bitcoin nonce failures"
+      },
+      {
+        "text": "demonstrates successful recovery, through timing-based side channels, of a secret key used by OpenSSL’s ECDSA implementation7 for just 6 signatures.",
+        "supports": "side-channel nonce leakage"
+      }
+    ]
+  },
+  {
+    "id": "fail0verflow-ps3-27c3-2010",
+    "title": "Console Hacking 2010: PS3 Epic Fail (27C3 slides)",
+    "authors": "bushing, marcan, segher, sven (fail0verflow)",
+    "publisher": "27th Chaos Communication Congress",
+    "date": "2010-12-29",
+    "url": "https://fahrplan.events.ccc.de/congress/2010/Fahrplan/attachments/1780_27c3_console_hacking_2010.pdf",
+    "kind": "talk",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "It is imperative to have a random m for every signature",
+        "supports": "per-signature randomness requirement as presented"
+      },
+      {
+        "text": "With private keys you can SIGN THINGS",
+        "supports": "consequence: signing key recovered"
+      }
+    ]
+  },
+  {
+    "id": "breitner-heninger-biased-nonces-talk-2022",
+    "title": "Biased Nonce Sense: Lattice attacks against weak ECDSA signatures in cryptocurrencies (GPN20 talk slides)",
+    "authors": "Joachim Breitner (with Nadia Heninger)",
+    "publisher": "Gulaschprogrammiernacht 20",
+    "date": "2022-05-20",
+    "url": "https://www.joachim-breitner.de/publications/BiasedNonces-GPN20-2022-05-20.pdf",
+    "kind": "talk",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Bitcoin, Ethereum, and Ripple all use secp256k1",
+        "supports": "secp256k1 users"
+      },
+      {
+        "text": "Bitcoin: 6000 signatures from 300 keys; 0.008 Bitcoin.",
+        "supports": "biased-nonce key recoveries in Bitcoin"
+      },
+      {
+        "text": "SSH: 80 signatures from 4 keys.",
+        "supports": "biased-nonce key recoveries in SSH"
+      },
+      {
+        "text": "August 11, 2013: Android SecureRandom() vulnerability",
+        "supports": "Android RNG event"
+      }
+    ]
+  },
+  {
+    "id": "bitcoin-org-android-alert-2013",
+    "title": "Android Security Vulnerability",
+    "authors": "bitcoin.org",
+    "publisher": "bitcoin.org",
+    "date": "2013-08-11",
+    "url": "https://bitcoin.org/en/alert/2013-08-11-android",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We recently learned that a component of Android responsible for generating secure random numbers contains critical weaknesses, that render all Android wallets generated to date vulnerable to theft.",
+        "supports": "Android wallet exposure"
+      }
+    ]
+  },
+  {
+    "id": "putty-cve-2024-31497",
+    "title": "PuTTY vulnerability vuln-p521-bias (CVE-2024-31497)",
+    "authors": "Simon Tatham (PuTTY)",
+    "publisher": "PuTTY",
+    "date": "2024-04-15",
+    "url": "https://www.chiark.greenend.org.uk/~sgtatham/putty/wishlist/vuln-p521-bias.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Every version of the PuTTY tools from 0.68 to 0.80 inclusive has a critical vulnerability in the code that generates signatures from ECDSA private keys which use the NIST P521 curve.",
+        "supports": "affected versions"
+      },
+      {
+        "text": "An attacker in possession of a few dozen signed messages and the public key has enough information to recover the private key",
+        "supports": "consequence"
+      },
+      {
+        "text": "(last revision of this bug record was at 2024-04-15 20:49:32 +0100)",
+        "supports": "date"
+      }
+    ]
+  },
+  {
+    "id": "tpm-fail-2019",
+    "title": "TPM-FAIL: TPM meets Timing and Lattice Attacks",
+    "authors": "Daniel Moghimi, Berk Sunar, Thomas Eisenbarth, Nadia Heninger",
+    "publisher": "tpm.fail",
+    "date": "2019-11",
+    "url": "https://tpm.fail/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we show how this information allows an attacker to recover 256-bit private keys from digital signature schemes based on elliptic curves.",
+        "supports": "TPM ECDSA key recovery"
+      },
+      {
+        "text": "The STMicroelectronics TPM chip is Common Criteria certified at EAL4+ for the TPM protection profiles and FIPS 140-2 certified at level 2, while the Intel TPM is certified according to FIPS 140-2.",
+        "supports": "certified products affected"
+      }
+    ]
+  },
+  {
+    "id": "minerva-2019",
+    "title": "Minerva: The curse of ECDSA nonces",
+    "authors": "Jan Jancar, Vladimir Sedlacek, Petr Svenda, Marek Sys (CRoCS, Masaryk University)",
+    "publisher": "minerva.crocs.fi.muni.cz",
+    "date": "2019-10",
+    "url": "https://minerva.crocs.fi.muni.cz/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "nonce is enough for full recovery of the private key used after observing a few hundreds to a few thousands of signatures",
+        "supports": "Minerva headline"
+      }
+    ]
+  },
+  {
+    "id": "bip360-p2mr",
+    "title": "BIP 360: Pay-to-Merkle-Root (P2MR)",
+    "authors": "Hunter Beast, Ethan Heilman, Isabel Foxen Duke",
+    "publisher": "Bitcoin Improvement Proposals (GitHub bitcoin/bips)",
+    "date": "2024-12-18",
+    "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Bitcoin outputs are generally vulnerable to short exposure attacks, as most Bitcoin transactions require revealing the associated public key when spending.",
+        "supports": "public key revealed at spend"
+      },
+      {
+        "text": "P2PK outputs (e.g. Satoshi's coins, CPU miners)",
+        "supports": "exposed output class"
+      },
+      {
+        "text": "Taproot outputs (starts with bc1p)",
+        "supports": "exposed output class"
+      },
+      {
+        "text": "Funds in P2PKH, P2SH, P2WPKH, P2WSH, and P2MR outputs can become vulnerable to long exposure quantum attacks anytime their script reveals a public key.",
+        "supports": "reuse exposes hashed outputs"
+      },
+      {
+        "text": "The derivation of private keys from public keys in elliptic curve cryptography (ECC), made possible by solving the discrete logarithm problem (DLP).",
+        "supports": "threat defined as solving DLP"
+      }
+    ]
+  },
+  {
+    "id": "ethereum-yellow-paper-2025",
+    "title": "Ethereum: A Secure Decentralised Generalised Transaction Ledger (Shanghai version efc5f9a)",
+    "authors": "Gavin Wood et al.",
+    "publisher": "ethereum.github.io",
+    "date": "2025-02-04",
+    "url": "https://ethereum.github.io/yellowpaper/paper.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Transactions are signed using recoverable ECDSA signatures. This method utilises the SECP-256k1 curve",
+        "supports": "Ethereum uses secp256k1 with public-key-recoverable signatures"
+      },
+      {
+        "text": "Appendix F specifies the function, S, which maps transactions to the sender, and happens through the ECDSA of the SECP-256k1 curve",
+        "supports": "Ethereum transaction authorization rests on secp256k1 ECDSA."
+      },
+      {
+        "text": "the Keccak-256 hash function (as per version 3 of the winning entry to the SHA-3 contest by Bertoni et al. [2011], rather than the final SHA-3 specification)",
+        "supports": "Ethereum hashing is Keccak-256, not FIPS 202 SHA3-256."
+      }
+    ]
+  },
+  {
+    "id": "stevens-shattered-2017",
+    "title": "The first collision for full SHA-1",
+    "authors": "Marc Stevens, Elie Bursztein, Pierre Karpman, Ange Albertini, Yarik Markov",
+    "publisher": "CRYPTO 2017 (CWI Amsterdam and Google Research)",
+    "date": "2017-02-23",
+    "url": "https://www.marc-stevens.nl/research/papers/SBKAM17-SHAttered.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In total the computational effort spent is equivalent to 2^63.1 SHA-1 compressions and took approximately 6 500 CPU years and 100 GPU years.",
+        "supports": "Total compute for the first full SHA-1 collision (exponent is a superscript in the PDF, rendered here with ^)."
+      },
+      {
+        "text": "it is still more than 100 000 times faster than a brute force search.",
+        "supports": "Speedup of SHAttered over generic collision search."
+      },
+      {
+        "text": "finding an actual collision has seemed to be impractical for the past eleven years due to the high complexity and computational cost of the attack.",
+        "supports": "Source-stated gap between the 2005 theoretical attack and the 2017 practical collision."
+      },
+      {
+        "text": "Despite its deprecation, SHA-1 remains widely used in 2017 for document and TLS certificate signatures, and also in many software such as the GIT versioning system for integrity and backup purposes.",
+        "supports": "SHA-1 deployment at the time of the first collision."
+      },
+      {
+        "text": "SHA-1 is a widely used 1995 NIST cryptographic hash function standard that was officially deprecated by NIST in 2011 due to fundamental security weaknesses demonstrated in various analyses and theoretical attacks.",
+        "supports": "SHA-1 standardized 1995, deprecated by NIST 2011."
+      },
+      {
+        "text": "a team led again by Wang et al. [42] presented in 2005 the very first theoretical collision attack on SHA-1 that is faster than brute-force.",
+        "supports": "2005 first theoretical SHA-1 collision attack."
+      },
+      {
+        "text": "In 2013, building on these advances and a novel rigorous framework for analyzing SHA-1, the current best collision attack on full SHA-1 was presented by Stevens [36] with an estimated cost of 2^61 calls to the SHA-1 compression function.",
+        "supports": "2013 best SHA-1 collision estimate (exponent rendered with ^)."
+      },
+      {
+        "text": "Schneier [32] in 2012, when he estimated the cost of a SHA-1 collision attack to be around US$ 700 K in 2015, down to about US$ 173 K in 2018",
+        "supports": "Pre-2017 projections of SHA-1 collision cost."
+      },
+      {
+        "text": "Based on this attack, the authors projected that a collision attack on SHA-1 may cost between US$ 75 K and US$ 120 K by renting GPU computing time on Amazon EC2 [33] using spot-instances",
+        "supports": "2015 projection after the freestart collision."
+      },
+      {
+        "text": "These new projections had almost immediate effect when CABForum Ballot 152 to extend issuance of SHA-1 based HTTPS certificates was withdrawn [11], and SHA-1 was deprecated for digital signatures in the IETF’s TLS protocol specification version 1.3.",
+        "supports": "Policy reaction to the 2015 freestart projections."
+      },
+      {
+        "text": "certificates for other TLS applications including up to 10% of credit card payment systems [40].",
+        "supports": "SHA-1 residual use in payment-terminal TLS in 2017."
+      },
+      {
+        "text": "Assuming thusly an effort of 100 device years, and a typical spot price of US$ 0.5 per hour, the overall cost would be of US$ 110 K.",
+        "supports": "Estimated cloud rental cost of the second (GPU) phase of SHAttered."
+      },
+      {
+        "text": "A project MD5CRK that attempted to find a collision by brute force was halted early in 2004, when a team of researchers led by Xiaoyun Wang [43] demonstrated collisions for MD5",
+        "supports": "2004 MD5 collisions ended brute-force effort."
+      }
+    ]
+  },
+  {
+    "id": "google-shattered-blog-2017",
+    "title": "Announcing the first SHA1 collision",
+    "authors": "Marc Stevens, Elie Bursztein, Pierre Karpman, Ange Albertini, Yarik Markov, Alex Petit Bianco, Clement Baisse",
+    "publisher": "Google Online Security Blog",
+    "date": "2017-02-23",
+    "url": "https://security.googleblog.com/2017/02/announcing-first-sha1-collision.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Nine quintillion (9,223,372,036,854,775,808) SHA1 computations in total",
+        "supports": "Total SHA-1 computations for SHAttered."
+      },
+      {
+        "text": "6,500 years of CPU computation to complete the attack first phase",
+        "supports": "CPU-years for SHAttered phase 1."
+      },
+      {
+        "text": "110 years of GPU computation to complete the second phase",
+        "supports": "GPU-years for SHAttered phase 2 (paper says about 100)."
+      },
+      {
+        "text": "While those numbers seem very large, the SHA-1 shattered attack is still more than 100,000 times faster than a brute force attack which remains impractical.",
+        "supports": "Speedup over brute force."
+      },
+      {
+        "text": "Following Google’s vulnerability disclosure policy, we will wait 90 days before releasing code that allows anyone to create a pair of PDFs that hash to the same SHA-1 sum given two distinct images with some pre-conditions.",
+        "supports": "90-day delay on releasing attack code."
+      },
+      {
+        "text": "In order to prevent this attack from active use, we’ve added protections for Gmail and GSuite users that detects our PDF collision technique.",
+        "supports": "Deployed detection after disclosure."
+      },
+      {
+        "text": "As early as 2014, the Chrome team announced that they would gradually phase out using SHA-1.",
+        "supports": "Chrome SHA-1 phase-out began 2014."
+      }
+    ]
+  },
+  {
+    "id": "leurent-peyrin-shambles-2020",
+    "title": "SHA-1 is a Shambles: First Chosen-Prefix Collision on SHA-1 and Application to the PGP Web of Trust",
+    "authors": "Gaëtan Leurent, Thomas Peyrin",
+    "publisher": "29th USENIX Security Symposium",
+    "date": "2020-08-12",
+    "url": "https://www.usenix.org/system/files/sec20-leurent.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "When renting cheap GPUs, this translates to a cost of US$ 11k for a collision, and US$ 45k for a chosen-prefix collision, within the means of academic researchers.",
+        "supports": "2020 cost of SHA-1 identical-prefix and chosen-prefix collisions."
+      },
+      {
+        "text": "Our actual attack required two months of computations using 900 Nvidia GTX 1060 GPUs.",
+        "supports": "Compute used for the first SHA-1 chosen-prefix collision."
+      },
+      {
+        "text": "Therefore, the same attacks that have been practical on MD5 since 2009 are now practical on SHA-1.",
+        "supports": "SHA-1 reaches MD5's 2009 break level in 2020."
+      },
+      {
+        "text": "In particular, chosen-prefix collisions can break signature schemes and handshake security in secure channel protocols (TLS, SSH), if generated extremely quickly.",
+        "supports": "Consequences of chosen-prefix collisions."
+      },
+      {
+        "text": "This proves that SHA-1 signatures now offer virtually no security in practice.",
+        "supports": "Authors' impact conclusion."
+      },
+      {
+        "text": "Cost analysis. We paid US$ 75.6k for our computation, but the cost could be as low as US$ 50k with currently lower GPU prices and less idle time.",
+        "supports": "Actual money spent on the computation."
+      },
+      {
+        "text": "We estimate that a PS3 cluster (as used by Stevens et al. [27], and as deployed by the US army3 ) could have implemented this attack for a cost of a few million dollars in 2010, when SHA-1 was still the most widely used hash function.",
+        "supports": "Counterfactual: a well-resourced actor could have done this around 2010."
+      },
+      {
+        "text": "we estimate that it should cost less than US$ 10k to generate a SHA-1 chosen-prefix collision by 2025.",
+        "supports": "Projected 2025 cost."
+      }
+    ]
+  },
+  {
+    "id": "leurent-peyrin-shambles-site-2020",
+    "title": "SHA-1 is a Shambles (project site)",
+    "authors": "Gaëtan Leurent, Thomas Peyrin",
+    "publisher": "sha-mbles.github.io",
+    "date": "2020-01",
+    "url": "https://sha-mbles.github.io/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We have computed the very first chosen-prefix collision for SHA-1. In a nutshell, this means a complete and practical break of the SHA-1 hash function, with dangerous practical implications if you are still using this hash function.",
+        "supports": "Headline claim."
+      },
+      {
+        "text": "To put it in another way: all attacks that are practical on MD5 are now also practical on SHA-1.",
+        "supports": "Equivalence with MD5."
+      },
+      {
+        "text": "As a side result, this shows that it now costs less than 100k USD to break cryptography with a security level of 64 bits",
+        "supports": "Cost of 64-bit security in 2020."
+      },
+      {
+        "text": "The issue is tracked with CVE number CVE-2019-14855. A countermeasure",
+        "supports": "GnuPG CVE."
+      },
+      {
+        "text": "included in GnuPG version 2.2.18 (released on the 25th of November 2019): SHA-1-based identity signatures created after 2019-01-19 are now considered invalid.",
+        "supports": "GnuPG mitigation date."
+      },
+      {
+        "text": "After publication of our results, it was pointed that SHA-1 remained used in DNSSEC, with 18% of TLDs using SHA-1 signatures.",
+        "supports": "DNSSEC SHA-1 exposure in 2020."
+      },
+      {
+        "text": "Even if actual usage is low (in the order of 1%), the fact that SHA-1 is allowed threatens the security because a meet-in-the-middle attacker will downgrade the connection to SHA-1.",
+        "supports": "Downgrade risk where SHA-1 is merely allowed."
+      },
+      {
+        "text": "SHA-1 has been broken for 15 years, so there is no good reason to use this hash function in modern security software.",
+        "supports": "Source-stated age of the SHA-1 break."
+      },
+      {
+        "text": "By renting a GPU cluster online, the entire chosen-prefix collision attack on SHA-1 costed us about 75k USD.",
+        "supports": "Actual cost."
+      },
+      {
+        "text": "As a side note, a classical collision for SHA-1 now costs just about 11k USD.",
+        "supports": "Identical-prefix collision cost."
+      }
+    ]
+  },
+  {
+    "id": "leurent-peyrin-shambles-eprint-2020",
+    "title": "SHA-1 is a Shambles - First Chosen-Prefix Collision on SHA-1 and Application to the PGP Web of Trust (ePrint 2020/014)",
+    "authors": "Gaëtan Leurent, Thomas Peyrin",
+    "publisher": "IACR Cryptology ePrint Archive",
+    "date": "2020-01-07",
+    "url": "https://eprint.iacr.org/2020/014",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "2020-01-07: received",
+        "supports": "Public release date of the Shambles paper."
+      }
+    ]
+  },
+  {
+    "id": "ietf-rfc6151-2011",
+    "title": "Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms (RFC 6151)",
+    "authors": "Sean Turner, Lily Chen",
+    "publisher": "IETF",
+    "date": "2011-03",
+    "url": "https://www.rfc-editor.org/rfc/rfc6151.txt",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "MD5 is no longer acceptable where collision resistance is required such as digital signatures. It is not urgent to stop using MD5 in other ways, such as HMAC-MD5; however, since MD5 must not be used for digital signatures, new protocol designs should not employ HMAC-MD5.",
+        "supports": "MD5 status split by use."
+      },
+      {
+        "text": "Pseudo-collisions for the compress function of MD5 were first described in 1993 [denBBO1993]. In 1996, [DOB1995] demonstrated a collision pair for the MD5 compression function with a chosen initial value.",
+        "supports": "1993 and 1996 early MD5 results."
+      },
+      {
+        "text": "The first paper that demonstrated two collision pairs for MD5 was published in 2004 [WFLY2004]. The detailed attack techniques for MD5 were published at EUROCRYPT 2005 [WAYU2005].",
+        "supports": "2004 and 2005 MD5 collisions."
+      },
+      {
+        "text": "The attacks presented in [KLIM2006] can find MD5 collision in about one minute on a standard notebook PC (Intel Pentium, 1.6GHz). [STEV2007] claims that it takes 10 seconds or less on a 2.6Ghz Pentium4 to find collisions.",
+        "supports": "MD5 collisions became seconds-to-minutes on a PC by 2006 and 2007."
+      },
+      {
+        "text": "Even though the best result can find a pre-image attack of MD5 faster than exhaustive search, as presented in [SAAO2009], the complexity 2^123.4 is still pretty high.",
+        "supports": "MD5 preimage resistance still holds in practice."
+      },
+      {
+        "text": "The attacks on HMAC-MD5 do not seem to indicate a practical vulnerability when used as a message authentication code.",
+        "supports": "HMAC-MD5 status."
+      },
+      {
+        "text": "MD5 was published in 1992 as an Informational RFC.",
+        "supports": "MD5 introduction date."
+      }
+    ]
+  },
+  {
+    "id": "ietf-rfc2104-1997",
+    "title": "HMAC: Keyed-Hashing for Message Authentication (RFC 2104)",
+    "authors": "Hugo Krawczyk, Mihir Bellare, Ran Canetti",
+    "publisher": "IETF",
+    "date": "1997-02",
+    "url": "https://www.rfc-editor.org/rfc/rfc2104.txt",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This attack and other currently known weaknesses of MD5 do not compromise the use of MD5 within HMAC as specified in this document (see [Dobb]);",
+        "supports": "Early MD5 weaknesses did not affect HMAC-MD5."
+      },
+      {
+        "text": "The strongest attack known against HMAC is based on the frequency of collisions for the hash function H (\"birthday attack\") [PV,BCK2], and is totally impractical for minimally reasonable hash functions.",
+        "supports": "HMAC's exposure to collisions is limited because the key is secret."
+      },
+      {
+        "text": "Such a discovery would determine the immediate replacement of the function H (the effects of such failure would be far more severe for the traditional uses of H in the context of digital signatures, public key certificates, etc.).",
+        "supports": "Collision weaknesses hurt signatures and certificates more than HMAC."
+      }
+    ]
+  },
+  {
+    "id": "ietf-rfc4270-2005",
+    "title": "Attacks on Cryptographic Hashes in Internet Protocols (RFC 4270)",
+    "authors": "Paul Hoffman, Bruce Schneier",
+    "publisher": "IETF",
+    "date": "2005-11",
+    "url": "https://www.rfc-editor.org/rfc/rfc4270.txt",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "A \"collision attack\" allows an attacker to find two messages M1 and M2 that have the same hash value in fewer than 2^(L/2) attempts.",
+        "supports": "Definition of a collision attack."
+      },
+      {
+        "text": "A \"second-preimage attack\" allows an attacker who has a desired message M1 to find another message M2 that has the same hash value in fewer than 2^L attempts.",
+        "supports": "Definition of a second-preimage attack."
+      },
+      {
+        "text": "significant first- and second-preimage attacks on a hash algorithm would be much more devastating in the real world than collision attacks",
+        "supports": "Preimage breaks are worse than collision breaks."
+      },
+      {
+        "text": "Of the above methods, only the first two are affected by collision attacks, and even then, only in limited circumstances.",
+        "supports": "Only signatures on messages and certificates are affected by collisions, among the listed uses."
+      },
+      {
+        "text": "In message authentication with shared secrets, the fact that the secret is known to both parties is also believed to prevent any sensible attack. All key derivation functions in IETF protocols take random input from both parties, so the attacker has no way of structuring the hashed message.",
+        "supports": "MACs and KDFs not threatened by collisions."
+      },
+      {
+        "text": "In summer 2004, a team of researchers showed concrete evidence that the MD5 hash algorithm was susceptible to collision attacks [MD5-attack].",
+        "supports": "2004 MD5 collisions."
+      },
+      {
+        "text": "another researcher showed a faster method for finding MD5 collisions (eight hours on a 1.6-GHz computer) [MD5-faster].",
+        "supports": "Early 2005 MD5 collision speed."
+      }
+    ]
+  },
+  {
+    "id": "nist-sp800-107r1-2012",
+    "title": "Recommendation for Applications Using Approved Hash Algorithms (SP 800-107 Revision 1)",
+    "authors": "Quynh Dang",
+    "publisher": "NIST",
+    "date": "2012-08",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-107r1.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The expected collision-resistance strength of a hash function is half the length of the hash value produced by that hash function, i.e., for an L-bit hash function, the expected security strength for collision resistance is L/2 bits.",
+        "supports": "Collision resistance strength L/2."
+      },
+      {
+        "text": "The expected preimage-resistance strength of a hash function is the length of the hash value produced by that hash function, i.e., for an L-bit hash function, the expected security strength for preimage resistance is L bits.",
+        "supports": "Preimage resistance strength L."
+      },
+      {
+        "text": "For instance, the security strength of a hash function for digital signatures is defined as its collision resistance strength, because digital signatures require both collision resistance and second preimage resistance from the hash function",
+        "supports": "Signatures depend on collision resistance."
+      },
+      {
+        "text": "On the other hand, SHA-1 does provide the 112 bits of preimage resistance that is needed to achieve the 112-bit security strength for HMAC.",
+        "supports": "HMAC depends on preimage-type strength, not collision resistance."
+      },
+      {
+        "text": "The security strength provided by the HMAC algorithm depends on the security strength of the HMAC key, the underlying hash algorithm and the length of the MacTag.",
+        "supports": "HMAC strength factors."
+      }
+    ]
+  },
+  {
+    "id": "nist-sha1-retire-2022",
+    "title": "NIST Retires SHA-1 Cryptographic Algorithm",
+    "authors": "NIST",
+    "publisher": "NIST News",
+    "date": "2022-12-15",
+    "url": "https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST is announcing that SHA-1 should be phased out by Dec. 31, 2030, in favor of the more secure SHA-2 and SHA-3 groups of algorithms.",
+        "supports": "Retirement deadline."
+      },
+      {
+        "text": "SHA-1, whose initials stand for “secure hash algorithm,” has been in use since 1995 as part of the Federal Information Processing Standard (FIPS) 180-1.",
+        "supports": "SHA-1 introduced 1995."
+      },
+      {
+        "text": "“Modules that still use SHA-1 after 2030 will not be permitted for purchase by the federal government,” Celi said.",
+        "supports": "Procurement consequence."
+      },
+      {
+        "text": "Publish FIPS 180-5 (a revision of FIPS 180) to remove the SHA-1 specification.",
+        "supports": "Planned standard change."
+      }
+    ]
+  },
+  {
+    "id": "nist-hash-policy",
+    "title": "NIST Policy on Hash Functions",
+    "authors": "NIST Computer Security Resource Center",
+    "publisher": "NIST",
+    "date": "2022-12-15",
+    "url": "https://csrc.nist.gov/projects/hash-functions/nist-policy-on-hash-functions",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "After 12/31/2030, any FIPS 140 validated cryptographic module that has SHA-1 as an approved algorithm will be moved to the historical list.",
+        "supports": "2030 cutoff."
+      },
+      {
+        "text": "Federal agencies may use SHA-1 for the following applications: verifying old digital signatures and time stamps, generating and verifying hash-based message authentication codes (HMACs), key derivation functions (KDFs), and random bit/number generation.",
+        "supports": "Uses that do not need collision resistance stayed allowed."
+      },
+      {
+        "text": "Federal agencies should stop using SHA-1 for digital signatures, digital time stamping and other applications that require collision resistance as soon as practical, and must use the SHA-2 family of hash functions for these applications after 2010.",
+        "supports": "2006 policy: SHA-2 required for signatures after 2010."
+      },
+      {
+        "text": "Currently there is no need to transition applications from SHA-2 to SHA-3.",
+        "supports": "SHA-2 status (2015 policy)."
+      }
+    ]
+  },
+  {
+    "id": "stevens-rogue-ca-2008",
+    "title": "MD5 considered harmful today: Creating a rogue CA certificate",
+    "authors": "Alexander Sotirov, Marc Stevens, Jacob Appelbaum, Arjen Lenstra, David Molnar, Dag Arne Osvik, Benne de Weger",
+    "publisher": "25th Chaos Communication Congress; TU/e HashClash project page",
+    "date": "2008-12-30",
+    "url": "https://www.win.tue.nl/hashclash/rogue-ca/",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "As a proof of concept we executed a practical attack scenario and successfully created a rogue Certification Authority (CA) certificate trusted by all common web browsers.",
+        "supports": "Rogue CA outcome."
+      },
+      {
+        "text": "This certificate allows us to impersonate any website on the Internet, including banking and e-commerce sites secured using the HTTPS protocol.",
+        "supports": "Consequence."
+      },
+      {
+        "text": "We had more than 200 PS3s at our disposal",
+        "supports": "Compute used (PlayStation 3 cluster)."
+      },
+      {
+        "text": "The birthdaying takes about 18 hours on the 200 PS3s using 30GB of memory that was equally divided over the PS3s.",
+        "supports": "Headline compute time."
+      },
+      {
+        "text": "In total, we spent USD 657 on purchasing certificates for this project.",
+        "supports": "Money spent on certificates."
+      },
+      {
+        "text": "Out of the 30,000 certificates we collected, about 9,000 were signed using MD5, and 97% of those were issued by RapidSSL.",
+        "supports": "MD5 still in CA use in 2008."
+      },
+      {
+        "text": "This work was presented on December 30, 2008 at the 25th Annual",
+        "supports": "Presentation date."
+      },
+      {
+        "text": "We have discontinued using MD5 when we issue RapidSSL certificates",
+        "supports": "Verisign response quoted on the page (added Dec. 31, 2008)."
+      },
+      {
+        "text": "It was quite surprising that so many CAs are still using MD5, considering that MD5 has been known to be insecure since the first collisions were presented in 2004.",
+        "supports": "Four-year lag between first collisions and CA abandonment."
+      }
+    ]
+  },
+  {
+    "id": "stevens-lenstra-deweger-cpc-2007",
+    "title": "Chosen-prefix Collisions for MD5 and Colliding X.509 Certificates for Different Identities",
+    "authors": "Marc Stevens, Arjen Lenstra, Benne de Weger",
+    "publisher": "EUROCRYPT 2007, LNCS 4515",
+    "date": "2007",
+    "url": "https://www.marc-stevens.nl/research/papers/EC07-SLdW.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "at an approximate expected cost of 2^50 calls to the MD5 compression function, for any two chosen message prefixes",
+        "supports": "Chosen-prefix MD5 cost (exponent superscript rendered with ^)."
+      },
+      {
+        "text": "we constructed two MD5 based X.509 certificates with identical signatures but different public keys and different Distinguished Name fields",
+        "supports": "Colliding certificates for different identities."
+      },
+      {
+        "text": "In March 2005 we showed how Xiaoyun Wang’s ability [17] to quickly construct random collisions for the MD5 hash function could be used to construct two different valid and unsuspicious X.509 certificates with identical digital signatures",
+        "supports": "March 2005 colliding certificates (same identity)."
+      }
+    ]
+  },
+  {
+    "id": "cwi-flame-2012",
+    "title": "CWI cryptanalyst discovers new cryptographic attack variant in Flame spy malware",
+    "authors": "Centrum Wiskunde & Informatica (Marc Stevens)",
+    "publisher": "CWI",
+    "date": "2012-06-07",
+    "url": "https://www.cwi.nl/en/news/2012/cwi-cryptanalist-discovers-new-cryptographic-attack-variant-in-flame-spy-malware/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "“Flame uses a completely new variant of a ‘chosen prefix collision attack’ to impersonate a legitimate security update from Microsoft. The design of this new variant required world-class cryptanalysis,” says Marc Stevens.",
+        "supports": "Flame used an unknown MD5 chosen-prefix variant."
+      },
+      {
+        "text": "The spy malware Flame (aka Flamer aka sKyWIper), whose discovery was announced on May 28 2012 by Kaspersky Lab, CrySys and the Iranian CERT [1], fulfills a long standing nightmare for security engineers: it is able to mask itself as a valid Windows Update",
+        "supports": "Flame discovery date and consequence."
+      },
+      {
+        "text": "Our demonstration convinced Microsoft and various governments to raise the security standards for Certification Authorities, by disallowing the use of MD5-based signatures effective 15 January 2009 [6].",
+        "supports": "MD5 disallowed for CA signatures from 2009-01-15."
+      },
+      {
+        "text": "As apparently the Flame collision attack was executed in February 2010, it now turns out they did not; this has been an important oversight.",
+        "supports": "Flame collision computed around February 2010."
+      },
+      {
+        "text": "This attack avenue was essentially open to any knowledgeable attackers since June 2009, when, under the belief that MD5-based signatures had indeed been disallowed, we made the program sources for a chosen-prefix collision attack publicly available.",
+        "supports": "Public chosen-prefix code from June 2009."
+      },
+      {
+        "text": "Therefore it is not unreasonable to assume that the particular chosen-prefix collision attack variant underlying Flame had already been in development before June 2009.",
+        "supports": "Private capability predates public tooling."
+      }
+    ]
+  },
+  {
+    "id": "fillinger-stevens-flame-2015",
+    "title": "Reverse-engineering of the cryptanalytic attack used in the Flame super-malware",
+    "authors": "Max Fillinger, Marc Stevens",
+    "publisher": "ASIACRYPT 2015, LNCS 9453",
+    "date": "2015",
+    "url": "https://www.marc-stevens.nl/research/papers/AC15-FS.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In May 2012, a highly advanced malware for espionage dubbed Flame was found targeting the Middle-East. As it turned out, it used a forged signature to infect Windows machines by MITM-ing Windows Update.",
+        "supports": "Flame consequence."
+      },
+      {
+        "text": "As it allegedly was developed by some nation-state(s) [WP12, Kas12, Cry12], we discuss potential insights to their cryptanalytic knowledge and capabilities.",
+        "supports": "Attribution to nation-state capability."
+      }
+    ]
+  },
+  {
+    "id": "microsoft-advisory-2718704-2012",
+    "title": "Microsoft Security Advisory 2718704: Unauthorized Digital Certificates Could Allow Spoofing",
+    "authors": "Microsoft",
+    "publisher": "Microsoft",
+    "date": "2012-06-03",
+    "url": "https://learn.microsoft.com/en-us/security-updates/securityadvisories/2012/2718704",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Microsoft is aware of active attacks using unauthorized digital certificates derived from a Microsoft Certificate Authority.",
+        "supports": "Active exploitation."
+      },
+      {
+        "text": "This issue affects all supported releases of Microsoft Windows.",
+        "supports": "Scope."
+      }
+    ]
+  },
+  {
+    "id": "microsoft-advisory-2862973-2013",
+    "title": "Microsoft Security Advisory 2862973: Update for Deprecation of MD5 Hashing Algorithm for Microsoft Root Certificate Program",
+    "authors": "Microsoft",
+    "publisher": "Microsoft",
+    "date": "2013-08-13",
+    "url": "https://learn.microsoft.com/en-us/security-updates/SecurityAdvisories/2014/2862973",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Usage of MD5 hash algorithm in certificates could allow an attacker to spoof content, perform phishing attacks, or perform man-in-the-middle attacks.",
+        "supports": "Consequence."
+      },
+      {
+        "text": "Microsoft released this update via Microsoft Update on February 11, 2014.",
+        "supports": "Broad rollout date."
+      },
+      {
+        "text": "Published: August 13, 2013 | Updated: June 10, 2014",
+        "supports": "Advisory dates."
+      }
+    ]
+  },
+  {
+    "id": "microsoft-advisory-2880823-2013",
+    "title": "Microsoft Security Advisory 2880823: Deprecation of SHA-1 Hashing Algorithm for Microsoft Root Certificate Program",
+    "authors": "Microsoft",
+    "publisher": "Microsoft",
+    "date": "2013-11-12",
+    "url": "https://learn.microsoft.com/en-us/security-updates/SecurityAdvisories/2016/2880823",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The new policy will no longer allow root certificate authorities to issue X.509 certificates using the SHA-1 hashing algorithm for the purposes of SSL and code signing after January 1, 2016.",
+        "supports": "Microsoft root program SHA-1 cutoff."
+      }
+    ]
+  },
+  {
+    "id": "microsoft-advisory-4010323-2017",
+    "title": "Microsoft Security Advisory 4010323: Deprecation of SHA-1 for SSL/TLS Certificates in Microsoft Edge and Internet Explorer 11",
+    "authors": "Microsoft",
+    "publisher": "Microsoft",
+    "date": "2017-05-09",
+    "url": "https://learn.microsoft.com/en-us/security-updates/securityadvisories/2017/4010323",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Beginning May 9, 2017, Microsoft released updates to Microsoft Edge and Internet Explorer 11 to block sites that are protected with a SHA-1 certificate from loading and to display an invalid certificate warning.",
+        "supports": "Edge/IE11 block date."
+      }
+    ]
+  },
+  {
+    "id": "google-chrome-sha1-2016",
+    "title": "SHA-1 Certificates in Chrome",
+    "authors": "Andrew Whalley",
+    "publisher": "Google Online Security Blog",
+    "date": "2016-11-16",
+    "url": "https://security.googleblog.com/2016/11/sha-1-certificates-in-chrome.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We are planning to remove support for SHA-1 certificates in Chrome 56, which will be released to the stable channel around the end of January 2017.",
+        "supports": "Chrome 56 removal."
+      },
+      {
+        "text": "The SHA-1 cryptographic hash algorithm first showed signs of weakness over eleven years ago and recent research points to the imminent possibility of attacks that could directly impact the integrity of the Web PKI.",
+        "supports": "Source-stated lag."
+      }
+    ]
+  },
+  {
+    "id": "mozilla-end-of-sha1-2017",
+    "title": "The end of SHA-1 on the Public Web",
+    "authors": "Mozilla Security Team",
+    "publisher": "Mozilla Security Blog",
+    "date": "2017-02-23",
+    "url": "https://blog.mozilla.org/security/2017/02/23/the-end-of-sha-1-on-the-public-web/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "As announced last fall, we’ve been disabling SHA-1 for increasing numbers of Firefox users since the release of Firefox 51 using a gradual phase-in technique. Tomorrow, this deprecation policy will reach all Firefox users. It is enabled by default in Firefox 52.",
+        "supports": "Firefox 51 to 52 rollout."
+      },
+      {
+        "text": "Phasing out SHA-1 in Firefox will affect people accessing websites that have not yet migrated to SHA-2 certificates, well under 0.1% of Web traffic.",
+        "supports": "Residual SHA-1 traffic share in Feb 2017."
+      }
+    ]
+  },
+  {
+    "id": "cabforum-ballot118-2014",
+    "title": "Ballot 118 - SHA-1 Sunset (passed)",
+    "authors": "CA/Browser Forum",
+    "publisher": "CA/Browser Forum",
+    "date": "2014-10-16",
+    "url": "https://cabforum.org/2014/10/16/ballot-118-sha-1-sunset-passed/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Effective 1 January 2016, CAs MUST NOT issue any new Subscriber certificates or Subordinate CA certificates using the SHA-1 hash algorithm.",
+        "supports": "Public CA SHA-1 issuance end."
+      },
+      {
+        "text": "Voting on Ballot 118 – SHA-1 Sunset closed on 16 October 2014.",
+        "supports": "Ballot date."
+      }
+    ]
+  },
+  {
+    "id": "schneier-sha1-broken-2005",
+    "title": "SHA-1 Broken",
+    "authors": "Bruce Schneier",
+    "publisher": "Schneier on Security",
+    "date": "2005-02-15",
+    "url": "https://www.schneier.com/blog/archives/2005/02/sha1_broken.html",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The research team of Xiaoyun Wang, Yiqun Lisa Yin, and Hongbo Yu (mostly from Shandong University in China) have been quietly circulating a paper describing their results:",
+        "supports": "Team identity."
+      },
+      {
+        "text": "collisions in the the full SHA-1 in 2**69 hash operations, much less than the brute-force attack of 2**80 operations based on the hash length.",
+        "supports": "2^69 theoretical attack (verbatim including source's doubled word)."
+      }
+    ]
+  },
+  {
+    "id": "wang-md5-collisions-eprint-2004",
+    "title": "Collisions for Hash Functions MD4, MD5, HAVAL-128 and RIPEMD (ePrint 2004/199)",
+    "authors": "Xiaoyun Wang, Dengguo Feng, Xuejia Lai, Hongbo Yu",
+    "publisher": "IACR Cryptology ePrint Archive",
+    "date": "2004-08-16",
+    "url": "https://eprint.iacr.org/2004/199",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "2004-08-16: received",
+        "supports": "Public date of the first MD5 collisions."
+      }
+    ]
+  },
+  {
+    "id": "stevens-karpman-peyrin-freestart-2015",
+    "title": "Freestart collision for full SHA-1 (ePrint 2015/967; EUROCRYPT 2016)",
+    "authors": "Marc Stevens, Pierre Karpman, Thomas Peyrin",
+    "publisher": "IACR Cryptology ePrint Archive",
+    "date": "2015-10-09",
+    "url": "https://eprint.iacr.org/2015/967",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This is the first practical break of the full SHA-1, reaching all 80 out of 80 steps.",
+        "supports": "Freestart milestone."
+      },
+      {
+        "text": "Only 10 days of computation on a 64-GPU cluster were necessary to perform this attack",
+        "supports": "Compute."
+      },
+      {
+        "text": "Freestart collisions do not directly imply a collision for the full hash function.",
+        "supports": "Limitation."
+      },
+      {
+        "text": "We therefore recommend the industry, in particular Internet browser vendors and Certification Authorities, to retract SHA-1 quickly.",
+        "supports": "Recommendation."
+      }
+    ]
+  },
+  {
+    "id": "git-hash-function-transition",
+    "title": "hash-function-transition: Git hash function transition",
+    "authors": "Git project",
+    "publisher": "git-scm.com (last updated in Git 2.55.0)",
+    "date": "2026",
+    "url": "https://git-scm.com/docs/hash-function-transition",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Git v2.13.0 and later subsequently moved to a hardened SHA-1 implementation by default, which isn’t vulnerable to the SHAttered attack, but SHA-1 is still weak.",
+        "supports": "Git hardening."
+      },
+      {
+        "text": "If SHA-1 and its variants were to be truly broken, Git’s hash function could not be considered cryptographically secure any more.",
+        "supports": "Consequence of a SHA-1 break for Git."
+      },
+      {
+        "text": "Object names can be signed and third parties can trust the hash to address the signed object and all objects it references.",
+        "supports": "What Git relies on the hash for."
+      }
+    ]
+  },
+  {
+    "id": "git-breaking-changes",
+    "title": "BreakingChanges: upcoming breaking changes for Git 3.0",
+    "authors": "Git project",
+    "publisher": "git-scm.com (last updated in Git 2.55.0)",
+    "date": "2026",
+    "url": "https://git-scm.com/docs/BreakingChanges",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The default hash function for new repositories will be changed from \"sha1\" to \"sha256\".",
+        "supports": "Git 3.0 default."
+      },
+      {
+        "text": "SHAttered (2017). Generation of two valid PDF files with 2^63 operations.",
+        "supports": "Git's summary of SHAttered."
+      },
+      {
+        "text": "Shambles (2020). This attack allows for chosen prefix attacks with 2^63 operations.",
+        "supports": "Git's summary of Shambles."
+      },
+      {
+        "text": "There is no plan to deprecate the \"sha1\" object format at this point in time.",
+        "supports": "SHA-1 repositories stay supported."
+      },
+      {
+        "text": "There is no planned release date for this breaking version yet.",
+        "supports": "No fixed date in the document."
+      }
+    ]
+  },
+  {
+    "id": "git-relnotes-2-13",
+    "title": "Git v2.13 Release Notes",
+    "authors": "Git project",
+    "publisher": "git/git repository",
+    "date": "2017",
+    "url": "https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.13.0.adoc",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The \"detect attempt to create collisions\" variant of SHA-1 implementation by Marc Stevens (CWI) and Dan Shumow (Microsoft) has been integrated and made the default.",
+        "supports": "SHA-1DC default in Git 2.13."
+      }
+    ]
+  },
+  {
+    "id": "git-relnotes-2-29",
+    "title": "Git v2.29 Release Notes",
+    "authors": "Git project",
+    "publisher": "git/git repository",
+    "date": "2020",
+    "url": "https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.29.0.adoc",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The recent addition of SHA-256 support is marked as experimental in the documentation.",
+        "supports": "SHA-256 experimental."
+      },
+      {
+        "text": "Note that there is no interoperability between SHA-1 and SHA-256 repositories yet.",
+        "supports": "No interop in 2.29."
+      }
+    ]
+  },
+  {
+    "id": "lwn-git-sha256-2025",
+    "title": "Git considers SHA-256, Rust, LLMs, and more",
+    "authors": "Jonathan Corbet",
+    "publisher": "LWN.net",
+    "date": "2025-10-21",
+    "url": "https://lwn.net/SubscriberLink/1042172/869c5b0722123b13/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The SHA-256 interoperability work is not done yet. My estimate of this work is 200–400 patches, of which about 100 are done.",
+        "supports": "brian m. carlson's estimate of remaining interop work (Oct 2025)."
+      },
+      {
+        "text": "Git has had the ability to manage a repository using SHA-256 hashes since the 2.29 release in 2020.",
+        "supports": "SHA-256 since 2.29."
+      }
+    ]
+  },
+  {
+    "id": "lwn-git-3-2026",
+    "title": "Looking forward to Git 2.56, and 3.0",
+    "authors": "Jonathan Corbet",
+    "publisher": "LWN.net",
+    "date": "2026-09-18",
+    "url": "https://lwn.net/SubscriberLink/1094575/2385e98583715c2b/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Non-experimental support for SHA-256 has existed in Git since the 2.42 release in 2023,",
+        "supports": "Non-experimental since 2.42."
+      },
+      {
+        "text": "GitLab has had support since 2024, and Forgejo has support as well. The elephant that is still missing from this room, though, is GitHub;",
+        "supports": "Forge support status as of Sept 2026."
+      },
+      {
+        "text": "If SHA-1 can be broken, it can conceivably be used to modify the history of a repository in ways that are difficult or impossible to detect.",
+        "supports": "Consequence for Git."
+      },
+      {
+        "text": "The December 2026 release will be called 2.98, as a signal that the 3.0 transition is coming. The 2.99 release will follow in April 2027; that will be a long-term-support release. Git 3.0 will also be released at the same time,",
+        "supports": "Planned Git 3.0 timing."
+      }
+    ]
+  },
+  {
+    "id": "li-liu-wang-sha2-records-2024",
+    "title": "New Records in Collision Attacks on SHA-2 (ePrint 2024/349; EUROCRYPT 2024)",
+    "authors": "Yingxin Li, Fukang Liu, Gaoli Wang",
+    "publisher": "IACR Cryptology ePrint Archive",
+    "date": "2024-02-27",
+    "url": "https://eprint.iacr.org/2024/349",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we successfully find the first practical semi-free-start (SFS) colliding message pair for 39-step SHA-256, improving the best 38-step SFS collision attack published at EUROCRYPT 2013.",
+        "supports": "39-step SFS record."
+      },
+      {
+        "text": "Due to its complex design compared with SHA-1, there is almost no progress in collision attacks on SHA-2 after ASIACRYPT 2015.",
+        "supports": "Decade of stagnation."
+      }
+    ]
+  },
+  {
+    "id": "li-et-al-31step-sha256-2024",
+    "title": "The First Practical Collision for 31-Step SHA-256 (ASIACRYPT 2024 slides)",
+    "authors": "Yingxin Li, Fukang Liu, Gaoli Wang, Xiaoyang Dong, Siwei Sun",
+    "publisher": "ASIACRYPT 2024",
+    "date": "2024-12",
+    "url": "https://iacr.org/submit/files/slides/2024/asiacrypt/asiacrypt2024/64/64_slides.pdf",
+    "kind": "talk",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The First Practical Collision for 31-Step SHA-256",
+        "supports": "Title claim."
+      },
+      {
+        "text": "Practical cost to find a collision: 1.2 hours with 64 threads.",
+        "supports": "Headline cost of the 31-step collision."
+      },
+      {
+        "text": "Used worldwide, e.g. SHA-256 is used in Bitcoin.",
+        "supports": "Context."
+      }
+    ]
+  },
+  {
+    "id": "zhang-et-al-sha256-37step-2026",
+    "title": "Collision Attacks on SHA-256 up to 37 Steps with Improved Trail Search (ePrint 2026/232; EUROCRYPT 2026)",
+    "authors": "Zhuolong Zhang, Muzhou Li, Lei Gao, Meiqin Wang",
+    "publisher": "IACR Cryptology ePrint Archive",
+    "date": "2026-02-12",
+    "url": "https://eprint.iacr.org/2026/232",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Although Mendel et al. introduced the first 31-step collision attack at EUROCRYPT 2013, the number of attacked steps has not been increased for more than a decade.",
+        "supports": "Stagnation 2013 to 2025."
+      },
+      {
+        "text": "Leveraging these improvements, we finally reach the first 37-step collision attack on SHA-256, extending the number of attacked steps by six, and this is the first such advancement in 12 years.",
+        "supports": "37-step theoretical collision attack."
+      }
+    ]
+  },
+  {
+    "id": "li-et-al-sha2-memory-efficient-2026",
+    "title": "Pushing the Limit of Memory-efficient Collision Attack Framework for SHA-2 (ePrint 2026/1080; CRYPTO 2026)",
+    "authors": "Yingxin Li, Fukang Liu, Gaoli Wang, Jiali Shi",
+    "publisher": "IACR Cryptology ePrint Archive",
+    "date": "2026-05-28",
+    "url": "https://eprint.iacr.org/2026/1080",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Specifically, the first practical collision attacks on 35-step SHA-256 and SHA-512 can be achieved for $i=0$, improving the best practical collision attacks on SHA-256 and SHA-512 by 4 and 6 steps, respectively.",
+        "supports": "35-step practical collisions."
+      },
+      {
+        "text": "When $i\\in\\{1,2\\}$, theoretical collision attacks on both SHA-256 and SHA-512 can reach up to 36/37 steps.",
+        "supports": "36/37-step theoretical."
+      }
+    ]
+  },
+  {
+    "id": "li-et-al-sha2-39steps-2026",
+    "title": "Pushing Collision Attacks on SHA-2 to 39 Steps (ePrint 2026/1120)",
+    "authors": "Yingxin Li, Zhuolong Zhang, Muzhou Li, Fukang Liu, Haifeng Qian, Jinwei Zhu",
+    "publisher": "IACR Cryptology ePrint Archive",
+    "date": "2026-06-01",
+    "url": "https://eprint.iacr.org/2026/1120",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Consequently, we successfully achieve the first 38-step collision attack on both SHA-256 and SHA-512, whose time complexity is $2^{104.3}$ and $2^{125.4}$, respectively.",
+        "supports": "38-step collision attack."
+      },
+      {
+        "text": "We have verified this collision attack by providing the first colliding message pair for 36-step SHA-256.",
+        "supports": "36-step practical collision."
+      },
+      {
+        "text": "However, the method does not yield an effective collision attack on 39-step SHA-256 due to the same issue arising from the low-probability uncontrolled part.",
+        "supports": "39-step SHA-256 not reached in this paper."
+      },
+      {
+        "text": "More remarkably, we apply the new method to 39 steps of SHA-2 and obtain the first effective collision attack on 39-step SHA-512, with a time complexity of $2^{178}$",
+        "supports": "First effective collision attack on 39-step SHA-512, at time complexity 2^178."
+      }
+    ]
+  },
+  {
+    "id": "gong-et-al-sha256-39step-2026",
+    "title": "Collision Attacks on SHA-2: 39-Step SHA-256 below the Birthday Bound (ePrint 2026/2867)",
+    "authors": "Jiaying Gong, Yongzhuang Wei, Fengrong Zhang, Bohua Wei",
+    "publisher": "IACR Cryptology ePrint Archive",
+    "date": "2026-11-11",
+    "url": "https://eprint.iacr.org/2026/2867",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In this paper, we show that collisions for 39-step SHA-256 can be found at an estimated cost below the $2^{128}$ birthday bound.",
+        "supports": "39-step claim."
+      },
+      {
+        "text": "SHA-2 is the most widely deployed family of hash functions, and its security margin is measured by the number of steps collision attacks reach.",
+        "supports": "Framing of security margin."
+      }
+    ]
+  },
+  {
+    "id": "alamgir-sat-sha256-2024",
+    "title": "SHA-256 Collision Attack with Programmatic SAT",
+    "authors": "Nahiyan Alamgir, Saeed Nejati, Curtis Bright",
+    "publisher": "arXiv 2406.20072",
+    "date": "2024-06-28",
+    "url": "https://arxiv.org/abs/2406.20072",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Note that the actual SHA-256 hash function has 64 steps, meaning we are still very far from finding a true SHA-256 collision",
+        "supports": "SHA-256 has 64 steps."
+      },
+      {
+        "text": "The best known collision attacks on SHA-256 are very far from the full 64 steps, so this provides evidence that SHA-256 is secure.",
+        "supports": "Margin interpretation (2024)."
+      }
+    ]
+  },
+  {
+    "id": "li-et-al-sha512-crypto2025",
+    "title": "New Collision Attacks on Round-Reduced SHA-512 (CRYPTO 2025 slides)",
+    "authors": "Yingxin Li, Fukang Liu, Gaoli Wang, Haifeng Qian, Keting Jia, Xiangyu Kong",
+    "publisher": "CRYPTO 2025",
+    "date": "2025-08",
+    "url": "https://iacr.org/submit/files/slides/2025/crypto/crypto2025/144/144_slides.pdf",
+    "kind": "talk",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The message expansion of SHA-512 splits the 1024-bit message block Mj into 16 words mi , i = 0, · · · , 15, and expands them into 80 expanded message words Wi",
+        "supports": "SHA-512 has 80 steps."
+      }
+    ]
+  },
+  {
+    "id": "nist-fips202-2015",
+    "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2015-08",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "six SHA-3 functions can be considered as modes of operation (modes) of the KECCAK-p[1600,24] permutation.",
+        "supports": "SHA-3 uses 24 rounds (line-break hyphen restored)."
+      },
+      {
+        "text": "In this context, the collision resistance of the hash function provides assurance that the original message could not have been altered to a different message with the same hash value, and hence, the same signature.",
+        "supports": "Why signatures need collision resistance."
+      }
+    ]
+  },
+  {
+    "id": "keccak-team-crunchy-contest",
+    "title": "The Keccak Crunchy Crypto Collision and Pre-image Contest",
+    "authors": "Keccak team",
+    "publisher": "keccak.team",
+    "date": "2026",
+    "url": "https://keccak.team/crunchy_contest.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The best preimage solution was on 5 rounds and was submitted by Xiaoen Lin, Hongbo Yu, Enming Dong, Wenhao Wu and Yantian Shen in October 2025. The best collision was on 6 rounds and was submitted by Ling Song, Guohong Liao and Jian Guo in February 2017.",
+        "supports": "Best practical reduced-round Keccak results (reduced-capacity challenges)."
+      },
+      {
+        "text": "The capacity is fixed to 160 bits: this implies a security level of 2^80 against generic collision search.",
+        "supports": "Challenges are reduced-capacity (exponent rendered with ^)."
+      }
+    ]
+  },
+  {
+    "id": "keccak-team-third-party",
+    "title": "Third-party cryptanalysis of Keccak",
+    "authors": "Keccak team",
+    "publisher": "keccak.team",
+    "date": "2026",
+    "url": "https://keccak.team/third_party.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The collision takes time 2^123.5 and is the first one reaching 6 rounds with standard parameters.",
+        "supports": "6-round SHAKE128 collision attack (Guo et al. 2022), exponent rendered with ^."
+      },
+      {
+        "text": "This optimization enables them to construct collision attacks on up to 6 rounds, with a complexity of 2^232.29 on 6-round SHAKE256.",
+        "supports": "6-round SHAKE256 (exponent rendered with ^)."
+      }
+    ]
+  },
+  {
+    "id": "bellare-hmac-2006",
+    "title": "New Proofs for NMAC and HMAC: Security Without Collision-Resistance (ePrint 2006/043)",
+    "authors": "Mihir Bellare",
+    "publisher": "IACR Cryptology ePrint Archive / CRYPTO 2006",
+    "date": "2006",
+    "url": "https://eprint.iacr.org/2006/043",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This paper proves that HMAC is a PRF under the sole assumption that the compression function is a PRF.",
+        "supports": "HMAC proof without collision resistance."
+      },
+      {
+        "text": "it also helps explain the resistance-to-attack that HMAC has shown even when implemented with hash functions whose (weak) collision resistance is compromised.",
+        "supports": "Why HMAC-MD5/HMAC-SHA1 survived."
+      }
+    ]
+  },
+  {
+    "id": "ietf-rfc5869-2010",
+    "title": "HMAC-based Extract-and-Expand Key Derivation Function (HKDF) (RFC 5869)",
+    "authors": "Hugo Krawczyk, Pasi Eronen",
+    "publisher": "IETF",
+    "date": "2010-05",
+    "url": "https://www.rfc-editor.org/rfc/rfc5869.txt",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document specifies a simple HMAC-based [HMAC] KDF, named HKDF, which can be used as a building block in various protocols and applications,",
+        "supports": "HKDF inherits HMAC's assumptions."
+      }
+    ]
+  },
+  {
+    "id": "ietf-rfc9162-2021",
+    "title": "Certificate Transparency Version 2.0 (RFC 9162)",
+    "authors": "Ben Laurie, Eran Messeri, Rob Stradling",
+    "publisher": "IETF",
+    "date": "2021-12",
+    "url": "https://www.rfc-editor.org/rfc/rfc9162.txt",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Note that the hash calculations for leaves and nodes differ; this domain separation is required to give second preimage resistance.",
+        "supports": "Merkle tree design note."
+      },
+      {
+        "text": "has a public specification and is suitable for use as a cryptographic hash algorithm with no known preimage or collision attacks. These attacks can damage the integrity of the log.",
+        "supports": "Merkle-tree log integrity depends on preimage and collision resistance."
+      }
+    ]
+  },
+  {
+    "id": "ietf-rfc9155-2021",
+    "title": "Deprecating MD5 and SHA-1 Signature Hashes in TLS 1.2 and DTLS 1.2 (RFC 9155)",
+    "authors": "Loganaden Velvindron, Kathleen Moriarty, Alessandro Ghedini",
+    "publisher": "IETF",
+    "date": "2021-12",
+    "url": "https://www.rfc-editor.org/rfc/rfc9155.txt",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The MD5 and SHA-1 hashing algorithms are increasingly vulnerable to attack, and this document deprecates their use in TLS 1.2 and DTLS 1.2 digital signatures.",
+        "supports": "TLS 1.2 deprecation."
+      },
+      {
+        "text": "However, this document does not deprecate SHA-1 with Hashed Message Authentication Code (HMAC), as used in record protection.",
+        "supports": "HMAC-SHA1 not deprecated."
+      }
+    ]
+  },
+  {
+    "id": "nist-sp800-63b-4-2025",
+    "title": "Digital Identity Guidelines: Authentication and Authenticator Management (SP 800-63B-4)",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2025",
+    "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Passwords SHALL be salted and hashed using a suitable password hashing scheme.",
+        "supports": "Password storage requirement."
+      },
+      {
+        "text": "It is computationally infeasible to find any input that maps to any pre-specified output.",
+        "supports": "Definition of the one-way (preimage) property of approved hash functions."
+      },
+      {
+        "text": "Their purpose is to make each password guess more expensive for an attacker who has obtained a hashed password file, thereby making the cost of a guessing attack high or prohibitive.",
+        "supports": "Password hashing threat is guessing, not collisions."
+      }
+    ]
+  },
+  {
+    "id": "halevi-micali-commitment-1996",
+    "title": "Practical and Provably-Secure Commitment Schemes from Collision-Free Hashing",
+    "authors": "Shai Halevi, Silvio Micali",
+    "publisher": "CRYPTO 1996, LNCS 1109",
+    "date": "1996",
+    "url": "https://shaih.github.io/pubs/hm96.html",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We present a very practical string-commitment scheme which is provably secure based solely on collision-free hashing.",
+        "supports": "Hash-based commitments rest on collision resistance."
+      }
+    ]
+  },
+  {
+    "id": "nakamoto-bitcoin-2008",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+    "authors": "Satoshi Nakamoto",
+    "publisher": "bitcoin.org",
+    "date": "2008-10-31",
+    "url": "https://bitcoin.org/bitcoin.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The proof-of-work involves scanning for a value that when hashed, such as with SHA-256, the hash begins with a number of zero bits.",
+        "supports": "PoW uses SHA-256."
+      },
+      {
+        "text": "transactions are hashed in a Merkle Tree [7][2][5], with only the root included in the block's hash.",
+        "supports": "Merkle trees in blocks."
+      },
+      {
+        "text": "We define an electronic coin as a chain of digital signatures.",
+        "supports": "Ownership rests on signatures."
+      }
+    ]
+  },
+  {
+    "id": "nist-pqc-faq",
+    "title": "Post-Quantum Cryptography: Frequently Asked Questions",
+    "authors": "NIST Computer Security Resource Center",
+    "publisher": "NIST",
+    "date": "2018-11-18",
+    "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/faqs",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "it is quite likely that Grover’s algorithm will provide little or no advantage in attacking AES, and AES 128 will remain secure for decades to come.",
+        "supports": "NIST view that AES-128 remains secure against quantum attack (FAQ entry added 2018-11-18)."
+      },
+      {
+        "text": "Based on such understanding, current applications can continue to use AES with key sizes 128, 192, or 256 bits.",
+        "supports": "NIST: no need to double AES key length now."
+      },
+      {
+        "text": "In the real world, where attacks on cryptography use massively parallel processing, the advantage of Grover’s algorithm will be smaller.",
+        "supports": "Reason Grover's speedup is limited in practice."
+      }
+    ]
+  },
+  {
+    "id": "nist-sp800-131ar3-ipd-page-2024",
+    "title": "SP 800-131A Rev. 3 (Initial Public Draft) publication page",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2024-10-21",
+    "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r3/ipd",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This revision proposes a) the retirement of ECB as a confidentiality mode of operation and the use of DSA for digital signature generation and b) a schedule for the retirement of SHA-1 and the 224-bit hash functions.",
+        "supports": "Scope of draft Rev. 3; page still lists it as Initial Public Draft when accessed."
+      }
+    ]
+  },
+  {
+    "id": "nist-sp800-67r2-2017",
+    "title": "Recommendation for the Triple Data Encryption Algorithm (TDEA) Block Cipher (SP 800-67 Rev. 2) publication page",
+    "authors": "Elaine Barker, Nicky Mouha",
+    "publisher": "NIST",
+    "date": "2017-11",
+    "url": "https://csrc.nist.gov/pubs/sp/800/67/r2/final",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Withdrawn on January 01, 2024.",
+        "supports": "The 3DES specification itself was withdrawn on 2024-01-01."
+      }
+    ]
+  },
+  {
+    "id": "nist-sp800-38d-2007",
+    "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC (SP 800-38D)",
+    "authors": "Morris Dworkin",
+    "publisher": "NIST",
+    "date": "2007-11",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "a breach of the requirement in Sec. 8 for the uniqueness of the initialization strings may compromise the security assurance almost entirely",
+        "supports": "Consequence of IV (nonce) reuse in GCM."
+      },
+      {
+        "text": "Across all instances of the authenticated encryption function with a given key, if even one IV is ever repeated, then the implementation may be vulnerable to the forgery attacks",
+        "supports": "A single repeated IV enables forgery."
+      },
+      {
+        "text": "In practice, this requirement is almost as important as the secrecy of the key.",
+        "supports": "Nonce uniqueness ranked near key secrecy."
+      }
+    ]
+  },
+  {
+    "id": "joux-gcm-authentication-failures-2006",
+    "title": "Authentication Failures in NIST version of GCM (public comment on draft SP 800-38D)",
+    "authors": "Antoine Joux",
+    "publisher": "NIST public comments",
+    "date": "2006",
+    "url": "https://csrc.nist.gov/csrc/media/projects/block-cipher-techniques/documents/bcm/comments/800-38-series-drafts/gcm/joux_comments.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Once this secret key is known, the encryption mode is no longer authenticated.",
+        "supports": "Headline consequence: loss of authentication once the GHASH key leaks."
+      },
+      {
+        "text": "allowing a small number of repeated IVs leads to a serious leak where the authentication key is revealed.",
+        "supports": "Repeated IVs reveal the authentication key."
+      }
+    ]
+  },
+  {
+    "id": "bock-nonce-disrespecting-2016",
+    "title": "Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS",
+    "authors": "Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky, Philipp Jovanovic",
+    "publisher": "USENIX WOOT 2016",
+    "date": "2016-08",
+    "url": "https://www.usenix.org/system/files/conference/woot16/woot16-paper-bock.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "With an Internet-wide scan we identified 184 HTTPS servers repeating nonces, which fully breaks the authenticity of the connections.",
+        "supports": "Measured count of servers repeating GCM nonces."
+      },
+      {
+        "text": "Affected servers include large corporations, financial institutions, and a credit card company.",
+        "supports": "Who was exposed."
+      },
+      {
+        "text": "we discovered over 70,000 HTTPS servers using random nonces, which puts them at risk of nonce reuse, in the unlikely case that large amounts of data are sent via the same session.",
+        "supports": "Servers at latent risk."
+      },
+      {
+        "text": "is currently the most widely used cipher for symmetric (authenticated) encryption in the TLS protocol",
+        "supports": "AES-GCM was the most widely used TLS cipher in 2016."
+      },
+      {
+        "text": "Radware has since fixed the issue and published a security advisory",
+        "supports": "Vendor response."
+      }
+    ]
+  },
+  {
+    "id": "rfc8439-chacha20-poly1305-2018",
+    "title": "ChaCha20 and Poly1305 for IETF Protocols (RFC 8439)",
+    "authors": "Y. Nir, A. Langley",
+    "publisher": "IETF",
+    "date": "2018-06",
+    "url": "https://www.rfc-editor.org/rfc/rfc8439",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "It is considerably faster than AES in software-only implementations, making it around three times as fast on platforms that lack specialized AES hardware.",
+        "supports": "Why ChaCha20 is deployed alongside AES."
+      },
+      {
+        "text": "If future advances in cryptanalysis reveal a weakness in AES, users will be in an unenviable position.",
+        "supports": "Standby-cipher rationale: monoculture risk around AES."
+      },
+      {
+        "text": "With the only other widely supported cipher being the much slower 3DES, it is not feasible to reconfigure deployments to use 3DES.",
+        "supports": "Before ChaCha20 there was no practical fallback from AES."
+      },
+      {
+        "text": "If a nonce is repeated, then both the one-time Poly1305 key and the keystream are identical between the messages. This reveals the XOR of the plaintexts",
+        "supports": "Consequence of nonce reuse in ChaCha20-Poly1305."
+      },
+      {
+        "text": "The ChaCha20 cipher is designed to provide 256-bit security.",
+        "supports": "Design security level."
+      }
+    ]
+  },
+  {
+    "id": "bogdanov-biclique-aes-2011",
+    "title": "Biclique Cryptanalysis of the Full AES (full version of the ASIACRYPT 2011 paper, IACR ePrint 2011/449)",
+    "authors": "Andrey Bogdanov, Dmitry Khovratovich, Christian Rechberger",
+    "publisher": "ASIACRYPT 2011",
+    "date": "2011",
+    "url": "https://dl.packetstormsecurity.net/papers/cryptography/aesbc.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The first key recovery attack on the full AES-128 with computational complexity 2^126.1",
+        "supports": "Full-round AES-128 biclique complexity (superscript exponent written with ^)."
+      },
+      {
+        "text": "The first key recovery attack on the full AES-192 with computational complexity 2^189.7",
+        "supports": "Full-round AES-192 biclique complexity (exponent written with ^)."
+      },
+      {
+        "text": "The first key recovery attack on the full AES-256 with computational complexity 2^254.4",
+        "supports": "Full-round AES-256 biclique complexity (exponent written with ^)."
+      },
+      {
+        "text": "As our attacks are of high computational complexity, they do not threaten the practical use of AES in any way.",
+        "supports": "Authors' own assessment of practical impact."
+      },
+      {
+        "text": "Such a strong requirement is rarely practical and, thus, has not been considered to be a threat for the use of AES.",
+        "supports": "Why related-key attacks are not considered a threat to AES as used."
+      }
+    ]
+  },
+  {
+    "id": "biryukov-khovratovich-aes-related-key-2009",
+    "title": "Related-Key Cryptanalysis of the Full AES-192 and AES-256 (abstract page)",
+    "authors": "Alex Biryukov, Dmitry Khovratovich",
+    "publisher": "ASIACRYPT 2009 (LNCS 5912), abstract via Springer Professional",
+    "date": "2009-12",
+    "url": "https://www.springerprofessional.de/en/related-key-cryptanalysis-of-the-full-aes-192-and-aes-256/3232216",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In this paper we present two related-key attacks on the full AES.",
+        "supports": "Related-key attacks on full AES-192/256."
+      },
+      {
+        "text": "the first key recovery attack that works for all the keys and has 2^99.5 time and data complexity",
+        "supports": "AES-256 related-key complexity (exponent shown as superscript on the page; read via WebFetch)."
+      }
+    ]
+  },
+  {
+    "id": "nasr-carlini-aes-7round-2026",
+    "title": "Cryptanalysis of 7-Round AES via the Algebraic Structure of its S-box",
+    "authors": "Milad Nasr, Nicholas Carlini",
+    "publisher": "Anthropic",
+    "date": "2026-07",
+    "url": "https://anthropic.com/document/aes_mobius_bridge.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we reduce the attack’s runtime to between 2^89.3 and 2^91.4 , at the same data complexity",
+        "supports": "2026 improved 7-round AES-128 attack time (exponents written with ^)."
+      },
+      {
+        "text": "the best single-key attacks (bicliques [BKR11]) beat brute force by only about two bits.",
+        "supports": "Margin of the best full-round attack over brute force."
+      },
+      {
+        "text": "the best attack on seven rounds of AES remains a 2^99 time attack due to [DFJ13] published in 2013.",
+        "supports": "Prior 7-round record (2013)."
+      },
+      {
+        "text": "yielding an attack that requires 2^105 chosen plaintexts, 2^99 work, and 2^90 storage.",
+        "supports": "Data requirement of the 7-round line of attacks (exponents written with ^)."
+      }
+    ]
+  },
+  {
+    "id": "anthropic-cryptographic-weaknesses-2026",
+    "title": "Discovering cryptographic weaknesses with Claude Mythos Preview",
+    "authors": "Anthropic",
+    "publisher": "Anthropic",
+    "date": "2026-07-28",
+    "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Our attack works only on a modified version of the cipher that has 7 out of the full 10 rounds.",
+        "supports": "Scope of the 2026 AES result."
+      },
+      {
+        "text": "neither of these results has a practical impact on today’s computer systems; no production software will have to change as a result.",
+        "supports": "No practical impact."
+      },
+      {
+        "text": "improving the speed of the previous best attacks by 200-800×.",
+        "supports": "Speedup factor over the 2013 7-round attack."
+      },
+      {
+        "text": "Each of the results cost roughly $100,000 in API cost to develop.",
+        "supports": "Cost of AI-assisted discovery."
+      },
+      {
+        "text": "it took two researchers nearly a month to gain confidence that the method it discovered is correct.",
+        "supports": "Verification, not discovery, was the bottleneck."
+      },
+      {
+        "text": "We have found additional, fairly limited improvements (that offer <10× gains) on attacks against the Salsa20 stream cipher, the Poseidon hash function, and the SHA-1 hash function.",
+        "supports": "Other primitives probed in 2026."
+      }
+    ]
+  },
+  {
+    "id": "bhargavan-leurent-sweet32-2016",
+    "title": "Sweet32: Birthday attacks on 64-bit block ciphers in TLS and OpenVPN",
+    "authors": "Karthikeyan Bhargavan, Gaëtan Leurent",
+    "publisher": "Inria (site); ACM CCS 2016 (paper)",
+    "date": "2016",
+    "url": "https://sweet32.info/",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "for a block cipher with 64-bit blocks, the birthday bound corresponds to only 32 GB, which is easily reached in practice.",
+        "supports": "Why 64-bit block size is the weakness, not the cipher's key."
+      },
+      {
+        "text": "recover secure HTTP cookies by capturing around 785 GB of traffic. In our proof-of-concept demo, this attack currently takes less than two days",
+        "supports": "Headline data and time for the HTTPS demonstration."
+      },
+      {
+        "text": "Triple-DES is supported by nearly all HTTPS web servers, and currently used for roughly 1-2% of HTTPS connections between mainstream browsers and web servers.",
+        "supports": "3DES exposure in 2016."
+      },
+      {
+        "text": "found that 86% of the servers that support TLS include Triple-DES as one of the supported ciphers. Moreover, 1.2% of these servers are configured in such a way that they will actually pick a Triple-DES based ciphersuite with a modern browser",
+        "supports": "Alexa top 1M scan results."
+      },
+      {
+        "text": "The TLS vulnerability received CVE number CVE-2016-2183, and the OpenVPN vulnerability is tracked as CVE-2016-6329.",
+        "supports": "CVE identifiers."
+      },
+      {
+        "text": "OpenSSL has moved 3DES ciphersuites from the HIGH category to MEDIUM in the 1.0.1 and 1.0.2 branches, and will disable it by default in the upcoming 1.1.0 release.",
+        "supports": "Vendor response."
+      },
+      {
+        "text": "Blowfish is currently the default cipher in OpenVPN",
+        "supports": "64-bit cipher default in OpenVPN in 2016."
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-aes-cbc-dodo-2017",
+    "title": "AES-CBC is going the way of the dodo",
+    "authors": "Vlad Krasnov",
+    "publisher": "Cloudflare",
+    "date": "2017-04-21",
+    "url": "https://blog.cloudflare.com/aes-cbc-going-the-way-of-the-dodo/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "All of that share, went to AES-GCM, that currently encrypts over 71.2% of all connections. ChaCha20-Poly1305 is stable, with 15.3% of all connections opting for that cipher. Surprisingly 3DES is still around, with 0.1% of the connections.",
+        "supports": "Cipher shares on Cloudflare's edge, April 2017."
+      },
+      {
+        "text": "Currently more than 60% of all connections use the ECDSA signature.",
+        "supports": "ECDSA vs RSA share, April 2017."
+      },
+      {
+        "text": "98.4% of all connections are PFS, using ECDHE for key exchange.",
+        "supports": "ECDHE share, April 2017."
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-two-to-chacha-2016",
+    "title": "It takes two to ChaCha (Poly)",
+    "authors": "Vlad Krasnov",
+    "publisher": "Cloudflare",
+    "date": "2016-04-04",
+    "url": "https://blog.cloudflare.com/it-takes-two-to-chacha-poly/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Today we already see that almost 20% of all the request to sites using CloudFlare use ChaCha20-Poly1305.",
+        "supports": "ChaCha20-Poly1305 share, April 2016."
+      }
+    ]
+  },
+  {
+    "id": "eff-des-cracker-faq-1998",
+    "title": "Frequently Asked Questions (FAQ) About the Electronic Frontier Foundation's DES Cracker Machine",
+    "authors": "Electronic Frontier Foundation",
+    "publisher": "EFF",
+    "date": "1998-07",
+    "url": "https://w2.eff.org/Privacy/Crypto/Crypto_misc/DESCracker/HTML/19980716_eff_des_faq.html",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Less than one year later and for well under US $250,000, EFF's DES Cracker entered and won the RSA DES Challenge II-2 competition in less than 3 days, proving that DES is not secure",
+        "supports": "Deep Crack cost and result."
+      },
+      {
+        "text": "Coincidentally, it took the EFF DES Cracker 56 hours to find a 56-bit key.",
+        "supports": "Search time."
+      },
+      {
+        "text": "The final cost came in at well under $250,000.",
+        "supports": "Machine cost."
+      }
+    ]
+  },
+  {
+    "id": "distributed-net-des-1999",
+    "title": "Project DES",
+    "authors": "distributed.net",
+    "publisher": "distributed.net",
+    "date": "1999",
+    "url": "https://www.distributed.net/DES",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The DES-III contest started January 18, 1999 at 9am PST, and was completed on January 19, 1999 at 7am PST by distributed.net in less than 24 hours.",
+        "supports": "DES Challenge III duration (22 hours from stated start and end)."
+      },
+      {
+        "text": "The original DES-I contest was completed on 17-Jun-1997 by Rocke Verser's collaborated effort.",
+        "supports": "First public DES key search, 1997."
+      },
+      {
+        "text": "The RSA DES-II-2 contest was won by the EFF DES Hardware Cracker on 17-Jul-1998",
+        "supports": "Deep Crack win date."
+      },
+      {
+        "text": "In the second contest, the RSA DES Challenge II-1 contest, distributed.net participated officially in a coordinated effort and completed it on 23-Feb-1998!",
+        "supports": "DES Challenge II-1 date."
+      }
+    ]
+  },
+  {
+    "id": "nist-fips46-3-1999",
+    "title": "Data Encryption Standard (DES) (FIPS PUB 46-3)",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "1999-10-25",
+    "url": "https://csrc.nist.gov/files/pubs/fips/46-3/final/docs/fips46-3.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This standard became effective July 1977.",
+        "supports": "DES standardized 1977."
+      },
+      {
+        "text": "Single DES (i.e., DES) will be permitted for legacy systems only.",
+        "supports": "1999 restriction of single DES."
+      }
+    ]
+  },
+  {
+    "id": "fr-fips46-3-withdrawal-2005",
+    "title": "Announcing Approval of the Withdrawal of FIPS 46-3, Data Encryption Standard (DES); FIPS 74; and FIPS 81",
+    "authors": "National Institute of Standards and Technology",
+    "publisher": "Federal Register",
+    "date": "2005-05-19",
+    "url": "https://www.federalregister.gov/documents/2005/05/19/05-9945/announcing-approval-of-the-withdrawal-of-federal-information-processing-standard-fips-46-3-data-encryption",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "These standards are withdrawn as of May 19, 2005.",
+        "supports": "DES withdrawal date."
+      },
+      {
+        "text": "These FIPS are withdrawn because FIPS 46-3, DES, no longer provides the security that is needed to protect Federal government information.",
+        "supports": "Reason for withdrawal."
+      },
+      {
+        "text": "One industry organization and two individuals opposed the withdrawal of the DES, citing the large investments made in DES technology by their organizations and others.",
+        "supports": "Installed-base resistance to retirement."
+      },
+      {
+        "text": "Federal government information that has been encrypted with the DES should be re-encrypted using a FIPS-approved algorithm",
+        "supports": "Stored data had to be re-encrypted."
+      }
+    ]
+  },
+  {
+    "id": "nist-aes-development",
+    "title": "AES Development (archived project page)",
+    "authors": "NIST CSRC",
+    "publisher": "NIST",
+    "date": "2001",
+    "url": "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines/archived-crypto-projects/aes-development",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "On January 2, 1997, NIST announced the initiation of the AES development effort",
+        "supports": "AES process start."
+      },
+      {
+        "text": "On October 2, 2000, NIST announced that it has selected Rijndael to propose for the AES.",
+        "supports": "AES selection."
+      },
+      {
+        "text": "The Advanced Encryption Standard (AES) was published as FIPS 197 on November 26, 2001.",
+        "supports": "FIPS 197 date."
+      },
+      {
+        "text": "As of 2020, more than 5700 AES algorithm implementations had been validated by CAVP as conforming to FIPS 197 specifications.",
+        "supports": "Scale of validated AES implementations."
+      }
+    ]
+  },
+  {
+    "id": "nist-fips197-2001",
+    "title": "Advanced Encryption Standard (AES) (FIPS 197) publication page",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2001-11-26",
+    "url": "https://csrc.nist.gov/pubs/fips/197/final",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Date Published: November 26, 2001; Updated May 9, 2023",
+        "supports": "Original and updated publication dates."
+      },
+      {
+        "text": "This release updates the original publication of FIPS 197 (2001), but makes no technical changes to the algorithm specified in the standard.",
+        "supports": "2023 update is editorial only."
+      }
+    ]
+  },
+  {
+    "id": "rfc8709-ssh-ed25519-2020",
+    "title": "Ed25519 and Ed448 Public Key Algorithms for the Secure Shell (SSH) Protocol (RFC 8709)",
+    "authors": "B. Harris, L. Velvindron",
+    "publisher": "IETF",
+    "date": "2020-02",
+    "url": "https://www.rfc-editor.org/rfc/rfc8709",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document describes the use of the Ed25519 and Ed448 digital signature algorithms in the Secure Shell (SSH) protocol.",
+        "supports": "SSH Ed25519 host and user keys."
+      }
+    ]
+  },
+  {
+    "id": "rfc8731-ssh-curve25519-2020",
+    "title": "Secure Shell (SSH) Key Exchange Method Using Curve25519 and Curve448 (RFC 8731)",
+    "authors": "A. Adamantiadis, S. Josefsson, M. Baushke",
+    "publisher": "IETF",
+    "date": "2020-02",
+    "url": "https://www.rfc-editor.org/rfc/rfc8731",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document describes the specification for using Curve25519 and Curve448 key exchange methods in the Secure Shell (SSH) protocol.",
+        "supports": "SSH X25519 key exchange."
+      }
+    ]
+  },
+  {
+    "id": "openssh-release-notes",
+    "title": "OpenSSH Release Notes",
+    "authors": "OpenSSH project",
+    "publisher": "OpenBSD / OpenSSH",
+    "date": "2026-11-05",
+    "url": "https://www.openssh.com/releasenotes.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Add support for key exchange using elliptic-curve Diffie Hellman in Daniel Bernstein's Curve25519. This key exchange method is the default when both the client and server support it.",
+        "supports": "OpenSSH 6.5 (2014-01-30) made Curve25519 key exchange the default."
+      },
+      {
+        "text": "This release disables RSA signatures using the SHA-1 hash algorithm by default.",
+        "supports": "OpenSSH 8.8 (2021-09-26) disabled ssh-rsa (RSA with SHA-1) by default."
+      },
+      {
+        "text": "ssh-keygen(1): generate Ed25519 keys by default.",
+        "supports": "OpenSSH 9.5 (2023-10-04) default key type Ed25519."
+      },
+      {
+        "text": "the hybrid post-quantum algorithm mlkem768x25519-sha256 is now used by default for key agreement.",
+        "supports": "OpenSSH 10.0 (2025-04-09) default key agreement is ML-KEM-768 hybrid with X25519."
+      }
+    ]
+  },
+  {
+    "id": "wireguard-protocol",
+    "title": "Protocol & Cryptography",
+    "authors": "Jason A. Donenfeld",
+    "publisher": "WireGuard",
+    "date": "2026",
+    "url": "https://www.wireguard.com/protocol/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "ChaCha20 for symmetric encryption, authenticated with Poly1305, using RFC7539's AEAD construction",
+        "supports": "WireGuard AEAD."
+      },
+      {
+        "text": "Curve25519 for ECDH",
+        "supports": "WireGuard key agreement."
+      },
+      {
+        "text": "BLAKE2s for hashing and keyed hashing, described in RFC7693",
+        "supports": "WireGuard hash."
+      }
+    ]
+  },
+  {
+    "id": "signal-x3dh-2016",
+    "title": "The X3DH Key Agreement Protocol (Revision 1)",
+    "authors": "Moxie Marlinspike, Trevor Perrin",
+    "publisher": "Signal",
+    "date": "2016-11-04",
+    "url": "https://signal.org/docs/specifications/x3dh/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Elliptic Curve Diffie-Hellman function will be either the X25519 or X448 function",
+        "supports": "X3DH curves."
+      },
+      {
+        "text": "Sig(PK, M) represents a byte sequence that is an XEdDSA signature on the byte sequence M",
+        "supports": "X3DH signatures (XEdDSA)."
+      },
+      {
+        "text": "A 256 or 512-bit hash function (e.g. SHA-256 or SHA-512)",
+        "supports": "X3DH hash parameter."
+      }
+    ]
+  },
+  {
+    "id": "signal-pqxdh-2023",
+    "title": "The PQXDH Key Agreement Protocol (Revision 3)",
+    "authors": "Ehren Kret, Rolfe Schmidt",
+    "publisher": "Signal",
+    "date": "2023-05-24",
+    "url": "https://signal.org/docs/specifications/pqxdh/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "PQXDH provides post-quantum forward secrecy and a form of cryptographic deniability but still relies on the hardness of the discrete log problem for mutual authentication in this revision of the protocol.",
+        "supports": "Signal still depends on X25519/XEdDSA discrete log for authentication."
+      }
+    ]
+  },
+  {
+    "id": "rfc9904-dnssec-algorithms-2025",
+    "title": "DNSSEC Cryptographic Algorithm Recommendation Update Process (RFC 9904)",
+    "authors": "W. Hardaker, W. Kumari",
+    "publisher": "IETF",
+    "date": "2025-11",
+    "url": "https://www.rfc-editor.org/rfc/rfc9904",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document replaces and obsoletes RFC 8624 and moves the canonical source of algorithm implementation requirements and usage guidance for DNSSEC from RFC 8624 to the IANA DNSSEC algorithm registries.",
+        "supports": "Where DNSSEC algorithm guidance lives as of 2025."
+      },
+      {
+        "text": "|8 |RSASHA256 |RECOMMENDED|RECOMMENDED|MUST |MUST |",
+        "supports": "RSA/SHA-256 is MUST-implement for DNSSEC signing and validation."
+      },
+      {
+        "text": "|13 |ECDSAP256SHA256|RECOMMENDED|RECOMMENDED|MUST |MUST |",
+        "supports": "ECDSA P-256 is MUST-implement."
+      },
+      {
+        "text": "|15 |ED25519 |RECOMMENDED|RECOMMENDED|RECOMMENDED|RECOMMENDED|",
+        "supports": "Ed25519 is recommended."
+      }
+    ]
+  },
+  {
+    "id": "rfc9905-dnssec-sha1-2025",
+    "title": "Deprecating the Use of SHA-1 in DNSSEC Signature Algorithms (RFC 9905)",
+    "authors": "W. Hardaker, W. Kumari",
+    "publisher": "IETF",
+    "date": "2025-11",
+    "url": "https://www.rfc-editor.org/rfc/rfc9905",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document deprecates the use of the RSASHA1 and RSASHA1-NSEC3-SHA1 algorithms for the creation of DNS Public Key (DNSKEY) and Resource Record Signature (RRSIG) records.",
+        "supports": "SHA-1 DNSSEC signing deprecated in 2025."
+      }
+    ]
+  },
+  {
+    "id": "w3c-webauthn-l3-2026",
+    "title": "Web Authentication: An API for accessing Public Key Credentials, Level 3",
+    "authors": "W3C Web Authentication Working Group",
+    "publisher": "W3C Recommendation",
+    "date": "2026-08-25",
+    "url": "https://www.w3.org/TR/webauthn-3/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "-7 (ES256), where kty is 2 (with uncompressed points) and crv is 1 (P-256).",
+        "supports": "User agents must support ES256 (ECDSA P-256) public keys (read via WebFetch)."
+      },
+      {
+        "text": "-8 (EdDSA), where crv is 6 (Ed25519).",
+        "supports": "User agents must support Ed25519 public keys."
+      },
+      {
+        "text": "-257 (RS256).",
+        "supports": "User agents must support RS256 (RSA PKCS#1 v1.5 with SHA-256) public keys."
+      }
+    ]
+  },
+  {
+    "id": "bip340-schnorr-2020",
+    "title": "BIP 340: Schnorr Signatures for secp256k1",
+    "authors": "Pieter Wuille, Jonas Nick, Tim Ruffing",
+    "publisher": "Bitcoin Improvement Proposals",
+    "date": "2020-01-19",
+    "url": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Bitcoin has traditionally used ECDSA signatures over the secp256k1 curve with SHA256 hashes for authenticating transactions.",
+        "supports": "Bitcoin signatures rest on secp256k1 ECDSA (link markup removed)."
+      },
+      {
+        "text": "By reusing the same curve and hash function as Bitcoin uses for ECDSA, we are able to retain existing mechanisms for choosing secret and public keys, and we avoid introducing new assumptions about the security of elliptic curves and hash functions.",
+        "supports": "Taproot Schnorr signatures use the same secp256k1 curve, so the ECDLP dependency is unchanged."
+      }
+    ]
+  },
+  {
+    "id": "rfc7919-ffdhe-2016",
+    "title": "Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for Transport Layer Security (TLS) (RFC 7919)",
+    "authors": "D. Gillmor",
+    "publisher": "IETF",
+    "date": "2016-08",
+    "url": "https://www.rfc-editor.org/rfc/rfc7919",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Traditional finite-field-based Diffie-Hellman (DH) key exchange during the Transport Layer Security (TLS) handshake suffers from a number of security, interoperability, and efficiency shortcomings.",
+        "supports": "FFDH in TLS and the named-group fix."
+      }
+    ]
+  },
+  {
+    "id": "rfc3526-modp-2003",
+    "title": "More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE) (RFC 3526)",
+    "authors": "T. Kivinen, M. Kojo",
+    "publisher": "IETF",
+    "date": "2003-05",
+    "url": "https://www.rfc-editor.org/rfc/rfc3526",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "It documents the well known and used 1536 bit group 5, and also defines new 2048, 3072, 4096, 6144, and 8192 bit Diffie-Hellman groups numbered starting at 14.",
+        "supports": "Fixed, shared FFDH groups used by IKE/IPsec."
+      }
+    ]
+  },
+  {
+    "id": "rfc8247-ikev2-algorithms-2017",
+    "title": "Algorithm Implementation Requirements and Usage Guidance for the Internet Key Exchange Protocol Version 2 (IKEv2) (RFC 8247)",
+    "authors": "Y. Nir, T. Kivinen, P. Wouters, D. Migault",
+    "publisher": "IETF",
+    "date": "2017-09",
+    "url": "https://www.rfc-editor.org/rfc/rfc8247",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "| 14 | 2048-bit MODP Group | MUST |",
+        "supports": "IKEv2 MUST-implement group is 2048-bit FFDH."
+      },
+      {
+        "text": "| 19 | 256-bit random ECP group | SHOULD |",
+        "supports": "P-256 ECDH is SHOULD."
+      },
+      {
+        "text": "| 2 | 1024-bit MODP Group | SHOULD NOT |",
+        "supports": "1024-bit FFDH demoted."
+      },
+      {
+        "text": "| 1 | RSA Digital Signature | MUST |",
+        "supports": "RSA signatures MUST for IKEv2 authentication."
+      }
+    ]
+  },
+  {
+    "id": "rfc8221-esp-algorithms-2017",
+    "title": "Cryptographic Algorithm Implementation Requirements and Usage Guidance for ESP and AH (RFC 8221)",
+    "authors": "P. Wouters, D. Migault, J. Mattsson, Y. Nir, T. Kivinen",
+    "publisher": "IETF",
+    "date": "2017-10",
+    "url": "https://www.rfc-editor.org/rfc/rfc8221",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "| ENCR_AES_GCM_16 | MUST | Yes | [RFC4106][1] |",
+        "supports": "AES-GCM MUST for IPsec ESP."
+      },
+      {
+        "text": "| ENCR_CHACHA20_POLY1305 | SHOULD | Yes | [RFC7634] |",
+        "supports": "ChaCha20-Poly1305 SHOULD for ESP."
+      },
+      {
+        "text": "| ENCR_3DES | SHOULD NOT | No | [RFC2451] |",
+        "supports": "3DES demoted in ESP."
+      }
+    ]
+  },
+  {
+    "id": "letsencrypt-chain-of-trust-2026",
+    "title": "Chains of Trust",
+    "authors": "Let's Encrypt (ISRG)",
+    "publisher": "Let's Encrypt",
+    "date": "2026-11-11",
+    "url": "https://letsencrypt.org/certificates/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We currently maintain four intermediates in active rotation. Subscriber certificates containing an ECDSA public key will be issued from one of the ECDSA intermediates; similarly, Subscriber certificates containing an RSA public key will be issued from one of the RSA intermediates.",
+        "supports": "Dual RSA and ECDSA hierarchy as of 2026-11-11."
+      },
+      {
+        "text": "Subject: C=US, O=Internet Security Research Group, CN=ISRG Root X1",
+        "supports": "Root X1 (listed with Key type: RSA 4096)."
+      },
+      {
+        "text": "Subject: C=US, O=Internet Security Research Group, CN=ISRG Root X2",
+        "supports": "Root X2 (listed with Key type: ECDSA P-384)."
+      },
+      {
+        "text": "Subject: C=US, O=Let's Encrypt, CN=YE1",
+        "supports": "Intermediate YE1 (listed with Key type: ECDSA P-384)."
+      },
+      {
+        "text": "Subject: C=US, O=Let's Encrypt, CN=YR1",
+        "supports": "Intermediate YR1 (listed with Key type: RSA 2048)."
+      }
+    ]
+  },
+  {
+    "id": "cabf-baseline-requirements-2026",
+    "title": "Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates",
+    "authors": "CA/Browser Forum",
+    "publisher": "CA/Browser Forum",
+    "date": "2026",
+    "url": "https://cabforum.org/working-groups/server/baseline-requirements/requirements/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Ensure that the modulus size, when encoded, is at least 2048 bits,",
+        "supports": "WebPKI RSA minimum."
+      },
+      {
+        "text": "Ensure that the key represents a valid point on the NIST P-256, NIST P-384 or NIST P-521 elliptic curve.",
+        "supports": "WebPKI ECDSA curves."
+      },
+      {
+        "text": "No other algorithms or key sizes are permitted.",
+        "supports": "Only RSA and NIST P-curves allowed in WebPKI certificates."
+      }
+    ]
+  }
+]
