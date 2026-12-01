@@ -1,0 +1,2294 @@
+[
+  {
+    "id": "cloudflare-radar-yir-2025",
+    "title": "The 2025 Cloudflare Radar Year in Review: The rise of AI, post-quantum, and record-breaking DDoS attacks",
+    "authors": "David Belson",
+    "publisher": "Cloudflare",
+    "date": "2025-12-15",
+    "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The share of human-generated Web traffic that is post-quantum encrypted has grown to 52%.",
+        "supports": "PQ share of human HTTPS traffic to Cloudflare, early December 2025"
+      },
+      {
+        "text": "with data spanning the period from January 1 to December 2, 2025",
+        "supports": "measurement window"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pq-roadmap-2026",
+    "title": "Cloudflare post-quantum roadmap",
+    "authors": "Bas Westerbaan",
+    "publisher": "Cloudflare",
+    "date": "2026-04-07",
+    "url": "https://blog.cloudflare.com/post-quantum-roadmap/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "While we’re excited by the fact that over 65% of human traffic to Cloudflare is post-quantum encrypted",
+        "supports": "PQ share of human traffic, April 2026"
+      },
+      {
+        "text": "We now target 2029 to be fully post-quantum (PQ) secure including, crucially, post-quantum authentication.",
+        "supports": "Cloudflare 2029 target for PQ authentication"
+      },
+      {
+        "text": "Mid-2027: PQ authentication support for visitor → Cloudflare connections using Merkle Tree Certificates.",
+        "supports": "PQ authentication milestone for browsers"
+      },
+      {
+        "text": "Mid-2026: PQ authentication (ML-DSA) support for Cloudflare → origin connections.",
+        "supports": "PQ authentication milestone for origins"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-radar-origin-pq-2026",
+    "title": "Cloudflare Radar: origin post-quantum support, key transparency monitoring and ASPA",
+    "authors": "David Belson, Mingwei Zhang, Suleman Ahmad, Thibault Meunier",
+    "publisher": "Cloudflare",
+    "date": "2026-02-27",
+    "url": "https://blog.cloudflare.com/radar-origin-pq-key-transparency-aspa/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "approximately 10% of origins could benefit from a post-quantum-preferred key agreement today.",
+        "supports": "origin-server PQ support, February 2026"
+      },
+      {
+        "text": "chronicling its global growth from under 3% at the start of 2024, to over 60% in February 2026",
+        "supports": "client PQ support growth"
+      },
+      {
+        "text": "The new page launches with two monitored logs: WhatsApp and Facebook Messenger Transport.",
+        "supports": "key transparency monitoring of WhatsApp"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-origin-auto-kex-2026",
+    "title": "Automatic Key Exchange: faster, post-quantum secure origin handshakes for 45 billion daily connections (and counting)",
+    "authors": "Suleman Ahmad, Yawar Jamal, Alex Krivit",
+    "publisher": "Cloudflare",
+    "date": "2026-09-08",
+    "url": "https://blog.cloudflare.com/automatic-key-exchange-for-origins/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Around 33% of them now have their preference set to X25519MLKEM768",
+        "supports": "PQ preference among first cohort of scanned origins"
+      },
+      {
+        "text": "roughly 64% of them stayed on the classical X25519 as their preference",
+        "supports": "classical X25519 preference among origins"
+      },
+      {
+        "text": "post-quantum origin traffic keeps growing from roughly 25 billion connections to 45 billion per day.",
+        "supports": "PQ origin connection volume"
+      }
+    ]
+  },
+  {
+    "id": "haque-pqc-tls-2026",
+    "title": "Empirical Assessment of Post-Quantum Cryptography Adoption Status in TLS",
+    "authors": "Md Ariful Haque, Sander Vinberg, Ben Edwards, João Cruz",
+    "publisher": "arXiv (2611.09707)",
+    "date": "2026-11-06",
+    "url": "https://arxiv.org/abs/2611.09707",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "PQC algorithm support reaches 9.1% for HTTPS and 7.39% for LDAPS",
+        "supports": "origin-server PQ support by protocol"
+      },
+      {
+        "text": "falling below 1% for all other evaluated protocols",
+        "supports": "PQ support in SMTPS, IMAP, POP3, RDP etc."
+      }
+    ]
+  },
+  {
+    "id": "haque-pqc-ssh-2026",
+    "title": "Empirical Study of Post-Quantum Cryptography Adoption Status in SSH Infrastructure",
+    "authors": "Md Ariful Haque, Sander Vinberg, Ben Edwards, João Cruz",
+    "publisher": "arXiv (2611.09703)",
+    "date": "2026-11-06",
+    "url": "https://arxiv.org/abs/2611.09703",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "45.2% of SSH hosts on port 22 support PQC, while 54.8% remain classical-only.",
+        "supports": "SSH PQ key exchange support share"
+      },
+      {
+        "text": "across 1.52 million hosts and 27,012 entities.",
+        "supports": "sample size"
+      },
+      {
+        "text": "39.9% have enabled PQC on at least one host, whereas 60.1% have no PQC support.",
+        "supports": "entity-level SSH PQ support"
+      }
+    ]
+  },
+  {
+    "id": "f5-labs-pqc-web-2026",
+    "title": "The 2026 State of PQC on the Web",
+    "authors": "David Warburton, Kevin Stewart, Chase Abbott",
+    "publisher": "F5 Labs",
+    "date": "2026-09-22",
+    "url": "https://www.f5.com/labs/articles/2026-state-of-pqc-on-the-web",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Across the evaluated population, 88,928 websites (10.51% of the sites that responded) completely lack support for TLS 1.3.",
+        "supports": "TLS 1.3 absence among top 1M"
+      },
+      {
+        "text": "with 54% of the top 1 million websites now supporting PQC key exchanges",
+        "supports": "PQ key exchange support among top 1M"
+      },
+      {
+        "text": "TLS 1.0: Persists across 0.035% to 0.072% of domains in every single bin.",
+        "supports": "residual TLS 1.0 support"
+      },
+      {
+        "text": "A total of 78 sites across the top 1M support only TLS 1.1.",
+        "supports": "residual TLS 1.1-only sites"
+      }
+    ]
+  },
+  {
+    "id": "helme-top1m-2026",
+    "title": "Top 1 Million Analysis June 2026: The State of Crypto",
+    "authors": "Scott Helme",
+    "publisher": "scotthelme.co.uk",
+    "date": "2026-07-01",
+    "url": "https://scotthelme.co.uk/top-1-million-analysis-june-2026-the-state-of-crypto/",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the 13 June 2026 crawl of the Tranco Top 1 Million (819,002 responding sites)",
+        "supports": "scan date and population"
+      },
+      {
+        "text": "around 44% of everything that responded",
+        "supports": "share of responders that negotiated X25519MLKEM768"
+      },
+      {
+        "text": "X25519MLKEM768 (post-quantum hybrid) | 358,115",
+        "supports": "table row: sites negotiating hybrid PQ key exchange (cells joined with |)"
+      },
+      {
+        "text": "X25519 | 231,406",
+        "supports": "table row: sites negotiating classical X25519"
+      },
+      {
+        "text": "ECDH P-256 (prime256v1) | 38,453",
+        "supports": "table row: sites negotiating P-256 ECDH"
+      },
+      {
+        "text": "Today it's the single most common key-exchange group on the web, ahead of plain X25519",
+        "supports": "X25519MLKEM768 most common group"
+      },
+      {
+        "text": "TLSv1.3 | 378,162 | 576,464",
+        "supports": "table row: TLS 1.3 sites June 2022 vs June 2026"
+      },
+      {
+        "text": "TLSv1.2 | 180,121 | 70,395",
+        "supports": "table row: TLS 1.2 sites June 2022 vs June 2026"
+      },
+      {
+        "text": "TLSv1.1 is extinct, and TLSv1.0 is down to just 106 sites",
+        "supports": "TLS 1.0/1.1 residue"
+      },
+      {
+        "text": "ECDSA | 165,438 | 340,498",
+        "supports": "table row: ECDSA leaf keys 2022 vs 2026"
+      },
+      {
+        "text": "RSA | 392,191 | 306,042",
+        "supports": "table row: RSA leaf keys 2022 vs 2026"
+      },
+      {
+        "text": "2048-bit (RSA) | 353,376 | 263,394",
+        "supports": "table row: RSA-2048 leaf keys"
+      },
+      {
+        "text": "ECDSA has overtaken RSA.",
+        "supports": "ECDSA now majority of leaf keys"
+      },
+      {
+        "text": "Let's Encrypt remains enormous, with 302,116 sites using one of their certificates, up 30%.",
+        "supports": "Let's Encrypt share of top 1M"
+      },
+      {
+        "text": "90-day certificates utterly dominate, at 508,049",
+        "supports": "certificate validity distribution"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-ct-insights-2025",
+    "title": "Introducing new regional Internet traffic and Certificate Transparency insights on Cloudflare Radar",
+    "authors": "David Belson, Luke Valenta",
+    "publisher": "Cloudflare",
+    "date": "2025-09-26",
+    "url": "https://blog.cloudflare.com/new-regional-internet-traffic-and-certificate-transparency-insights-on-radar/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "more than 65% of certificates still use RSA, while the remainder use ECDSA",
+        "supports": "RSA vs ECDSA share of CT-logged certificates"
+      },
+      {
+        "text": "the Internet Security Research Group (ISRG), also known as Let’s Encrypt, issues more than 66% of all certificates.",
+        "supports": "Let's Encrypt issuance share"
+      },
+      {
+        "text": "the majority (92%) of issued certificates have durations between 47 and 100 days",
+        "supports": "certificate lifetime distribution in CT"
+      },
+      {
+        "text": "Sectigo operated the logs containing the largest number of certificates (2.8 billion).",
+        "supports": "CT log volume"
+      }
+    ]
+  },
+  {
+    "id": "w3techs-ssl-ca-2026",
+    "title": "Usage statistics and market share of SSL certificate authorities for websites",
+    "authors": "W3Techs",
+    "publisher": "Q-Success (W3Techs)",
+    "date": "2026-12-01",
+    "url": "https://w3techs.com/technologies/overview/ssl_certificate",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Let’s Encrypt is used by 64.7% of all the websites, that is a SSL certificate authority market share of 67.5%.",
+        "supports": "Let's Encrypt share of websites"
+      },
+      {
+        "text": "2.1% of the websites use none of the SSL certificate authorities that we monitor.",
+        "supports": "coverage caveat"
+      }
+    ]
+  },
+  {
+    "id": "cabforum-sc081v3-2025",
+    "title": "Ballot SC081v3: Introduce Schedule of Reducing Validity and Data Reuse Periods",
+    "authors": "CA/Browser Forum Server Certificate Working Group (proposer Clint Wilson, Apple)",
+    "publisher": "CA/Browser Forum",
+    "date": "2025-04-11",
+    "url": "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Eventual reduction of maximum validity period from 398 days to 47 days",
+        "supports": "end state of certificate lifetime"
+      },
+      {
+        "text": "These reductions are proposed to occur starting in March 2026 and concluding in March 2029",
+        "supports": "schedule window"
+      },
+      {
+        "text": "Eventual reduction of SAN validation data reuse from 398 days to 10 days",
+        "supports": "domain validation reuse end state"
+      }
+    ]
+  },
+  {
+    "id": "digicert-47-days-2025",
+    "title": "TLS certificate lifetimes will officially reduce to 47 days",
+    "authors": "Stephen Davidson",
+    "publisher": "DigiCert",
+    "date": "2025-05-16",
+    "url": "https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "As of March 15, 2026, the maximum lifetime for a TLS certificate will be 200 days.",
+        "supports": "SC-081 step 1"
+      },
+      {
+        "text": "As of March 15, 2027, the maximum lifetime for a TLS certificate will be 100 days.",
+        "supports": "SC-081 step 2"
+      },
+      {
+        "text": "As of March 15, 2029, the maximum lifetime for a TLS certificate will be 47 days.",
+        "supports": "SC-081 step 3"
+      },
+      {
+        "text": "As of March 15, 2029, the maximum period during which domain validation information may be reused is 10 days.",
+        "supports": "DCV reuse end state"
+      }
+    ]
+  },
+  {
+    "id": "letsencrypt-ocsp-eol-2025",
+    "title": "OCSP Service Has Reached End of Life",
+    "authors": "Josh Aas",
+    "publisher": "Let's Encrypt (ISRG)",
+    "date": "2025-08-06",
+    "url": "https://letsencrypt.org/2025/08/06/ocsp-service-has-reached-end-of-life.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Today we turned off our Online Certificate Status Protocol (OCSP) service, as announced in December of last year.",
+        "supports": "OCSP shutdown date"
+      },
+      {
+        "text": "we handled approximately 340 billion OCSP requests per month.",
+        "supports": "peak OCSP volume"
+      },
+      {
+        "text": "Going forward, we will publish revocation information exclusively via Certificate Revocation Lists (CRLs).",
+        "supports": "revocation moves to CRLs"
+      }
+    ]
+  },
+  {
+    "id": "letsencrypt-90-to-45-2025",
+    "title": "Decreasing Certificate Lifetimes to 45 Days",
+    "authors": "Matthew McPherrin",
+    "publisher": "Let's Encrypt (ISRG)",
+    "date": "2025-12-02",
+    "url": "https://letsencrypt.org/2025/12/02/from-90-to-45.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We currently issue certificates valid for 90 days, which will be cut in half to 45 days by 2028.",
+        "supports": "Let's Encrypt lifetime plan"
+      },
+      {
+        "text": "May 13, 2026: Let’s Encrypt will switch our tlsserver ACME profile to issue 45-day certificates.",
+        "supports": "opt-in 45-day profile date"
+      },
+      {
+        "text": "February 10, 2027: Let’s Encrypt will switch our default classic ACME profile to issuing 64-day certificates",
+        "supports": "default profile step 1"
+      },
+      {
+        "text": "February 16, 2028: We will further update the classic profile to issue 45-day certificates",
+        "supports": "default profile step 2"
+      },
+      {
+        "text": "It is currently 30 days, which will be reduced to 7 hours by 2028.",
+        "supports": "authorization reuse period"
+      }
+    ]
+  },
+  {
+    "id": "letsencrypt-eoy-2025",
+    "title": "A Note from our Executive Director (2025)",
+    "authors": "Josh Aas",
+    "publisher": "Let's Encrypt (ISRG)",
+    "date": "2025-12-29",
+    "url": "https://letsencrypt.org/2025/12/29/eoy-letter-2025.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Today we’re serving more than 700 million websites, issuing ten million certificates on some days.",
+        "supports": "Let's Encrypt scale"
+      },
+      {
+        "text": "over the past year we went from serving 492 million websites to 762 million.",
+        "supports": "websites served growth in 2025"
+      },
+      {
+        "text": "At the start of 2025 we were serving over four billion Online Certificate Status Protocol (OCSP) requests per day.",
+        "supports": "OCSP daily volume before shutdown"
+      }
+    ]
+  },
+  {
+    "id": "letsencrypt-10-years-2025",
+    "title": "10 Years of Let's Encrypt Certificates",
+    "authors": "Josh Aas",
+    "publisher": "Let's Encrypt (ISRG)",
+    "date": "2025-12-09",
+    "url": "https://letsencrypt.org/2025/12/09/10-years.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "as of late 2025 we’re frequently issuing ten million certificates per day.",
+        "supports": "daily issuance"
+      },
+      {
+        "text": "In September 2018, we were issuing a million certificates every day.",
+        "supports": "historical issuance"
+      }
+    ]
+  },
+  {
+    "id": "ma-tracing-roots-2021",
+    "title": "Tracing Your Roots: Exploring the TLS Trust Anchor Ecosystem",
+    "authors": "Zane Ma, James Austgen, Joshua Mason, Zakir Durumeric, Michael Bailey",
+    "publisher": "ACM Internet Measurement Conference (IMC) 2021",
+    "date": "2021-11",
+    "url": "https://zakird.com/papers/roots.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "with nearly all user agents ultimately deriving their roots from one of three root programs: Apple, Microsoft, and NSS.",
+        "supports": "root store concentration"
+      },
+      {
+        "text": "NSS derivatives do a poor job of keeping up-to-date with NSS, falling behind by almost two years in some instances.",
+        "supports": "derivative root store update lag"
+      },
+      {
+        "text": "Apple and NSS were the most proactive in purging 1024-bit RSA and MD5 certificates, in 2015 and 2016, while Microsoft took 2 additional years, and Java even longer.",
+        "supports": "1024-bit RSA root removal timing"
+      }
+    ]
+  },
+  {
+    "id": "mozilla-root-ca-lifecycles",
+    "title": "CA/Root CA Lifecycles",
+    "authors": "Mozilla CA Program",
+    "publisher": "Mozilla wiki",
+    "date": "2026",
+    "url": "https://wiki.mozilla.org/CA/Root_CA_Lifecycles",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Mozilla will remove the websites trust bit when the CA key material is more than 15 years old.",
+        "supports": "root key lifetime cap"
+      },
+      {
+        "text": "It typically takes 2 to 3 years for a root certificate to get included into the major root stores.",
+        "supports": "root inclusion lead time"
+      },
+      {
+        "text": "a 15-year term allows for approximately 10 years of root CA use within the Mozilla root store.",
+        "supports": "effective root use period"
+      },
+      {
+        "text": "Before 2006 | April 15, 2025 | April 15, 2028",
+        "supports": "transition table row for oldest roots (cells joined with |)"
+      }
+    ]
+  },
+  {
+    "id": "chrome-root-program-site",
+    "title": "Chrome Root Program",
+    "authors": "Google Chrome",
+    "publisher": "Google",
+    "date": "2026",
+    "url": "https://googlechrome.github.io/chromerootprogram/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Designed for the post-quantum era, this program uses Merkle Tree Certificates (MTCs) to deliver quantum-safe security",
+        "supports": "Chrome Quantum-resistant Root Program exists"
+      }
+    ]
+  },
+  {
+    "id": "google-quantum-safe-https-2026",
+    "title": "Cultivating a robust and efficient quantum-safe HTTPS",
+    "authors": "Chrome Secure Web Networking Team",
+    "publisher": "Google Security Blog",
+    "date": "2026-02-27",
+    "url": "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Chrome has no immediate plan to add traditional X.509 certificates containing post-quantum cryptography",
+        "supports": "no PQ X.509 in Chrome Root Store"
+      },
+      {
+        "text": "MTCs replace the heavy, serialized chain of signatures found in traditional PKI",
+        "supports": "MTC design"
+      },
+      {
+        "text": "we are conducting a feasibility study to evaluate the performance and security of TLS connections relying on MTCs.",
+        "supports": "Phase 1 status"
+      },
+      {
+        "text": "onboarding additional CAs into the new Chrome Quantum-resistant Root Store (CQRS)",
+        "supports": "new quantum-resistant root store"
+      },
+      {
+        "text": "Phase 3 (Q3 2027)",
+        "supports": "CQRS launch phase timing"
+      }
+    ]
+  },
+  {
+    "id": "google-kyber-to-mlkem-2024",
+    "title": "A new path for Kyber on the web",
+    "authors": "David Adrian, David Benjamin, Bob Beck, Devon O'Brien",
+    "publisher": "Google Security Blog",
+    "date": "2024-09-13",
+    "url": "https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the codepoint in TLS for hybrid post-quantum key exchange is changing from 0x6399 for Kyber768+X25519, to 0x11EC for ML-KEM768+X25519",
+        "supports": "Kyber to ML-KEM codepoint change"
+      },
+      {
+        "text": "we are waiting until Chrome 131 to make this change so that server operators have a chance to update their implementations.",
+        "supports": "Chrome 131 switch"
+      },
+      {
+        "text": "We previously posted about experimenting with a hybrid post-quantum key exchange, and enabling it for 100% of Chrome Desktop clients.",
+        "supports": "earlier Kyber default on desktop"
+      }
+    ]
+  },
+  {
+    "id": "cloudflare-pqc-client-support",
+    "title": "Post-quantum cryptography: PQC support",
+    "authors": "Cloudflare",
+    "publisher": "Cloudflare Developers documentation",
+    "date": "2026",
+    "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/index.md",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Default in Chrome 131+",
+        "supports": "Chrome PQ key agreement default"
+      },
+      {
+        "text": "Default in Firefox 132+ (Desktop), 145+ (Android)",
+        "supports": "Firefox PQ default"
+      },
+      {
+        "text": "Default in Safari 26+",
+        "supports": "Safari PQ default"
+      },
+      {
+        "text": "System-wide in iOS 26, macOS Tahoe 26, and other Apple operating systems",
+        "supports": "Apple OS-wide PQ"
+      },
+      {
+        "text": "Default in 3.5.0+",
+        "supports": "OpenSSL PQ default"
+      },
+      {
+        "text": "Default in Go 1.24+",
+        "supports": "Go PQ default"
+      },
+      {
+        "text": "Default in Java 27+",
+        "supports": "OpenJDK PQ default"
+      }
+    ]
+  },
+  {
+    "id": "chrome-ct-policy",
+    "title": "Chrome Certificate Transparency Policy",
+    "authors": "Google Chrome",
+    "publisher": "Google",
+    "date": "2026",
+    "url": "https://googlechrome.github.io/CertificateTransparency/ct_policy.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "at least two SCTs must be issued from distinct CT log operators as recognized by Chrome",
+        "supports": "CT requirement for TLS certificates"
+      }
+    ]
+  },
+  {
+    "id": "apple-ct-policy",
+    "title": "Apple's Certificate Transparency policy",
+    "authors": "Apple",
+    "publisher": "Apple Support",
+    "date": "2026",
+    "url": "https://support.apple.com/en-us/103214",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Apple's policy requires at least two Signed Certificate Timestamps (SCT) issued from a CT log",
+        "supports": "Apple CT requirement"
+      }
+    ]
+  },
+  {
+    "id": "openssh-release-notes",
+    "title": "OpenSSH Release Notes",
+    "authors": "OpenSSH project",
+    "publisher": "OpenSSH",
+    "date": "2026-11-05",
+    "url": "https://www.openssh.org/releasenotes.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "It is now possible[1] to perform chosen-prefix attacks against the SHA-1 hash algorithm for less than USD$50K.",
+        "supports": "OpenSSH 8.2 (2020-02-14) deprecation notice for ssh-rsa"
+      },
+      {
+        "text": "This release disables RSA signatures using the SHA-1 hash algorithm by default.",
+        "supports": "OpenSSH 8.8 (2021-09-26)"
+      },
+      {
+        "text": "use the hybrid Streamlined NTRU Prime + x25519 key exchange method by default (\"sntrup761x25519-sha512@openssh.com\").",
+        "supports": "OpenSSH 9.0 (2022-04-08) PQ default"
+      },
+      {
+        "text": "This algorithm \"mlkem768x25519-sha256\" is available by default.",
+        "supports": "OpenSSH 9.9 (2024-09-19) ML-KEM hybrid"
+      },
+      {
+        "text": "the hybrid post-quantum algorithm mlkem768x25519-sha256 is now used by default for key agreement.",
+        "supports": "OpenSSH 10.0 (2025-04-09) ML-KEM default"
+      },
+      {
+        "text": "This release removes support for the weak DSA signature algorithm, completing the deprecation process that began in 2015 (when DSA was disabled by default)",
+        "supports": "OpenSSH 10.0 DSA removal"
+      },
+      {
+        "text": "add a warning when the connection negotiates a non-post quantum key agreement algorithm.",
+        "supports": "OpenSSH 10.1 (2025-10-06) warning"
+      },
+      {
+        "text": "add experimental support for a composite post-quantum signature scheme that combines ML-DSA 44 and Ed25519",
+        "supports": "OpenSSH 10.4 (2026-07-06) experimental PQ signatures"
+      },
+      {
+        "text": "enable hybrid post-quantum ssh-mldsa44-ed25519 signature algorithm.",
+        "supports": "OpenSSH 10.6 (2026-10-06) PQ signatures enabled"
+      },
+      {
+        "text": "This option is enabled by default and will log when the client uses a key agreement scheme that is not post-quantum safe.",
+        "supports": "OpenSSH 10.6 sshd WarnWeakCrypto"
+      },
+      {
+        "text": "OpenSSH 10.6 was released on 2026-10-06.",
+        "supports": "release date"
+      }
+    ]
+  },
+  {
+    "id": "openssh-pq-page",
+    "title": "OpenSSH: Post-Quantum Cryptography",
+    "authors": "OpenSSH project",
+    "publisher": "OpenSSH",
+    "date": "2025",
+    "url": "https://www.openssh.org/pq.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "OpenSSH has offered post-quantum key agreement (KexAlgorithms) by default since release 9.0 (April 2022), initially via the sntrup761x25519-sha512 algorithm.",
+        "supports": "PQ default history"
+      },
+      {
+        "text": "Estimates for when a cryptographically-relevant quantum computer will arrive, based on the rate of progress in the field, range from 5-20 years, with many observers expecting them to arrive in the mid-2030s.",
+        "supports": "OpenSSH project's stated CRQC timing estimate"
+      }
+    ]
+  },
+  {
+    "id": "yurichev-ssh-survey-2024",
+    "title": "SSH servers survey in spring 2024",
+    "authors": "yurichev.com (author not named on page)",
+    "publisher": "yurichev.com",
+    "date": "2024-05-23",
+    "url": "https://yurichev.com/n/SSH_survey",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In Spring 2024, I scanned ~65k random SSH hosts.",
+        "supports": "population"
+      },
+      {
+        "text": "16467 serv_banner: SSH-2.0-OpenSSH_7.4",
+        "supports": "OpenSSH 7.4 banner count"
+      },
+      {
+        "text": "11834 kex_algorithms: sntrup761x25519-sha512@openssh.com",
+        "supports": "PQ KEX offered count"
+      },
+      {
+        "text": "15732 kex_algorithms: diffie-hellman-group1-sha1",
+        "supports": "legacy 1024-bit DH KEX offered count"
+      },
+      {
+        "text": "63704 server_host_algorithms: rsa-sha2-256",
+        "supports": "RSA host key offered"
+      },
+      {
+        "text": "60837 server_host_algorithms: ssh-ed25519",
+        "supports": "Ed25519 host key offered"
+      },
+      {
+        "text": "60339 server_host_algorithms: ecdsa-sha2-nistp256",
+        "supports": "ECDSA P-256 host key offered"
+      },
+      {
+        "text": "52337 server_host_algorithms: ssh-rsa",
+        "supports": "RSA/SHA-1 signature offered"
+      },
+      {
+        "text": "2015 server_host_algorithms: ssh-dss",
+        "supports": "DSA host key offered"
+      }
+    ]
+  },
+  {
+    "id": "qualys-regresshion-2024",
+    "title": "Remote Unauthenticated Code Execution Vulnerability in OpenSSH Server (regreSSHion)",
+    "authors": "Bharat Jogi",
+    "publisher": "Qualys Threat Research Unit",
+    "date": "2024-07-01",
+    "url": "https://blog.qualys.com/vulnerabilities-threat-research/2024/07/01/regresshion-remote-unauthenticated-code-execution-vulnerability-in-openssh-server",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "over 14 million potentially vulnerable OpenSSH server instances exposed to the Internet",
+        "supports": "scale of internet-exposed OpenSSH"
+      },
+      {
+        "text": "This accounts for 31% of all internet-facing instances with OpenSSH in our global customer base.",
+        "supports": "share running affected versions"
+      }
+    ]
+  },
+  {
+    "id": "baumer-ssh-client-sigs-2025",
+    "title": "On the Security of SSH Client Signatures",
+    "authors": "Fabian Bäumer, Marcus Brinkmann, Maximilian Radoy, Jörg Schwenk, Juraj Somorovsky",
+    "publisher": "arXiv (2509.09331)",
+    "date": "2025-09-11",
+    "url": "https://arxiv.org/abs/2509.09331",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "we see a clear tendency to abandon RSA signatures in favor of EdDSA signatures",
+        "supports": "SSH user key trend"
+      },
+      {
+        "text": "in January 2025, we found 98 broken short keys, 139 keys generated from weak randomness",
+        "supports": "weak SSH user keys"
+      }
+    ]
+  },
+  {
+    "id": "rfc9370",
+    "title": "Multiple Key Exchanges in the Internet Key Exchange Protocol Version 2 (IKEv2)",
+    "authors": "CJ. Tjhai, M. Tomlinson, G. Bartlett, S. Fluhrer, D. Van Geest, O. Garcia-Morchon, V. Smyslov",
+    "publisher": "IETF",
+    "date": "2023-05",
+    "url": "https://datatracker.ietf.org/doc/rfc9370/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "to allow multiple key exchanges to take place while computing a shared secret during a Security Association (SA) setup.",
+        "supports": "hybrid IKEv2 mechanism"
+      },
+      {
+        "text": "seven new transform types are defined",
+        "supports": "up to seven additional key exchanges"
+      }
+    ]
+  },
+  {
+    "id": "ietf-ikev2-mlkem-draft",
+    "title": "draft-ietf-ipsecme-ikev2-mlkem (ML-KEM in IKEv2), datatracker status",
+    "authors": "IETF IPSECME Working Group",
+    "publisher": "IETF",
+    "date": "2026-07-05",
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "US NIST standardized ML-KEM, a new key encapsulation mechanism, which can be used for quantum-resistant key establishment.",
+        "supports": "draft scope"
+      },
+      {
+        "text": "RFC Ed Queue",
+        "supports": "status: approved, awaiting RFC publication"
+      }
+    ]
+  },
+  {
+    "id": "wireguard-protocol",
+    "title": "Protocol & Cryptography",
+    "authors": "Jason A. Donenfeld (WireGuard)",
+    "publisher": "wireguard.com",
+    "date": "2026",
+    "url": "https://www.wireguard.com/protocol/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Curve25519 for ECDH",
+        "supports": "key establishment primitive"
+      },
+      {
+        "text": "ChaCha20 for symmetric encryption, authenticated with Poly1305, using RFC7539's AEAD construction",
+        "supports": "bulk encryption"
+      },
+      {
+        "text": "BLAKE2s for hashing and keyed hashing, described in RFC7693",
+        "supports": "hashing"
+      },
+      {
+        "text": "WireGuard also supports an optional pre-shared key that is mixed into the public key cryptography.",
+        "supports": "optional PSK for post-quantum resistance"
+      }
+    ]
+  },
+  {
+    "id": "mullvad-quantum-resistant-tunnels",
+    "title": "Quantum-resistant tunnels with WireGuard",
+    "authors": "Mullvad VPN",
+    "publisher": "Mullvad",
+    "date": "2026-10-13",
+    "url": "https://mullvad.net/en/help/quantum-resistant-tunnels-with-wireguard",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "you can use one of the following key encapsulation methods when negotiating the preshared key",
+        "supports": "PQ via negotiated WireGuard PSK"
+      },
+      {
+        "text": "The default value is cme-mlkem.",
+        "supports": "Classic McEliece plus ML-KEM default"
+      }
+    ]
+  },
+  {
+    "id": "expressvpn-quantum-vpn",
+    "title": "Quantum VPN",
+    "authors": "ExpressVPN",
+    "publisher": "ExpressVPN",
+    "date": "2026-11-11",
+    "url": "https://www.expressvpn.com/vpn/quantum-vpn",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "to add post-quantum protection to its proprietary Lightway protocol",
+        "supports": "ML-KEM in Lightway"
+      },
+      {
+        "text": "also uses ML-KEM to protect the key-establishment process",
+        "supports": "ML-KEM in ExpressVPN WireGuard"
+      },
+      {
+        "text": "usually (but not always) Lightway",
+        "supports": "default Automatic protocol caveat"
+      }
+    ]
+  },
+  {
+    "id": "cisa-ed-24-01-sd1-2024",
+    "title": "Supplemental Direction V1: ED 24-01: Mitigate Ivanti Connect Secure and Ivanti Policy Secure Vulnerabilities",
+    "authors": "Cybersecurity and Infrastructure Security Agency",
+    "publisher": "CISA",
+    "date": "2024",
+    "url": "https://www.cisa.gov/news-events/directives/supplemental-direction-v1-ed-24-01-mitigate-ivanti-connect-secure-and-ivanti-policy-secure",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "disconnect all instances of Ivanti Connect Secure and Ivanti Policy Secure solution products from agency networks",
+        "supports": "VPN appliance disconnection order"
+      },
+      {
+        "text": "As soon as possible and no later than 11:59PM on Friday February 2, 2024",
+        "supports": "deadline"
+      },
+      {
+        "text": "Revoke and reissue any connected or exposed certificates, keys, and passwords, to include the following:",
+        "supports": "re-keying requirement after appliance compromise"
+      }
+    ]
+  },
+  {
+    "id": "securityweek-ivanti-2025",
+    "title": "Exploited Vulnerability Puts 5,000 Ivanti VPN Appliances at Risk",
+    "authors": "Ionut Arghire",
+    "publisher": "SecurityWeek",
+    "date": "2025-04-08",
+    "url": "https://www.securityweek.com/exploited-vulnerability-puts-5000-ivanti-vpn-appliances-at-risk/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "observed more than 5,113 unpatched instances accessible from the internet as of April 6.",
+        "supports": "Shadowserver count of unpatched VPN appliances"
+      },
+      {
+        "text": "although fixes have been available since February,",
+        "supports": "patch lag interval"
+      },
+      {
+        "text": "Pulse Connect Secure 9.1x reached End-of-Support on December 31, 2024, and no longer receives code support or changes,",
+        "supports": "end-of-support appliances"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-secure-boot-2026",
+    "title": "Windows Secure Boot certificate expiration and CA updates",
+    "authors": "Microsoft",
+    "publisher": "Microsoft Support",
+    "date": "2025-06-26",
+    "url": "https://support.microsoft.com/en-us/topic/windows-secure-boot-certificate-expiration-and-ca-updates-7ff40d33-95dc-4c3c-8725-a9b95457578e",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Microsoft Corporation KEK CA 2011 | June 24, 2026 | Microsoft Corporation KEK 2K CA 2023",
+        "supports": "KEK expiry and replacement (table cells joined with |)"
+      },
+      {
+        "text": "Microsoft Windows Production PCA 2011 | October 19, 2026 | Windows UEFI CA 2023 | Stored in DB",
+        "supports": "Windows boot manager CA expiry"
+      },
+      {
+        "text": "Microsoft UEFI CA 2011 | June 27, 2026 | Microsoft UEFI CA 2023",
+        "supports": "third-party UEFI CA expiry"
+      },
+      {
+        "text": "These older certificates begin expiring in June 2026",
+        "supports": "start of expiry"
+      },
+      {
+        "text": "However, these devices will no longer be able to receive new security protections for the early boot process",
+        "supports": "consequence for non-updated devices"
+      }
+    ]
+  },
+  {
+    "id": "android-apk-signing-overview",
+    "title": "Application signing (APK signature schemes)",
+    "authors": "Android Open Source Project",
+    "publisher": "Google",
+    "date": "2026",
+    "url": "https://source.android.com/docs/security/features/apksigning",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "sign apps with all schemes, first with v1, then v2, and then v3.",
+        "supports": "multiple signing schemes coexist"
+      }
+    ]
+  },
+  {
+    "id": "android-apk-v2",
+    "title": "APK Signature Scheme v2",
+    "authors": "Android Open Source Project",
+    "publisher": "Google",
+    "date": "2026",
+    "url": "https://source.android.com/docs/security/features/apksigning/v2",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "RSA: 1024, 2048, 4096, 8192, 16384",
+        "supports": "supported RSA key sizes"
+      },
+      {
+        "text": "EC: NIST P-256, P-384, P-521",
+        "supports": "supported EC curves"
+      }
+    ]
+  },
+  {
+    "id": "android-apk-v3",
+    "title": "APK Signature Scheme v3",
+    "authors": "Android Open Source Project",
+    "publisher": "Google",
+    "date": "2026",
+    "url": "https://source.android.com/docs/security/features/apksigning/v3",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "which gives apps the ability to change their signing key as part of an APK update.",
+        "supports": "key rotation from Android 9"
+      },
+      {
+        "text": "APK key rotation is not recommended for Android 12 (API level 31) and earlier.",
+        "supports": "rotation practical limits"
+      }
+    ]
+  },
+  {
+    "id": "android-app-signing",
+    "title": "Sign your app",
+    "authors": "Android Developers",
+    "publisher": "Google",
+    "date": "2026",
+    "url": "https://developer.android.com/studio/publish/app-signing",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Your key should be valid for at least 25 years, so you can sign app updates with the same key through the lifespan of your app.",
+        "supports": "app signing key lifetime"
+      },
+      {
+        "text": "If you plan to publish your apps on Google Play, the key you use to sign your app must have a validity period ending after 22 October 2033.",
+        "supports": "Play minimum key validity"
+      },
+      {
+        "text": "for apps that have not opted in to Play App Signing, if you lose your app’s signing key, you lose the ability to update your app.",
+        "supports": "replacement constraint"
+      }
+    ]
+  },
+  {
+    "id": "debian-archive-signing-keys",
+    "title": "Debian archive signing keys (archive-key-12.asc, archive-key-13.asc)",
+    "authors": "Debian FTP Masters",
+    "publisher": "Debian",
+    "date": "2025-03-30",
+    "url": "https://ftp-master.debian.org/keys.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "pub   rsa4096 2025-03-30 [SC] [expires: 2035-03-28]",
+        "supports": "Debian 13 (trixie) archive key algorithm and validity, as rendered by gpg --show-keys from https://ftp-master.debian.org/keys/archive-key-13.asc"
+      },
+      {
+        "text": "pub   rsa4096 2023-01-21 [SC] [expires: 2031-01-19]",
+        "supports": "Debian 12 (bookworm) archive key, as rendered by gpg from archive-key-12.asc"
+      }
+    ]
+  },
+  {
+    "id": "sigstore-fulcio-overview",
+    "title": "Certificate Authority overview (Fulcio)",
+    "authors": "Sigstore",
+    "publisher": "OpenSSF Sigstore",
+    "date": "2026",
+    "url": "https://docs.sigstore.dev/certificate_authority/overview/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Based on an OpenID Connect email address, Fulcio signs X.509 certificates valid for 10 minutes.",
+        "supports": "short-lived code signing certificates"
+      }
+    ]
+  },
+  {
+    "id": "tuf-spec",
+    "title": "The Update Framework Specification",
+    "authors": "TUF project",
+    "publisher": "The Update Framework",
+    "date": "2026-10-08",
+    "url": "https://theupdateframework.github.io/specification/latest/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "\"ecdsa-sha2-nistp256\" Elliptic Curve Digital Signature Algorithm with NIST P-256 curve signing and SHA-256 hashing.",
+        "supports": "TUF signature schemes"
+      },
+      {
+        "text": "\"ed25519\" Elliptic curve digital signature algorithm based on Twisted Edwards curves.",
+        "supports": "TUF signature schemes"
+      },
+      {
+        "text": "The compromise of roles using highly vulnerable keys should have minimal impact.",
+        "supports": "TUF compromise-resilience design"
+      }
+    ]
+  },
+  {
+    "id": "mozilla-mar-format",
+    "title": "Software Update:MAR",
+    "authors": "Mozilla",
+    "publisher": "Mozilla wiki",
+    "date": "2026",
+    "url": "https://wiki.mozilla.org/Software_Update:MAR",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "2: RSA-PKCS1-SHA384 (4096 bits / 512 bytes)",
+        "supports": "Firefox update signature algorithm"
+      },
+      {
+        "text": "From Firefox 10-56, only RSA-PKCS1-SHA1 signatures are accepted.",
+        "supports": "earlier SHA-1 update signing"
+      }
+    ]
+  },
+  {
+    "id": "chromium-crx3-proto",
+    "title": "crx3.proto (CRX3 extension package format)",
+    "authors": "Chromium project",
+    "publisher": "Chromium",
+    "date": "2026",
+    "url": "https://chromium.googlesource.com/chromium/src/+/main/components/crx_file/crx3.proto",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "PSS signature with RSA public key.",
+        "supports": "CRX3 RSA proof"
+      },
+      {
+        "text": "ECDSA signature, using the NIST P-256 curve.",
+        "supports": "CRX3 ECDSA proof"
+      }
+    ]
+  },
+  {
+    "id": "cabforum-code-signing-br",
+    "title": "Baseline Requirements for the Issuance and Management of Publicly-Trusted Code Signing Certificates",
+    "authors": "CA/Browser Forum Code Signing Certificate Working Group",
+    "publisher": "CA/Browser Forum",
+    "date": "2026-09-15",
+    "url": "https://cabforum.org/working-groups/code-signing/requirements/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "If the Key is RSA, then the modulus MUST be at least 3072 bits in length.",
+        "supports": "code signing key size"
+      },
+      {
+        "text": "For Code Signing Certificates issued on or after March 1st, 2026, the validity period MUST NOT exceed 460 days.",
+        "supports": "code signing certificate lifetime"
+      },
+      {
+        "text": "Effective June 1, 2023, for Code Signing Certificates, CAs SHALL ensure that the Subscriber’s Private Key is generated, stored, and used in a suitable Hardware Crypto Module",
+        "supports": "hardware key protection"
+      },
+      {
+        "text": "3.10 CSC-31 Maximum Validity Reduction 7 November 2025",
+        "supports": "ballot that set 460 days"
+      }
+    ]
+  },
+  {
+    "id": "apple-code-signing",
+    "title": "App code signing process in iOS and iPadOS",
+    "authors": "Apple",
+    "publisher": "Apple Platform Security",
+    "date": "2026",
+    "url": "https://support.apple.com/guide/security/app-code-signing-process-sec7c917bf14/web",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "these operating systems require that all executable code be signed using an Apple-issued certificate.",
+        "supports": "mandatory code signing"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-tpm-fundamentals",
+    "title": "Trusted Platform Module (TPM) fundamentals",
+    "authors": "Microsoft",
+    "publisher": "Microsoft Learn",
+    "date": "2025-08-15",
+    "url": "https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/tpm-fundamentals",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "A trusted application can use TPM only if the TPM contains an endorsement key, which is an RSA key pair.",
+        "supports": "TPM endorsement key algorithm in Windows docs"
+      },
+      {
+        "text": "BitLocker with a default TPM-only configuration is able to use a key in the TPM to start Windows, even when the TPM is locked.",
+        "supports": "TPM-sealed disk keys"
+      }
+    ]
+  },
+  {
+    "id": "apnic-dnssec-validation-2026",
+    "title": "DNSSEC Validation Capability Metrics: World (XA)",
+    "authors": "APNIC Labs",
+    "publisher": "APNIC",
+    "date": "2026-11-29",
+    "url": "https://stats.labs.apnic.net/dnssec/XA",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "['Code', 'Region', 'DNSSEC Validates', 'Partial Validates','Samples','Weight','Weighted Samples']",
+        "supports": "column header for the rows below"
+      },
+      {
+        "text": "[\" XA \" , \" World \" , {v: 40.35, f:'40.35%'} , {v: 9.17, f: '9.17%'} , 19123577,1.00,19123577 ]",
+        "supports": "world validation and partial validation shares"
+      },
+      {
+        "text": "[\" XQ \" , \" Northern America ,  Americas \" , {v: 28.35, f:'28.35%'}",
+        "supports": "Northern America validation share"
+      },
+      {
+        "text": "[\" XS \" , \" Eastern Asia ,  Asia \" , {v: 2.16, f:'2.16%'}",
+        "supports": "Eastern Asia validation share"
+      },
+      {
+        "text": "[new Date('2026-11-29'),40.35,9.17,49.51]",
+        "supports": "date of latest daily point (validating, mixed, total)"
+      }
+    ]
+  },
+  {
+    "id": "dnssec-tools-stats-2026",
+    "title": "DNSSEC and DANE Deployment Statistics",
+    "authors": "DNSSEC-Tools project (Viktor Dukhovni et al.)",
+    "publisher": "stats.dnssec-tools.org",
+    "date": "2026-12-01",
+    "url": "https://stats.dnssec-tools.org/",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "{\"dsdomains\": \"29,994,995\", \"workingkeys\": \"29,577,687\", \"lastupdated\": \"2026-12-01 05:17 -0800\", \"totaldane\": \"4,627,889\"}",
+        "supports": "summary-statistics.json: signed domains with DS, DANE domains"
+      },
+      {
+        "text": "{\"kskalgs\": \"17028489\", \"flags\": \"257\", \"proto\": \"3\", \"alg\": \"13\"}",
+        "supports": "ksk-algs.json: ECDSA P-256 KSK count"
+      },
+      {
+        "text": "{\"kskalgs\": \"11655112\", \"flags\": \"257\", \"proto\": \"3\", \"alg\": \"8\"}",
+        "supports": "ksk-algs.json: RSA/SHA-256 KSK count"
+      },
+      {
+        "text": "{\"kskalgs\": \"573685\", \"flags\": \"257\", \"proto\": \"3\", \"alg\": \"15\"}",
+        "supports": "ksk-algs.json: Ed25519 KSK count"
+      },
+      {
+        "text": "{\"kskalgs\": \"172811\", \"flags\": \"257\", \"proto\": \"3\", \"alg\": \"10\"}",
+        "supports": "ksk-algs.json: RSA/SHA-512 KSK count"
+      },
+      {
+        "text": "{\"kskalgs\": \"168887\", \"flags\": \"257\", \"proto\": \"3\", \"alg\": \"14\"}",
+        "supports": "ksk-algs.json: ECDSA P-384 KSK count"
+      },
+      {
+        "text": "{\"kskalgs\": \"73553\", \"flags\": \"257\", \"proto\": \"3\", \"alg\": \"7\"}",
+        "supports": "ksk-algs.json: RSA/SHA-1 NSEC3 KSK count"
+      },
+      {
+        "text": "{\"kskalgs\": \"8879\", \"flags\": \"257\", \"proto\": \"3\", \"alg\": \"5\"}",
+        "supports": "ksk-algs.json: RSA/SHA-1 KSK count"
+      },
+      {
+        "text": "{\"zskdomains\": \"10427006\", \"bits\": \"1024\"}",
+        "supports": "rsa-zsk-bits.json: 1024-bit RSA ZSK domains"
+      },
+      {
+        "text": "{\"zskdomains\": \"1125917\", \"bits\": \"2048\"}",
+        "supports": "rsa-zsk-bits.json: 2048-bit RSA ZSK domains"
+      }
+    ]
+  },
+  {
+    "id": "icann-ksk-rollover-page-2026",
+    "title": "Root Zone KSK Rollover",
+    "authors": "ICANN",
+    "publisher": "ICANN",
+    "date": "2026-10",
+    "url": "https://www.icann.org/resources/pages/ksk-rollover",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "On 11 October 2026 at 14:00 UTC, KSK-2024 began signing the DNS root zone as scheduled.",
+        "supports": "KSK-2024 rollover date"
+      },
+      {
+        "text": "No indications of widespread operational disruption have been observed.",
+        "supports": "rollover outcome"
+      }
+    ]
+  },
+  {
+    "id": "icann-ksk-completed-2026",
+    "title": "ICANN Reports Root Zone KSK Rollover Completed as Planned",
+    "authors": "ICANN",
+    "publisher": "ICANN",
+    "date": "2026-10-15",
+    "url": "https://www.icann.org/en/announcements/details/icann-reports-root-zone-ksk-rollover-completed-as-planned-15-10-2026-en",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "additional operational milestones remain, including the scheduled revocation of the previous KSK in January 2027.",
+        "supports": "KSK-2017 revocation schedule"
+      },
+      {
+        "text": "Following the first root zone KSK rollover in 2018, periodic KSK rollovers have become an established part of DNSSEC operations.",
+        "supports": "rollover cadence"
+      }
+    ]
+  },
+  {
+    "id": "icann-ksk-postponed-2017",
+    "title": "KSK Rollover Postponed",
+    "authors": "ICANN",
+    "publisher": "ICANN",
+    "date": "2017-09-27",
+    "url": "https://www.icann.org/news/announcement-2017-09-27-en",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "it is being delayed because some recently obtained data shows that a significant number of resolvers used by Internet Service Providers (ISPs) and Network Operators are not yet ready for the Key Rollover.",
+        "supports": "reason for 2017 postponement"
+      },
+      {
+        "text": "an estimated one-in-four global Internet users, or 750 million people, could be affected by the KSK rollover.",
+        "supports": "estimated exposure in 2017"
+      },
+      {
+        "text": "a recently discovered issue in one widely used resolver program appears to not be automatically updating the key as it should",
+        "supports": "automatic trust anchor update failure"
+      }
+    ]
+  },
+  {
+    "id": "icann-ksk-2018-page",
+    "title": "2018 Root Zone KSK Rollover",
+    "authors": "ICANN",
+    "publisher": "ICANN",
+    "date": "2018",
+    "url": "https://www.icann.org/resources/pages/ksk-rollover-2018-en",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "July 11 2017: Publication of new KSK in DNS.",
+        "supports": "KSK-2017 publication"
+      },
+      {
+        "text": "11 October 2018: KSK rollover.",
+        "supports": "actual rollover date"
+      },
+      {
+        "text": "Failure to have the current root zone KSK will mean that DNSSEC-validating DNS resolvers will be unable to resolve any DNS queries.",
+        "supports": "failure mode"
+      }
+    ]
+  },
+  {
+    "id": "iana-root-anchors",
+    "title": "Root zone DNSSEC trust anchors (root-anchors.xml)",
+    "authors": "IANA",
+    "publisher": "IANA",
+    "date": "2024-07-18",
+    "url": "https://data.iana.org/root-anchors/root-anchors.xml",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "<KeyDigest id=\"Kjqmt7v\" validFrom=\"2010-07-15T00:00:00+00:00\" validUntil=\"2019-01-11T00:00:00+00:00\">",
+        "supports": "KSK-2010 trust anchor validity"
+      },
+      {
+        "text": "<KeyDigest id=\"Klajeyz\" validFrom=\"2017-02-02T00:00:00+00:00\">",
+        "supports": "KSK-2017 trust anchor start"
+      },
+      {
+        "text": "<KeyDigest id=\"Kmyv6jo\" validFrom=\"2024-07-18T00:00:00+00:00\">",
+        "supports": "KSK-2024 trust anchor start"
+      },
+      {
+        "text": "<KeyTag>38696</KeyTag>",
+        "supports": "KSK-2024 key tag"
+      },
+      {
+        "text": "<Algorithm>8</Algorithm>",
+        "supports": "all three root KSKs use algorithm 8 (RSA/SHA-256)"
+      }
+    ]
+  },
+  {
+    "id": "rfc8301",
+    "title": "Cryptographic Algorithm and Key Usage Update to DomainKeys Identified Mail (DKIM)",
+    "authors": "S. Kitterman",
+    "publisher": "IETF",
+    "date": "2018-01",
+    "url": "https://www.rfc-editor.org/rfc/rfc8301",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Signers MUST use RSA keys of at least 1024 bits for all keys. Signers SHOULD use RSA keys of at least 2048 bits.",
+        "supports": "DKIM key size floor (whitespace normalized)"
+      },
+      {
+        "text": "While 1024-bit signatures are common, stronger signatures are not.",
+        "supports": "1024-bit prevalence in 2018"
+      },
+      {
+        "text": "RSA keys significantly longer than 1024 bits don't fit in 256 octets.",
+        "supports": "DNS TXT constraint behind 1024-bit persistence"
+      }
+    ]
+  },
+  {
+    "id": "rfc8463",
+    "title": "A New Cryptographic Signature Method for DomainKeys Identified Mail (DKIM)",
+    "authors": "J. Levine",
+    "publisher": "IETF",
+    "date": "2018-09",
+    "url": "https://www.rfc-editor.org/rfc/rfc8463",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document adds a new signing algorithm, Ed25519-SHA256, to \"DomainKeys Identified Mail (DKIM) Signatures\" (RFC 6376). DKIM verifiers are required to implement this algorithm.",
+        "supports": "Ed25519 DKIM"
+      }
+    ]
+  },
+  {
+    "id": "rfc8461",
+    "title": "SMTP MTA Strict Transport Security (MTA-STS)",
+    "authors": "D. Margolis, M. Risher, B. Ramakrishnan, A. Brotman, J. Jones",
+    "publisher": "IETF",
+    "date": "2018-09",
+    "url": "https://www.rfc-editor.org/rfc/rfc8461",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "whether sending SMTP servers should refuse to deliver to MX hosts that do not offer TLS with a trusted server certificate.",
+        "supports": "MTA-STS relies on Web PKI certificates"
+      }
+    ]
+  },
+  {
+    "id": "cert-vu-268267-2012",
+    "title": "Vulnerability Note VU#268267 (DKIM weak signing keys)",
+    "authors": "CERT Coordination Center",
+    "publisher": "CERT/CC",
+    "date": "2012-10-24",
+    "url": "https://www.kb.cert.org/vuls/id/268267",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Verifiers may inappropriately convey message trust when messages are signed using keys that are too weak",
+        "supports": "weak DKIM keys"
+      },
+      {
+        "text": "replace all RSA signing keys fewer that 1024 bits",
+        "supports": "2012 remediation advice (sic)"
+      }
+    ]
+  },
+  {
+    "id": "heise-dkim-2025",
+    "title": "Emails: Experts smuggle in forgeries using cracked DKIM keys",
+    "authors": "heise online",
+    "publisher": "heise online",
+    "date": "2025-01-15",
+    "url": "https://heise.de/-10243244",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In mid-2024, the security researchers checked the email security of one million of the most popular domains on the internet.",
+        "supports": "population and date"
+      },
+      {
+        "text": "They were able to identify a DKIM entry for a good 475,000 domains",
+        "supports": "DKIM records found"
+      },
+      {
+        "text": "Almost half of the DKIM keys examined had a size of 1024 bits or less",
+        "supports": "share of DKIM keys at or below 1024 bits"
+      }
+    ]
+  },
+  {
+    "id": "sidn-dkim-2025",
+    "title": "Outdated DKIM keys are easy to crack",
+    "authors": "SIDN",
+    "publisher": "SIDN (.nl registry)",
+    "date": "2025-02-19",
+    "url": "https://www.sidn.nl/en/news-and-blogs/outdated-dkim-keys-are-easy-to-crack",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "His analysis revealed that, of the 476,617 DKIM records he found, no fewer than 1,726 had DKIM keys shorter than 1,024 bits.",
+        "supports": "sub-1024-bit DKIM keys"
+      }
+    ]
+  },
+  {
+    "id": "uriports-mta-sts-2026",
+    "title": "MTA-STS adoption: three years of steady growth",
+    "authors": "Freddie Leeman",
+    "publisher": "URIports",
+    "date": "2026-01-06",
+    "url": "https://www.uriports.com/blog/mta-sts-survey-update-2026/",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "7,377 domains (0.7%)",
+        "supports": "MTA-STS among top 1M, January 2026"
+      },
+      {
+        "text": "2,975 domains (0.3%)",
+        "supports": "MTA-STS among top 1M, January 2024"
+      },
+      {
+        "text": "Approximately 54% use enforce.",
+        "supports": "enforce mode share"
+      },
+      {
+        "text": "snapshots taken during the first week of 2024, 2025, and 2026",
+        "supports": "measurement dates"
+      }
+    ]
+  },
+  {
+    "id": "signal-pqxdh-2023",
+    "title": "Quantum Resistance and the Signal Protocol (PQXDH)",
+    "authors": "ehrenkret (Signal)",
+    "publisher": "Signal",
+    "date": "2023-09-19",
+    "url": "https://signal.org/blog/pqxdh/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "using both the elliptic curve key agreement protocol X25519 and the post-quantum key encapsulation mechanism CRYSTALS-Kyber",
+        "supports": "PQXDH hybrid"
+      },
+      {
+        "text": "This kind of threat is known as Harvest Now, Decrypt Later (HNDL)",
+        "supports": "threat model"
+      }
+    ]
+  },
+  {
+    "id": "signal-spqr-2025",
+    "title": "Signal Protocol and the Sparse Post-Quantum Ratchet (SPQR)",
+    "authors": "Graeme Connell, Rolfe Schmidt",
+    "publisher": "Signal",
+    "date": "2025-10-02",
+    "url": "https://signal.org/blog/spqr/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "an additional regularly advancing post-quantum ratchet called the Sparse Post Quantum Ratchet, or SPQR",
+        "supports": "SPQR"
+      },
+      {
+        "text": "mix their keys together, into what we're calling the Triple Ratchet protocol",
+        "supports": "Triple Ratchet"
+      },
+      {
+        "text": "eventually all of your conversations will move to this new protocol without you needing to take any action",
+        "supports": "rollout without user action"
+      }
+    ]
+  },
+  {
+    "id": "apple-imessage-pq3-2024",
+    "title": "iMessage with PQ3: The new state of the art in quantum-secure messaging at scale",
+    "authors": "Apple Security Engineering and Architecture",
+    "publisher": "Apple Security Research",
+    "date": "2024-02-21",
+    "url": "https://security.apple.com/blog/imessage-pq3/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "chose to use Kyber post-quantum public keys",
+        "supports": "PQ KEM in PQ3"
+      },
+      {
+        "text": "A classical P-256 Elliptic Curve key agreement public key",
+        "supports": "classical component of PQ3"
+      },
+      {
+        "text": "designed the quantum-secure rekeying to happen periodically rather than with every message",
+        "supports": "PQ rekeying cadence"
+      },
+      {
+        "text": "the public releases of iOS 17.4, iPadOS 17.4, macOS 14.4, and watchOS 10.4",
+        "supports": "shipping versions"
+      },
+      {
+        "text": "will fully replace the existing protocol within all supported conversations this year",
+        "supports": "2024 full replacement plan"
+      }
+    ]
+  },
+  {
+    "id": "whatsapp-encryption-overview-2026",
+    "title": "WhatsApp Encryption Overview, Technical white paper, Version 10",
+    "authors": "WhatsApp (Meta)",
+    "publisher": "WhatsApp",
+    "date": "2026-10-30",
+    "url": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Version 10 Updated October 30, 2026",
+        "supports": "document version"
+      },
+      {
+        "text": "The Signal Protocol, designed by Open Whisper Systems, is the basis for WhatsApp’s end-to-end encryption.",
+        "supports": "protocol basis"
+      },
+      {
+        "text": "Identity Key Pair",
+        "supports": "section naming the long-term Curve25519 identity key"
+      },
+      {
+        "text": "layered within a separate encrypted channel using Noise Pipes with Curve25519, AES-GCM, and SHA256 from the Noise Protocol Framework",
+        "supports": "transport encryption"
+      }
+    ]
+  },
+  {
+    "id": "techcrunch-whatsapp-3b-2025",
+    "title": "WhatsApp now has more than 3 billion users a month",
+    "authors": "Ivan Mehta",
+    "publisher": "TechCrunch",
+    "date": "2025-05-01",
+    "url": "https://techcrunch.com/?p=3001817",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "WhatsApp now has more than 3 billion people using it every month",
+        "supports": "WhatsApp user count (Zuckerberg, Q1 2025 call)"
+      }
+    ]
+  },
+  {
+    "id": "telegram-mtproto-description",
+    "title": "MTProto Mobile Protocol: Detailed Description",
+    "authors": "Telegram",
+    "publisher": "Telegram",
+    "date": "2026",
+    "url": "https://core.telegram.org/mtproto/description",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "which are used to encrypt the message using AES-256 encryption in infinite garble extension (IGE) mode.",
+        "supports": "bulk cipher"
+      },
+      {
+        "text": "The 2048-bit authorization key (auth_key) and the 128-bit message key (msg_key) are used to compute a 256-bit AES key (aes_key)",
+        "supports": "long-term authorization key"
+      }
+    ]
+  },
+  {
+    "id": "telegram-mtproto-auth-key",
+    "title": "Creating an Authorization Key",
+    "authors": "Telegram",
+    "publisher": "Telegram",
+    "date": "2026",
+    "url": "https://core.telegram.org/mtproto/auth_key",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Client is expected to check whether p = dh_prime is a safe 2048-bit prime",
+        "supports": "finite-field DH 2048"
+      },
+      {
+        "text": "The value of key_aes_encrypted is compared with the RSA-modulus of server_pubkey as a big-endian 2048-bit (256-byte) unsigned integer.",
+        "supports": "RSA-2048 server key"
+      }
+    ]
+  },
+  {
+    "id": "rfc9420",
+    "title": "The Messaging Layer Security (MLS) Protocol",
+    "authors": "R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon",
+    "publisher": "IETF",
+    "date": "2023-07",
+    "url": "https://www.rfc-editor.org/rfc/rfc9420",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The mandatory-to-implement cipher suite for MLS 1.0 is MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519, which uses Curve25519 for key exchange, AES-128-GCM for HPKE, HKDF over SHA2-256, and Ed25519 for signatures.",
+        "supports": "MLS primitives"
+      },
+      {
+        "text": "for groups in size ranging from two to thousands",
+        "supports": "MLS scope"
+      }
+    ]
+  },
+  {
+    "id": "matrix-olm-spec",
+    "title": "Olm: A Cryptographic Ratchet",
+    "authors": "Matrix.org Foundation",
+    "publisher": "Matrix.org",
+    "date": "2026",
+    "url": "https://gitlab.matrix.org/matrix-org/olm/-/blob/master/docs/olm.md",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The setup takes four [Curve25519][] inputs: Identity keys for Alice and Bob,",
+        "supports": "Olm key agreement"
+      },
+      {
+        "text": "Version 1 of Olm uses [AES-256][] in [CBC][] mode with [PKCS#7][] padding for",
+        "supports": "Olm bulk encryption"
+      }
+    ]
+  },
+  {
+    "id": "oidc-core",
+    "title": "OpenID Connect Core 1.0",
+    "authors": "N. Sakimura, J. Bradley, M. Jones, B. de Medeiros, C. Mortimore",
+    "publisher": "OpenID Foundation",
+    "date": "2014",
+    "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "OPs MUST support signing ID Tokens with the RSA SHA-256 algorithm (an alg value of RS256)",
+        "supports": "RS256 mandatory to implement"
+      },
+      {
+        "text": "The alg value SHOULD be the default of RS256.",
+        "supports": "RS256 default"
+      }
+    ]
+  },
+  {
+    "id": "oidc-discovery",
+    "title": "OpenID Connect Discovery 1.0",
+    "authors": "N. Sakimura, J. Bradley, M. Jones, E. Jay",
+    "publisher": "OpenID Foundation",
+    "date": "2014",
+    "url": "https://openid.net/specs/openid-connect-discovery-1_0.html",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The algorithm RS256 MUST be included.",
+        "supports": "RS256 in id_token_signing_alg_values_supported"
+      }
+    ]
+  },
+  {
+    "id": "w3c-webauthn-l3",
+    "title": "Web Authentication: An API for accessing Public Key Credentials - Level 3",
+    "authors": "W3C Web Authentication Working Group",
+    "publisher": "W3C",
+    "date": "2026-08-25",
+    "url": "https://www.w3.org/TR/webauthn-3/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Relying Parties that wish to support a wide range of authenticators SHOULD include at least the following COSEAlgorithmIdentifier values: -8 (EdDSA) -7 (ES256) -257 (RS256)",
+        "supports": "recommended passkey algorithms"
+      },
+      {
+        "text": "If pkOptions.pubKeyCredParams’s size is zero Append the following pairs of PublicKeyCredentialType and COSEAlgorithmIdentifier values to credTypesAndPubKeyAlgs: public-key and -7 (\"ES256\").",
+        "supports": "ES256 default when RP lists none"
+      }
+    ]
+  },
+  {
+    "id": "fido-world-passkey-day-2025",
+    "title": "FIDO Alliance Champions Widespread Passkey Adoption and a Passwordless Future on World Passkey Day 2025",
+    "authors": "FIDO Alliance",
+    "publisher": "FIDO Alliance",
+    "date": "2025-05-01",
+    "url": "https://fidoalliance.org/fido-alliance-champions-widespread-passkey-adoption-and-a-passwordless-future-on-world-passkey-day-2025/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "69% of consumers have enabled passkeys on at least one of their accounts.",
+        "supports": "consumer passkey enablement"
+      },
+      {
+        "text": "implementation reaching 48% of the world’s top 100 websites.",
+        "supports": "website passkey support"
+      }
+    ]
+  },
+  {
+    "id": "fido-7-billion-2026",
+    "title": "7 Billion Passkeys and Counting: The Next Chapter of Passwordless Authentication",
+    "authors": "FIDO Alliance",
+    "publisher": "FIDO Alliance",
+    "date": "2026-10-15",
+    "url": "https://fidoalliance.org/7-billion-passkeys-and-counting-the-next-chapter-of-passwordless-authentication/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "FIDO now estimates that 7 billion passkeys are in use worldwide.",
+        "supports": "passkey count estimate"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-beyond-rc4-2025",
+    "title": "Beyond RC4 for Windows authentication",
+    "authors": "Matthew Palko",
+    "publisher": "Microsoft Windows Server Blog",
+    "date": "2025-12-03",
+    "url": "https://www.microsoft.com/en-us/windows-server/blog/2025/12/03/beyond-rc4-for-windows-authentication",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "By mid-2026, we will be updating the domain controller default assumed supported encryption types.",
+        "supports": "RC4 default removal timing"
+      },
+      {
+        "text": "AES-SHA1 can be used across all supported Windows versions since it was introduced in Windows Server 2008.",
+        "supports": "AES Kerberos availability since 2008"
+      }
+    ]
+  },
+  {
+    "id": "nist-sp-800-78-5",
+    "title": "Cryptographic Algorithms and Key Sizes for Personal Identity Verification (SP 800-78-5)",
+    "authors": "NIST",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2024-07",
+    "url": "https://csrc.nist.gov/pubs/sp/800/78/5/final",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Cryptographic keys that will remain in use after 2030 should provide 128 bits of security strength.",
+        "supports": "PIV key strength after 2030"
+      },
+      {
+        "text": "Post-quantum algorithms will be specified in a future revision of this document once foundational standards supporting their use have been adopted.",
+        "supports": "no PQ in PIV yet"
+      },
+      {
+        "text": "PIV Authentication             RSA (2048 or 3072 bits)                              RSA 3072 bits",
+        "supports": "Table 1 row (layout from PDF)"
+      },
+      {
+        "text": "Key management key             RSA key transport (2048 or 3072 bits)                RSA key transport 3072",
+        "supports": "Table 1 row (layout from PDF)"
+      }
+    ]
+  },
+  {
+    "id": "aws-kms-cryptography",
+    "title": "AWS KMS cryptography essentials",
+    "authors": "Amazon Web Services",
+    "publisher": "AWS KMS Developer Guide",
+    "date": "2026",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "All symmetric key encrypt commands used within HSMs use the Advanced Encryption Standards (AES), in Galois Counter Mode (GCM) using 256-bit keys.",
+        "supports": "AES-256-GCM for symmetric KMS keys"
+      },
+      {
+        "text": "Envelope encryption is the practice of encrypting plaintext data with a data key, and then encrypting the data key under another key.",
+        "supports": "envelope encryption"
+      },
+      {
+        "text": "never leave the AWS KMS FIPS 140-3 Security Level 3 validated hardware security modules unencrypted.",
+        "supports": "HSM validation level"
+      },
+      {
+        "text": "Supports ECC curves: NIST P256, P384, P521, SECP 256k1, Ed25519.",
+        "supports": "asymmetric ECC offerings"
+      },
+      {
+        "text": "Supported ML-DSA key specs are: ML_DSA_44, ML_DSA_65, and ML_DSA_87.",
+        "supports": "ML-DSA in KMS"
+      },
+      {
+        "text": "Supported ML-KEM key specs are: ML_KEM_512, ML_KEM_768, and ML_KEM_1024.",
+        "supports": "ML-KEM in KMS"
+      },
+      {
+        "text": "NIST SP800-90A Deterministic Random Bit Generator (DRBG) CTR_DRBG using AES-256",
+        "supports": "KMS randomness"
+      }
+    ]
+  },
+  {
+    "id": "gcp-kms-algorithms",
+    "title": "Cloud KMS algorithms",
+    "authors": "Google Cloud",
+    "publisher": "Google Cloud documentation",
+    "date": "2026",
+    "url": "https://docs.cloud.google.com/kms/docs/algorithms",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "X-Wing hybrid KEM combining ML-KEM-768 with X25519",
+        "supports": "hybrid KEM offering"
+      },
+      {
+        "text": "Asymmetric signing algorithms that use elliptic curves and RSA are susceptible to attacks by future quantum computers.",
+        "supports": "Google's own quantum risk labelling"
+      },
+      {
+        "text": "are generally considered quantum-safe",
+        "supports": "AES-256 symmetric labelled quantum-safe"
+      }
+    ]
+  },
+  {
+    "id": "azure-key-vault-keys",
+    "title": "About keys - Azure Key Vault",
+    "authors": "Microsoft",
+    "publisher": "Microsoft Learn",
+    "date": "2026-11-06",
+    "url": "https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Key Vault Premium and Standard support RSA and EC keys.",
+        "supports": "asymmetric key types"
+      },
+      {
+        "text": "256-bit symmetric (oct-HSM / AES) keys used with the AES algorithms offered by Azure Key Vault Premium and Managed HSM are quantum-resistant.",
+        "supports": "only AES-256 called quantum-resistant"
+      },
+      {
+        "text": "HSM Platform 2 protects key versions with FIPS 140-3 Level 3 HSMs.",
+        "supports": "HSM validation level (bold markup removed)"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-pqc-ga-2025",
+    "title": "Post-Quantum Cryptography APIs Now Generally Available on Microsoft Platforms",
+    "authors": "Aabha Thipsay",
+    "publisher": "Microsoft Security Community Blog",
+    "date": "2025-11-18",
+    "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/-/4469093",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "PQC algorithms are now generally available in Windows Server 2025 and Windows 11 clients (24H2, 25H2) and .NET 10.",
+        "supports": "Windows CNG PQC GA"
+      },
+      {
+        "text": "the general availability of PQC capabilities in Active Directory Certificate Services (ADCS) is targeted for early 2026.",
+        "supports": "AD CS PQC timing"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-windows-tls-pq-faq-2026",
+    "title": "Windows, TLS 1.3 and Post Quantum Crypto FAQ",
+    "authors": "Michael Howard",
+    "publisher": "Microsoft Community Hub (Post-Quantum Crypto Tech Blog)",
+    "date": "2026-09-14",
+    "url": "https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "TLS Hybrid Key Exchange using ML-KEM groups is available on Windows 11 starting with update KB5089573",
+        "supports": "Schannel hybrid availability"
+      },
+      {
+        "text": "No not by default; you must enable it.",
+        "supports": "Schannel hybrid off by default"
+      },
+      {
+        "text": "PQC certificates are a separate part of the post quantum migration and relate to authentication and digital signatures.",
+        "supports": "certificates remain classical"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-bitlocker-configure",
+    "title": "Configure BitLocker",
+    "authors": "Microsoft",
+    "publisher": "Microsoft Learn",
+    "date": "2025-07-29",
+    "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/configure",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "If you disable or don't configure this policy setting, BitLocker uses the default encryption method of XTS-AES 128-bit.",
+        "supports": "BitLocker default cipher"
+      }
+    ]
+  },
+  {
+    "id": "cryptsetup-faq",
+    "title": "cryptsetup Frequently Asked Questions",
+    "authors": "cryptsetup project",
+    "publisher": "cryptsetup (GitLab)",
+    "date": "2026",
+    "url": "https://gitlab.com/cryptsetup/cryptsetup/-/raw/main/FAQ.md",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "From version 1.6.0 of cryptsetup onwards, aes-xts-plain64 is the default for LUKS.",
+        "supports": "LUKS default cipher (whitespace normalized)"
+      }
+    ]
+  },
+  {
+    "id": "apple-filevault",
+    "title": "Volume encryption with FileVault in macOS",
+    "authors": "Apple",
+    "publisher": "Apple Platform Security",
+    "date": "2026",
+    "url": "https://support.apple.com/guide/security/volume-encryption-with-filevault-sec4c6dc1b6e/web",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "FileVault uses the AES-XTS data encryption algorithm to protect full volumes on internal and removable storage devices.",
+        "supports": "FileVault cipher"
+      }
+    ]
+  },
+  {
+    "id": "wifi-alliance-security",
+    "title": "Wi-Fi security",
+    "authors": "Wi-Fi Alliance",
+    "publisher": "Wi-Fi Alliance",
+    "date": "2026",
+    "url": "https://www.wi-fi.org/discover-wi-fi/security",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "WPA3 is mandatory for Wi-Fi CERTIFIED devices.",
+        "supports": "WPA3 certification requirement"
+      },
+      {
+        "text": "Users of WPA3-Personal receive increased protections from password guessing attempts.",
+        "supports": "WPA3-Personal property"
+      }
+    ]
+  },
+  {
+    "id": "nist-sp-800-121r2-upd1",
+    "title": "Guide to Bluetooth Security (SP 800-121 Rev. 2, Update 1)",
+    "authors": "John Padgette, John Bahr, Mayank Batra, Marcel Holtmann, Rhonda Smithbey, Lily Chen, Karen Scarfone",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2022-01-19",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-121r2-upd1.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Security Mode 1 Level 4 requires low energy Secure Connections authenticated pairing and encryption, using AESCMAC and P-256 elliptic curve for pairing and AES-CCM for encryption",
+        "supports": "BLE Secure Connections primitives (line breaks normalized)"
+      }
+    ]
+  },
+  {
+    "id": "google-shattered-2017",
+    "title": "Announcing the first SHA1 collision",
+    "authors": "Marc Stevens, Elie Bursztein, Pierre Karpman, Ange Albertini, Yarik Markov, Alex Petit Bianco, Clement Baisse",
+    "publisher": "Google Security Blog",
+    "date": "2017-02-23",
+    "url": "https://security.googleblog.com/2017/02/announcing-first-sha1-collision.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "As early as 2014, the Chrome team announced that they would gradually phase out using SHA-1.",
+        "supports": "Chrome SHA-1 phase-out start"
+      },
+      {
+        "text": "Nine quintillion (9,223,372,036,854,775,808) SHA1 computations in total",
+        "supports": "collision cost"
+      },
+      {
+        "text": "6,500 years of CPU computation to complete the attack first phase",
+        "supports": "collision cost"
+      },
+      {
+        "text": "110 years of GPU computation to complete the second phase",
+        "supports": "collision cost"
+      }
+    ]
+  },
+  {
+    "id": "stevens-shattered-eprint-2017",
+    "title": "The first collision for full SHA-1",
+    "authors": "Marc Stevens, Elie Bursztein, Pierre Karpman, Ange Albertini, Yarik Markov",
+    "publisher": "IACR Cryptology ePrint Archive 2017/190",
+    "date": "2017-02-23",
+    "url": "https://eprint.iacr.org/2017/190",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "SHA-1 is a widely used 1995 NIST cryptographic hash function standard that was officially deprecated by NIST in 2011 due to fundamental security weaknesses demonstrated in various analyses and theoretical attacks.",
+        "supports": "SHA-1 deprecation history"
+      },
+      {
+        "text": "Despite its deprecation, SHA-1 remains widely used in 2017 for document and TLS certificate signatures",
+        "supports": "persistence after deprecation"
+      },
+      {
+        "text": "finding an actual collision has seemed to be impractical for the past eleven years",
+        "supports": "theoretical-to-practical gap"
+      }
+    ]
+  },
+  {
+    "id": "chrome-sha1-2016",
+    "title": "SHA-1 Certificates in Chrome",
+    "authors": "Andrew Whalley",
+    "publisher": "Google Security Blog",
+    "date": "2016-11-16",
+    "url": "https://security.googleblog.com/2016/11/sha-1-certificates-in-chrome.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We are planning to remove support for SHA-1 certificates in Chrome 56, which will be released to the stable channel around the end of January 2017",
+        "supports": "browser rejection date"
+      }
+    ]
+  },
+  {
+    "id": "nist-hash-functions",
+    "title": "Hash Functions (CSRC project page)",
+    "authors": "NIST Computer Security Resource Center",
+    "publisher": "NIST",
+    "date": "2026",
+    "url": "https://csrc.nist.gov/projects/hash-functions",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST deprecated the use of SHA-1 in 2011 and disallowed its use for digital signatures at the end of 2013, based on both the Wang et. al attack and the potential for brute-force attack.",
+        "supports": "NIST SHA-1 deprecation"
+      }
+    ]
+  },
+  {
+    "id": "nist-hash-policy",
+    "title": "NIST Policy on Hash Functions",
+    "authors": "NIST Computer Security Resource Center",
+    "publisher": "NIST",
+    "date": "2015-08-05",
+    "url": "https://csrc.nist.gov/projects/hash-functions/nist-policy-on-hash-functions",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Federal agencies should stop using SHA-1 for digital signatures, digital time stamping and other applications that require collision resistance as soon as practical, and must use the SHA-2 family of hash functions for these applications after 2010.",
+        "supports": "March 15, 2006 policy text"
+      }
+    ]
+  },
+  {
+    "id": "nist-sha1-retire-2022",
+    "title": "NIST Retires SHA-1 Cryptographic Algorithm",
+    "authors": "NIST",
+    "publisher": "NIST",
+    "date": "2022-12-15",
+    "url": "https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST is announcing that SHA-1 should be phased out by Dec. 31, 2030, in favor of the more secure SHA-2 and SHA-3 groups of algorithms.",
+        "supports": "SHA-1 final phase-out date"
+      }
+    ]
+  },
+  {
+    "id": "rfc8996",
+    "title": "Deprecating TLS 1.0 and TLS 1.1",
+    "authors": "K. Moriarty, S. Farrell",
+    "publisher": "IETF",
+    "date": "2021-03",
+    "url": "https://www.rfc-editor.org/rfc/rfc8996",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document formally deprecates Transport Layer Security (TLS) versions 1.0 (RFC 2246) and 1.1 (RFC 4346).",
+        "supports": "TLS 1.0/1.1 deprecation"
+      },
+      {
+        "text": "TLS version 1.2 became the recommended version for IETF protocols in 2008 (subsequently being obsoleted by TLS version 1.3 in 2018), providing sufficient time to transition away from older versions.",
+        "supports": "transition interval"
+      }
+    ]
+  },
+  {
+    "id": "rfc7465",
+    "title": "Prohibiting RC4 Cipher Suites",
+    "authors": "A. Popov",
+    "publisher": "IETF",
+    "date": "2015-02",
+    "url": "https://www.rfc-editor.org/rfc/rfc7465",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document requires that Transport Layer Security (TLS) clients and servers never negotiate the use of RC4 cipher suites when they establish connections.",
+        "supports": "RC4 prohibition"
+      }
+    ]
+  }
+]
