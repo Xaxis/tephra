@@ -1,9 +1,5 @@
 [
   {
-    "flags": {},
-    "facets": {},
-    "facts": [],
-    "sources": [],
     "id": "rsa",
     "name": "RSA",
     "label": "RSA",
@@ -11,6 +7,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "Public-key encryption and signatures resting on the hardness of factoring large numbers. Still the most common algorithm in certificates, code signing and payment cards.",
+    "detail": "RSA rests on the hardness of factoring. GPU ports of the number field sieve moved the public record to 896 bits in September 2026 and put one RSA-1024 factorization at roughly USD 30 million, while RSA-2048 stays about a billion times harder [@lu-cognition-rsa260-2026; @weis-rsa896-2026]. A quantum computer changes that: Gidney estimated in 2025 that RSA-2048 could be factored in under a week with fewer than one million noisy qubits [@gidney-rsa-million-qubits-2025]. RSA still signs most certificates in Certificate Transparency logs, the DNSSEC root key, DKIM mail signatures and EMV card authentication [@cloudflare-ct-insights-2025; @iana-root-anchors; @rfc8301; @emvco-ecc-faq-2020], and NIST deprecates it at every key size after 2030 and disallows it after 2035 [@nist-ir-8547-2026]. Assume it broken and an attacker can sign as any RSA key holder and read any recorded session that used RSA key transport.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -18,13 +15,22 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "cloudflare-ct-insights-2025",
+      "emvco-ecc-faq-2020",
+      "gidney-rsa-million-qubits-2025",
+      "iana-root-anchors",
+      "lu-cognition-rsa260-2026",
+      "nist-ir-8547-2026",
+      "rfc8301",
+      "weis-rsa896-2026"
+    ]
+  },
+  {
     "id": "ffdh",
     "name": "Finite-field Diffie-Hellman",
     "label": "FFDH",
@@ -32,6 +38,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "Key agreement (and DSA signatures) over the integers modulo a prime. Legacy in TLS and IPsec, still common in VPNs.",
+    "detail": "Finite-field Diffie-Hellman rests on discrete logarithms modulo a prime. The number field sieve's costly precomputation depends only on the prime, so servers that share a group fall together: in 2015 one 1024-bit group covered 18% of popular HTTPS sites and a second covered 66% of IPsec VPNs and 26% of SSH servers [@adrian-imperfect-forward-secrecy-2015]. TLS 1.3 removed static DH, but IKEv2 still makes the 2048-bit MODP group mandatory, and Telegram's MTProto establishes its keys with 2048-bit DH [@rfc8446-tls13-2018; @rfc8247-ikev2-algorithms-2017; @telegram-mtproto-auth-key]. Assume it broken and recorded VPN, SSH and legacy TLS sessions that used it become readable.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -39,13 +46,18 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "adrian-imperfect-forward-secrecy-2015",
+      "rfc8247-ikev2-algorithms-2017",
+      "rfc8446-tls13-2018",
+      "telegram-mtproto-auth-key"
+    ]
+  },
+  {
     "id": "ecc-nist",
     "name": "NIST elliptic curves (P-256, P-384)",
     "label": "P-256 / P-384",
@@ -53,6 +65,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "ECDH key agreement and ECDSA signatures on the NIST prime curves. Used across TLS, passkeys, smart cards, vehicles and government systems.",
+    "detail": "ECDH and ECDSA on P-256 and P-384 rest on the elliptic-curve discrete logarithm. The largest public computation solved a group of about 2^112, against about 2^128 generic work for P-256 [@bernstein-sect113r2-ecdl-2016; @safecurves-rho], and the unexplained provenance of the curves' seeds is a trust question, not a known weakness [@valsorda-nist-seeds-bounty-2023]. These curves sign more than half of top-site TLS certificates and most DNSSEC keys, and back passkeys (ES256), V2X messages and eSIM provisioning [@helme-top1m-2026; @dnssec-tools-stats-2026; @w3c-webauthn-l3-2026; @etsi-ts103097-v211; @gsma-sgp22-v3-1-2023]. Tephra folds the Brainpool curves used by German identity documents and smart meters into this node [@bsi-tr03116-2-2025; @bsi-tr03116-3]. A quantum computer needs fewer logical qubits for P-256 than for RSA of similar strength [@roetteler-ecc-resource-estimates-2017].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -60,13 +73,25 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "bernstein-sect113r2-ecdl-2016",
+      "bsi-tr03116-2-2025",
+      "bsi-tr03116-3",
+      "dnssec-tools-stats-2026",
+      "etsi-ts103097-v211",
+      "gsma-sgp22-v3-1-2023",
+      "helme-top1m-2026",
+      "roetteler-ecc-resource-estimates-2017",
+      "safecurves-rho",
+      "valsorda-nist-seeds-bounty-2023",
+      "w3c-webauthn-l3-2026"
+    ]
+  },
+  {
     "id": "secp256k1",
     "name": "secp256k1",
     "label": "secp256k1",
@@ -74,6 +99,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "The Koblitz elliptic curve used for ECDSA and Schnorr signatures by Bitcoin, Ethereum and most of the digital-asset ecosystem.",
+    "detail": "secp256k1 is the SEC 2 Koblitz curve, chosen for an efficient endomorphism rather than from a hashed seed [@secg-sec2-v2-2010]. Its generic security matches P-256 at about 2^127.8 curve additions, and its special structure gives only a modest speedup [@safecurves-rho; @safecurves-disc]. Bitcoin kept it for Schnorr signatures, and Ethereum's recoverable signatures reveal the public key of every account that has sent a transaction [@bip340-schnorr-2020; @ethereum-yellow-paper-2025]. Assume its discrete log broken and every Bitcoin output whose public key is on chain (pay-to-public-key, reused addresses, Taproot) can be swept [@bip360-p2mr], along with every Ethereum account that has sent a transaction [@ethereum-yellow-paper-2025]; Project Eleven counted about 7.2 million BTC in such addresses on 30 November 2026 {a-btc-exposed-p11-2026-11}.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -81,13 +107,23 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "a-btc-exposed-p11-2026-11"
+    ],
+    "sources": [
+      "bip340-schnorr-2020",
+      "bip360-p2mr",
+      "ethereum-yellow-paper-2025",
+      "projecteleven-risq-list-metrics-2026",
+      "safecurves-disc",
+      "safecurves-rho",
+      "secg-sec2-v2-2010"
+    ]
+  },
+  {
     "id": "curve25519",
     "name": "Curve25519 (X25519, Ed25519)",
     "label": "Curve25519",
@@ -95,6 +131,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "The curve behind X25519 key agreement and Ed25519 signatures: the default in TLS 1.3 key exchange, SSH, WireGuard, Signal and several blockchains.",
+    "detail": "Curve25519 was generated deterministically from stated requirements and targets about 128-bit security, and RFC 8032 calls Ed25519 safe against reasonable projections of classical computing [@rfc7748-curves-2016; @rfc8032-eddsa-2017]. X25519 is the classical half of nearly all deployed post-quantum hybrids (X25519MLKEM768 in TLS, mlkem768x25519 in OpenSSH) and stands alone in WireGuard and in the Signal protocol as WhatsApp runs it, while Signal itself pairs it with Kyber [@helme-top1m-2026; @openssh-release-notes; @wireguard-protocol; @signal-x3dh-2016; @whatsapp-encryption-overview-2026; @signal-pqxdh-2023]. Ed25519 is the default SSH key type and Solana's account key, but publicly trusted TLS certificates may not use it [@openssh-release-notes; @solana-pubkey-docs; @cabf-baseline-requirements-2026]. Assume its discrete log broken classically and hybrid sessions still stand on ML-KEM, while X25519-only sessions, live or recorded, open.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -102,13 +139,24 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "cabf-baseline-requirements-2026",
+      "helme-top1m-2026",
+      "openssh-release-notes",
+      "rfc7748-curves-2016",
+      "rfc8032-eddsa-2017",
+      "signal-pqxdh-2023",
+      "signal-x3dh-2016",
+      "solana-pubkey-docs",
+      "whatsapp-encryption-overview-2026",
+      "wireguard-protocol"
+    ]
+  },
+  {
     "id": "aes-128",
     "name": "AES-128",
     "label": "AES-128",
@@ -116,6 +164,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "The 128-bit-key Advanced Encryption Standard: the most used bulk cipher on the internet.",
+    "detail": "AES-128 has no practical attack: the best full-cipher key recovery beats brute force by about two bits, and a 2026 AI-assisted result improved only an attack on a 7-round reduced version [@bogdanov-biclique-aes-2011; @nasr-carlini-aes-7round-2026]. NIST expects it to stay secure against quantum computers and defines post-quantum Category 1 by AES-128 key search [@nist-pqc-faq; @nist-ir-8547-2026]. It is TLS 1.3's one mandatory cipher suite, BitLocker's default disk cipher and the kernel of MILENAGE SIM authentication [@rfc8446-tls13-2018; @microsoft-bitlocker-configure; @3gpp-ts35206-milenage-2025]. Assume practical key recovery and live sessions can move to AES-256 or ChaCha20 by configuration, but stored data has to be re-encrypted, as NIST advised for DES-protected data in 2005 [@fr-fips46-3-withdrawal-2005], and recorded traffic cannot be rescued.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -123,13 +172,22 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "3gpp-ts35206-milenage-2025",
+      "bogdanov-biclique-aes-2011",
+      "fr-fips46-3-withdrawal-2005",
+      "microsoft-bitlocker-configure",
+      "nasr-carlini-aes-7round-2026",
+      "nist-ir-8547-2026",
+      "nist-pqc-faq",
+      "rfc8446-tls13-2018"
+    ]
+  },
+  {
     "id": "aes-256",
     "name": "AES-256",
     "label": "AES-256",
@@ -137,6 +195,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "AES with 256-bit keys: disk encryption, cloud key management and national security systems.",
+    "detail": "AES-256's best full-cipher attack, at about 2^254.4 operations, is no threat, and the 2009 related-key result needs a setting deployed systems do not provide [@bogdanov-biclique-aes-2011; @biryukov-khovratovich-aes-related-key-2009]. CNSA 2.0 requires it for national security systems, AWS KMS performs all symmetric encryption with AES-256-GCM, and the CCSDS baseline protects spacecraft links with it [@nsa-cnsa-2-faq-2024; @aws-kms-cryptography; @ccsds-355x0b2]. Assume it broken and cloud-wrapped data, classified links and stored archives lose confidentiality with no larger AES to fall back on; ChaCha20-Poly1305 is the deployed standby [@rfc8439-chacha20-poly1305-2018].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -144,13 +203,20 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "aws-kms-cryptography",
+      "biryukov-khovratovich-aes-related-key-2009",
+      "bogdanov-biclique-aes-2011",
+      "ccsds-355x0b2",
+      "nsa-cnsa-2-faq-2024",
+      "rfc8439-chacha20-poly1305-2018"
+    ]
+  },
+  {
     "id": "chacha20",
     "name": "ChaCha20-Poly1305",
     "label": "ChaCha20",
@@ -158,6 +224,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "A stream cipher and authenticator used as the alternative to AES, especially on phones without AES hardware.",
+    "detail": "ChaCha20-Poly1305 (RFC 8439) is designed for 256-bit security, runs about three times faster than AES where there is no AES hardware, and its RFC names it the standby should AES weaken [@rfc8439-chacha20-poly1305-2018]. It carried 15.3% of Cloudflare's TLS connections in April 2017, is a negotiable alternative in TLS 1.3 and IPsec, and is WireGuard's only cipher [@cloudflare-aes-cbc-dodo-2017; @rfc8446-tls13-2018; @rfc8221-esp-algorithms-2017; @wireguard-protocol]. Its documented failures are nonce reuse in implementations, not breaks of the cipher [@rfc8439-chacha20-poly1305-2018]. Assume it broken and WireGuard tunnels and the sessions that negotiated it lose confidentiality and integrity.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -165,13 +232,19 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "cloudflare-aes-cbc-dodo-2017",
+      "rfc8221-esp-algorithms-2017",
+      "rfc8439-chacha20-poly1305-2018",
+      "rfc8446-tls13-2018",
+      "wireguard-protocol"
+    ]
+  },
+  {
     "id": "tdes",
     "name": "Triple DES",
     "label": "3DES",
@@ -179,6 +252,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "The legacy 64-bit-block cipher still found in payment card cryptograms and PIN handling.",
+    "detail": "Triple DES fell to its 64-bit block rather than to key search: Sweet32 recovered HTTP cookies from about 785 GB of 3DES traffic in 2016 [@bhargavan-leurent-sweet32-2016], and NIST withdrew the specification on 1 January 2024 [@nist-sp800-67r2-2017]. Two-key Triple DES nonetheless remains in popular use for EMV online cryptograms and most online PIN blocks, and survives in ETCS rail radio authentication and fielded German identity documents [@emvco-quantum-emv-chip-threat-2025; @fsisac-pqc-pci-use-cases-atm-pos-2025; @era-subset-037-2-v400; @bsi-tr03116-2-2025]. EMVCo says it keeps a significant margin against quantum attack, FS-ISAC that it would be vulnerable [@emvco-quantum-emv-chip-threat-2025; @fsisac-pqc-pci-use-cases-atm-pos-2025].",
     "criticality": {
       "kind": "assumption",
       "value": 3,
@@ -186,13 +260,20 @@
       "high": 4,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "bhargavan-leurent-sweet32-2016",
+      "bsi-tr03116-2-2025",
+      "emvco-quantum-emv-chip-threat-2025",
+      "era-subset-037-2-v400",
+      "fsisac-pqc-pci-use-cases-atm-pos-2025",
+      "nist-sp800-67r2-2017"
+    ]
+  },
+  {
     "id": "sha256",
     "name": "SHA-256 (SHA-2)",
     "label": "SHA-256",
@@ -200,6 +281,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "The hash function under certificate signatures, code signing, Git's newer object format, HMAC and key derivation, and Bitcoin's proof of work and transaction ids.",
+    "detail": "SHA-256 has no known attack on the full function: after a burst of 2026 results, practical collisions reach 36 of its 64 steps and theoretical ones 38 or 39, the latter disputed between two preprints [@li-et-al-sha2-memory-efficient-2026; @li-et-al-sha2-39steps-2026; @gong-et-al-sha256-39step-2026]. Tephra lets this node stand for the SHA-2 family, which hashes certificate and code signatures, DNSSEC records, Bitcoin's proof of work and transaction ids, and the hash-based firmware signatures (LMS, XMSS) CNSA 2.0 chooses [@nakamoto-bitcoin-2008; @nsa-cnsa-2-faq-2024]. What breaks depends on the property: collisions forge signatures over content an attacker can influence, as MD5's Flame forgery showed, HMAC and HKDF do not rest on collision resistance, and a preimage break would be far worse [@cwi-flame-2012; @bellare-hmac-2006; @ietf-rfc4270-2005].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -207,13 +289,22 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "bellare-hmac-2006",
+      "cwi-flame-2012",
+      "gong-et-al-sha256-39step-2026",
+      "ietf-rfc4270-2005",
+      "li-et-al-sha2-39steps-2026",
+      "li-et-al-sha2-memory-efficient-2026",
+      "nakamoto-bitcoin-2008",
+      "nsa-cnsa-2-faq-2024"
+    ]
+  },
+  {
     "id": "ml-kem",
     "name": "ML-KEM (FIPS 203)",
     "label": "ML-KEM",
@@ -221,6 +312,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "NIST's module-lattice key encapsulation standard (from CRYSTALS-Kyber), now deployed in hybrid key exchange.",
+    "detail": "ML-KEM (FIPS 203, approved in August 2024) is NIST's module-lattice key encapsulation [@nist-pqc-fips-release-2024]. It is deployed almost entirely inside hybrids such as X25519MLKEM768, which stay secure while either half holds, and protected 73% of human traffic to Cloudflare on 1 December 2026; CNSA 2.0, by contrast, requires ML-KEM-1024 alone [@ietf-tls-hybrid-design-16; @cloudflare-pq-still-safe-2026; @nsa-cnsa-2-faq-2024]. No design break is known: a 2024 claimed quantum attack on LWE was found to contain a fatal bug eight days after it was posted, and the documented failures are timing leaks in implementations [@chen-quantum-lattice-2024; @bernstein-kyberslash-2024]. Assume it broken and only traffic protected by ML-KEM alone opens; NIST selected HQC, on different mathematics, as its backup [@nist-hqc-selection-2025].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -228,13 +320,21 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "bernstein-kyberslash-2024",
+      "chen-quantum-lattice-2024",
+      "cloudflare-pq-still-safe-2026",
+      "ietf-tls-hybrid-design-16",
+      "nist-hqc-selection-2025",
+      "nist-pqc-fips-release-2024",
+      "nsa-cnsa-2-faq-2024"
+    ]
+  },
+  {
     "id": "ml-dsa",
     "name": "ML-DSA (FIPS 204)",
     "label": "ML-DSA",
@@ -242,6 +342,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "NIST's module-lattice signature standard (from CRYSTALS-Dilithium), the default post-quantum signature.",
+    "detail": "ML-DSA (FIPS 204) is NIST's default post-quantum signature, from the same module-lattice family as ML-KEM [@nist-pqc-fips-release-2024]. It is only beginning to sign things: Windows and AWS KMS offer it, OpenSSH 10.6 enabled a hybrid with Ed25519 in October 2026, and Chrome plans post-quantum web authentication through Merkle Tree Certificates rather than ML-DSA X.509 chains [@microsoft-pqc-ga-2025; @aws-kms-cryptography; @openssh-release-notes; @google-quantum-safe-https-2026]. CNSA 2.0 picks ML-DSA-87 for national security signatures [@nsa-cnsa-2-faq-2024]. Assume it broken after migration and certificates, firmware and software updates signed with it alone become forgeable; NIST names SLH-DSA as the backup [@nist-pqc-fips-release-2024].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -249,13 +350,20 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "aws-kms-cryptography",
+      "google-quantum-safe-https-2026",
+      "microsoft-pqc-ga-2025",
+      "nist-pqc-fips-release-2024",
+      "nsa-cnsa-2-faq-2024",
+      "openssh-release-notes"
+    ]
+  },
+  {
     "id": "slh-dsa",
     "name": "SLH-DSA (FIPS 205)",
     "label": "SLH-DSA",
@@ -263,6 +371,7 @@
     "domain": null,
     "kind": "primitive",
     "summary": "NIST's stateless hash-based signature standard (from SPHINCS+): large and slow, but resting only on hash assumptions.",
+    "detail": "SLH-DSA (FIPS 205) is a stateless hash-based signature resting only on hash-function assumptions, and NIST positions it as the backup should ML-DSA prove vulnerable [@nist-pqc-fips-release-2024]. CNSA 2.0 excludes it in favour of stateful LMS and XMSS for firmware, and a 2026 NIST draft adds parameter sets aimed at software, firmware and certificate signing, limited to 2^24 signatures per key [@nsa-cnsa-2-faq-2024; @nist-sp-800-230-ipd-2026]. Its deployment is still small, so a break would mainly reach future release and firmware signing.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -270,13 +379,17 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "nist-pqc-fips-release-2024",
+      "nist-sp-800-230-ipd-2026",
+      "nsa-cnsa-2-faq-2024"
+    ]
+  },
+  {
     "id": "drbg",
     "name": "Standard random bit generators",
     "label": "DRBGs",
@@ -284,6 +397,7 @@
     "domain": null,
     "kind": "randomness",
     "summary": "The deterministic random bit generators (NIST SP 800-90A and peers) that crypto libraries and HSMs use to make keys and nonces.",
+    "detail": "Standard deterministic random bit generators turn seed entropy into the keys and nonces that libraries and HSMs use; AWS KMS, for example, draws its randomness from an AES-256 CTR_DRBG [@aws-kms-cryptography]. Dual_EC_DRBG showed how a standard can carry a backdoor: OpenSSL-FIPS and SChannel included it, RSA's BSAFE used it by default, and in Juniper ScreenOS whoever chose its constant could predict VPN keys from 2008 until a patch in April 2016 [@checkoway-dual-ec-tls-2014; @checkoway-juniper-dual-ec-2016]. Assume a deployed DRBG predictable to its designer and every key and nonce it produced is exposed, recorded sessions included, until each key is regenerated.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -291,13 +405,17 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "aws-kms-cryptography",
+      "checkoway-dual-ec-tls-2014",
+      "checkoway-juniper-dual-ec-2016"
+    ]
+  },
+  {
     "id": "os-entropy",
     "name": "Operating-system entropy",
     "label": "OS entropy",
@@ -305,6 +423,7 @@
     "domain": null,
     "kind": "randomness",
     "summary": "The kernel random number generators every library seeds from: getrandom, /dev/urandom, BCryptGenRandom.",
+    "detail": "Libraries seed from the operating system's generator, so a flaw there reaches every key made on affected systems. The Debian OpenSSL bug (2006 to 2008) collapsed key generation to 294,912 keys per key size, and 30% of affected servers were still vulnerable six months after disclosure [@heninger-mining-ps-qs-2012; @yilek-debian-keys-2009]. In 2013 Android's random number generation left every Android Bitcoin wallet generated to date open to theft [@bitcoin-org-android-alert-2013; @google-android-securerandom-2013]. Weak keys cannot be patched in place: each holder must make a new key, and in network devices the exposed population fell only as devices were retired [@hastings-weak-keys-ietf98-2017].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -312,13 +431,19 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
-  },
-  {
+    },
     "flags": {},
     "facets": {},
     "facts": [],
-    "sources": [],
+    "sources": [
+      "bitcoin-org-android-alert-2013",
+      "google-android-securerandom-2013",
+      "hastings-weak-keys-ietf98-2017",
+      "heninger-mining-ps-qs-2012",
+      "yilek-debian-keys-2009"
+    ]
+  },
+  {
     "id": "hw-rng",
     "name": "Hardware random number generators",
     "label": "Hardware RNG",
@@ -326,6 +451,7 @@
     "domain": null,
     "kind": "randomness",
     "summary": "On-chip entropy sources in CPUs, smart cards, secure elements and HSMs.",
+    "detail": "Smart cards, TPMs, secure elements and HSMs generate keys from on-chip noise sources. In 2013 a certified smart-card chip with its health tests disabled let researchers factor 184 keys from Taiwan's citizen certificate database, and about 10,000 cards had to be traced and replaced [@bernstein-taiwan-coppersmith-2013]. ROCA (2017) showed the related failure of flawed key generation in certified chips, with at least 1 billion chips affected by one estimate [@nemec-roca-2017; @ria-roca-lessons-2018]. Assume a common chip's generator weak and every key it made must be replaced, usually together with the hardware.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -333,6 +459,14 @@
       "high": 5,
       "confidence": "low",
       "basis": "Primitives are rated by the reach of their failure; the model's harm comes from what depends on them."
-    }
+    },
+    "flags": {},
+    "facets": {},
+    "facts": [],
+    "sources": [
+      "bernstein-taiwan-coppersmith-2013",
+      "nemec-roca-2017",
+      "ria-roca-lessons-2018"
+    ]
   }
 ]

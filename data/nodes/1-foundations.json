@@ -1,15 +1,13 @@
 [
   {
-    "flags": {},
-    "facets": {},
-    "facts": [],
-    "sources": [],
     "id": "openssl-family",
     "name": "OpenSSL and its forks",
     "label": "OpenSSL family",
+    "ring": 1,
     "domain": "internet",
     "kind": "library",
     "summary": "OpenSSL, BoringSSL and LibreSSL: the library code that terminates most server-side TLS and backs OpenSSH, VPNs and countless products.",
+    "detail": "OpenSSL, BoringSSL and LibreSSL provide the TLS and libcrypto code behind most web servers, OpenSSH and many VPNs and appliances. No opened source measures their share; the nearest proxy is that 72.7% of a 2014 SSL Pulse sample ran known-vulnerable servers when Heartbleed was found [@durumeric-matter-of-heartbleed-2014]. Heartbleed's curve is the reference for a library failure: 73% of vulnerable sites patched within a month, only about 10% replaced their certificates, and a residue was still measurable 11 years later [@durumeric-matter-of-heartbleed-2014; @ssllabs-ssl-pulse-dataset]. OpenSSL 3.5 (April 2025) put X25519MLKEM768 in its default key shares, carrying post-quantum key exchange to every server that upgrades [@openssl-news-3-5]. Tephra gives it no primitive mix of its own: it fails through implementation-class scenarios and the randomness it draws on.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -24,21 +22,32 @@
       "low": 0.5,
       "high": 6,
       "confidence": "medium",
-      "basis": "TODO: Heartbleed patch curve: most large sites patched within days, a long tail of embedded devices for years."
+      "basis": "Heartbleed patching reached 73% of vulnerable sites within a month {s-heartbleed-patch-month} and plateaued after about two weeks {s-heartbleed-plateau}, but certificate replacement ran far slower {s-heartbleed-cert-replacement}; with TLS certificate lifetimes falling to 100 days in 2027 {di-sc081-100-days-2027}, leaked keys now also age out within months."
     },
-    "ring": 1
-  },
-  {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-sc081-100-days-2027",
+      "s-heartbleed-cert-replacement",
+      "s-heartbleed-patch-month",
+      "s-heartbleed-plateau"
+    ],
+    "sources": [
+      "digicert-47-days-2025",
+      "durumeric-matter-of-heartbleed-2014",
+      "openssl-news-3-5",
+      "ssllabs-ssl-pulse-dataset"
+    ]
+  },
+  {
     "id": "platform-crypto",
     "name": "Platform and runtime crypto",
     "label": "Platform crypto",
+    "ring": 1,
     "domain": "internet",
     "kind": "library",
     "summary": "The verifiers and libraries built into operating systems and runtimes: Windows CryptoAPI and SChannel, Apple corecrypto, Android, Java, Go, NSS.",
+    "detail": "Operating systems and runtimes ship their own verifiers and TLS stacks (Windows CryptoAPI and SChannel, Apple's libraries, Android, Java, Go, NSS), so one flaw reaches every application on the platform. CurveBall (2020), a Windows CryptoAPI spoofing flaw reported by NSA, reached every application relying on Windows for trust, and CISA gave federal agencies ten business days to patch {c-curveball-affected}{d-nsa-curveball-first-credit}[@cisa-ed-20-02-2020]; Psychic Signatures (2022) made Java 15 to 18 accept forged ECDSA signatures, while more than 94% of monitored applications ran unaffected Java 8 or 11 [@madden-psychic-signatures-2022; @newrelic-java-ecosystem-2022]. Platforms also set the pace of migration: Windows made ML-KEM and ML-DSA generally available in November 2025, but hybrid TLS in Schannel is off by default [@microsoft-pqc-ga-2025; @microsoft-windows-tls-pq-faq-2026].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -53,82 +62,37 @@
       "low": 0.5,
       "high": 6,
       "confidence": "medium",
-      "basis": "TODO: platform updates ship monthly; Patch Tuesday and auto-update push most desktops within weeks."
+      "basis": "Platform fixes ship through automatic updates: CISA required CurveBall patches within 10 business days {s-curveball-ed-deadline} and Zerologon within 3 days, after that flaw stayed unpatched for over 30 days {s-zerologon-ed-deadline}. The median allows one to two monthly patch cycles plus an enterprise tail."
     },
-    "ring": 1
+    "flags": {},
+    "facets": {},
+    "facts": [
+      "c-curveball-affected",
+      "d-nsa-curveball-first-credit",
+      "s-curveball-ed-deadline",
+      "s-zerologon-ed-deadline"
+    ],
+    "sources": [
+      "cisa-ed-20-02-2020",
+      "cisa-ed-20-04-2020",
+      "krebs-cryptic-rumblings-2020",
+      "madden-psychic-signatures-2022",
+      "microsoft-pqc-ga-2025",
+      "microsoft-windows-tls-pq-faq-2026",
+      "msrc-cvrf-api-2016-2026",
+      "newrelic-java-ecosystem-2022",
+      "nsa-csa-curveball-2020"
+    ]
   },
   {
-    "flags": {},
-    "facets": {
-      "A": [
-        {
-          "part": "root and intermediate signatures",
-          "configs": [
-            {
-              "id": "rsa-roots",
-              "label": "RSA roots and intermediates",
-              "share": {
-                "kind": "assumption",
-                "value": 0.8,
-                "low": 0.65,
-                "high": 0.9,
-                "confidence": "low",
-                "basis": "TODO: share of Web PKI chains signed with RSA."
-              },
-              "asOf": 2025,
-              "needs": [
-                "rsa"
-              ]
-            },
-            {
-              "id": "ecdsa-roots",
-              "label": "ECDSA P-256/P-384 chains",
-              "share": {
-                "kind": "assumption",
-                "value": 0.2,
-                "low": 0.1,
-                "high": 0.35,
-                "confidence": "low",
-                "basis": "TODO: share of chains signed with ECDSA."
-              },
-              "asOf": 2025,
-              "needs": [
-                "ecc-nist"
-              ]
-            }
-          ]
-        },
-        {
-          "part": "certificate hashing",
-          "configs": [
-            {
-              "id": "sha256-certs",
-              "label": "SHA-256 signatures",
-              "share": {
-                "kind": "assumption",
-                "value": 0.98,
-                "low": 0.95,
-                "high": 1,
-                "confidence": "medium",
-                "basis": "TODO: SHA-256 dominates certificate signatures since SHA-1 was retired."
-              },
-              "asOf": 2025,
-              "needs": [
-                "sha256"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "facts": [],
-    "sources": [],
     "id": "web-pki",
     "name": "The Web PKI",
     "label": "Web PKI",
+    "ring": 1,
     "domain": "internet",
     "kind": "trust",
     "summary": "The certificate authorities and browser root stores that vouch for every HTTPS site. Any trusted CA can issue a certificate for any name.",
+    "detail": "Nearly every browser and TLS client trusts roots derived from three programs (Apple, Microsoft, Mozilla NSS), and any trusted CA can sign for any name, so a client is exposed when any algorithm it accepts falls, not only the one a given site uses [@ma-tracing-roots-2021]. Publicly trusted keys are limited to RSA and the NIST P-curves, and Let's Encrypt, which issues more than 66% of logged certificates, runs parallel RSA and ECDSA hierarchies [@cabf-baseline-requirements-2026; @cloudflare-ct-insights-2025; @letsencrypt-chain-of-trust-2026]. Chrome has no near-term plan for post-quantum X.509 and is building Merkle Tree Certificates and a separate quantum-resistant root store, with Phase 3 dated Q3 2027 [@google-quantum-safe-https-2026]. Replacing one CA is fast (Let's Encrypt issues ten million certificates a day), replacing an algorithm slow, since new roots take 2 to 3 years to be included [@letsencrypt-10-years-2025; @mozilla-root-ca-lifecycles].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -140,103 +104,168 @@
     "replacementMonths": {
       "kind": "assumption",
       "value": 18,
-      "low": 6,
-      "high": 48,
+      "low": 3,
+      "high": 60,
       "confidence": "low",
-      "basis": "TODO: re-keying or replacing a root takes years of root-store inclusion; distrust of a CA is faster (months)."
+      "basis": "Distrusting one CA takes weeks to months (DigiNotar was declared bankrupt about three weeks after the breach became public {s-diginotar-bankruptcy}; Entrust got about four and a half months' notice {s-entrust-distrust}), and mass re-issuance is cheap {di-le-issuance-per-day-2025}. Replacing an algorithm needs new roots, which take 2 to 3 years to be included {di-root-inclusion-lead-time}, with derived stores lagging up to two more {di-root-derivative-lag-2021}."
     },
-    "ring": 1
-  },
-  {
-    "flags": {
-      "hardwareBound": true
-    },
+    "flags": {},
     "facets": {
       "A": [
         {
-          "part": "signing keys",
+          "part": "trust anchors (any trusted root can sign for any name)",
           "configs": [
             {
-              "id": "rsa-codesign",
-              "label": "RSA signing keys",
+              "id": "classical-roots",
+              "label": "Clients trusting RSA and ECDSA roots",
               "share": {
                 "kind": "assumption",
-                "value": 0.85,
-                "low": 0.7,
-                "high": 0.95,
-                "confidence": "low",
-                "basis": "TODO: Authenticode, Apple, UEFI and most package keys are RSA."
+                "value": 1,
+                "low": 0.98,
+                "high": 1,
+                "confidence": "high",
+                "basis": "Nearly all clients take their roots from Apple, Microsoft or NSS {di-root-store-concentration-2021}, which carry both RSA and ECDSA roots, and publicly trusted keys may be only RSA or NIST P-curves {p-webpki-no-other-algorithms}. Because any trusted CA can sign for any name, a break of either algorithm defeats essentially every client today."
               },
-              "asOf": 2025,
+              "asOf": 2026,
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.95,
+                    "low": 0.8,
+                    "high": 1,
+                    "confidence": "low",
+                    "basis": "Projection: Chrome's post-quantum root store (Merkle Tree Certificates) is planned for Q3 2027 {di-chrome-no-pq-x509-2026}, but classical roots stay trusted alongside it, so almost every client still accepts a classical chain in 2030."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.6,
+                    "low": 0.25,
+                    "high": 0.9,
+                    "confidence": "low",
+                    "basis": "Projection: NIST disallows quantum-vulnerable signatures after 2035 {q-ir8547-disallow-2035}; removing classical roots from clients is assumed to be under way but incomplete, since root changes have reached some stores two years after others {di-root-1024-removal-lag}."
+                  }
+                }
+              ],
               "needs": [
-                "rsa"
-              ]
-            },
-            {
-              "id": "ecdsa-codesign",
-              "label": "ECDSA signing keys",
-              "share": {
-                "kind": "assumption",
-                "value": 0.1,
-                "low": 0.03,
-                "high": 0.2,
-                "confidence": "low",
-                "basis": "TODO: Sigstore and some app stores use ECDSA."
-              },
-              "asOf": 2025,
-              "needs": [
+                "rsa",
                 "ecc-nist"
-              ]
+              ],
+              "rule": "any",
+              "note": "A client fails if either algorithm falls, because it accepts chains of both."
             },
             {
-              "id": "ed25519-codesign",
-              "label": "Ed25519 signing keys",
+              "id": "pq-roots",
+              "label": "Clients accepting only post-quantum roots",
               "share": {
                 "kind": "assumption",
-                "value": 0.05,
-                "low": 0.01,
-                "high": 0.1,
-                "confidence": "low",
-                "basis": "TODO: some package ecosystems sign with Ed25519."
+                "value": 0,
+                "low": 0,
+                "high": 0.01,
+                "confidence": "high",
+                "basis": "No client restricts itself to post-quantum roots, and Chrome does not plan to admit post-quantum X.509 certificates to its root store {di-chrome-no-pq-x509-2026}."
               },
-              "asOf": 2025,
+              "asOf": 2026,
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.05,
+                    "low": 0,
+                    "high": 0.2,
+                    "confidence": "low",
+                    "basis": "Projection: Chrome's Merkle Tree Certificate root store from Q3 2027 {di-chrome-no-pq-x509-2026} and Cloudflare's target of post-quantum authentication by 2029 {di-cloudflare-pq-auth-target-2029}; few clients are assumed to refuse classical chains yet."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.4,
+                    "low": 0.1,
+                    "high": 0.75,
+                    "confidence": "low",
+                    "basis": "Projection: NIST's 2035 disallowance {q-ir8547-disallow-2035} is assumed to push the main clients to refuse classical chains around then. Tephra assumes the Merkle Tree Certificate CAs sign with ML-DSA."
+                  }
+                }
+              ],
               "needs": [
-                "curve25519"
-              ]
+                "ml-dsa"
+              ],
+              "rule": "any"
             }
           ]
         },
         {
-          "part": "digests",
+          "part": "certificate and code hashing",
           "configs": [
             {
-              "id": "sha256-digests",
-              "label": "SHA-256 digests",
+              "id": "sha256-certs",
+              "label": "SHA-2 certificate signatures",
               "share": {
                 "kind": "assumption",
-                "value": 0.97,
-                "low": 0.9,
+                "value": 1,
+                "low": 0.95,
                 "high": 1,
-                "confidence": "medium",
-                "basis": "TODO: SHA-256 digests in signed code."
+                "confidence": "high",
+                "basis": "Since SHA-1 left publicly trusted certificates in 2016 and 2017 {s-sha1-ssl-pulse-enforcement}, CA signatures hash with SHA-256 or SHA-384, both SHA-2, which Tephra models as one primitive."
               },
-              "asOf": 2025,
+              "asOf": 2026,
+              "projection": [],
               "needs": [
                 "sha256"
-              ]
+              ],
+              "rule": "any"
             }
           ]
         }
       ]
     },
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-chrome-no-pq-x509-2026",
+      "di-cloudflare-pq-auth-target-2029",
+      "di-le-issuance-per-day-2025",
+      "di-root-1024-removal-lag",
+      "di-root-derivative-lag-2021",
+      "di-root-inclusion-lead-time",
+      "di-root-store-concentration-2021",
+      "p-webpki-no-other-algorithms",
+      "q-ir8547-disallow-2035",
+      "s-diginotar-bankruptcy",
+      "s-entrust-distrust",
+      "s-sha1-ssl-pulse-enforcement"
+    ],
+    "sources": [
+      "cabf-baseline-requirements-2026",
+      "chrome-root-program-site",
+      "cloudflare-ct-insights-2025",
+      "cloudflare-pq-roadmap-2026",
+      "foxit-black-tulip-final-2012",
+      "google-chrome-sha1-2016",
+      "google-entrust-distrust-2024",
+      "google-quantum-safe-https-2026",
+      "letsencrypt-10-years-2025",
+      "letsencrypt-chain-of-trust-2026",
+      "ma-tracing-roots-2021",
+      "mozilla-root-ca-lifecycles",
+      "nist-ir-8547-2026",
+      "ssllabs-ssl-pulse-dataset"
+    ]
+  },
+  {
     "id": "code-signing",
     "name": "Code-signing PKI",
     "label": "Code signing",
+    "ring": 1,
     "domain": "internet",
     "kind": "trust",
     "summary": "The keys and certificates that sign operating systems, drivers, firmware, packages and app-store software.",
+    "detail": "Code-signing keys sign operating systems, drivers, firmware, packages and apps. Most are RSA: publicly trusted code-signing certificates use RSA of at least 3072 bits or ECDSA, Debian's archive key is RSA-4096 with a ten-year life, Firefox signs updates with RSA-4096, and Chrome extensions carry RSA and ECDSA signatures; Sigstore issues ten-minute certificates and TUF names Ed25519 among its schemes [@cabforum-code-signing-br; @debian-archive-signing-keys; @mozilla-mar-format; @chromium-crx3-proto; @sigstore-fulcio-overview; @tuf-spec]. Keys are long-lived by design: Android asks app keys to last at least 25 years [@android-app-signing]. CNSA 2.0 expects national security software and firmware to be signed only with post-quantum algorithms (ML-DSA, LMS, XMSS) by 2030 {q-cnsa2-sw-fw-signing-2030}.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -251,11 +280,348 @@
       "low": 12,
       "high": 72,
       "confidence": "low",
-      "basis": "TODO: re-keying code signing roots is slow; Microsoft's Secure Boot 2011 CA replacement spans 2023 to 2026."
+      "basis": "Microsoft's 2011 Secure Boot CAs, replaced by 2023 CAs, reached expiry in 2026 with update coverage unmeasured {s-secure-boot-2011-expiry}, and Android app keys are meant to last 25 years {di-android-signing-key-25-years}. Short-lived certificates (460 days for code signing {di-code-signing-460-days}, minutes for Sigstore {di-sigstore-10-minute-certs}) speed re-keying where roots are not pinned."
     },
-    "ring": 1
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {
+      "A": [
+        {
+          "part": "signing keys",
+          "configs": [
+            {
+              "id": "rsa-codesign",
+              "label": "RSA signing keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.83,
+                "low": 0.7,
+                "high": 0.92,
+                "confidence": "low",
+                "basis": "The large platform and package keys found are RSA: Debian's archive key {di-debian-archive-key-rsa4096}, Firefox updates {di-firefox-update-rsa4096} and the TPM endorsement key {di-tpm-ek-rsa}, and publicly trusted code signing uses RSA-3072 or larger when RSA {di-code-signing-rsa3072}. No measured share exists."
+              },
+              "asOf": 2026,
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.65,
+                    "low": 0.45,
+                    "high": 0.8,
+                    "confidence": "low",
+                    "basis": "Projection: CNSA 2.0 software and firmware signing is to be post-quantum only by 2030 {q-cnsa2-sw-fw-signing-2030} and Windows offers ML-DSA {di-windows-pqc-ga-2025}, but most commercial keys are assumed still RSA."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.35,
+                    "low": 0.15,
+                    "high": 0.6,
+                    "confidence": "low",
+                    "basis": "Projection: NIST disallows RSA signatures after 2035 {q-ir8547-disallow-2035}; long-lived pinned keys (Android asks for 25 years {di-android-signing-key-25-years}) keep a classical tail."
+                  }
+                }
+              ],
+              "needs": [
+                "rsa"
+              ],
+              "rule": "any"
+            },
+            {
+              "id": "ecdsa-codesign",
+              "label": "ECDSA signing keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.1,
+                "low": 0.04,
+                "high": 0.2,
+                "confidence": "low",
+                "basis": "ECDSA appears in Android APK signing {di-android-apk-algorithms}, Chrome extensions {di-crx3-signatures} and TUF {di-tuf-signature-schemes}; its share of signed code is unmeasured."
+              },
+              "asOf": 2026,
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.1,
+                    "low": 0.04,
+                    "high": 0.2,
+                    "confidence": "low",
+                    "basis": "Projection: held flat while post-quantum keys replace RSA first."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.08,
+                    "low": 0.02,
+                    "high": 0.18,
+                    "confidence": "low",
+                    "basis": "Projection: a slow decline as NIST's 2035 disallowance approaches {q-ir8547-disallow-2035}."
+                  }
+                }
+              ],
+              "needs": [
+                "ecc-nist"
+              ],
+              "rule": "any"
+            },
+            {
+              "id": "ed25519-codesign",
+              "label": "Ed25519 signing keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.06,
+                "low": 0.02,
+                "high": 0.12,
+                "confidence": "low",
+                "basis": "TUF names Ed25519 among its schemes {di-tuf-signature-schemes}, and some package ecosystems sign with it; no measured share was found."
+              },
+              "asOf": 2026,
+              "projection": [
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.05,
+                    "low": 0.01,
+                    "high": 0.1,
+                    "confidence": "low",
+                    "basis": "Projection: roughly flat to 2035."
+                  }
+                }
+              ],
+              "needs": [
+                "curve25519"
+              ],
+              "rule": "any"
+            },
+            {
+              "id": "mldsa-codesign",
+              "label": "ML-DSA signing keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0.005,
+                "low": 0,
+                "high": 0.02,
+                "confidence": "medium",
+                "basis": "ML-DSA became generally available in Windows in November 2025 {di-windows-pqc-ga-2025} and in AWS KMS {di-aws-kms-pq-keys}, but code-signing baseline requirements still allow only RSA and ECDSA {di-code-signing-rsa3072}."
+              },
+              "asOf": 2026,
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.12,
+                    "low": 0.04,
+                    "high": 0.25,
+                    "confidence": "low",
+                    "basis": "Projection: CNSA 2.0 software signing deadline of 2030 {q-cnsa2-sw-fw-signing-2030} and OMB's 2031 phase for signatures {q-m2615-phase4-2031}."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.37,
+                    "low": 0.15,
+                    "high": 0.6,
+                    "confidence": "low",
+                    "basis": "Projection: NIST's 2035 disallowance of classical signatures {q-ir8547-disallow-2035}."
+                  }
+                }
+              ],
+              "needs": [
+                "ml-dsa"
+              ],
+              "rule": "any"
+            },
+            {
+              "id": "lms-codesign",
+              "label": "LMS and XMSS (firmware)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.005,
+                "low": 0,
+                "high": 0.02,
+                "confidence": "low",
+                "basis": "CNSA 2.0 chooses the stateful hash-based LMS and XMSS for firmware and software signing {q-cnsa2-slh-dsa-excluded}; deployment outside national security systems is small."
+              },
+              "asOf": 2026,
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.05,
+                    "low": 0.01,
+                    "high": 0.12,
+                    "confidence": "low",
+                    "basis": "Projection: CNSA 2.0 firmware signing deadline of 2030 {q-cnsa2-sw-fw-signing-2030}."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.1,
+                    "low": 0.03,
+                    "high": 0.2,
+                    "confidence": "low",
+                    "basis": "Projection: continued firmware adoption to 2035."
+                  }
+                }
+              ],
+              "needs": [
+                "sha256"
+              ],
+              "rule": "any"
+            },
+            {
+              "id": "slhdsa-codesign",
+              "label": "SLH-DSA signing keys",
+              "share": {
+                "kind": "assumption",
+                "value": 0,
+                "low": 0,
+                "high": 0.01,
+                "confidence": "medium",
+                "basis": "SLH-DSA is standardized {q-fips-203-205-approved} but excluded from CNSA 2.0 {q-cnsa2-slh-dsa-excluded}; no code-signing deployment was found."
+              },
+              "asOf": 2026,
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.02,
+                    "low": 0,
+                    "high": 0.06,
+                    "confidence": "low",
+                    "basis": "Projection: a 2026 NIST draft adds SLH-DSA parameter sets aimed at software and firmware signing {q-sp-800-230-six-sets}."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.05,
+                    "low": 0.01,
+                    "high": 0.12,
+                    "confidence": "low",
+                    "basis": "Projection: modest use as the backup to ML-DSA {q-slh-dsa-backup-role}."
+                  }
+                }
+              ],
+              "needs": [
+                "slh-dsa"
+              ],
+              "rule": "any"
+            }
+          ]
+        },
+        {
+          "part": "digests",
+          "configs": [
+            {
+              "id": "sha256-digests",
+              "label": "SHA-2 digests",
+              "share": {
+                "kind": "assumption",
+                "value": 1,
+                "low": 0.95,
+                "high": 1,
+                "confidence": "medium",
+                "basis": "Signed code is hashed with SHA-256 or SHA-384, both SHA-2: Firefox updates use RSA with SHA-384 {di-firefox-update-rsa4096}, and Firefox accepted only SHA-1 signatures until version 56."
+              },
+              "asOf": 2026,
+              "projection": [],
+              "needs": [
+                "sha256"
+              ],
+              "rule": "any"
+            }
+          ]
+        }
+      ]
+    },
+    "facts": [
+      "di-android-apk-algorithms",
+      "di-android-signing-key-25-years",
+      "di-aws-kms-pq-keys",
+      "di-code-signing-460-days",
+      "di-code-signing-rsa3072",
+      "di-crx3-signatures",
+      "di-debian-archive-key-rsa4096",
+      "di-firefox-update-rsa4096",
+      "di-sigstore-10-minute-certs",
+      "di-tpm-ek-rsa",
+      "di-tuf-signature-schemes",
+      "di-windows-pqc-ga-2025",
+      "q-cnsa2-slh-dsa-excluded",
+      "q-cnsa2-sw-fw-signing-2030",
+      "q-fips-203-205-approved",
+      "q-ir8547-disallow-2035",
+      "q-m2615-phase4-2031",
+      "q-slh-dsa-backup-role",
+      "q-sp-800-230-six-sets",
+      "s-secure-boot-2011-expiry"
+    ],
+    "sources": [
+      "android-apk-v2",
+      "android-apk-v3",
+      "android-app-signing",
+      "aws-kms-cryptography",
+      "cabforum-code-signing-br",
+      "chromium-crx3-proto",
+      "debian-archive-signing-keys",
+      "fedscoop-cnsa-2-2022",
+      "microsoft-pqc-ga-2025",
+      "microsoft-secure-boot-expiry-2026",
+      "microsoft-tpm-fundamentals",
+      "mozilla-mar-format",
+      "nist-ir-8547-2026",
+      "nist-pqc-fips-release-2024",
+      "nist-pqc-news-2026",
+      "nist-sp-800-230-ipd-2026",
+      "nsa-cnsa-2-faq-2024",
+      "omb-m-26-15-2026",
+      "sigstore-fulcio-overview",
+      "tuf-spec"
+    ]
   },
   {
+    "id": "gov-pki",
+    "name": "Government and enterprise PKI",
+    "label": "Gov and corp PKI",
+    "ring": 1,
+    "domain": "government",
+    "kind": "trust",
+    "summary": "Private certificate hierarchies: national ID and passport authorities, smart-card logins (PIV, CAC), Active Directory Certificate Services, SCMS for vehicles.",
+    "detail": "Private hierarchies issue the certificates behind identity documents, government smart-card logins, corporate device trust and vehicle messaging. US PIV cards use RSA-2048 or RSA-3072, with post-quantum algorithms deferred to a future revision; German documents use ECDSA on Brainpool curves (folded into the NIST-curve primitive here); EU C-ITS roots use P-256 or Brainpool [@nist-sp-800-78-5; @bsi-tr03116-2-2025; @etsi-ts102941-v221]. DigiNotar's 2011 compromise showed the cost of failure: all its government certificates were revoked and the company was bankrupt about three weeks after the breach became public [@foxit-black-tulip-final-2012]. Estonia's ROCA response re-keyed 94% of the ID cards in digital use within about five months, mostly remotely, because the cards could generate new keys [@ria-cyber-assessment-2018].",
+    "criticality": {
+      "kind": "assumption",
+      "value": 4,
+      "low": 3,
+      "high": 5,
+      "confidence": "low",
+      "basis": "Identity documents, government logins and corporate device trust rest on it."
+    },
+    "replacementMonths": {
+      "kind": "assumption",
+      "value": 36,
+      "low": 12,
+      "high": 96,
+      "confidence": "low",
+      "basis": "Estonia re-keyed 94% of affected ID cards in digital use within about five months {dc-estonia-roca-update-share}, but national hierarchies and document signers run on multi-year cycles: ICAO CSCA keys sign for 3 to 5 years and stay valid 13 to 15 {dc-icao-csca-validity}, and PIV defers post-quantum algorithms {di-piv-algorithms}."
+    },
     "flags": {
       "hardwareBound": true
     },
@@ -273,28 +639,120 @@
                 "low": 0.5,
                 "high": 0.8,
                 "confidence": "low",
-                "basis": "TODO: RSA dominates enterprise and many national CAs."
+                "basis": "US PIV keys are RSA {di-piv-algorithms} and the TPM endorsement key behind device certificates is RSA {di-tpm-ek-rsa}; ICAO allows RSA, DSA or ECDSA for passports {dc-icao-signature-algorithms}. No measured share across private hierarchies exists."
               },
-              "asOf": 2025,
+              "asOf": 2026,
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.55,
+                    "low": 0.35,
+                    "high": 0.75,
+                    "confidence": "low",
+                    "basis": "Projection: EO 14412 requires post-quantum signatures on federal high value assets by end-2031 {q-eo14412-sig-2031}; little is assumed replaced by 2030."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.3,
+                    "low": 0.1,
+                    "high": 0.55,
+                    "confidence": "low",
+                    "basis": "Projection: OMB's phase 5 completes federal migration in 2035 {q-m2615-phase5-2035}, but document and card hierarchies keep RSA until their documents expire."
+                  }
+                }
+              ],
               "needs": [
                 "rsa"
-              ]
+              ],
+              "rule": "any"
             },
             {
               "id": "ecdsa-gov",
-              "label": "ECDSA CAs (NIST and Brainpool curves)",
+              "label": "ECDSA CAs (NIST and Brainpool)",
               "share": {
                 "kind": "assumption",
-                "value": 0.35,
+                "value": 0.34,
                 "low": 0.2,
                 "high": 0.5,
                 "confidence": "low",
-                "basis": "TODO: ECDSA in newer national hierarchies."
+                "basis": "Newer national and sector hierarchies use ECDSA: German documents and smart meters on Brainpool {dc-germany-brainpool}{dc-smgw-curves}, EU C-ITS roots on P-256 or Brainpool {dc-v2x-eu-root-curves}, LDS2 signers on ECDSA only {dc-icao-lds2-ecdsa}."
               },
-              "asOf": 2025,
+              "asOf": 2026,
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.33,
+                    "low": 0.2,
+                    "high": 0.5,
+                    "confidence": "low",
+                    "basis": "Projection: roughly flat to 2030."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.25,
+                    "low": 0.1,
+                    "high": 0.45,
+                    "confidence": "low",
+                    "basis": "Projection: decline under the EU's 2035 medium-risk deadline {q-eu-roadmap-2035}."
+                  }
+                }
+              ],
               "needs": [
                 "ecc-nist"
-              ]
+              ],
+              "rule": "any",
+              "note": "Brainpool curves are folded into the NIST-curve primitive, so a classical break scoped to NIST curves overstates their exposure."
+            },
+            {
+              "id": "mldsa-gov",
+              "label": "Post-quantum CAs (ML-DSA)",
+              "share": {
+                "kind": "assumption",
+                "value": 0.01,
+                "low": 0,
+                "high": 0.03,
+                "confidence": "low",
+                "basis": "Windows AD CS post-quantum support was targeted for early 2026 {di-windows-pqc-ga-2025}; PIV defers post-quantum algorithms {di-piv-algorithms}."
+              },
+              "asOf": 2026,
+              "projection": [
+                {
+                  "year": 2030,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.12,
+                    "low": 0.04,
+                    "high": 0.3,
+                    "confidence": "low",
+                    "basis": "Projection: EU high-risk use cases by end-2030 {q-eu-roadmap-high-risk-2030} and EO 14412 signatures by 2031 {q-eo14412-sig-2031}."
+                  }
+                },
+                {
+                  "year": 2035,
+                  "share": {
+                    "kind": "assumption",
+                    "value": 0.45,
+                    "low": 0.2,
+                    "high": 0.75,
+                    "confidence": "low",
+                    "basis": "Projection: national targets of 2035 for full migration {q-g7-ceg-2035-common-target}."
+                  }
+                }
+              ],
+              "needs": [
+                "ml-dsa"
+              ],
+              "rule": "any"
             }
           ]
         },
@@ -303,63 +761,72 @@
           "configs": [
             {
               "id": "sha256-gov",
-              "label": "SHA-256 digests",
+              "label": "SHA-2 digests",
               "share": {
                 "kind": "assumption",
-                "value": 0.95,
-                "low": 0.85,
+                "value": 1,
+                "low": 0.9,
                 "high": 1,
                 "confidence": "medium",
-                "basis": "TODO"
+                "basis": "NIST is phasing SHA-1 out entirely by the end of 2030 {di-sha1-nist-2030}; government CAs are assumed to sign with SHA-2 already."
               },
-              "asOf": 2025,
+              "asOf": 2026,
+              "projection": [],
               "needs": [
                 "sha256"
-              ]
+              ],
+              "rule": "any"
             }
           ]
         }
       ]
     },
-    "facts": [],
-    "sources": [],
-    "id": "gov-pki",
-    "name": "Government and enterprise PKI",
-    "label": "Gov and corp PKI",
-    "domain": "government",
-    "kind": "trust",
-    "summary": "Private certificate hierarchies: national ID and passport authorities, smart-card logins (PIV, CAC), Active Directory Certificate Services, SCMS for vehicles.",
-    "criticality": {
-      "kind": "assumption",
-      "value": 4,
-      "low": 3,
-      "high": 5,
-      "confidence": "low",
-      "basis": "Identity documents, government logins and corporate device trust rest on it."
-    },
-    "replacementMonths": {
-      "kind": "assumption",
-      "value": 36,
-      "low": 12,
-      "high": 96,
-      "confidence": "low",
-      "basis": "TODO: national CA hierarchies re-key on multi-year cycles; Estonia's ROCA response re-keyed cards over months."
-    },
-    "ring": 1
+    "facts": [
+      "dc-estonia-roca-update-share",
+      "dc-germany-brainpool",
+      "dc-icao-csca-validity",
+      "dc-icao-lds2-ecdsa",
+      "dc-icao-signature-algorithms",
+      "dc-smgw-curves",
+      "dc-v2x-eu-root-curves",
+      "di-piv-algorithms",
+      "di-sha1-nist-2030",
+      "di-tpm-ek-rsa",
+      "di-windows-pqc-ga-2025",
+      "q-eo14412-sig-2031",
+      "q-eu-roadmap-2035",
+      "q-eu-roadmap-high-risk-2030",
+      "q-g7-ceg-2035-common-target",
+      "q-m2615-phase5-2035"
+    ],
+    "sources": [
+      "bsi-tr03116-2-2025",
+      "bsi-tr03116-3",
+      "etsi-ts102941-v221",
+      "eu-nis-cg-pqc-roadmap-2025",
+      "eu-nis-cg-pqc-roadmap-faq-2026",
+      "foxit-black-tulip-final-2012",
+      "g7-ceg-pqc-roadmap-2026",
+      "icao-doc9303-p12-2021",
+      "microsoft-pqc-ga-2025",
+      "microsoft-tpm-fundamentals",
+      "nist-ir-8547-2026",
+      "nist-sha1-retire-2022",
+      "nist-sp-800-78-5",
+      "omb-m-26-15-2026",
+      "ria-cyber-assessment-2018",
+      "whitehouse-eo-14412-2026"
+    ]
   },
   {
-    "flags": {
-      "hardwareBound": true
-    },
-    "facets": {},
-    "facts": [],
-    "sources": [],
     "id": "hsm",
     "name": "HSMs and cloud key management",
     "label": "HSMs and KMS",
+    "ring": 1,
     "domain": "finance",
     "kind": "hardware",
     "summary": "Hardware security modules and the cloud key-management services built on them: where banks, CAs, payment networks and clouds keep their most valuable keys.",
+    "detail": "Hardware security modules and the cloud key-management services built on them hold the keys that sign certificates, settle payments and wrap cloud data; AWS KMS, for one, performs all symmetric encryption inside FIPS 140-3 Level 3 HSMs with AES-256-GCM [@aws-kms-cryptography]. Payment HSMs come from a handful of vendors (Thales, Futurex and Utimaco lead one ranking), one of which has shipped post-quantum firmware since 2024, while cloud KMS services now offer ML-DSA and ML-KEM keys [@abi-payment-hsm-ranking-2025; @pcissc-quantum-leap-futurex-2026; @aws-kms-cryptography]. Migration through them is slow: the BIS's Project Leap had to replace the physical HSM with a software key file to test post-quantum signatures [@bis-project-leap-phase2-2025]. Tephra models their failure as a fleet or vendor compromise and through the randomness they use.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -374,23 +841,32 @@
       "low": 6,
       "high": 48,
       "confidence": "low",
-      "basis": "TODO: HSM fleet replacement and key ceremonies take months to years."
+      "basis": "Replacing an HSM fleet means new hardware and key ceremonies. One payment HSM vendor has offered post-quantum firmware since 2024 {dc-payment-hsm-pqc-firmware}, yet Project Leap had to bypass the HSM to test post-quantum signatures {dc-leap2-hsm-software-substitute}, which suggests fleets move over a year or more."
     },
-    "ring": 1
-  },
-  {
     "flags": {
       "hardwareBound": true
     },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-leap2-hsm-software-substitute",
+      "dc-payment-hsm-pqc-firmware"
+    ],
+    "sources": [
+      "abi-payment-hsm-ranking-2025",
+      "aws-kms-cryptography",
+      "bis-project-leap-phase2-2025",
+      "pcissc-quantum-leap-futurex-2026"
+    ]
+  },
+  {
     "id": "secure-elements",
     "name": "Secure elements, smart cards and TPMs",
     "label": "Secure elements",
+    "ring": 1,
     "domain": "people",
     "kind": "hardware",
     "summary": "The chips that hold keys in cards, passports, SIMs, phones, laptops (TPMs) and security keys. Their firmware usually cannot be updated.",
+    "detail": "Smart cards, passport chips, SIMs, TPMs and security keys generate and hold keys in hardware whose firmware usually cannot be changed. ROCA (2017) put flawed RSA keys in certified Infineon chips used in identity cards, TPMs and tokens, with at least 1 billion chips affected by one estimate, and TPM fixes had to come from each device maker [@nemec-roca-2017; @ria-roca-lessons-2018; @ncsc-roca-guidance-2017]. EUCLEAK (2024) found a side channel that went unnoticed for 14 years and about 80 certifications; YubiKeys cannot be updated, so pre-5.7 keys stay vulnerable for life [@ninjalab-eucleak-2024; @yubico-ysa-2024-03]. The algorithms these chips run are modeled in the protocols that use them (EMV, ePassports, cellular, passkeys); this node carries chip-level failures.",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -405,8 +881,27 @@
       "low": 12,
       "high": 84,
       "confidence": "low",
-      "basis": "TODO: ROCA-affected cards and TPMs were replaced over years; cards reissue on 3 to 5 year cycles."
+      "basis": "Estonia re-keyed most ROCA cards in about five months because the cards could make new keys {dc-estonia-roca-update-share}, but non-updatable chips leave only replacement {s-eucleak-no-update}, weak-key devices declined mainly through churn {s-weakkeys-patching-low}, and payment cards turn over on 3 to 5 year cycles {dc-card-validity-3-5y}."
     },
-    "ring": 1
+    "flags": {
+      "hardwareBound": true
+    },
+    "facets": {},
+    "facts": [
+      "dc-card-validity-3-5y",
+      "dc-estonia-roca-update-share",
+      "s-eucleak-no-update",
+      "s-weakkeys-patching-low"
+    ],
+    "sources": [
+      "chase-expired-debit-card",
+      "hastings-weak-keys-ietf98-2017",
+      "ncsc-roca-guidance-2017",
+      "nemec-roca-2017",
+      "ninjalab-eucleak-2024",
+      "ria-cyber-assessment-2018",
+      "ria-roca-lessons-2018",
+      "yubico-ysa-2024-03"
+    ]
   }
 ]
