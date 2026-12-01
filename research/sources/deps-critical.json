@@ -1,0 +1,2998 @@
+[
+  {
+    "id": "emvco-deployment-statistics-2025",
+    "title": "Worldwide EMV Deployment Statistics",
+    "authors": "EMVCo",
+    "publisher": "EMVCo",
+    "date": "2026",
+    "url": "https://www.emvco.com/about/deployment-statistics/",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The statistics below, most recently reported as of Q4 2025, show the percentage of card-present transactions that are EMV.",
+        "supports": "Data vintage of the EMV card-present share"
+      },
+      {
+        "text": "It should be noted that, globally, 97% of card-based transactions are EMV Chip.",
+        "supports": "Global EMV share of card-present transactions, Q4 2025"
+      }
+    ]
+  },
+  {
+    "id": "emvco-newsletter-q2-2026",
+    "title": "EMVCo Newsletter: Q2 2026 (Message from the Chair of the EMVCo Board of Managers)",
+    "authors": "Tabitha Odom (EMVCo Board Chair)",
+    "publisher": "EMVCo",
+    "date": "2026-07-15",
+    "url": "https://www.emvco.com/?p=132846",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "At the end of 2025, over 15.6 billion EMV Chip cards were in global circulation, more than 97% of card-present transactions conducted globally used EMV Chip technology, and over 70% of issued cards globally are EMV-enabled.",
+        "supports": "EMV chip card count, card-present share and issued-card share at end of 2025"
+      },
+      {
+        "text": "Key topics and updates covered included agentic payments, digital identity and payments, quantum computing, Electric Vehicle Open Payments, EMV Secure Remote Commerce and EMV 3-D Secure.",
+        "supports": "Quantum computing on EMVCo's 2026 agenda"
+      }
+    ]
+  },
+  {
+    "id": "emvco-annual-report-2025",
+    "title": "EMVCo 2025 Annual Report",
+    "authors": "EMVCo",
+    "publisher": "EMVCo",
+    "date": "2026-01",
+    "url": "https://www.emvco.com/wp-content/uploads/2026/01/EMVCo-2025-Annual-Report_FINAL.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "While EMVCo does not expect quantum computing to pose a practical threat to the EMV infrastructure before 2040 – maybe never – it continues to monitor developments carefully",
+        "supports": "EMVCo's stated quantum threat horizon"
+      },
+      {
+        "text": "14.7bn EMV Chip payment cards in global circulation (as of Q4 2024)",
+        "supports": "EMV card count at end of 2024"
+      }
+    ]
+  },
+  {
+    "id": "emvco-quantum-emv-chip-threat-2025",
+    "title": "Quantum Computing and EMV Chip: What's the Threat? (EMV Insight post)",
+    "authors": "Michael Ward (EMVCo Security Working Group Chair), interviewed",
+    "publisher": "EMVCo",
+    "date": "2025-06-03",
+    "url": "https://www.emvco.com/knowledge-hub/quantum-computing-and-emv-chip-whats-the-threat/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "An online cryptogram (symmetric cryptography) is used in most payment scenarios for remote authentication and verified by the card issuer. It is based on either Triple DES cryptography (Data Encryption Standard) or AES cryptography (Advanced Encryption Standard).",
+        "supports": "Online cryptograms (ARQC) are symmetric, 3DES or AES"
+      },
+      {
+        "text": "An offline cryptogram (public key cryptography) is used for local authentication and verified by the terminal.",
+        "supports": "Offline data authentication uses public key cryptography"
+      },
+      {
+        "text": "In this payment scenario, EMV supports the use of ECC and RSA cryptography.",
+        "supports": "Offline authentication algorithms are RSA and ECC"
+      },
+      {
+        "text": "It is important to note that we don’t expect quantum computing to start posing a threat to the EMV infrastructure until at least 2040.",
+        "supports": "EMVCo threat horizon"
+      },
+      {
+        "text": "However, this does not apply to EMV Chip transactions, as chip authentication does not require long-term data confidentiality.",
+        "supports": "EMVCo view that harvest-now-decrypt-later does not apply to chip authentication"
+      },
+      {
+        "text": "AES is a quantum resistant symmetric cipher that has been included in EMV Specifications since 2010",
+        "supports": "AES available in EMV since 2010"
+      },
+      {
+        "text": "Furthermore, the legacy EMV symmetric cipher 2-key Triple DES in popular use today does enjoy a significant security margin against any potential quantum attack, albeit with a smaller margin than AES",
+        "supports": "2-key 3DES still in popular use; EMVCo view of its margin"
+      },
+      {
+        "text": "In contrast, offline cryptograms use public key cryptography such as ECC and RSA that is vulnerable to a potential quantum attack, should cryptographically relevant quantum computing materialise.",
+        "supports": "Offline authentication is the quantum-exposed part of EMV"
+      },
+      {
+        "text": "EMVCo first published a paper on quantum in 2016",
+        "supports": "EMVCo quantum work start date"
+      },
+      {
+        "text": "NIST has released quantum resistant algorithms to be integrated into the TLS (Transport Layer Security) protocols and EMVCo will in due course be able to include these algorithms for defending EMV e-commerce card transactions.",
+        "supports": "E-commerce (3-D Secure, TLS) PQC path"
+      },
+      {
+        "text": "*This Insight Post was first published on 3 June 2025. It has been updated to reference the publication of EMVCo’s second security position statement on quantum computing on 24 August 2026.",
+        "supports": "Publication and update dates"
+      }
+    ]
+  },
+  {
+    "id": "emvco-ecc-faq-2020",
+    "title": "EMV Chip Specifications To Support Elliptic Curve Cryptography: General FAQ",
+    "authors": "EMVCo",
+    "publisher": "EMVCo",
+    "date": "2020",
+    "url": "https://www.emvco.com/wp-content/uploads/2022/10/ECC-General-FAQ.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Since its inception, the EMV Contact Chip Specification has used RSA (Rivest-Shamir-Adleman) public key cryptography whose security depends on the so-called factorisation problem.",
+        "supports": "EMV contact chip offline authentication historically RSA"
+      },
+      {
+        "text": "In 2010, the U.S. National Institute of Standards and Technology (NIST) announced that it would not support the use of EMV’s longest RSA 1984-bit key length after 2030.",
+        "supports": "Longest EMV RSA key length is 1984 bits; NIST horizon 2030"
+      },
+      {
+        "text": "Specification Bulletin 2431 to enable the use of Elliptic Curve Cryptography (ECC) for EMV® Contact Chip payment transactions has been published",
+        "supports": "ECC added to EMV contact chip (SB 243; the 1 is a footnote marker in the source)"
+      }
+    ]
+  },
+  {
+    "id": "visa-vsdc-ca-key-assessment-2021",
+    "title": "Visa Smart Debit / Credit Certificate Authority Annual Key Assessment (Article ID AI11346)",
+    "authors": "Visa",
+    "publisher": "Visa",
+    "date": "2021-09-23",
+    "url": "https://usa.review.visa.com/content/dam/VCOM/global/support-legal/documents/visa-smart-debit-credit-certificate-authority-sept.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Each Visa Smart Debit / Credit (VSDC) or Visa contactless card that supports Offline Data Authentication (ODA) or Offline Enciphered PIN must contain an Issuer Public Key (IPK) Certificate that is provided to the issuer by the VSDC Certificate Authority (CA) and signed by a VSDC CA Private Key.",
+        "supports": "Offline data authentication chain: scheme CA signs issuer key certificate"
+      },
+      {
+        "text": "VSDC CA keys are scheduled to expire while they are still considered secure.",
+        "supports": "Scheme CA key expiry policy"
+      },
+      {
+        "text": "31 December 2024: For the production VSDC CA 1408-bit Public Key (expiration date unchanged)",
+        "supports": "1408-bit CA key expiry"
+      },
+      {
+        "text": "31 December 2031: For the production VSDC CA 1984-bit Public Key (expiration date extended by one year; previous expiration date was 31 December 2030)",
+        "supports": "1984-bit CA key expiry as of September 2021"
+      },
+      {
+        "text": "Transit terminals must also support the 1536-bit production VSDC CA key (for host card emulation in support of transit only)",
+        "supports": "1536-bit transit CA key"
+      },
+      {
+        "text": "Visa issuers may personalize certificates signed by the 1408-bit or the 1984-bit CA key on their cards as long as the expiration date of the card does not exceed the expiration date of the certificate.",
+        "supports": "Card validity is bounded by CA key expiry"
+      },
+      {
+        "text": "Acquirers must ensure that all terminals that support ODA or Offline Enciphered PIN contain the 1408-bit and 1984-bit production VSDC CA keys with correct expiration dates",
+        "supports": "CA public keys are provisioned into every terminal"
+      }
+    ]
+  },
+  {
+    "id": "fsisac-quantum-payment-card-industry-2025",
+    "title": "The Impact of Quantum Computing on the Payment Card Industry",
+    "authors": "FS-ISAC Post Quantum Cryptography Working Group",
+    "publisher": "FS-ISAC",
+    "date": "2025",
+    "url": "https://fsisac.com/hubfs/Knowledge/PQC/TheImpactOfQuantumComputingOnThePaymentCardIndustry.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Over 20 billion devices will need to be migrated to quantum-safe cryptography.",
+        "supports": "Scale of payment-card device migration"
+      },
+      {
+        "text": "In use for multiple use cases such as EMV (Europay, MasterCard, and Visa) cards and remote key loading",
+        "supports": "RSA 2048 roles in card manufacturing"
+      },
+      {
+        "text": "Most implementations are two-key Triple-DES",
+        "supports": "Symmetric algorithm in card manufacturing"
+      },
+      {
+        "text": "Though available, not in use in many cases",
+        "supports": "AES availability vs use in card manufacturing"
+      },
+      {
+        "text": "does not mandate the type of cryptography that must be used for PCI use cases. PCI SSC guidance recommends using strong cryptography that is resistant to known attacks.",
+        "supports": "PCI SSC stance on algorithms"
+      }
+    ]
+  },
+  {
+    "id": "fsisac-pqc-pci-use-cases-atm-pos-2025",
+    "title": "Post Quantum PCI Use Cases: ATM and POS Card Capture and ATM and POS Setup With Backend Acquiring Systems",
+    "authors": "FS-ISAC Post Quantum Cryptography Working Group",
+    "publisher": "FS-ISAC",
+    "date": "2025",
+    "url": "https://fsisac.com/hubfs/Knowledge/PQC/PCIUseCases-ATM&POSCardCapture_ATM&POSSetupWithBackendAcquiringSystems.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Most current implementations use ISO PIN block formats 0, 1, or 3, which means that the TPKs are typically either two-key or three-key TripleDES.",
+        "supports": "Online PIN encryption is mostly Triple-DES"
+      },
+      {
+        "text": "ISO PIN block 4 allows a larger 128-bit block size to permit the use of AES.",
+        "supports": "AES PIN block path"
+      },
+      {
+        "text": "These certificates vary among manufacturers, but certificates tend to be 2048-bit RSA.",
+        "supports": "Remote key loading for ATM/POS uses RSA-2048 certificates"
+      },
+      {
+        "text": "Effects of Quantum: If both the TMK and TPK are Triple-DES, then they would be vulnerable to quantum.",
+        "supports": "FS-ISAC view that 3DES terminal keys are quantum-exposed (disagrees with EMVCo)"
+      },
+      {
+        "text": "Offline PIN verification using the public key from the chip’s integrated circuit card (ICC) – or smart card – certificate",
+        "supports": "Offline PIN relies on card public key"
+      }
+    ]
+  },
+  {
+    "id": "pcissc-quantum-leap-futurex-2026",
+    "title": "The Quantum Leap: Preparing for Post Quantum Cryptography Featuring Futurex",
+    "authors": "Alicia Malone (PCI SSC), with Adam Cason (Futurex)",
+    "publisher": "PCI Security Standards Council",
+    "date": "2026-09-09",
+    "url": "https://blog.pcisecuritystandards.org/the-quantum-leap-preparing-for-post-quantum-cryptography-featuring-futurex",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This special, ongoing feature of our PCI Perspectives blog offers a resource for payment security industry stakeholders to share information about how they are taking steps to ensure their systems are crypto-agile into the future.",
+        "supports": "PCI SSC PQC outreach series"
+      },
+      {
+        "text": "We first released our PQC-enabled firmware (general availability, not just a beta program) in August of 2024 as soon as NIST ratified FIPS 203, 204, and 205.",
+        "supports": "Payment HSM vendor PQC firmware availability"
+      }
+    ]
+  },
+  {
+    "id": "abi-payment-hsm-ranking-2025",
+    "title": "Thales, Futurex, and Utimaco Take Top Spots in ABI Research's Payment HSM Vendor Competitive Ranking",
+    "authors": "ABI Research",
+    "publisher": "ABI Research",
+    "date": "2025-03-12",
+    "url": "https://www.abiresearch.com/press/thales-futurex-and-utimaco-take-top-spots-in-abi-researchs-payment-hsm-vendor-competitive-ranking",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "provides an assessment of the top eight payment HSM vendors",
+        "supports": "Payment HSM market has a small number of vendors"
+      },
+      {
+        "text": "The innovation criteria analyzed payment HSM configuration and capabilities, service options, partner ecosystem, management platform, and quantum-safe capabilities.",
+        "supports": "Quantum-safe capability is a ranking criterion"
+      },
+      {
+        "text": "Thales took the lead in the ranking. A global heavyweight in the payment HSM space with its payShield product line",
+        "supports": "Vendor concentration (qualitative; no shares published)"
+      }
+    ]
+  },
+  {
+    "id": "visa-us-chip-migration-2011",
+    "title": "Visa Announces Plans to Accelerate Chip Migration and Adoption of Mobile Payments",
+    "authors": "Visa",
+    "publisher": "Visa",
+    "date": "2011-08-09",
+    "url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.1594598.html",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Visa will require U.S. acquirer processors and sub-processor service providers to be able to support merchant acceptance of chip transactions no later than April 1, 2013.",
+        "supports": "US EMV processor deadline"
+      },
+      {
+        "text": "Visa intends to institute a U.S. liability shift for domestic and cross-border counterfeit card-present point-of-sale (POS) transactions, effective October 1, 2015. Fuel-selling merchants will have an additional two years, until October 1, 2017",
+        "supports": "US liability shift dates as announced"
+      },
+      {
+        "text": "The U.S. is the only country in the world that has not committed to either a domestic or cross-border liability shift associated with chip payments.",
+        "supports": "US was last major market"
+      }
+    ]
+  },
+  {
+    "id": "visa-chip-card-update-2019-06",
+    "title": "Visa Chip Card Update, June 2019",
+    "authors": "Visa",
+    "publisher": "Visa",
+    "date": "2019-06",
+    "url": "https://usa.visa.com/content/dam/VCOM/blogs/visa-emvchip-infographicQ2-080819-v2a.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "With 80% of U.S. storefronts now accepting chip cards",
+        "supports": "US chip acceptance nearly 4 years after the liability shift"
+      },
+      {
+        "text": "With 72% of Visa credit and debit cards having chips",
+        "supports": "US Visa chip card share, June 2019"
+      },
+      {
+        "text": "Over 3.7M merchant locations are now accepting chip cards",
+        "supports": "US chip-accepting merchant locations"
+      }
+    ]
+  },
+  {
+    "id": "mastercard-afd-liability-shift-2020",
+    "title": "Mastercard Announces Consumer Protection Measures at The Pump",
+    "authors": "Mastercard",
+    "publisher": "Mastercard",
+    "date": "2020-05",
+    "url": "https://newsroom.mastercard.com/news/press/2020/may/mastercard-announces-consumer-protection-measures-at-the-pump/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This new program has been put in place as the company shifts the EMV Automatic Fuel Dispenser (AFD) liability date to April 16, 2021 to support fuel merchants still completing upgrades.",
+        "supports": "Fuel dispenser EMV deadline slipped to April 2021"
+      }
+    ]
+  },
+  {
+    "id": "chicagofed-emv-migration-2015",
+    "title": "Migration to EMV: Considerations for the Payments Environment",
+    "authors": "Kandice Alter, Anna Neumann",
+    "publisher": "Federal Reserve Bank of Chicago",
+    "date": "2015-05-18",
+    "url": "https://www.chicagofed.org/~/media/others/markets/payments-policy/emv-transition-brief-051815-pdf.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Until now, the U.S. payment card industry has lagged other developed economies in adopting more secure chip-embedded EMV cards, primarily due to the sizable investment associated with upgrading an estimated 1.2 billion credit and debit cards, and 12 million point-of-sale (POS) terminals",
+        "supports": "Scale of the US EMV migration"
+      },
+      {
+        "text": "Aite Group estimates that 59% of terminals will be EMV-enabled by the end of 2015.",
+        "supports": "Projected terminal readiness at the liability shift"
+      }
+    ]
+  },
+  {
+    "id": "visa-10-billion-tokens-2024",
+    "title": "Visa Issues 10 Billionth Token, Generating $40 Billion in Incremental E-commerce Globally",
+    "authors": "Visa",
+    "publisher": "Visa",
+    "date": "2024-06-04",
+    "url": "https://investor.visa.com/news/news-details/2024/Visa-Issues-10-Billionth-Token-Generating-40-Billion-in-Incremental-E-commerce-Globally/default.aspx",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Visa also announced it has issued more than 10 billion tokens since the technology's launch in 2014.",
+        "supports": "Token count (read via WebFetch, not grep-verified)"
+      },
+      {
+        "text": "Currently, 29% of all transactions processed by Visa use tokens",
+        "supports": "Token share of Visa transactions (read via WebFetch, truncated by the tool)"
+      }
+    ]
+  },
+  {
+    "id": "europol-qsff-prioritising-pqc-2026",
+    "title": "Prioritising Post-Quantum Cryptography Migration Activities in Financial Services",
+    "authors": "Quantum Safe Financial Forum contributors",
+    "publisher": "Europol / Publications Office of the European Union",
+    "date": "2026",
+    "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "With typical upgrade cycles spanning 5–7 years, premature replacement would disrupt established depreciation lifecycles and introduce substantial additional costs.",
+        "supports": "POS terminal replacement cycle"
+      },
+      {
+        "text": "As of the publication of this report, EMVCo has not announced plans to integrate PQC into its specifications nor provided a roadmap for taking it into account.",
+        "supports": "No EMV PQC roadmap"
+      },
+      {
+        "text": "the most relevant quantum threat to the payment cards ecosystem is breaking a Payment System or Issuer’s public key, as it would allow the production of fake cards used for fraudulent offline payments.",
+        "supports": "Impact of a break on card payments (impact level)"
+      },
+      {
+        "text": "The issuer’s public key is used to generate cards that are expected to be valid over several years.",
+        "supports": "Card validity spans several years"
+      },
+      {
+        "text": "Integration of post-quantum requirements into the long-term roadmap for hardware-intensive use cases aligned with financial asset lifecycles.",
+        "supports": "Hardware lifecycles drive financial PQC planning"
+      }
+    ]
+  },
+  {
+    "id": "europol-qsff-call-to-action-2025",
+    "title": "Quantum Safe Financial Forum: A Call to Action",
+    "authors": "Quantum Safe Financial Forum",
+    "publisher": "Europol",
+    "date": "2025",
+    "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/Quantum-safe-financial-forum-2025.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Quantum computers capable of posing such threats are expected to be available within the next 10 to 15 years, though this timeline could accelerate due to intense interest from both the public and private sectors",
+        "supports": "QSFF threat horizon"
+      },
+      {
+        "text": "There is no need for additional legislation to be made; a voluntary framework established between regulators and the private sector would be sufficient to set guidelines for quantum-safe cryptography",
+        "supports": "QSFF position on regulation"
+      },
+      {
+        "text": "The QSFF is composed of experts from several major EU, UK and American commercial and central banks, other financial services providers, associations, and experts.",
+        "supports": "QSFF membership"
+      }
+    ]
+  },
+  {
+    "id": "g7-ceg-quantum-statement-2024",
+    "title": "G7 Cyber Expert Group Statement on Planning for the Opportunities and Risks of Quantum Computing",
+    "authors": "G7 Cyber Expert Group",
+    "publisher": "US Department of the Treasury (G7 CEG)",
+    "date": "2024-09",
+    "url": "https://home.treasury.gov/system/files/136/G7-CYBER-EXPERT-GROUP-STATEMENT-PLANNING-OPPORTUNITIES-RISKS-QUANTUM-COMPUTING.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The CEG encourages jurisdictions to monitor developments in quantum computing, to promote collaboration among relevant public and private stakeholders, and to begin planning for the potential risks posed by quantum computing on some current encryption methods.",
+        "supports": "G7 CEG core recommendation"
+      },
+      {
+        "text": "Given the long lead time to do so, entities should ready themselves to handle impending threats as soon as possible.",
+        "supports": "Long lead time for financial-sector migration"
+      },
+      {
+        "text": "An operational quantum computer (or hybrid computer) is viewed as increasingly possible within a decade, although its capability to undermine existing cryptography, at least initially, remains uncertain.",
+        "supports": "G7 CEG threat horizon"
+      }
+    ]
+  },
+  {
+    "id": "bis-project-leap-phase2-2025",
+    "title": "Project Leap Phase 2: Quantum-proofing payment systems",
+    "authors": "BIS Innovation Hub Eurosystem Centre, Bank of Italy, Bank of France, Deutsche Bundesbank, Nexi-Colt, Swift",
+    "publisher": "Bank for International Settlements",
+    "date": "2025-12-11",
+    "url": "https://www.bis.org/publications/project-leap-phase-2-quantum-proofing-payment-systems.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The experiment of Project Leap Phase 2 replaced traditional digital signatures with post-quantum cryptography when sending liquidity transfers in the Eurosystem’s Target2 system.",
+        "supports": "Scope of Leap Phase 2"
+      },
+      {
+        "text": "For the purpose of the technical experiment, the BAH digital signature, which uses RSA in today’s system, was replaced by a post-quantum signature using CRYSTALS-Dilithium",
+        "supports": "T2 business application header signatures are RSA today"
+      },
+      {
+        "text": "Among the various payment transactions processed daily in T2, liquidity transactions are the most commonly executed.",
+        "supports": "Liquidity transfers are the most common T2 transaction type"
+      },
+      {
+        "text": "For the purpose of the PQC integration and testing activities, the use of a physical hardware security module (HSM) was temporarily replaced by a software-based key file approach.",
+        "supports": "HSMs were not PQC-ready for the test"
+      },
+      {
+        "text": "In terms of performance, the experiments highlighted that post-quantum cryptography leads to significantly higher processing time than traditional algorithms",
+        "supports": "Performance finding"
+      },
+      {
+        "text": "The Leap Phase 2 experiment showed that existing systems need substantial time and resources to develop their ability to accept hybrid cryptographic solutions.",
+        "supports": "Hybrid readiness finding"
+      },
+      {
+        "text": "In 2023, in Project Leap Phase 1, a quantum-safe hybrid virtual private network was set up, demonstrating the feasibility of securing payment messages with post-quantum encryption schemes",
+        "supports": "Leap Phase 1 (2023)"
+      },
+      {
+        "text": "The Hudson Institute has estimated that a quantum enabled cyber attack on Fedwire alone could decrease US real GDP by between 10 and 17%, causing between USD 2 and USD 3.3 trillion in indirect losses as measured by GDP at risk",
+        "supports": "BIS citation of the Hudson Fedwire estimate"
+      },
+      {
+        "text": "At the wholesale level, the backbone of the global financial system rests on RTGS infrastructure such as Fedwire (United States), T2 (Europe), CHAPS (United Kingdom) or BOJ-NET (Japan). These systems settle transactions worth many multiples of GDP per year",
+        "supports": "RTGS systems settle many multiples of GDP per year"
+      },
+      {
+        "text": "currently supports 18 currencies, including the US dollar, euro, British pound, Japanese yen, Swiss franc",
+        "supports": "CLS currency coverage"
+      },
+      {
+        "text": "Due to technical limitations and the dedicated time frame, it was not possible to test the more recent version of the algorithm which is named ML-DSA.",
+        "supports": "ML-DSA itself not yet tested"
+      },
+      {
+        "text": "Eurosystem single market infrastructure gateway is a unified technical gateway that permits access to all TARGET services (like T2, T2-Securities (T2S), T2 Instant Payment System (TIPS) and Eurosystem Collateral Management System (ECMS)) through a single, secure interface.",
+        "supports": "ESMIG role"
+      }
+    ]
+  },
+  {
+    "id": "bis-papers-158-quantum-readiness-2025",
+    "title": "Quantum-readiness for the financial system: a roadmap (BIS Papers No 158)",
+    "authors": "Raphael Auer, Donna Dodson, Angela Dupont, Maryam Haghighi, Nicolas Margaine, Danica Marsden, Sarah McCarthy, Andras Valko",
+    "publisher": "Bank for International Settlements",
+    "date": "2025-07-07",
+    "url": "https://www.bis.org/publ/bppdf/bispap158.htm",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "We caution against regarding this change as simple algorithm replacement.",
+        "supports": "BIS view on migration difficulty (read via WebFetch)"
+      },
+      {
+        "text": "with broad awareness and cryptographic inventory as critical foundations.",
+        "supports": "Inventory as foundation (read via WebFetch)"
+      }
+    ]
+  },
+  {
+    "id": "hudson-prosperity-at-risk-2023",
+    "title": "Prosperity at Risk: The Quantum Computer Threat to the US Financial System",
+    "authors": "Alexander W. Butler, Arthur Herman",
+    "publisher": "Hudson Institute (Quantum Alliance Initiative)",
+    "date": "2023-04",
+    "url": "https://s3.amazonaws.com/media.hudson.org/04.03.2023+_Butler_Prosperity_at_Risk_Quantum_Report.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "a quantum computer hack of a bank’s access to Fedwire would result in declines in annual real GDP ranging from over 10 percent in the baseline scenario to 17 percent in the maximum impact attack",
+        "supports": "Estimated GDP impact of a quantum-enabled Fedwire disruption"
+      }
+    ]
+  },
+  {
+    "id": "tch-chips-2026",
+    "title": "CHIPS (Clearing House Interbank Payments System)",
+    "authors": "The Clearing House",
+    "publisher": "The Clearing House",
+    "date": "2026",
+    "url": "https://www.theclearinghouse.org/payment-systems/chips",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "More than $2 trillion in average daily value cleared and settled",
+        "supports": "CHIPS daily value"
+      },
+      {
+        "text": "43 direct participant banks",
+        "supports": "CHIPS participants"
+      }
+    ]
+  },
+  {
+    "id": "cls-about-2026",
+    "title": "About CLS",
+    "authors": "CLS Group",
+    "publisher": "CLS Group",
+    "date": "2026",
+    "url": "https://www.cls-group.com/about/",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "That’s why over 75 of the world’s most important financial institutions choose to be members of CLS – and over 38,000 more use our services.",
+        "supports": "CLS membership and users"
+      },
+      {
+        "text": "Trillions of dollars’ worth of currency flows through our systems each day.",
+        "supports": "CLS scale (qualitative)"
+      }
+    ]
+  },
+  {
+    "id": "ecb-t2-2026",
+    "title": "T2 (TARGET Services)",
+    "authors": "European Central Bank",
+    "publisher": "European Central Bank",
+    "date": "2026",
+    "url": "https://www.ecb.europa.eu/paym/target/t2/html/index.en.html",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "T2 was launched in March 2023, replacing TARGET2 (the previous RTGS system).",
+        "supports": "T2 go-live, March 2023"
+      },
+      {
+        "text": "T2 uses the ISO 20022 messaging standard, in common with T2S, TIPS and ECMS.",
+        "supports": "ISO 20022 in T2"
+      }
+    ]
+  },
+  {
+    "id": "frbs-fedwire-iso20022-center-2026",
+    "title": "Fedwire Funds Service ISO 20022 Implementation Center",
+    "authors": "Federal Reserve Financial Services",
+    "publisher": "Federal Reserve Banks",
+    "date": "2026",
+    "url": "https://www.frbservices.org/resources/financial-services/wires/iso-20022-implementation-center",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Fedwire Funds Service’s migration to ISO 20022 means that Federal Reserve Financial Services (FRFS) funds message formats now align with those used by other global, high-value payment systems",
+        "supports": "Fedwire has migrated to ISO 20022"
+      },
+      {
+        "text": "given the large number of customers, service providers and software vendors we need to support for ISO 20022 testing ahead of the November 2027 release",
+        "supports": "Next Fedwire ISO 20022 release, November 2027"
+      }
+    ]
+  },
+  {
+    "id": "nist-ir-8547-ipd-2024",
+    "title": "Transition to Post-Quantum Cryptography Standards (NIST IR 8547 initial public draft)",
+    "authors": "Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper",
+    "publisher": "NIST",
+    "date": "2024-11",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Historically, the journey from algorithm standardization to full integration into information systems can take 10 to 20 years.",
+        "supports": "Historical algorithm transition time"
+      },
+      {
+        "text": "with the goal of mitigating as much of the quantum risk as is feasible by 2035.",
+        "supports": "NSM-10 2035 goal as quoted by NIST"
+      }
+    ]
+  },
+  {
+    "id": "nist-sp-800-131a-r2-2019",
+    "title": "Transitioning the Use of Cryptographic Algorithms and Key Lengths (SP 800-131A Rev. 2)",
+    "authors": "Elaine Barker, Allen Roginsky",
+    "publisher": "NIST",
+    "date": "2019-03",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Encryption using two-key TDEA is disallowed.",
+        "supports": "Two-key 3DES disallowed for US federal encryption"
+      },
+      {
+        "text": "Effective as of the final publication of this revision of SP 800-131A, encryption using three-key TDEA is deprecated through December 31, 2023 using the approved encryption modes.",
+        "supports": "Three-key 3DES end date"
+      }
+    ]
+  },
+  {
+    "id": "nist-tdea-withdrawal-2023",
+    "title": "NIST to Withdraw SP 800-67 Rev. 2",
+    "authors": "NIST Computer Security Resource Center",
+    "publisher": "NIST",
+    "date": "2023",
+    "url": "https://csrc.nist.gov/news/2023/nist-to-withdraw-sp-800-67-rev-2",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NIST will withdraw Special Publication (SP) 800-67 Revision 2, Recommendation for the Triple Data Encryption Algorithm (TDEA) Block Cipher, on January 1, 2024.",
+        "supports": "TDEA withdrawal date"
+      },
+      {
+        "text": "DEA was originally specified in Federal Information Processing Standards Publication (FIPS) 46, The Data Encryption Standard, which was withdrawn in 2005. TDEA, which uses three DEA keys for its operation, was designed as an interim replacement for DEA.",
+        "supports": "DES withdrawal and 3DES as interim"
+      }
+    ]
+  },
+  {
+    "id": "fr-fips-46-3-withdrawal-2005",
+    "title": "Announcing Approval of the Withdrawal of FIPS 46-3, Data Encryption Standard (DES); FIPS 74; and FIPS 81 (70 FR 28907)",
+    "authors": "National Institute of Standards and Technology",
+    "publisher": "Federal Register",
+    "date": "2005-05-19",
+    "url": "https://www.federalregister.gov/documents/2005/05/19/05-9945/announcing-approval-of-the-withdrawal-of-federal-information-processing-standard-fips-46-3-data-encryption-standard-des",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "These standards are withdrawn as of May 19, 2005.",
+        "supports": "DES withdrawal date"
+      },
+      {
+        "text": "Federal government organizations are now encouraged to use FIPS 197, Advanced Encryption Standard (AES), which was approved for Federal government use in November 2001.",
+        "supports": "AES approval date"
+      },
+      {
+        "text": "One industry organization and two individuals opposed the withdrawal of the DES, citing the large investments made in DES technology by their organizations and others.",
+        "supports": "Installed-base resistance to DES retirement"
+      }
+    ]
+  },
+  {
+    "id": "senate-y2k-investigating-1999",
+    "title": "Investigating the Impact of the Year 2000 Problem",
+    "authors": "US Senate Special Committee on the Year 2000 Technology Problem",
+    "publisher": "US Government Publishing Office",
+    "date": "1999",
+    "url": "https://govinfo.gov/content/pkg/GPO-CPRT-106sprt10/pdf/GPO-CPRT-106sprt10-6-1.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Gartner Group’s estimate of $600 billion worldwide is a frequently cited number.",
+        "supports": "Y2K worldwide cost estimate (Gartner)"
+      },
+      {
+        "text": "Jones’ worldwide estimate is over $1.6 trillion.",
+        "supports": "Y2K worldwide cost estimate (Capers Jones)"
+      },
+      {
+        "text": "There is no generally agreed upon answer to this question.",
+        "supports": "Uncertainty of Y2K cost"
+      }
+    ]
+  },
+  {
+    "id": "govexec-y2k-costs-1999",
+    "title": "Y2K costs government, businesses $100 billion",
+    "authors": "Rebecca S. Weiner",
+    "publisher": "Government Executive",
+    "date": "1999-11-18",
+    "url": "https://govexec.com/federal-news/1999/11/y2k-costs-government-businesses-100-billion/5119",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The $100 billion figure-or $365 per citizen-covers Y2K repairs started in 1995 through 2001.",
+        "supports": "US Y2K cost and span per Commerce Department (read via WebFetch)"
+      },
+      {
+        "text": "The government has spent about $8 billion, out of the $100 billion total, in its Y2K repair efforts.",
+        "supports": "Federal share (read via WebFetch)"
+      }
+    ]
+  },
+  {
+    "id": "ntia-dtv-outside-the-box-2010",
+    "title": "Outside the Box: The Digital TV Converter Box Coupon Program",
+    "authors": "National Telecommunications and Information Administration",
+    "publisher": "US Department of Commerce",
+    "date": "2010-06",
+    "url": "https://www.ntia.doc.gov/files/ntia/publications/dtvreport_outsidethebox.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Balanced Budget Act of 1997: Set deadline for ceasing analog TV broadcasting as December 31, 2006, with some exceptions.",
+        "supports": "First analog sunset deadline"
+      },
+      {
+        "text": "Deficit Reduction Act of 2005 (Title III: Digital Television Transition and Public Safety Act): Set firm deadline of Feb. 17, 2009, for TV stations to end their analog service",
+        "supports": "Second deadline"
+      },
+      {
+        "text": "This Act delayed the analog shut off date by four months, to June 12, 2009.",
+        "supports": "Final analog shut-off date"
+      },
+      {
+        "text": "Congress eventually developed and funded the Coupon Program at $1.5 billion.",
+        "supports": "Subsidy budget"
+      },
+      {
+        "text": "Provided NTIA with $650 million for additional coupons, administrative costs (such as first-class postage), and consumer education.",
+        "supports": "Additional subsidy"
+      },
+      {
+        "text": "In June 2005, the Consumer Electronics Association (CEA) estimated that approximately 11 million households were unprepared for the digital transition.",
+        "supports": "Scale of unprepared installed base"
+      }
+    ]
+  },
+  {
+    "id": "chase-expired-debit-card",
+    "title": "What to do with an expired debit card",
+    "authors": "Chase",
+    "publisher": "JPMorgan Chase Bank",
+    "date": "2026",
+    "url": "https://www.chase.com/personal/banking/education/basics/what-to-do-with-an-expired-debit-card",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Most debit cards are issued with a lifespan of three to five years.",
+        "supports": "Typical card validity and reissue cycle"
+      }
+    ]
+  },
+  {
+    "id": "swift-annual-review-2024",
+    "title": "Swift Annual Review 2024",
+    "authors": "Swift",
+    "publisher": "Swift (copy filed in the German Bundestag lobby register)",
+    "date": "2025",
+    "url": "https://www.lobbyregister.bundestag.de/media/3e/c9/638463/swift-annual-review-2024.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Our community comprises more than 11,500 banks, securities players, market infrastructures and corporates.",
+        "supports": "Swift community size"
+      },
+      {
+        "text": "We’re a globally inclusive cooperative spanning 200 countries and territories, with the equivalent of the world’s GDP travelling across our network roughly every three days.",
+        "supports": "Swift reach and value (the same report also says 224 countries and territories)"
+      },
+      {
+        "text": "11,500+ institutions connected to Swift 235+ market infrastructures connected 224 countries and territories",
+        "supports": "Swift counts in the 2024-in-numbers table"
+      },
+      {
+        "text": "As part of Swift’s post-quantum readiness initiative, we have completed an initial quantum impact assessment and are actively experimenting with the implementation of post-quantum cryptography while designing the cryptographic transition.",
+        "supports": "Swift PQC status"
+      },
+      {
+        "text": "The final quarter of 2024 saw a 6% increase in ISO 20022 adoption (to 32.9%), and by the end of April 2025 this figure was around 40%.",
+        "supports": "Cross-border ISO 20022 adoption on Swift before the November 2025 end of coexistence"
+      },
+      {
+        "text": "it’s crucial that we collectively complete the journey on time by the November 2025 deadline",
+        "supports": "ISO 20022 coexistence deadline"
+      },
+      {
+        "text": "Since 2016, Swift has been closely monitoring the evolution of quantum computing technology and the development of post-quantum cryptography.",
+        "supports": "Swift quantum monitoring since 2016"
+      }
+    ]
+  },
+  {
+    "id": "g7-ceg-pqc-roadmap-2026",
+    "title": "G7 Cyber Expert Group Statement on Advancing a Coordinated Roadmap for the Transition to Post-Quantum Cryptography in the Financial Sector",
+    "authors": "G7 Cyber Expert Group",
+    "publisher": "US Department of the Treasury (G7 CEG)",
+    "date": "2026-01-12",
+    "url": "https://home.treasury.gov/system/files/136/G7-CEG-Quantum-Roadmap.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Current guidance from several jurisdictions, standards-setting bodies, and multilateral bodies often points to 2035 as an overall target date for quantum-resistant cryptography migration for governmental systems, private sector systems, or both.",
+        "supports": "2035 overall target"
+      },
+      {
+        "text": "The period 2030-32 is reflective of the variety of envisaged approaches taken across G7 jurisdictions on the migration of critical systems.",
+        "supports": "2030 to 2032 for critical financial systems"
+      },
+      {
+        "text": "This statement does not set guidance or regulatory expectations.",
+        "supports": "Non-binding status"
+      },
+      {
+        "text": "This also recognizes the reality of the potentially long lead times needed for the safe and sound cryptographic transition of systems based on input received by the G7 CEG.",
+        "supports": "Long lead times"
+      }
+    ]
+  },
+  {
+    "id": "treasury-g7-ceg-roadmap-release-2026",
+    "title": "G7 Cyber Expert Group Releases Roadmap for Coordinating the Transition to Post-Quantum Cryptography in the Financial Sector",
+    "authors": "US Department of the Treasury",
+    "publisher": "US Department of the Treasury",
+    "date": "2026-01-12",
+    "url": "https://home.treasury.gov/news/press-releases/sb0355",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "G7 Cyber Expert Group Releases Roadmap for Coordinating the Transition to Post-Quantum Cryptography in the Financial Sector January 12, 2026",
+        "supports": "Release date"
+      }
+    ]
+  },
+  {
+    "id": "mcdowell-starlink-stats-2026",
+    "title": "Starlink Statistics (Jonathan's Space Report)",
+    "authors": "Jonathan McDowell",
+    "publisher": "Jonathan's Space Pages (planet4589.org)",
+    "date": "2026-12-01",
+    "url": "https://planet4589.org/space/con/star/stats.html",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Data last updated: 2026 Dec 1 1620:06",
+        "supports": "Data vintage"
+      },
+      {
+        "text": "Total Sats Launched Failed to orbit Early Deorbit Disposal Complete Reentry after Fail Total Down Total In Orbit Screened Failed, decaying Graveyard Total Working",
+        "supports": "Column order of the summary table"
+      },
+      {
+        "text": "Total Star Total 13122 20 181 1585 155 1941 11181 1 14 0 11166",
+        "supports": "Starlink totals: 13,122 launched, 11,181 in orbit, 11,166 working"
+      }
+    ]
+  },
+  {
+    "id": "uk-vca-un-r155-r156-dates",
+    "title": "Cyber Security and Software Updating",
+    "authors": "Vehicle Certification Agency",
+    "publisher": "UK Vehicle Certification Agency",
+    "date": "2026",
+    "url": "https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Cybersecurity Dates EU Unlimited Series (M1,2,3 & N1,2,3) From 06 July 2022 for New Whole-vehicle Type Approval From 07 July 2024 for Existing Vehicle Type Approval",
+        "supports": "UN R155 application dates in the EU"
+      },
+      {
+        "text": "Software Updating Dates EU Unlimited Series: (M1,2,3 & N1,2,3 & O1,2,3,4) From 06 July 2022 for New Whole-vehicle Type Approvals",
+        "supports": "UN R156 application date in the EU"
+      },
+      {
+        "text": "UN R155 and UN R156 both require very different approaches than conventional regulations. They are audit based",
+        "supports": "Nature of R155/R156"
+      }
+    ]
+  },
+  {
+    "id": "trendmicro-ais-security-2014",
+    "title": "Threats at Sea: A Security Evaluation of AIS",
+    "authors": "Trend Micro Research",
+    "publisher": "Trend Micro",
+    "date": "2014-12-16",
+    "url": "https://www.trendmicro.com/vinfo/au/security/news/cybercrime-and-digital-threats/a-security-evaluation-of-ais",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Since its inception in 2002, it has already been installed in 300,000 vessels across the globe to monitor marine traffic and avoid vessel collisions.",
+        "supports": "AIS installed base"
+      },
+      {
+        "text": "this study discovered and experimentally proved that both AIS’s implementation and the protocol specification are affected by several threats",
+        "supports": "AIS weaknesses lie in the protocol specification, not only implementations"
+      },
+      {
+        "text": "Ship spoofing is the process that involves the crafting of a valid but nonexistent vessel",
+        "supports": "Spoofing class (impact level)"
+      }
+    ]
+  },
+  {
+    "id": "nsa-cnsa2-csa-2022",
+    "title": "Announcing the Commercial National Security Algorithm Suite 2.0 (Cybersecurity Advisory, U/OO/194427-22, PP-22-1338, Ver. 1.0)",
+    "authors": "National Security Agency",
+    "publisher": "National Security Agency",
+    "date": "2022-09",
+    "url": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Software and firmware signing: begin transitioning immediately, support and prefer CNSA 2.0 by 2025, and exclusively use CNSA 2.0 by 2030.",
+        "supports": "CNSA 2.0 category milestone: software and firmware signing should support and prefer CNSA 2.0 by 2025 and use it exclusively by 2030."
+      },
+      {
+        "text": "Web browsers/servers and cloud services: support and prefer CNSA 2.0 by 2025, and exclusively1 use CNSA 2.0 by 2033.",
+        "supports": "CNSA 2.0 category milestone: web browsers, servers and cloud services support and prefer CNSA 2.0 by 2025 and use it exclusively by 2033."
+      },
+      {
+        "text": "Traditional networking equipment (e.g., virtual private networks, routers): support and prefer CNSA 2.0 by 2026, and exclusively use CNSA 2.0 by 2030.",
+        "supports": "CNSA 2.0 category milestone: traditional networking equipment such as VPNs and routers support and prefer CNSA 2.0 by 2026 and use it exclusively by 2030."
+      },
+      {
+        "text": "Operating systems: support and prefer CNSA 2.0 by 2027, and exclusively use CNSA 2.0 by 2033.",
+        "supports": "CNSA 2.0 category milestone: operating systems support and prefer CNSA 2.0 by 2027 and use it exclusively by 2033."
+      },
+      {
+        "text": "Niche equipment (e.g., constrained devices, large public-key infrastructure systems): support and prefer CNSA 2.0 by 2030, and exclusively use CNSA 2.0 by 2033.",
+        "supports": "CNSA 2.0 category milestone: niche equipment, including constrained devices and large PKI systems, supports and prefers CNSA 2.0 by 2030 and uses it exclusively by 2033."
+      },
+      {
+        "text": "Custom applications and legacy equipment: update or replace by 2033.",
+        "supports": "CNSA 2.0 category milestone: custom applications and legacy equipment must be updated or replaced by 2033."
+      },
+      {
+        "text": "Note that this will effectively deprecate the use of RSA, Diffie-Hellman (DH), and elliptic curve cryptography (ECDH and ECDSA) when mandated.",
+        "supports": "CNSA 2.0 will effectively deprecate RSA, Diffie-Hellman, ECDH and ECDSA in National Security Systems once mandated; larger RSA or ECC key sizes are not an accepted mitigation."
+      },
+      {
+        "text": "U/OO/194427-22 | PP-22-1338 | SEP 2022 Ver. 1.0",
+        "supports": "NSA announces CNSA 2.0 with per-category milestones."
+      }
+    ]
+  },
+  {
+    "id": "nsa-cnsa2-faq-2024",
+    "title": "The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (U/OO/194427-22, PP-24-4014, Ver. 2.1)",
+    "authors": "National Security Agency",
+    "publisher": "National Security Agency",
+    "date": "2024-12",
+    "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Use 256-bit keys for all classification levels. FIPS PUB 203 ML-KEM-1024 for all classification levels. FIPS PUB 204 ML-DSA-87 for all classification levels. FIPS PUB 180-4 Use SHA-384 or SHA-512 for all classification levels.",
+        "supports": "CNSA 2.0 requires AES with 256-bit keys, ML-KEM-1024 and ML-DSA-87 for all classification levels, and SHA-384 or SHA-512 for hashing."
+      },
+      {
+        "text": "CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be required to be CNSA 2.0 compliant unless otherwise noted.",
+        "supports": "Under the updated CNSSP 15, all new acquisitions for US National Security Systems must be CNSA 2.0 compliant from 1 January 2027 unless otherwise noted."
+      },
+      {
+        "text": "By December 31, 2030, all equipment and services that cannot support CNSA 2.0 must be phased out unless otherwise noted, and by December 31, 2031, CNSA 2.0 algorithms are mandated for use unless otherwise noted.",
+        "supports": "By 31 December 2030 all NSS equipment and services that cannot support CNSA 2.0 must be phased out, and by 31 December 2031 CNSA 2.0 algorithms are mandated, unless otherwise noted."
+      },
+      {
+        "text": "NSA intends that all NSS will be quantum-resistant by 2035, in accordance with the goal espoused in NSM-10.",
+        "supports": "NSA intends all National Security Systems to be quantum-resistant by 2035, in line with NSM-10."
+      },
+      {
+        "text": "Any NSS currently validated against a NIAP or CSfC profile continues to be approved for the life of that validation, and no requirement to transition will be enforced prior to December 31, 2025.",
+        "supports": "NSS validated against a NIAP or CSfC profile stay approved for the life of that validation, and no transition requirement is enforced before 31 December 2025."
+      },
+      {
+        "text": "As industry adopts CNSA 2.0 algorithms, NSA will require transition of fielded equipment to CNSA 2.0 as well. In some circumstances, this may require a hardware refresh.",
+        "supports": "NSA warns that moving fielded NSS equipment to CNSA 2.0 may require a hardware refresh, and expects these equipment transitions to be completed by 31 December 2030."
+      },
+      {
+        "text": "In many firmware-signing cases the validation algorithm is not easily updated. Thus, firmware-signing algorithms are frequently locked in for the life of a system.",
+        "supports": "NSA treats firmware signing as most urgent because firmware validation algorithms are often not updatable and are locked in for the life of a system."
+      },
+      {
+        "text": "It revoked the previous eight years of waivers to CNSSP 15, which therefore requires modernization of several NSS.",
+        "supports": "The 2024 CNSSP 15 update revoked the previous eight years of waivers to CNSSP 15, forcing modernization of several NSS."
+      },
+      {
+        "text": "High-grade equipment will follow the guidance in CJCSN 65104 and CNSSAM 01-07NSM5. Commercial equipment will follow CNSA 1.0 until the transition mandated by CNSSP 156, expected to occur sometime between 2025 and 2030, depending on equipment type.",
+        "supports": "NSA says high-grade NSS equipment follows separate cryptographic modernization guidance (CJCSN 6510 and CNSSAM 01-07-NSM), while commercial equipment follows CNSA 1.0 until the CNSSP 15 transition."
+      },
+      {
+        "text": "Some CSfC solutions may be implemented today using symmetric, pre-shared keys that protect against the long-term quantum computing threat.",
+        "supports": "For long data-life concerns, NSA notes some Commercial Solutions for Classified (CSfC) deployments can already use symmetric pre-shared keys to protect against the quantum threat."
+      },
+      {
+        "text": "U/OO/194427-22 | PP-24-4014 | December 2024 Ver. 2.1",
+        "supports": "CNSA 2.0 FAQ v2.1 publishes the CNSSP 15 dates."
+      },
+      {
+        "text": "By December 31, 2030, all equipment and services that cannot support CNSA 2.0 must be phased out unless otherwise noted",
+        "supports": "Equipment and services that cannot support CNSA 2.0 must be phased out."
+      },
+      {
+        "text": "by December 31, 2031, CNSA 2.0 algorithms are mandated for use unless otherwise noted.",
+        "supports": "CNSA 2.0 algorithms mandated for use."
+      },
+      {
+        "text": "NSA intends that all NSS will be quantum-resistant by 2035",
+        "supports": "All NSS quantum-resistant."
+      }
+    ]
+  },
+  {
+    "id": "whitehouse-nsm10-2022",
+    "title": "National Security Memorandum on Promoting United States Leadership in Quantum Computing While Mitigating Risks to Vulnerable Cryptographic Systems (NSM-10)",
+    "authors": "The White House",
+    "publisher": "The White House (archived at bidenwhitehouse.archives.gov)",
+    "date": "2022-05-04",
+    "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the United States must prioritize the timely and equitable transition of cryptographic systems to quantum-resistant cryptography, with the goal of mitigating as much of the quantum risk as is feasible by 2035.",
+        "supports": "NSM-10 sets the US goal of mitigating as much quantum risk as feasible by 2035 across federal and other systems."
+      },
+      {
+        "text": "By December 31, 2023, agencies maintaining NSS shall implement symmetric-key protections (e.g., High Assurance Internet Protocol Encryptor (HAIPE) exclusion keys or VPN symmetric key solutions) to provide additional protection for quantum-vulnerable key exchanges",
+        "supports": "NSM-10 required agencies maintaining NSS to add symmetric-key protections, such as HAIPE exclusion keys, around quantum-vulnerable key exchanges by 31 December 2023."
+      },
+      {
+        "text": "with the goal of mitigating as much of the quantum risk as is feasible by 2035.",
+        "supports": "NSM-10 sets the 2035 goal for quantum-resistant cryptography."
+      },
+      {
+        "text": "By December 31, 2023, agencies maintaining NSS shall implement symmetric-key protections",
+        "supports": "Deadline for symmetric-key protections (HAIPE exclusion keys) around quantum-vulnerable key exchanges in NSS."
+      }
+    ]
+  },
+  {
+    "id": "us-eo13526-2009",
+    "title": "Executive Order 13526: Classified National Security Information",
+    "authors": "President of the United States",
+    "publisher": "Federal Register, Vol. 75, No. 2",
+    "date": "2010-01-05",
+    "url": "https://www.federalregister.gov/documents/2010/01/05/E9-31418/classified-national-security-information",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "All classified records shall be automatically declassified on December 31 of the year that is 25 years from the date of origin, except as provided in paragraphs (b)-(d) and (g)-(j) of this section.",
+        "supports": "Under EO 13526, classified US records of permanent historical value are automatically declassified at 25 years from origin unless exempted."
+      },
+      {
+        "text": "all records exempted from automatic declassification under paragraphs (b) and (c) of this section shall be automatically declassified on December 31 of a year that is no more than 50 years from the date of origin",
+        "supports": "Records exempted from 25-year automatic declassification are declassified no more than 50 years from origin, with narrow further exemptions."
+      },
+      {
+        "text": "Records exempted from automatic declassification under this paragraph shall be automatically declassified on December 31 of a year that is no more than 75 years from the date of origin",
+        "supports": "Records exempted at 50 years are automatically declassified no more than 75 years from origin unless a further exemption is approved."
+      }
+    ]
+  },
+  {
+    "id": "tna-transfer-legal-obligations",
+    "title": "What departments and The National Archives need to do by law (transfer of records)",
+    "authors": "The National Archives (UK)",
+    "publisher": "The National Archives (UK)",
+    "date": "2026",
+    "url": "https://www.nationalarchives.gov.uk/information-management/manage-information/policy-process/legal-obligations-transfer/",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The Constitutional Reform and Governance Act 2010 (CRAG) changed the point at which records created by government departments must be transferred for permanent preservation to 20 years.",
+        "supports": "UK government department records must be transferred for permanent preservation at 20 years (changed from 30 years by the Constitutional Reform and Governance Act 2010)."
+      }
+    ]
+  },
+  {
+    "id": "nis-cg-pqc-roadmap-2025",
+    "title": "A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1, Version 1.1",
+    "authors": "NIS Cooperation Group, EU PQC Workstream",
+    "publisher": "European Commission (NIS Cooperation Group)",
+    "date": "2025-06-11",
+    "url": "https://ec.europa.eu/newsroom/dae/redirection/document/117507",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "it is recommended that all Member States initiate a national PQC transition strategy following First Steps by the end of 2026 and coordinate their efforts at the EU level.",
+        "supports": "The EU coordinated PQC roadmap asks all Member States to start national PQC transition strategies (First Steps) by the end of 2026."
+      },
+      {
+        "text": "high-risk use cases should be transitioned to PQC as soon as possible, no later than the end of 2030.",
+        "supports": "High-risk use cases should be transitioned to PQC as soon as possible and no later than the end of 2030."
+      },
+      {
+        "text": "The PQC transition for medium-risk use cases has been completed. • The PQC transition for low-risk use cases has been completed as much as feasible.",
+        "supports": "Medium-risk use cases should complete PQC transition by 31 December 2035, and low-risk ones as far as feasible."
+      },
+      {
+        "text": "Judging from previous transitions this process might take well over ﬁve years.",
+        "supports": "The EU roadmap judges from previous transitions that moving to PQC might take well over five years."
+      },
+      {
+        "text": "products entering the market with an expected lifetime beyond 2030 should be upgradable to PQC and that the upgrade mechanism for software and ﬁrmware upgrades should incorporate post-quantum signature schemes for integrity and authenticity.",
+        "supports": "Products entering the market with an expected lifetime beyond 2030 should be upgradable to PQC, with post-quantum signatures protecting the upgrade mechanism."
+      },
+      {
+        "text": "on 11.04.2024, the European Commission published a “Recommendation on a Coordinated Implementation Roadmap for the transition to Post-Quantum Cryptography” [1].",
+        "supports": "Commission Recommendation on a Coordinated Implementation Roadmap for PQC."
+      },
+      {
+        "text": "Part 1, Version: 1.1, EU PQC Workstream 11.06.2025",
+        "supports": "NIS Cooperation Group publishes roadmap Part 1, version 1.1."
+      },
+      {
+        "text": "Initial national PQC transition roadmaps have been established by all Member States.",
+        "supports": "First Steps and initial national PQC roadmaps in all Member States."
+      },
+      {
+        "text": "The PQC transition for high-risk use cases has been completed.",
+        "supports": "High-risk use cases transitioned; quantum-safe software and firmware upgrades enabled by default."
+      },
+      {
+        "text": "The PQC transition for medium-risk use cases has been completed.",
+        "supports": "Medium-risk use cases transitioned; low-risk as far as feasible."
+      }
+    ]
+  },
+  {
+    "id": "ec-pqc-roadmap-page-2026",
+    "title": "Coordinated Implementation Roadmap for the transition to Post-Quantum Cryptography (library page)",
+    "authors": "European Commission, DG CONNECT",
+    "publisher": "European Commission",
+    "date": "2026-09-03",
+    "url": "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "From 11 August to 29 September 2025, the NIS Cooperation Group ran a survey to ask for feedback on the “Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography (PQC)”.",
+        "supports": "Public survey on the roadmap runs to 29 September 2025; results published 2 September 2026."
+      }
+    ]
+  },
+  {
+    "id": "nato-quantum-strategy-2024",
+    "title": "Summary of NATO's Quantum Technologies Strategy",
+    "authors": "NATO",
+    "publisher": "NATO",
+    "date": "2024-01-16",
+    "url": "https://www.nato.int/cps/en/natohq/official_texts_221777.htm",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "NATO has transitioned its cryptographic systems to quantum-safe cryptography;",
+        "supports": "NATO's Quantum Technologies Strategy lists as a desired outcome that NATO has transitioned its cryptographic systems to quantum-safe cryptography; the public summary gives no date."
+      },
+      {
+        "text": "Summary of NATO’s Quantum Technologies Strategy 16 January 2024",
+        "supports": "Public summary of the strategy published."
+      }
+    ]
+  },
+  {
+    "id": "nato-quantum-roadmap-2026",
+    "title": "Quantum Technology Roadmap",
+    "authors": "NATO",
+    "publisher": "NATO",
+    "date": "2026-09-29",
+    "url": "https://nato.int/en/about-us/official-texts-and-resources/official-texts/2026/09/29/quantum-technology-roadmap",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the Quantum Zero Beacon Project (QZBP), which is establishing a pilot deployment between NATO HQ (Brussels) and SHAPE (Mons) to demonstrate and validate a practical pathway for NATO’s transition to quantum-resilient communications",
+        "supports": "NATO's 2026 Quantum Technology Roadmap includes the Quantum Zero Beacon Project, a pilot between NATO HQ and SHAPE to validate a pathway to quantum-resilient communications, and lists adoption of PQC standards as ongoing."
+      },
+      {
+        "text": "In November 2023, NATO adopted the Quantum Technology Strategy",
+        "supports": "NATO adopts its Quantum Technology Strategy."
+      },
+      {
+        "text": "Quantum Technology Roadmap 29 September 2026",
+        "supports": "NATO publishes its Quantum Technology Roadmap."
+      }
+    ]
+  },
+  {
+    "id": "icao-doc9303-p12-2021",
+    "title": "Doc 9303 Machine Readable Travel Documents, Eighth Edition, Part 12: Public Key Infrastructure for MRTDs",
+    "authors": "International Civil Aviation Organization",
+    "publisher": "ICAO",
+    "date": "2021",
+    "url": "https://www.icao.int/publications/Documents/9303_p12_cons_en.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Country Signing CA 3-5 years 13-15 years Document Signer Up to 3 months1 approx. 10 years",
+        "supports": "ICAO Doc 9303 recommends a CSCA private key usage period of 3 to 5 years and a CSCA public key validity of 13 to 15 years, assuming 10-year passports."
+      },
+      {
+        "text": "it is RECOMMENDED that the maximum period any Document Signer private key is used to sign eMRTDs be three months.",
+        "supports": "ICAO recommends that a Document Signer private key sign passports for at most three months, while its certificate stays valid for about 10 years."
+      },
+      {
+        "text": "It is RECOMMENDED that issuing States or organizations generate signatures according to RSASSA-PSS, but receiving States MUST also be prepared to verify signatures according to RSASSA-PKCS1_v15.",
+        "supports": "eMRTD PKI signatures (CSCA, Document Signer, Document Security Object) use RSA (RSASSA-PSS recommended, PKCS#1 v1.5 accepted), DSA or ECDSA; receiving States must support all of them."
+      },
+      {
+        "text": "parameters MUST be of type ECParameters (no named curves, no implicit parameters) and MUST include the optional co-factor.",
+        "supports": "ICAO ECDSA keys must carry explicit curve parameters (no named curves), so issuers may use any curve such as NIST or Brainpool."
+      },
+      {
+        "text": "Therefore LDS2 Signers MUST use ECDSA, irrespective of the algorithm used in the CSCA and Document Signing keys.",
+        "supports": "LDS2 signers and visa or ETD signers must use ECDSA regardless of the algorithm used for CSCA and Document Signer keys."
+      },
+      {
+        "text": "these certificates MUST be valid for at least the duration of the longest eMRTD lifetime (i.e. 10 years).",
+        "supports": "ICAO treats 10 years as the longest eMRTD lifetime, so signer certificates must stay valid for at least that long."
+      }
+    ]
+  },
+  {
+    "id": "icao-pkd-participants-2025",
+    "title": "ICAO PKD Participants",
+    "authors": "International Civil Aviation Organization",
+    "publisher": "ICAO",
+    "date": "2025-07",
+    "url": "https://www.icao.int/Security/FAL/PKD/Pages/ICAO-PKDParticipants.aspx",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "104 Guyana 02/04/2025",
+        "supports": "The ICAO PKD had 104 participants, the latest (Guyana) joining on 2 April 2025."
+      }
+    ]
+  },
+  {
+    "id": "icao-epassport-basics",
+    "title": "ePassport Basics",
+    "authors": "International Civil Aviation Organization",
+    "publisher": "ICAO",
+    "date": "2026-01",
+    "url": "https://www2023.icao.int/Security/FAL/PKD/Pages/ePassport-Basics.aspx",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "There are more than 140 States and non-state entities (e.g. United Nations, European Union) currently issuing ePassports, and over 1 billion ePassports in circulation.",
+        "supports": "More than 140 States and non-state entities issue ePassports."
+      },
+      {
+        "text": "CRLs must be issued every 90 days, even if no certificates have been revoked since the previous CRL was issued",
+        "supports": "States must issue ePassport CRLs at least every 90 days."
+      }
+    ]
+  },
+  {
+    "id": "bsi-tr03116-2-2025",
+    "title": "Technische Richtlinie BSI TR-03116, Kryptographische Vorgaben fuer Projekte der Bundesregierung, Teil 2: Hoheitliche und eID-Dokumente, Stand 2025",
+    "authors": "Bundesamt fuer Sicherheit in der Informationstechnik (BSI)",
+    "publisher": "BSI",
+    "date": "2025-07-03",
+    "url": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03116/BSI-TR-03116-2.pdf?__blob=publicationFile&v=7",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Derzeit laufen bei der ICAO Arbeiten im Bereich der quantensicheren Verfahren, welche in Zukunft voraussichtlich auch für diese Technische Richtlinie relevant sein werden.",
+        "supports": "BSI reports that ICAO is currently working on quantum-safe methods that are expected to become relevant for German ID document cryptography."
+      },
+      {
+        "text": "Für kryptographische Algorithmen basierend auf Elliptischen Kurven (d.h. ECDSA und ECKA) sind die Brainpool Domain Parameter gemäß RFC 5639 [26] in den entsprechenden Bitlängen zu verwenden.",
+        "supports": "German sovereign and eID documents (ePassport, nPA ID card, residence permit) must use Brainpool curves (RFC 5639) for ECDSA signatures and ECKA key agreement."
+      },
+      {
+        "text": "Aufgrund der langen Gültigkeitszeit solcher Dokumente erfolgt die Prognose für die Verwendung in der Ausgabe von Dokumenten über einen Zeitraum von 4 Jahren, zurzeit bis einschließlich 2028.",
+        "supports": "Because of the long validity of ID documents, BSI forecasts algorithm suitability for document issuance only 4 years ahead, currently up to and including 2028."
+      },
+      {
+        "text": "Für neu ausgestellte Dokumente wird das Verfahren nicht mehr verwendet und ist lediglich für noch im Feld befindliche Dokumente aufgelistet.",
+        "supports": "Two-key 3DES is no longer used for newly issued German documents but remains listed for documents still in the field."
+      },
+      {
+        "text": "Ein physikalisches Dokument behält jedoch auch in diesem Fall seine Gültigkeit.",
+        "supports": "Germany can disable the electronic part of issued ID documents by revoking the Document Signer certificate, but the physical document stays valid."
+      }
+    ]
+  },
+  {
+    "id": "bmi-personalausweis-gueltigkeit",
+    "title": "Gebuehren und Gueltigkeit (Personalausweisportal)",
+    "authors": "Bundesministerium des Innern",
+    "publisher": "Personalausweisportal (BMI)",
+    "date": "2026-11",
+    "url": "https://www.personalausweisportal.de/Webs/PA/DE/buergerinnen-und-buerger/der-personalausweis/gebuehren-und-gueltigkeit/gebuehren-und-gueltigkeit-node.html",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Antragstellende Person ab 24 Jahren 46 Euro (10 Jahre gültig) Antragstellende Person unter 24 Jahren 27,60 Euro (6 Jahre gültig)",
+        "supports": "The German ID card (Personalausweis) is valid 10 years for applicants aged 24 and over and 6 years for younger applicants."
+      }
+    ]
+  },
+  {
+    "id": "err-estonia-id-750k-2017",
+    "title": "Potential security risk could affect 750,000 Estonian ID cards",
+    "authors": "ERR News",
+    "publisher": "ERR (Eesti Rahvusringhaaling)",
+    "date": "2017-09-05",
+    "url": "https://news.err.ee/616732/potential-security-risk-could-affect-750-000-estonian-id-cards",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "affecting 750,000 currently valid ID cards issued after Oct. 17, 2014.",
+        "supports": "In September 2017 Estonia announced that the ROCA flaw affected 750,000 valid ID cards issued after 17 October 2014."
+      }
+    ]
+  },
+  {
+    "id": "ria-cyber-assessment-2018",
+    "title": "Estonian Information System Authority: Annual Cyber Security Assessment 2018",
+    "authors": "Estonian Information System Authority (RIA)",
+    "publisher": "RIA",
+    "date": "2018",
+    "url": "https://www.ria.ee/sites/default/files/content-editors/kuberturve/ria-csa-2018.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "affected close to 800,000 cards issued between 16 October 2014 and 24 October 2017",
+        "supports": "RIA later put the affected population at close to 800,000 cards issued between 16 October 2014 and 24 October 2017."
+      },
+      {
+        "text": "3 November Certificates on a total of 740,000 vulnerable Estonian ID cards are blocked, but the cards can be updated online to make them digitally usable again.",
+        "supports": "On 3 November 2017 certificates on 740,000 vulnerable Estonian ID cards were blocked; the cards could be updated online."
+      },
+      {
+        "text": "During that time, 494,000 or ID cards were updated – 94% of the cards in digital use, of which 354,000 were updated remotely",
+        "supports": "By the 31 March 2018 deadline 494,000 cards had been updated, 94% of the cards in digital use, 354,000 of them remotely."
+      },
+      {
+        "text": "25 October The issuing of new ID cards that rely on ECC encryption algorithm begins.",
+        "supports": "Estonia's fix moved ID card keys from the affected RSA library to elliptic curve cryptography, with ECC cards issued from 25 October 2017."
+      },
+      {
+        "text": "Slovakia revokes 60,000 certificates with the ROCA vulnerability, and the card holders have to apply for new cards. 1 November Spain revokes its vulnerable cards, a total of 17 million of them.",
+        "supports": "As a comparison case in the same incident, RIA reports that Spain revoked 17 million vulnerable ID cards and Slovakia revoked 60,000 certificates."
+      },
+      {
+        "text": "On the evening of 30 August, a researcher with the Centre for Research on Cryptography and Security at Masaryk University2 alerted us to a security vulnerability on the chips used on the Estonian ID card.",
+        "supports": "Masaryk University researcher alerts RIA to the chip vulnerability."
+      },
+      {
+        "text": "The (remote) updating of the ID card – the replacement of the certificates with new ones – became possible on 25 October 2017",
+        "supports": "Remote certificate replacement becomes possible and ECC-based cards start to be issued."
+      },
+      {
+        "text": "The flawed certificates were suspended on 3 November 2017",
+        "supports": "Certificates on 740,000 vulnerable cards are suspended."
+      },
+      {
+        "text": "The renewal of the suspended certificates was possible up to 31 March 2018.",
+        "supports": "Deadline for renewing suspended certificates; 494,000 cards updated."
+      }
+    ]
+  },
+  {
+    "id": "nemec-roca-2017",
+    "title": "The Return of Coppersmith's Attack: Practical Factorization of Widely Used RSA Moduli",
+    "authors": "Matus Nemec, Marek Sys, Petr Svenda, Dusan Klinec, Vashek Matyas",
+    "publisher": "ACM CCS 2017",
+    "date": "2017-10-30",
+    "url": "https://crocs.fi.muni.cz/_media/public/papers/nemec_roca_ccs17_preprint.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "revealed that more than half of the eIDs of regular citizens are vulnerable and that all keys for e-residents are vulnerable.",
+        "supports": "Sampling Estonia's public key directory showed more than half of regular citizens' eIDs and all e-resident keys were vulnerable."
+      }
+    ]
+  },
+  {
+    "id": "eu-reg-2024-1183",
+    "title": "Regulation (EU) 2024/1183 amending Regulation (EU) No 910/2014 as regards establishing the European Digital Identity Framework",
+    "authors": "European Parliament and Council of the European Union",
+    "publisher": "Official Journal of the European Union",
+    "date": "2024-04-11",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "each Member State shall provide at least one European Digital Identity Wallet within 24 months of the date of entry into force of the implementing acts referred to in paragraph 23 of this Article and in Article 5c(6).",
+        "supports": "Each EU Member State must provide at least one European Digital Identity Wallet within 24 months of the entry into force of the implementing acts."
+      },
+      {
+        "text": "Regulation (EU) 2024/1183 of the European Parliament and of the Council of 11 April 2024",
+        "supports": "Regulation (EU) 2024/1183 adopted."
+      }
+    ]
+  },
+  {
+    "id": "ec-eudi-regulation-page-2026",
+    "title": "European Digital Identity (EUDI) Regulation",
+    "authors": "European Commission, DG CONNECT",
+    "publisher": "European Commission",
+    "date": "2026-11-24",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/eudi-regulation",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The framework mandates Member States to provide EU Digital Identity (eID) Wallets to citizens by the end of 2026 in line with the Regulation and Implementing Regulations adopted.",
+        "supports": "The European Commission states that Member States must provide EU Digital Identity Wallets to citizens by the end of 2026."
+      },
+      {
+        "text": "The framework mandates Member States to provide EU Digital Identity (eID) Wallets to citizens by the end of 2026",
+        "supports": "Member States must provide EUDI Wallets by the end of 2026."
+      }
+    ]
+  },
+  {
+    "id": "aamva-mdl-guidelines-2026",
+    "title": "Mobile Driver's License (mDL) Implementation Guidelines, Version 1.6",
+    "authors": "American Association of Motor Vehicle Administrators",
+    "publisher": "AAMVA",
+    "date": "2026-07",
+    "url": "https://www.aamva.org/getmedia/1bc1f2b3-bc7b-4e44-8112-127a4110ad94/mDLImplementationGuidelines-16.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "”ES256” should be used with curves P-256 and brainpoolP256r1. “ES384” should be used with curves P-384, brainpoolP320r1 and brainpoolP384r1. “ES512” should be used with curves P-521 and brainpoolP512r1. “EdDSA” should be used with curves Ed25519 and Ed448.",
+        "supports": "ISO/IEC 18013-5 allows ECDSA on NIST P-256/384/521 and Brainpool curves and EdDSA on Ed25519/Ed448 for mdoc authentication."
+      },
+      {
+        "text": "The mdoc reader shall not use the “EdDSA” (EdDSA) signature algorithm. ”ES256” should be used with curve P-256. “ES384” should be used with curve P-384. “ES512” should be used with curve P-521.",
+        "supports": "AAMVA narrows ISO 18013-5 for North American mDLs to ECDSA on NIST P-256, P-384 and P-521 and forbids EdDSA."
+      },
+      {
+        "text": "it is recommended that the MSO validity period not exceed 30 days.",
+        "supports": "AAMVA recommends that the mobile security object signature on an mDL be valid for no more than 30 days, so issuers re-sign credentials frequently."
+      },
+      {
+        "text": "the validity period of the legal credential (which often ranges from 5 to 7 years and is the same for both the physical credential and the mDL)",
+        "supports": "The legal validity of a driver licence credential, physical or mobile, often ranges from 5 to 7 years."
+      }
+    ]
+  },
+  {
+    "id": "tsa-digital-id-states-2026",
+    "title": "Participating States and Eligible Digital IDs",
+    "authors": "Transportation Security Administration",
+    "publisher": "TSA (U.S. DHS)",
+    "date": "2026-11",
+    "url": "https://www.tsa.gov/digital-id/participating-states",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Participating State/Issuing Authority Eligible Digital ID",
+        "supports": "TSA lists 23 jurisdictions (22 states and Puerto Rico) whose mobile driver's licences or state digital IDs it accepts at airport checkpoints."
+      }
+    ]
+  },
+  {
+    "id": "3gpp-ts33501-v19-7-2026",
+    "title": "5G; Security architecture and procedures for 5G System (3GPP TS 33.501 version 19.7.0 Release 19), ETSI TS 133 501 V19.7.0",
+    "authors": "3GPP SA3",
+    "publisher": "ETSI / 3GPP",
+    "date": "2026-08",
+    "url": "https://www.etsi.org/deliver/etsi_ts/133500_133599/133501/19.07.00_60/ts_133501v190700p.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "C.3.4.1 Profile A The ME and SIDF shall implement this profile. The ECIES parameters for this profile shall be the following: - EC domain parameters : Curve25519 [46] - EC Diffie-Hellman primitive : X25519 [46]",
+        "supports": "5G SUCI protection scheme Profile A uses ECIES with Curve25519 and the X25519 Diffie-Hellman primitive; both handset (ME) and home network (SIDF) must implement it."
+      },
+      {
+        "text": "C.3.4.2 Profile B The ME and SIDF shall implement this profile. The ECIES parameters for this profile shall be the following: - EC domain parameters : secp256r1 [30]",
+        "supports": "5G SUCI protection scheme Profile B uses ECIES on secp256r1 (NIST P-256); both ME and SIDF must implement it."
+      },
+      {
+        "text": "ENC : AES–128 in CTR mode - enckeylen : 16 octets (128 bits)",
+        "supports": "The symmetric part of SUCI ECIES uses AES-128 in CTR mode with HMAC-SHA-256."
+      },
+      {
+        "text": "The ARPF shall process the long-term key K and any other sensitive data only in its secure environment. The key K shall be 128 bits or 256 bits long.",
+        "supports": "5G authentication derives from a symmetric long-term subscriber key K of 128 or 256 bits, held in tamper-resistant hardware in the UE and in the home network ARPF."
+      }
+    ]
+  },
+  {
+    "id": "3gpp-ts35206-milenage-2025",
+    "title": "Specification of the MILENAGE algorithm set, Document 2: Algorithm specification (3GPP TS 35.206 version 19.0.0 Release 19), ETSI TS 135 206 V19.0.0",
+    "authors": "3GPP SA3",
+    "publisher": "ETSI / 3GPP",
+    "date": "2025-10",
+    "url": "https://www.etsi.org/deliver/etsi_ts/135200_135299/135206/19.00.00_60/ts_135206v190000p.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "it just has to be a keyed function (with 128-bit input, key and output)",
+        "supports": "MILENAGE, the example 3GPP authentication algorithm set, is built on a 128-bit Rijndael (AES) kernel."
+      }
+    ]
+  },
+  {
+    "id": "3gpp-ts35231-tuak-2026",
+    "title": "Specification of the TUAK algorithm set, Document 1: Algorithm specification (3GPP TS 35.231 version 19.0.0 Release 19), ETSI TS 135 231 V19.0.0",
+    "authors": "3GPP SA3",
+    "publisher": "ETSI / 3GPP",
+    "date": "2026-01",
+    "url": "https://www.etsi.org/deliver/etsi_ts/135200_135299/135231/19.00.00_60/ts_135231v190000p.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The key K may be 128 bits or 256 bits.",
+        "supports": "TUAK, the second 3GPP authentication algorithm set, is based on Keccak and allows a 128-bit or 256-bit subscriber key."
+      }
+    ]
+  },
+  {
+    "id": "3gpp-ts35234-milenage256-2026",
+    "title": "Specification of the MILENAGE-256 algorithm set, Document 1: General (3GPP TS 35.234 version 19.0.0 Release 19), ETSI TS 135 234 V19.0.0",
+    "authors": "3GPP SA3",
+    "publisher": "ETSI / 3GPP",
+    "date": "2026-01",
+    "url": "https://www.etsi.org/deliver/etsi_ts/135200_135299/135234/19.00.00_60/ts_135234v190000p.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The present document contains a 256-bit example of set of algorithms, collectively called MILENAGE-256",
+        "supports": "3GPP Release 19 added MILENAGE-256, a 256-bit example authentication and key generation algorithm set."
+      }
+    ]
+  },
+  {
+    "id": "3gpp-tr33938-inventory-2026",
+    "title": "5G; 3GPP Cryptographic Inventory (3GPP TR 33.938 version 19.3.0 Release 19), ETSI TR 133 938 V19.3.0",
+    "authors": "3GPP SA3",
+    "publisher": "ETSI / 3GPP",
+    "date": "2026-10",
+    "url": "https://www.etsi.org/deliver/etsi_tr/133900_133999/133938/19.03.00_60/tr_133938v190300p.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "the present document does not include resolution to PQC migration, and does not contain solutions that lead to any specification/normative work.",
+        "supports": "3GPP TR 33.938 (Release 19) inventories 5G protocols that use cryptography but explicitly does not resolve PQC migration; it lists SUCI ECIES as asymmetric key agreement."
+      }
+    ]
+  },
+  {
+    "id": "etsi-ts102225-ota-2025",
+    "title": "Smart Cards; Secured packet structure for UICC based applications (Release 19), ETSI TS 102 225 V19.0.0",
+    "authors": "ETSI SET",
+    "publisher": "ETSI",
+    "date": "2025-11",
+    "url": "https://www.etsi.org/deliver/etsi_ts/102200_102299/102225/19.00.00_60/ts_102225v190000p.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The use of triple DES is deprecated. However the coding is reserved for backwards compatibility with pre Release 18 versions of the present document.",
+        "supports": "ETSI TS 102 225 (SIM over-the-air security) deprecates triple DES, keeping its coding only for backward compatibility with pre-Release 18 cards; AES with 128, 192 or 256-bit keys is the current cipher."
+      }
+    ]
+  },
+  {
+    "id": "gsma-sgp22-v3-1-2023",
+    "title": "SGP.22 RSP Technical Specification, Version 3.1",
+    "authors": "GSMA",
+    "publisher": "GSMA",
+    "date": "2023-12-01",
+    "url": "https://www.gsma.com/esim/wp-content/uploads/2023/12/SGP.22-v3.1.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "For each eSIM CA that it supports, an RSP Server SHALL support the following elliptic curve(s) for signing and key-agreement: ● NIST P-256 with the namedCurve secp256r1 (23) as defined in RFC 8422",
+        "supports": "In consumer eSIM remote provisioning (SGP.22 v3.1), RSP servers must support NIST P-256 for signing and key agreement; brainpoolP256r1, P-384 and Ed25519 are optional."
+      },
+      {
+        "text": "The eUICC SHALL support TUAK [51]. The eUICC SHALL support Milenage [52].",
+        "supports": "eUICCs (eSIMs) must support both TUAK and MILENAGE for network authentication."
+      }
+    ]
+  },
+  {
+    "id": "gsma-pq01-2023",
+    "title": "PQ.01 Post Quantum Telco Network Impact Assessment Whitepaper, Version 1.0",
+    "authors": "GSMA Post-Quantum Telco Network Taskforce",
+    "publisher": "GSMA",
+    "date": "2023-02-17",
+    "url": "https://www.gsma.com/newsroom/wp-content/uploads/PQ.1-Post-Quantum-Telco-Network-Impact-Assessment-Whitepaper-Version1.0.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Post Quantum Telco Network Impact Assessment Whitepaper Version 1.0 17 February 2023",
+        "supports": "The GSMA Post-Quantum Telco Network Taskforce published its first impact assessment whitepaper (PQ.01) on 17 February 2023."
+      },
+      {
+        "text": "Some of those data have a lifespan of several years. If some of those data are compromised, it can lead for example to SIM/UICC cloning.",
+        "supports": "SIM provisioning data exchanged between operators and SIM vendors has a lifespan of several years, and its compromise can enable SIM cloning."
+      }
+    ]
+  },
+  {
+    "id": "gsma-pq03-2024",
+    "title": "PQ.03 Post Quantum Cryptography: Guidelines for Telecom Use Cases, Version 1.0",
+    "authors": "GSMA Post-Quantum Telco Network Taskforce",
+    "publisher": "GSMA",
+    "date": "2024-02-22",
+    "url": "https://www.gsma.com/newsroom/wp-content/uploads//PQ.03-Post-Quantum-Cryptography-Guidelines-for-Telecom-Use-v1.0.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Worse, if the profile download procedure has been subject to a “store now, decrypt later” attack, then security of all past communications involving this profile would be compromised.",
+        "supports": "GSMA warns that if an eSIM profile download is recorded now and decrypted later, the security of all past communications involving that profile would be compromised."
+      },
+      {
+        "text": "In the context of SGP.02, only AES128 is used, in different modes.",
+        "supports": "In M2M eSIM provisioning (SGP.02) the SM-SR to eUICC channels rely on symmetric AES-128 with pre-provisioned keys."
+      },
+      {
+        "text": "The main vulnerability of the ECIES protocol with respect to the quantum threat is actually the Diffie-Hellman key exchange step, regardless of the used profile.",
+        "supports": "GSMA PQ.03 finds the Diffie-Hellman step of SUCI ECIES quantum-vulnerable regardless of which profile (X25519 or P-256) is used."
+      },
+      {
+        "text": "Put differently, a CRQC simply reinstates IMSI-catchers in 5G networks.",
+        "supports": "GSMA states that a CRQC would reinstate IMSI-catchers in 5G networks."
+      },
+      {
+        "text": "SUPI are subject to the “Store Now Decrypt Later” attack. Migrating to Post Quantum SUCI should then not wait for the advent of quantum computers powerful enough to break Diffie-Hellman.",
+        "supports": "SUPIs concealed with ECIES are exposed to store-now-decrypt-later, so GSMA says PQ SUCI migration should not wait for a CRQC; operators can deploy their own protection scheme without waiting for 3GPP."
+      },
+      {
+        "text": "the future NIST standard ML-KEM seems to be the most suitable solution to protect SUPI against quantum computers.",
+        "supports": "GSMA PQ.03 names ML-KEM as the most suitable replacement to protect the SUPI against quantum computers."
+      },
+      {
+        "text": "It is therefore likely that the quantum threat will not lead to changes in current systems using ECIES.",
+        "supports": "GSMA expects the quantum threat will likely not lead to changes in current systems using ECIES, as IMSI-catcher risk was accepted in earlier generations."
+      },
+      {
+        "text": "Guidelines for Quantum Risk Management for Telco Version 1.0 22 September 2023",
+        "supports": "PQ.02 Guidelines for Quantum Risk Management for Telco."
+      },
+      {
+        "text": "Post Quantum Cryptography – Guidelines for Telecom Use Cases Version 1.0 22 February 2024",
+        "supports": "PQ.03 PQC Guidelines for Telecom Use Cases v1.0."
+      }
+    ]
+  },
+  {
+    "id": "gsma-pq06-2026",
+    "title": "PQ.06 Implementation and Prototype Verification: PQC Hybrid Key Exchange for Base Station/Security Gateway, Version 1.0",
+    "authors": "GSMA Post-Quantum Telco Network Taskforce",
+    "publisher": "GSMA",
+    "date": "2026-05-27",
+    "url": "https://www.gsma.com/newsroom/wp-content/uploads//PQ.06-Implementation-and-Prototype-Verification-PQC-Hybrid-Key-Exchange-for-Base-Station_Security-Gateway.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In general cases, other algorithms such as ML-KEM-768 with 1 ADDKE may be recommended for general scenarios.",
+        "supports": "GSMA PQ.06 (27 May 2026) reports a prototype of hybrid ML-KEM key exchange in IPsec/IKEv2 for base station links, recommending ML-KEM-768 with one additional key exchange for general scenarios."
+      },
+      {
+        "text": "Telecom Use Cases, Version 2, Sept 2024",
+        "supports": "PQ.03 version 2."
+      },
+      {
+        "text": "1.0 27 May 2026 Skeleton and First draft PQTN TF/ TG",
+        "supports": "PQ.06 hybrid key exchange prototype verification for base station links."
+      }
+    ]
+  },
+  {
+    "id": "gsma-mobile-economy-2026",
+    "title": "The Mobile Economy 2026",
+    "authors": "GSMA Intelligence",
+    "publisher": "GSMA",
+    "date": "2026-02",
+    "url": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2026/02/The-Mobile-Economy-2026.pdf",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The industry supports 8.8 billion wireless connections, including 5.8 billion unique subscribers",
+        "supports": "The mobile industry supports 8.8 billion wireless connections, including 5.8 billion unique subscribers."
+      },
+      {
+        "text": "GSMA Intelligence forecasts that eSIM‑enabled smartphone connections will reach 2.5 billion globally by 2028, with eSIM representing 42% of all SIM technologies by 2030",
+        "supports": "GSMA Intelligence forecasts eSIM will account for 42% of all SIM technologies by 2030."
+      },
+      {
+        "text": "legacy 2G and 3G networks will fall to just 1% and 5% of connections respectively",
+        "supports": "GSMA forecasts 2G and 3G will fall to 1% and 5% of mobile connections by 2030."
+      }
+    ]
+  },
+  {
+    "id": "gsma-mobile-economy-2025",
+    "title": "The Mobile Economy 2025",
+    "authors": "GSMA Intelligence",
+    "publisher": "GSMA",
+    "date": "2025-03",
+    "url": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2025/02/030325-The-Mobile-Economy-2025.pdf",
+    "kind": "dataset",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "By the end of November 2024, a total of 152 networks had been shut down and another 131 networks were planned to be shut down by 2030.",
+        "supports": "By the end of November 2024, 152 2G/3G networks had been shut down and 131 more were planned to shut by 2030."
+      },
+      {
+        "text": "With 2G and 3G networks accounting for less than 20% of mobile connections worldwide, legacy networks are being phased out in many regions.",
+        "supports": "2G and 3G networks accounted for less than 20% of mobile connections worldwide at the end of 2024."
+      }
+    ]
+  },
+  {
+    "id": "enisa-signalling-security-2018",
+    "title": "Signalling Security in Telecom SS7/Diameter/5G: EU level assessment of the current situation",
+    "authors": "European Union Agency for Network and Information Security (ENISA)",
+    "publisher": "ENISA",
+    "date": "2018-03-28",
+    "url": "https://www.enisa.europa.eu/sites/default/files/publications/Interconnect%20Security%20SS7-Diameter.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Signalling System 7 (SS7) is a set of signalling protocols developed in 1975, used to exchange information among different elements of the same network or between networks",
+        "supports": "SS7, still used by 2G/3G interconnect, was developed in 1975 with no security or access control in mind."
+      },
+      {
+        "text": "Due to the lack of integrity checks and encryption, an attacker may eavesdrop or alter interconnect traffic.",
+        "supports": "ENISA notes that interconnect signalling lacks integrity checks and encryption, so traffic can be eavesdropped or altered."
+      },
+      {
+        "text": "In terms of design, it has borrowed many concepts from SS7, along with its vulnerabilities.",
+        "supports": "Diameter, the 4G signalling protocol, borrowed many concepts from SS7 along with its vulnerabilities."
+      }
+    ]
+  },
+  {
+    "id": "fcc-3g-phaseout-2022",
+    "title": "Plan Ahead for Phase Out of 3G Cellular Networks and Service",
+    "authors": "Federal Communications Commission, Consumer and Governmental Affairs Bureau",
+    "publisher": "FCC",
+    "date": "2022-10-07",
+    "url": "https://www.fcc.gov/consumers/guides/plan-ahead-phase-out-3g-cellular-networks-and-service",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "AT&T announced that it phased out its 3G network beginning in February 2022. Verizon announced that it will finish shutting down its 3G network by December 31, 2022.",
+        "supports": "US carriers shut down 3G during 2022, with AT&T starting in February and Verizon finishing by 31 December 2022."
+      },
+      {
+        "text": "AT&T announced that it phased out its 3G network beginning in February 2022.",
+        "supports": "AT&T begins phasing out 3G."
+      },
+      {
+        "text": "T-Mobile announced that it finished shutting down Sprint's 3G CDMA network as of March 31, 2022",
+        "supports": "Sprint 3G CDMA network shut down."
+      },
+      {
+        "text": "It also announced it shut down T-Mobile's 3G UMTS network as of July 1, 2022",
+        "supports": "T-Mobile 3G UMTS network shut down."
+      },
+      {
+        "text": "Verizon announced that it will finish shutting down its 3G network by December 31, 2022.",
+        "supports": "Verizon completes 3G shutdown."
+      }
+    ]
+  },
+  {
+    "id": "ofcom-2g3g-switchoff-2025",
+    "title": "Switching off the UK's 2G and 3G mobile networks: what you need to know",
+    "authors": "Ofcom",
+    "publisher": "Ofcom",
+    "date": "2025-10-24",
+    "url": "https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/3g-switch-off",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Vodafone completed its switch-off in early 2024. EE completed its switch-off in early 2024. Three completed its switch-off in late 2025. O2 announced it will complete its 3G switch-off in early 2026.",
+        "supports": "UK 3G switch-off: Vodafone and EE completed in early 2024, Three in late 2025, and O2 planned completion for early 2026."
+      },
+      {
+        "text": "All MNOs have confirmed to the Government that they will switch off 2G by 2033 at the latest",
+        "supports": "All UK mobile operators have committed to switch off 2G by 2033 at the latest."
+      },
+      {
+        "text": "Vodafone completed its switch-off in early 2024. EE completed its switch-off in early 2024.",
+        "supports": "Vodafone and EE complete UK 3G switch-off in early 2024."
+      },
+      {
+        "text": "Three completed its switch-off in late 2025.",
+        "supports": "Three completes UK 3G switch-off in late 2025."
+      },
+      {
+        "text": "The 3G networks have been around since 2003 and are used to deliver calls, texts, and lower speed data services.",
+        "supports": "UK 3G networks have operated since 2003, about 21 to 23 years before their switch-off."
+      }
+    ]
+  },
+  {
+    "id": "softbank-sandboxaq-pqc-2023",
+    "title": "SoftBank Corp. and SandboxAQ Jointly Verify Hybrid Mode Quantum-safe Technology",
+    "authors": "SoftBank Corp., SandboxAQ",
+    "publisher": "SoftBank Corp.",
+    "date": "2023-02-28",
+    "url": "https://www.softbank.jp/en/corp/news/press/sbkk/2023/20230228_01",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The proof of concept was successfully completed through a collaboration with SandboxAQ, and it was confirmed that it can be applied to existing networks with minimal impact.",
+        "supports": "SoftBank and SandboxAQ demonstrated hybrid ECC plus PQC encryption and found it could be applied to existing networks with minimal impact."
+      }
+    ]
+  },
+  {
+    "id": "tqi-telia-nokia-qmill-2026",
+    "title": "Telia, Nokia And QMill Demonstrate Quantum-Powered Encryption in a 5G Network",
+    "authors": "Matt Swayne",
+    "publisher": "The Quantum Insider",
+    "date": "2026-11-17",
+    "url": "https://thequantuminsider.com/2026/11/17/telia-nokia-and-qmill-demonstrate-quantum-powered-encryption-in-a-5g-network/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The solution combines standard ML-KEM post-quantum cryptography with QMill’s quantum-powered key exchange and user-verifiable quantum randomness to secure connections between a base station and a network security gateway.",
+        "supports": "Telia Finland, Nokia and QMill demonstrated ML-KEM-based protection of the 5G base station to security gateway link on commercial equipment in November 2026."
+      }
+    ]
+  },
+  {
+    "id": "iota-iot-2025",
+    "title": "State of IoT 2025: Number of connected IoT devices growing 14% to 21.1 billion globally",
+    "authors": "Satyajit Sinha",
+    "publisher": "IoT Analytics",
+    "date": "2025-10-28",
+    "url": "https://iot-analytics.com/number-connected-iot-devices/",
+    "kind": "blog",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The number of connected IoT devices reached 18.5 billion in 2024, representing a 12% growth over 2023, according to IoT Analytics’ ongoing tracking and analysis of IoT connectivity.",
+        "supports": "IoT Analytics counted 18.5 billion connected IoT devices in 2024, 12% more than in 2023."
+      },
+      {
+        "text": "Based on H1 2025 IoT connection data, the number of connected IoT devices is expected to grow 14% year-over-year to 21.1 billion by the end of 2025.",
+        "supports": "IoT Analytics expected connected IoT devices to reach 21.1 billion by the end of 2025, based on H1 2025 connection data."
+      },
+      {
+        "text": "Looking further ahead, the number of connected IoT devices is estimated to reach 39 billion in 2030, reflecting a CAGR of 13.2% from 2025.",
+        "supports": "IoT Analytics projects 39 billion connected IoT devices in 2030."
+      },
+      {
+        "text": "State of IoT 2024: Number of connected IoT devices growing 13% to 18.8 billion globally",
+        "supports": "earlier forecast of 18.8 billion for 2024 (later counted as 18.5 billion)"
+      }
+    ]
+  },
+  {
+    "id": "espressif-sbv2",
+    "title": "Secure Boot v2 (ESP32-C6, ESP-IDF v6.0 documentation)",
+    "authors": "Espressif Systems",
+    "publisher": "Espressif Systems",
+    "date": "2026",
+    "url": "https://docs.espressif.com/projects/esp-idf/en/v6.0/esp32c6/security/secure-boot-v2.html",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "A digest of the RSA-3072, ECDSA-256, or ECDSA-192 public key is stored in the eFuse.",
+        "supports": "Espressif Secure Boot v2 burns a digest of an RSA-3072, ECDSA-256 or ECDSA-192 public key into eFuse; the ROM verifies the bootloader signature against it."
+      },
+      {
+        "text": "Any updated bootloader or app will need to be signed with a key matching the digest already stored in eFuse.",
+        "supports": "After Secure Boot v2 is enabled, every future bootloader or app update must be signed by a key whose digest is already in eFuse, so the set of acceptable signature algorithms is fixed at provisioning."
+      },
+      {
+        "text": "KEY_REVOKEX - The revocation bits corresponding to each of the 3 key blocks.",
+        "supports": "ESP32-C6 has three public-key digest slots that can be individually revoked, which allows key rotation among pre-provisioned keys but not addition of new algorithms."
+      },
+      {
+        "text": "Note that the first stage (ROM) bootloader does not require signing as it is ROM code and thus cannot be changed.",
+        "supports": "The first-stage ROM bootloader that performs signature verification is mask ROM and cannot be changed in the field."
+      },
+      {
+        "text": "Current estimates are that ECDSA with curve P-256 has an approximate equivalent strength to RSA with 3072-bit keys.",
+        "supports": "Espressif equates ECDSA P-256 to RSA-3072 strength"
+      }
+    ]
+  },
+  {
+    "id": "nxp-an4581",
+    "title": "Secure Boot on i.MX 50, i.MX 53, i.MX 6 and i.MX 7 Series using HABv4 (AN4581 Rev. 2)",
+    "authors": "NXP Semiconductors",
+    "publisher": "NXP Semiconductors",
+    "date": "2018-05",
+    "url": "https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/imx-processors/136020/1/AN4581.pdf",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "HAB authentication is based on public key cryptography using the RSA algorithm in which image data is signed offline using a series of private keys.",
+        "supports": "NXP i.MX High Assurance Boot v4 authenticates boot images with RSA signatures."
+      },
+      {
+        "text": "The hash of the SRK public key is embedded in the processor using OTP hardware.",
+        "supports": "The hash of the i.MX Super Root Key public key is programmed into one-time-programmable fuses, making it the immutable root of trust."
+      }
+    ]
+  },
+  {
+    "id": "eu-cra-2024",
+    "title": "Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)",
+    "authors": "European Parliament and Council of the European Union",
+    "publisher": "Official Journal of the European Union (OJ L, 20.11.2024)",
+    "date": "2024-11-20",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202402847",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Without prejudice to the second subparagraph, the support period shall be at least five years.",
+        "supports": "The EU Cyber Resilience Act requires a support period (vulnerability handling, including security updates) of at least five years unless the product is expected to be in use for less time."
+      },
+      {
+        "text": "However, Article 14 shall apply from 11 September 2026 and Chapter IV (Articles 35 to 51) shall apply from 11 June 2026.",
+        "supports": "Under the Cyber Resilience Act, Article 14 reporting obligations apply from 11 September 2026 and Chapter IV from 11 June 2026; the rest applies from 11 December 2027 (see timeline)."
+      },
+      {
+        "text": "In particular, products with digital elements intended for use in industrial settings, such as industrial control systems, are often in use for significantly longer periods of time.",
+        "supports": "The CRA recitals note that industrial products such as industrial control systems are often in use for significantly longer than five years."
+      },
+      {
+        "text": "OJ L, 20.11.2024",
+        "supports": "EU Cyber Resilience Act application dates: Regulation (EU) 2024/2847 published in the Official Journal."
+      },
+      {
+        "text": "However, Article 14 shall apply from 11 September 2026",
+        "supports": "EU Cyber Resilience Act application dates: Article 14 reporting obligations for actively exploited vulnerabilities apply."
+      },
+      {
+        "text": "This Regulation shall apply from 11 December 2027.",
+        "supports": "EU Cyber Resilience Act application dates: The CRA applies in full, including the minimum five-year support period."
+      }
+    ]
+  },
+  {
+    "id": "fraunhofer-isi-iot-2023",
+    "title": "Smart speakers, wearables and sensors: How up-to-date are such permanently connected IoT devices?",
+    "authors": "Fraunhofer ISI",
+    "publisher": "Fraunhofer Institute for Systems and Innovation Research ISI",
+    "date": "2023-12-20",
+    "url": "https://isi.fraunhofer.de/en/presse/2023/presseinfo-21-wie-up-to-date-sind-smarte-iot-geraete.html",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Examining the status quo of end 2021, the age of the firmware running on the devices in Germany is 689 days, respectively 1.9 years (y).",
+        "supports": "Internet-exposed IoT devices in Germany ran firmware 689 days old on average at the end of 2021 (Censys data, 175 million analysable devices)."
+      },
+      {
+        "text": "On an EU-level, the situation is even worse with a firmware-update delay of 930 days (2.5 y) and other updates being ignored for 411 days (1.1 y).",
+        "supports": "Across the EU, IoT firmware updates lagged by 930 days on average at the end of 2021."
+      }
+    ]
+  },
+  {
+    "id": "ietf-pqc-constrained",
+    "title": "Adapting Constrained Devices for Post-Quantum Cryptography (draft-ietf-pquip-pqc-hsm-constrained-12)",
+    "authors": "T. Reddy, D. Wing, B. Salter, K. Kwiatkowski",
+    "publisher": "IETF PQUIP Working Group (Internet-Draft)",
+    "date": "2026-11-15",
+    "url": "https://datatracker.ietf.org/doc/html/draft-ietf-pquip-pqc-hsm-constrained",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "To ensure the integrity and authenticity of firmware updates, constrained devices will have to adopt PQC digital signature schemes for code signing.",
+        "supports": "An IETF PQUIP draft (November 2026) states constrained devices will have to adopt PQC signature schemes for firmware code signing."
+      },
+      {
+        "text": "For new designs, PQC requirements should be an input to hardware selection rather than being fitted afterwards to hardware chosen for other reasons.",
+        "supports": "The same draft advises that PQC requirements be an input to hardware selection, since retrofitting fixed hardware is constrained."
+      },
+      {
+        "text": "Stateful hash-based signature schemes, such as HSS/LMS or the similar XMSS [RFC8391], are good candidates for signing firmware updates.",
+        "supports": "hash-based signatures proposed for firmware signing"
+      },
+      {
+        "text": "In many embedded deployments, SLH-DSA is expected to be used primarily for firmware verification.",
+        "supports": "SLH-DSA for firmware verification"
+      }
+    ]
+  },
+  {
+    "id": "spacenews-geo-15yr",
+    "title": "Companies are flying old satellites longer, study finds",
+    "authors": "Caleb Henry",
+    "publisher": "SpaceNews",
+    "date": "2020-08-11",
+    "url": "https://spacenews.com/?p=104896",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Geostationary satellites are typically designed for 15-year design lives, though that figure can vary.",
+        "supports": "Geostationary communications satellites are typically designed for a 15-year life."
+      },
+      {
+        "text": "Research firm TelAstra of Los Angeles found that in 2020, some 31% of commercial geostationary comsats remained in service past their expected retirement, more than double the number of satellites putting in extra time in 2009.",
+        "supports": "In 2020 about 31% of commercial geostationary communications satellites were operating beyond their expected retirement (TelAstra), more than double the 2009 share."
+      },
+      {
+        "text": "Rusch said there are approximately 350 commercial comsats in geostationary orbit.",
+        "supports": "There were approximately 350 commercial communications satellites in geostationary orbit in 2020."
+      },
+      {
+        "text": "ABS estimates its all-electric ABS-3A satellite, launched in 2015, has enough fuel to last until 2042, which would mean a 27-year lifespan, well beyond the industry average design life of 15 years.",
+        "supports": "An all-electric GEO satellite (ABS-3A, launched 2015) was estimated to have fuel until 2042, a 27-year life."
+      }
+    ]
+  },
+  {
+    "id": "lockheed-a2100-15yr-2011",
+    "title": "First Lockheed Martin-Built A2100 Communications Satellite Marks 15 Years of On-Orbit Operations",
+    "authors": "Lockheed Martin",
+    "publisher": "Lockheed Martin (PRNewswire)",
+    "date": "2011-09-08",
+    "url": "https://news.lockheedmartin.com/2011-09-08-First-Lockheed-Martin-Built-A2100-Communications-Satellite-Marks-15-Years-of-On-Orbit-Operations",
+    "kind": "vendor",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The first Lockheed Martin (NYSE: LMT) A2100 commercial communications satellite has achieved its 15-year design life of on-orbit service.",
+        "supports": "Lockheed Martin reported its first A2100 commercial communications satellite reached its 15-year design life in orbit in 2011."
+      }
+    ]
+  },
+  {
+    "id": "ccsds-355x0b2",
+    "title": "Space Data Link Security Protocol, CCSDS 355.0-B-2 (Recommended Standard, Blue Book, Issue 2)",
+    "authors": "Consultative Committee for Space Data Systems",
+    "publisher": "CCSDS",
+    "date": "2022-07",
+    "url": "https://ccsds.org/Pubs/355x0b2.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The baseline implementation to be used for interoperability testing and operation is authenticated encryption, using the Advanced Encryption Standard (AES) algorithm in the Galois/Counter Mode (GCM) as defined in reference [4].",
+        "supports": "The CCSDS Space Data Link Security baseline for telecommand and telemetry is AES-GCM authenticated encryption with a 256-bit key (symmetric only)."
+      },
+      {
+        "text": "It is expected that some missions will choose to define SAs statically and preload/preactivate them prior to the start of the mission.",
+        "supports": "CCSDS expects some missions to define security associations statically and preload them before launch."
+      },
+      {
+        "text": "Specifying the successful implementation of cryptographic key management is beyond the scope of this document.",
+        "supports": "Key management for SDLS is outside the scope of the SDLS protocol standard (handled by the separate Extended Procedures)."
+      },
+      {
+        "text": "This Recommended Standard does not mandate the use of any particular cryptographic algorithm with the Security Protocol.",
+        "supports": "SDLS is algorithm-agile by design"
+      }
+    ]
+  },
+  {
+    "id": "gsc-osnma-sis-icd",
+    "title": "Galileo Open Service Navigation Message Authentication (OSNMA) Signal-in-Space Interface Control Document, Issue 1.1",
+    "authors": "European Union",
+    "publisher": "European GNSS Service Centre (GSC)",
+    "date": "2023-10",
+    "url": "https://www.gsc-europa.eu/sites/default/files/sites/all/files/Galileo_OSNMA_SIS_ICD_v1.1.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The root key is authenticated by a digital signature (ECDSA) [6], and the digital signature Public Key can be renewed by a Merkle tree [8].",
+        "supports": "Galileo OSNMA authenticates its TESLA chain root key with an ECDSA signature; the ECDSA public key is itself authenticated against a Merkle tree root."
+      },
+      {
+        "text": "For the time being, and according to current standards [6], Elliptic Curve Digital Signature Algorithm (ECDSA) with different key lengths is considered for the DSM generation. Future revisions might consider additional signature algorithms.",
+        "supports": "OSNMA supports ECDSA P-256/SHA-256 and P-521/SHA-512 for the DSM-KROOT signature; other algorithms only in future revisions."
+      },
+      {
+        "text": "Note that a renewal of the Merkle tree is expected to take place very rarely, typically after more than 10 years.",
+        "supports": "Renewal of the OSNMA Merkle tree (the hash-based trust anchor loaded into receivers) is expected very rarely, typically after more than 10 years, with the new root published at least two years ahead."
+      },
+      {
+        "text": "The Merkle root can be loaded in the receiver in the factory or retrieved from the OSNMA server with the associated information of what algorithm is to be used for the tree generation.",
+        "supports": "The OSNMA Merkle root can be loaded into receivers at the factory, which ties fielded receivers to that trust anchor."
+      },
+      {
+        "text": "OSNMA data is transmitted only from a subset of satellites, 20 at the time of publishing this document, out of the total constellation.",
+        "supports": "OSNMA data was transmitted by 20 Galileo satellites when the ICD was published; others are cross-authenticated."
+      },
+      {
+        "text": "OSNMA SIS ICD, Issue 1.1, October 2023",
+        "supports": "Galileo OSNMA from design to mandatory use: OSNMA SIS ICD Issue 1.1 published (ECDSA P-256/P-521, Merkle tree, TESLA)."
+      },
+      {
+        "text": "HMAC-SHA-256 is standardized in [11] and CMAC-AES is standardized [12] and [13].",
+        "supports": "OSNMA TESLA MAC functions"
+      },
+      {
+        "text": "using the hashing algorithm that was used for the tree generation (currently being SHA-256)",
+        "supports": "Merkle tree hash is SHA-256"
+      },
+      {
+        "text": "ECDSA P-256 2 Reserved 3 ECDSA P-521",
+        "supports": "NPKT table: ECDSA P-256 and P-521 (table cells joined)"
+      },
+      {
+        "text": "The new Merkle tree root will be available on the GSC OSNMA server at least two years before the planned renewal.",
+        "supports": "two-year notice before Merkle tree renewal"
+      }
+    ]
+  },
+  {
+    "id": "euspa-osnma-operational-2025",
+    "title": "From Testing to Operations: Galileo OSNMA Service Now Available to Users",
+    "authors": "EUSPA",
+    "publisher": "European Union Agency for the Space Programme (EUSPA)",
+    "date": "2025-09-05",
+    "url": "https://www.euspa.europa.eu/newsroom-events/news/testing-operations-galileo-osnma-service-now-available-users",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The declaration of the OSNMA Initial Service on 24 July 2025 was a milestone for the Galileo Programme with an immediate regulatory impact.",
+        "supports": "The Galileo OSNMA initial service was declared operational on 24 July 2025."
+      }
+    ]
+  },
+  {
+    "id": "gsc-osnma-one-year",
+    "title": "Celebrating one year of Galileo OSNMA: a milestone for trusted positioning",
+    "authors": "European GNSS Service Centre",
+    "publisher": "European GNSS Service Centre (GSC)",
+    "date": "2026-07",
+    "url": "https://www.gsc-europa.eu/node/7832",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Since December 2025, all newly registered EU trucks and buses must have a smart tachograph with OSNMA functionality.",
+        "supports": "Since December 2025 all newly registered EU trucks and buses must carry a smart tachograph with OSNMA functionality."
+      },
+      {
+        "text": "The first blueprints were drawn up in 2013",
+        "supports": "Galileo OSNMA from design to mandatory use: First OSNMA blueprints drawn up."
+      }
+    ]
+  },
+  {
+    "id": "ion-chimera-navi616",
+    "title": "Stochastic Reachability-Based GPS Spoofing Detection with Chimera Signal Enhancement",
+    "authors": "Tara Mina, Ashwin Kanhere, Shreyas Kousik, Grace Gao",
+    "publisher": "NAVIGATION: Journal of the Institute of Navigation 70(4)",
+    "date": "2023",
+    "url": "https://navi.ion.org/content/navi/70/4/navi.616.full.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Chimera inserts a digital signature within both the navigation message and the pilot channels of L1C to allow civilian users to jointly authenticate both components of the signal",
+        "supports": "AFRL developed Chimera (signature-based navigation message and spreading code authentication) for GPS L1C and planned to test it on the NTS-3 experimental satellite."
+      }
+    ]
+  },
+  {
+    "id": "ietf-gnss-chimera-2026",
+    "title": "GNSS Fast Channel Chimera Marker Key Package using CBOR Object Signing and Encryption (draft-cole-cose-encoded-gnss-chimera-marker-keys-00)",
+    "authors": "Cole, Shah",
+    "publisher": "IETF (Internet-Draft, Experimental)",
+    "date": "2026-08-27",
+    "url": "https://www.ietf.org/ietf-ftp/internet-drafts/draft-cole-cose-encoded-gnss-chimera-marker-keys-00.html",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "An adaptation of Chimera is proposed for inclusion in a future GPS civil signal authentication service [ion-itm-2025].",
+        "supports": "As of August 2026, an adaptation of Chimera was proposed (not yet operational) for a future GPS civil signal authentication service."
+      }
+    ]
+  },
+  {
+    "id": "rub-satsec-press-2023",
+    "title": "Satellite security lags decades behind the state of the art (press release on Willbold et al., \"Space Odyssey\", IEEE S&P 2023)",
+    "authors": "Ruhr University Bochum, Horst Goertz Institute",
+    "publisher": "Ruhr University Bochum",
+    "date": "2023-07",
+    "url": "https://hgi.rub.de/en/news/newsarchiv/hginews/satellite-security-lags-decades-behind-the-state-of-the-art",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Nineteen developers participated anonymously in the survey.",
+        "supports": "Nineteen professional satellite developers answered the Space Odyssey survey (IEEE S&P 2023)."
+      },
+      {
+        "text": "Only a few said that they encrypt data when communicating with satellites or use authentication in order to ensure that only the ground station is allowed to communicate with the satellite.",
+        "supports": "Only a few surveyed satellite developers said they encrypt satellite communications or authenticate telecommands."
+      },
+      {
+        "text": "They analysed three current low-earth orbit satellites and found that, from a technical point of view, hardly any modern security concepts were implemented.",
+        "supports": "Analysis of three in-orbit LEO satellites found hardly any modern security concepts implemented."
+      },
+      {
+        "text": "Interviews with satellite developers also revealed that the industry relies primarily on security through obscurity.",
+        "supports": "security through obscurity in satellite industry"
+      }
+    ]
+  },
+  {
+    "id": "willbold-thesis-abstract",
+    "title": "Security Challenges in Modern Space and Satellite Systems (dissertation abstract)",
+    "authors": "Johannes Willbold",
+    "publisher": "Ruhr University Bochum, Faculty of Computer Science",
+    "date": "2026-01",
+    "url": "https://informatik.rub.de/wp-content/uploads/2026/01/Abstract_Willbold_Johannes.pdf",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Second, we investigate the complete absence of exploit mitigation techniques on satellites.",
+        "supports": "absence of exploit mitigations on satellites"
+      }
+    ]
+  },
+  {
+    "id": "bbb-starlink-13m-2026",
+    "title": "Starlink Reaches 13.6 Million Subscribers Globally as SpaceX Revenue Jumps 161%",
+    "authors": "Kate Keith",
+    "publisher": "Broadband Breakfast",
+    "date": "2026-10-20",
+    "url": "https://broadbandbreakfast.com/starlink-reaches-13-6-million-subscribers-globally-as-spacex-revenue-jumps-161/",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Starlink ended the third quarter with 13.6 million consumer subscribers globally as parent company SpaceX reported a sharp increase in revenue and outlined plans to spend billions more on artificial intelligence infrastructure.",
+        "supports": "Starlink had 13.6 million consumer subscribers globally at the end of Q3 2026, as reported with SpaceX quarterly results."
+      }
+    ]
+  },
+  {
+    "id": "nist-sp800-82r3",
+    "title": "Guide to Operational Technology (OT) Security, NIST SP 800-82 Rev. 3",
+    "authors": "Keith Stouffer, Michael Pease, CheeYee Tang, Timothy Zimmerman, Victoria Pillitteri, Suzanne Lightman, Adam Hahn, Stephanie Saravia, Aslam Sherule, Michael Thompson",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2023-09",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "For OT, where technology has been developed in many cases for specific uses and implementations, the lifetime of the deployed technology is often in the order of 10 to 15 years and sometimes longer.",
+        "supports": "NIST: OT component lifetimes are often 10 to 15 years and sometimes longer, versus 3 to 5 years for IT."
+      },
+      {
+        "text": "The lifespan of an OT system can exceed 20 years.",
+        "supports": "NIST: the lifespan of an OT system can exceed 20 years, leaving unsupported, unpatchable legacy components."
+      },
+      {
+        "text": "Many systems may also lack desired features, including encryption capabilities, error logging, and password protection.",
+        "supports": "Many legacy OT systems lack encryption capabilities and the computing resources to retrofit them."
+      }
+    ]
+  },
+  {
+    "id": "nistir-7628r1",
+    "title": "Guidelines for Smart Grid Cybersecurity, NISTIR 7628 Rev. 1",
+    "authors": "The Smart Grid Interoperability Panel, Smart Grid Cybersecurity Committee",
+    "publisher": "National Institute of Standards and Technology",
+    "date": "2014-09",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ir/2014/NIST.IR.7628r1.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Smart grid equipment is often required to have an average life of 20 years, which is much longer than for typical information technology (IT) and communications systems.",
+        "supports": "NIST (2014): smart grid equipment is often required to have an average life of 20 years."
+      },
+      {
+        "text": "There is also a long term (perhaps beyond the scope of many equipment lifetimes being deployed in smart grid) possibility of Quantum Computing (QC) being realized.",
+        "supports": "In 2014 NIST judged quantum computing a long-term possibility, perhaps beyond the lifetimes of equipment then being deployed, that would break RSA, ECC and DH."
+      },
+      {
+        "text": "These protocols often have few or no security capabilities built in",
+        "supports": "DNP3, Modbus and Profibus as commonly deployed have few or no built-in security capabilities."
+      }
+    ]
+  },
+  {
+    "id": "modbus-tcp-security-2021",
+    "title": "MODBUS/TCP Security Protocol Specification (MB-TCP-Security-v36_2021-07-30)",
+    "authors": "Modbus Organization",
+    "publisher": "Modbus Organization, Inc.",
+    "date": "2021-07-30",
+    "url": "https://www.modbus.org/file/secure/modbussecurityprotocol.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "R-39: mbaps Devices MUST provide TLS Client-Server key exchange based-on RSA technology as specified by the mandatory cipher suite and described in [RFC 5246].",
+        "supports": "Modbus/TCP Security (mbaps) wraps Modbus in TLS 1.2 or newer with X.509v3 certificates; devices with RSA keys must support TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 and RSA-based key exchange."
+      },
+      {
+        "text": "R-61: mbaps Devices using ECC technology MUST support at least P-256 NIST curve.",
+        "supports": "Modbus/TCP Security devices using ECC must support at least the NIST P-256 curve."
+      },
+      {
+        "text": "R-13: The cipher allowed for TLS with mbaps MUST accommodate the use of x.509v3 certificates.",
+        "supports": "X.509v3 certificates required"
+      },
+      {
+        "text": "R-40: mbaps Devices SHOULD provide TLS Client-Server key exchange based on ECC technology.",
+        "supports": "ECC key exchange optional"
+      },
+      {
+        "text": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "supports": "mandatory cipher suite with RSA keys"
+      },
+      {
+        "text": "R-32: mbaps devices MUST provide TLS v1.2 or better.",
+        "supports": "TLS 1.2 or newer"
+      }
+    ]
+  },
+  {
+    "id": "iec-syc-62351",
+    "title": "IEC 62351 (Security standards and best practices, Cybersecurity guidelines)",
+    "authors": "IEC Systems Committee Smart Energy",
+    "publisher": "International Electrotechnical Commission",
+    "date": "2026",
+    "url": "https://syc-se.iec.ch/deliveries/cybersecurity-guidelines/security-standards-and-best-practices/iec-62351/",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "IEC 62351-5: Data and Communication Security – Security for IEC 60870-5 and Derivatives (i.e. DNP 3.0).",
+        "supports": "IEC 62351-5 specifies security for IEC 60870-5 and derivatives including DNP3 (IEEE 1815), serial and networked."
+      },
+      {
+        "text": "Key Management. This standard specifies how to generate, distribute, revoke, and handle digital certificates and cryptographic keys to protect digital data and its communication.",
+        "supports": "IEC 62351-9 covers generation, distribution and revocation of X.509 certificates and symmetric keys for power system communications."
+      }
+    ]
+  },
+  {
+    "id": "opcua-part2-2025",
+    "title": "OPC Unified Architecture Part 2: Security Model (OPC 10000-2, v1.05.06)",
+    "authors": "OPC Foundation",
+    "publisher": "OPC Foundation",
+    "date": "2025-10-22",
+    "url": "https://reference.opcfoundation.org/specs/OPC-10000-2",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "OPC UA supports both RSA and ECC for security.",
+        "supports": "OPC UA security policies are built on RSA (for example Basic256Sha256, Aes128_Sha256_RsaOaep) and ECC."
+      },
+      {
+        "text": "SecurityPolicy [B] - Basic256Sha256",
+        "supports": "RSA-based OPC UA policy name"
+      },
+      {
+        "text": "SecurityPolicy [A] - Aes128_Sha256_RsaOaep",
+        "supports": "RSA-based OPC UA policy name"
+      }
+    ]
+  },
+  {
+    "id": "opcua-part6-2026",
+    "title": "OPC Unified Architecture Part 6: Mappings (OPC 10000-6, v1.05.07)",
+    "authors": "OPC Foundation",
+    "publisher": "OPC Foundation",
+    "date": "2026-04-15",
+    "url": "https://reference.opcfoundation.org/specs/OPC-10000-6",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "For NIST and Brainpool curves the EphemeralKey is the x and y coordinate encoded as zero padded big-endian OctetString.",
+        "supports": "OPC UA ECC policies use NIST, Brainpool and Edwards curves for ephemeral key agreement."
+      },
+      {
+        "text": "For Edwards curves the EphemeralKey format is defined byIETF RFC 7748.",
+        "supports": "Edwards curves in OPC UA ECC policies"
+      }
+    ]
+  },
+  {
+    "id": "bsi-tr03109-4",
+    "title": "Technische Richtlinie BSI TR-03109-4: Smart Metering PKI, Public Key Infrastruktur fuer Smart Meter Gateways, Version 1.2.1",
+    "authors": "Bundesamt fuer Sicherheit in der Informationstechnik",
+    "publisher": "BSI",
+    "date": "2017-08-09",
+    "url": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03109/TR-03109-4_PKI.pdf?__blob=publicationFile",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Root-Zertifikat Root-Link-Zertifikat Gültigkeitszeit Private Key Usage Period 8 Jahre 3 Jahre",
+        "supports": "German SM-PKI root certificates are valid 8 years with a 3-year private key usage period."
+      },
+      {
+        "text": "Folgezertifikate (insbesondere Link-RootZertifikate) können zu anderen Algorithmen, Parametern und Schlüssellängen wechseln.",
+        "supports": "SM-PKI link root certificates may switch to other algorithms, parameters and key lengths, giving the PKI an algorithm rollover path."
+      },
+      {
+        "text": "GWA-Zertifikate (TLS/Sign/Enc) 3 Jahre Andere Endnutzerzertifikate (TLS/Sign/Enc) 2 Jahre",
+        "supports": "Gateway administrator certificates are valid 3 years and other end-user certificates (TLS, signature, encryption) 2 years in the German SM-PKI."
+      },
+      {
+        "text": "Die folgende Tabelle 10 gibt die Zertifikatslaufzeiten sowie die maximalen Verwendungszeiten der zugehörigen privaten Schlüssel der Root-Zertifikate verbindlich vor.",
+        "supports": "root certificate validity table (8 years, 3 years private key usage)"
+      }
+    ]
+  },
+  {
+    "id": "bsi-tr03116-3",
+    "title": "Technische Richtlinie BSI TR-03116 Kryptographische Vorgaben fuer Projekte der Bundesregierung, Teil 3: Intelligente Messsysteme (Stand 2025)",
+    "authors": "Bundesamt fuer Sicherheit in der Informationstechnik",
+    "publisher": "BSI",
+    "date": "2024-12-13",
+    "url": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/TechnischeRichtlinien/TR03116/BSI-TR-03116-3.pdf?__blob=publicationFile",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Als Signaturverfahren, mit dem die X.509-Zertifikate und -Sperrlisten signiert werden, MUSS das Verfahren ECDSA gemäß TR-03111 [3], Kapitel 5.2.2, verwendet werden.",
+        "supports": "Certificates and CRLs in the German Smart Metering PKI must be signed with ECDSA."
+      },
+      {
+        "text": "werden NIST-Domain-Parameter über Primkörpern nach RFC 5114 [12] bzw. Brainpool-DomainParameter nach RFC 5639 [13] in den entsprechenden Bitlängen verwendet.",
+        "supports": "German smart metering cryptography uses NIST and Brainpool curves (brainpoolP256r1, P384r1, P512r1) for TLS, ECDSA and ECKA."
+      },
+      {
+        "text": "Die Vorgaben des vorliegenden Teils 3 der Technischen Richtlinie basieren auf Prognosen über die Sicherheit der verwendeten kryptographischen Verfahren und Schlüssellängen über einen Zeitraum von 6 Jahren, zur Zeit bis einschließlich 2030",
+        "supports": "BSI bases the smart metering crypto requirements on a six-year security forecast, currently through 2030 (marked 2030+)."
+      },
+      {
+        "text": "Um eine einfache Migration auf andere Verfahren zu ermöglichen, MUSS das Sicherheitsmodul eines Smart-Meter-Gateways",
+        "supports": "To ease migration, every SMGW security module must support key generation, PACE, ECKA and ECDSA for all listed curves at manufacture."
+      },
+      {
+        "text": "Hierbei ist grundsätzlich die Verwendung von Brainpool-Kurven ratsam.",
+        "supports": "Brainpool curves recommended"
+      }
+    ]
+  },
+  {
+    "id": "msbg-45",
+    "title": "Messstellenbetriebsgesetz (MsbG) Section 45: Ausstattungsziele (rollout targets)",
+    "authors": "Federal Republic of Germany",
+    "publisher": "Bundesministerium der Justiz (gesetze-im-internet.de)",
+    "date": "2025",
+    "url": "https://www.gesetze-im-internet.de/messbg/__45.html",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "bis zum Ablauf des 31. Dezember 2025 bei mindestens 20 Prozent aller insgesamt auszustattenden Messstellen,",
+        "supports": "German law requires metering operators to equip at least 20% of mandatory metering points with smart metering systems by 31 December 2025."
+      },
+      {
+        "text": "bis zum Ablauf des 31. Dezember 2032 bei mindestens 90 Prozent aller insgesamt auszustattenden Messstellen",
+        "supports": "German law targets at least 90% of all mandatory metering points equipped by 31 December 2032."
+      }
+    ]
+  },
+  {
+    "id": "desnz-smart-meters-q3-2026",
+    "title": "Smart meters in Great Britain, quarterly update September 2026: statistical bulletin",
+    "authors": "Department for Energy Security and Net Zero",
+    "publisher": "GOV.UK (Official Statistics)",
+    "date": "2026-11-26",
+    "url": "https://www.gov.uk/government/statistics/smart-meters-in-great-britain-quarterly-update-september-2026/smart-meters-in-great-britain-quarterly-update-september-2026-statistical-bulletin",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "At the end of September 2026 there were 42.0 million smart and advanced meters in homes and small businesses across Great Britain up from 41.6 million at end June 2026, making up 73% of all meters, as shown in Figure 1.",
+        "supports": "Great Britain had 42.0 million smart and advanced meters at end September 2026, 73% of all meters."
+      },
+      {
+        "text": "Of the 40.7 million smart meters, 93% were operating in smart mode.",
+        "supports": "Of 40.7 million smart meters in Great Britain, 93% were operating in smart mode at end September 2026."
+      },
+      {
+        "text": "However, the proportion of total installation activity that is replacements has increased over the last four years to 54% in Q3 2026.",
+        "supports": "Replacements of existing smart meters were 54% of domestic installation activity in Q3 2026."
+      },
+      {
+        "text": "This includes when meters have reached the end of their operational life, or to ensure they are compatible with the latest communications technology.",
+        "supports": "Smart meter replacements occur at end of operational life or for compatibility with newer communications technology."
+      },
+      {
+        "text": "At the end of September 2026 there were 42.0 million smart and advanced meters in homes and small businesses across Great Britain",
+        "supports": "Great Britain smart meter rollout: deadlines slip from 2019: 42.0 million smart and advanced meters, 73% of all meters; replacements are 54% of domestic installs."
+      }
+    ]
+  },
+  {
+    "id": "nao-smart-meters-2023",
+    "title": "Update on the rollout of smart meters (HC 1374, Session 2022-23)",
+    "authors": "Comptroller and Auditor General",
+    "publisher": "National Audit Office (UK)",
+    "date": "2023-06",
+    "url": "https://www.nao.org.uk/wp-content/uploads/2023/06/update-on-the-rollout-of-smart-meters.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In 2011, government set out a vision for every home and small business in Great Britain to have smart meters and set an intention to effectively complete the rollout in 2019.",
+        "supports": "In 2011 the UK government set an intention to effectively complete the smart meter rollout in 2019."
+      },
+      {
+        "text": "around four million first-generation smart meters had not yet been migrated on to the central platform service by suppliers to ensure they maintain smart capability even if consumers switch supplier",
+        "supports": "As of May 2023, about four million first-generation (SMETS1) smart meters had not been migrated to the central platform, and it might not be possible to migrate more than 500,000 of them."
+      },
+      {
+        "text": "communications hubs ahead of the closure of the 2G and 3G networks by 2033",
+        "supports": "Communications hubs face replacement visits ahead of the closure of 2G and 3G networks by 2033."
+      },
+      {
+        "text": "set an intention to effectively complete the rollout in 2019",
+        "supports": "Great Britain smart meter rollout: deadlines slip from 2019: Government sets intention to effectively complete the rollout in 2019."
+      },
+      {
+        "text": "In 2013, the obligation was extended to the end of 2020 and then later extended to the end of 2021 in response to the COVID-19 pandemic",
+        "supports": "Great Britain smart meter rollout: deadlines slip from 2019: Supplier obligation extended to end of 2020, later to end of 2021 (COVID-19)."
+      },
+      {
+        "text": "around four million first-generation smart meters had not yet been migrated",
+        "supports": "Great Britain smart meter rollout: deadlines slip from 2019: About four million SMETS1 meters still not migrated to the central platform."
+      },
+      {
+        "text": "may not be possible to migrate more than 500,000 first-generation meters",
+        "supports": "SMETS1 migration limit"
+      }
+    ]
+  },
+  {
+    "id": "etsi-ts103097-v211",
+    "title": "ETSI TS 103 097 V2.1.1: Intelligent Transport Systems (ITS); Security; Security header and certificate formats",
+    "authors": "ETSI TC ITS",
+    "publisher": "ETSI",
+    "date": "2021-10",
+    "url": "https://www.etsi.org/deliver/etsi_ts/103000_103099/103097/02.01.01_60/ts_103097v020101p.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "shall contain the ECDSA signature as defined in IEEE Std 1609.2™ [1], clauses 6.3.29, 6.3.29a and 5.3.1.",
+        "supports": "ETSI C-ITS secured messages carry ECDSA signatures as defined in IEEE 1609.2."
+      }
+    ]
+  },
+  {
+    "id": "etsi-ts102941-v221",
+    "title": "ETSI TS 102 941 V2.2.1: Intelligent Transport Systems (ITS); Security; Trust and Privacy Management",
+    "authors": "ETSI TC ITS",
+    "publisher": "ETSI",
+    "date": "2022-11",
+    "url": "https://www.etsi.org/deliver/etsi_ts/102900_102999/102941/02.02.01_60/ts_102941v020201p.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "containing a verification key of type ecdsaNistP256, ecdsaBrainpoolP256r1 or ecdsaBrainpoolP384r1.",
+        "supports": "EU C-ITS root CA certificates use ecdsaNistP256, ecdsaBrainpoolP256r1 or ecdsaBrainpoolP384r1; the Trust List Manager uses brainpoolP384r1."
+      },
+      {
+        "text": "the TLM certificate is a self-signed certificate containing an IssuerIdentifier of value 'self' with corresponding hash value set to sha384 and containing a verification key of type ecdsaBrainpoolP384r1.",
+        "supports": "EU C-ITS Trust List Manager uses brainpoolP384r1"
+      }
+    ]
+  },
+  {
+    "id": "spglobal-vehicle-age-2025",
+    "title": "U.S. Vehicle Age Rises Again to 12.8 Years in 2025, According to S&P Global Mobility",
+    "authors": "S&P Global Mobility",
+    "publisher": "S&P Global (PRNewswire)",
+    "date": "2025-05-21",
+    "url": "https://press.spglobal.com/2025-05-21-U-S-Vehicle-Age-Rises-Again-to-12-8-Years-in-2025,-According-to-S-P-Global-Mobility",
+    "kind": "press",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The average age of U.S. light vehicles rose to 12.8 years, an increase of two months for the second consecutive year in 2024, according to new analysis from S&P Global Mobility.",
+        "supports": "The average age of US light vehicles reached 12.8 years in 2025 (S&P Global Mobility)."
+      },
+      {
+        "text": "vehicles in operation grew to 289 million with a steady 4.5% scrappage rate.",
+        "supports": "US light vehicles in operation grew to 289 million with a 4.5% annual scrappage rate."
+      },
+      {
+        "text": "The average age for passenger cars climbed to 14.5 years, while light trucks average is showing very gradual growth to 11.9 years.",
+        "supports": "US passenger cars averaged 14.5 years of age in 2025."
+      }
+    ]
+  },
+  {
+    "id": "strohmeier-adsb-2015",
+    "title": "On the Security of the Automatic Dependent Surveillance-Broadcast Protocol",
+    "authors": "Martin Strohmeier, Vincent Lenders, Ivan Martinovic",
+    "publisher": "arXiv:1307.3664v2 (published in IEEE Communications Surveys & Tutorials, 2015)",
+    "date": "2014-04-15",
+    "url": "https://arxiv.org/pdf/1307.3664",
+    "kind": "paper",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The inherent lack of security measures in the ADS-B protocol has long been a topic in both the aviation circles and in the academic community.",
+        "supports": "ADS-B, the core of modern air traffic surveillance, has an inherent lack of security measures (no authentication at the data link layer)."
+      },
+      {
+        "text": "The FAA mandates ADS-B in the US airspace by 2020.",
+        "supports": "The FAA mandated ADS-B in US airspace by 2020."
+      },
+      {
+        "text": "Since no authentication measures are implemented at the data link layer",
+        "supports": "ADS-B has no data link authentication"
+      }
+    ]
+  },
+  {
+    "id": "rfc9372-ldacs",
+    "title": "L-Band Digital Aeronautical Communications System (LDACS), RFC 9372",
+    "authors": "N. Maeurer, T. Graeupl, C. Schmitt",
+    "publisher": "IETF (RFC Editor)",
+    "date": "2023-03",
+    "url": "https://www.rfc-editor.org/rfc/rfc9372.txt",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "To address the issue of the long service life of LDACS (i.e., possibly greater than 30 years) and the security of current pre-quantum cryptography, these security levels include pre-quantum and post-quantum cryptographic solutions.",
+        "supports": "LDACS may have a service life greater than 30 years, which motivates both pre-quantum and post-quantum security levels."
+      },
+      {
+        "text": "Pre-quantum solutions will rely on elliptic curves [NIST2013], while post-quantum solutions consider Falcon [SON2021] [MAE2021] or similar lightweight PQC signature schemes and CRYSTALS-KYBER or SABER as key establishment options",
+        "supports": "LDACS pre-quantum security relies on elliptic curves; post-quantum options considered are Falcon-class signatures and Kyber or SABER key establishment."
+      },
+      {
+        "text": "LDACS is a secure data link with built-in security mechanisms.",
+        "supports": "LDACS has built-in security"
+      }
+    ]
+  },
+  {
+    "id": "era-subset-037-2-v400",
+    "title": "ERTMS/ETCS EuroRadio FIS, SUBSET-037-2 Issue 4.0.0 (Safe Functional Module)",
+    "authors": "UNISIG",
+    "publisher": "European Union Agency for Railways (CCS TSI mandatory specifications)",
+    "date": "2023-07-05",
+    "url": "https://www.era.europa.eu/system/files/2023-09/index010b_-_SUBSET-037-2_v400.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Term used for three concatenated DES-keys, i.e. a length of 192 bits. In this specification, KMAC and KSMAC are both triple-keys.",
+        "supports": "EuroRadio (ETCS train to trackside) authenticates messages with keys that are triple-DES keys (KMAC and session key KSMAC, 192 bits with parity)."
+      }
+    ]
+  },
+  {
+    "id": "era-subset-038-v400",
+    "title": "ERTMS/ETCS Off-line Key Management FIS, SUBSET-038 Issue 4.0.0",
+    "authors": "UNISIG",
+    "publisher": "European Union Agency for Railways (CCS TSI mandatory specifications)",
+    "date": "2023-07-05",
+    "url": "https://www.era.europa.eu/system/files/2023-09/index011_-_SUBSET-038_v400.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "It also describes general concepts, principles, functions and procedures to manage cryptographic materials used by the EuroRadio safety layer for ERTMS/ETCS applications.",
+        "supports": "ETCS off-line key management (SUBSET-038) manages the cryptographic material used by the EuroRadio safety layer across key management domains."
+      }
+    ]
+  },
+  {
+    "id": "era-subset-137-v400",
+    "title": "ERTMS/ETCS On-line Key Management FFFIS, SUBSET-137 Issue 4.0.0",
+    "authors": "UNISIG",
+    "publisher": "European Union Agency for Railways (CCS TSI mandatory specifications)",
+    "date": "2023-07-05",
+    "url": "https://www.era.europa.eu/system/files/2023-09/index083_-_SUBSET-137_v400.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In order to achieve confidentiality, authenticity and integrity of the distributed cryptographic material (KMAC), the TLS protocol has been chosen.",
+        "supports": "ETCS on-line key management (SUBSET-137) distributes KMAC keys over TLS backed by a PKI."
+      }
+    ]
+  },
+  {
+    "id": "era-subset-146-v400",
+    "title": "ERTMS End-to-End Security, SUBSET-146 Issue 4.0.0",
+    "authors": "UNISIG",
+    "publisher": "European Union Agency for Railways (CCS TSI mandatory specifications)",
+    "date": "2023-07-05",
+    "url": "https://www.era.europa.eu/system/files/2023-09/index010d_-_SUBSET-146_v400.pdf",
+    "kind": "standard",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "The TLS client and TLS server shall support the following elliptic curves, Curve secp256r1 brainpoolP256r1",
+        "supports": "ERTMS End-to-End Security (SUBSET-146) mandates TLS with ECDHE-ECDSA or ECDHE-RSA suites and the curves secp256r1 and brainpoolP256r1."
+      },
+      {
+        "text": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+        "supports": "mandatory ECDHE-ECDSA cipher suite"
+      },
+      {
+        "text": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "supports": "mandatory ECDHE-RSA cipher suite"
+      }
+    ]
+  },
+  {
+    "id": "fda-premarket-cyber-2026",
+    "title": "Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions (final guidance)",
+    "authors": "U.S. Food and Drug Administration (CDRH, CBER)",
+    "publisher": "U.S. Food and Drug Administration",
+    "date": "2026-02-03",
+    "url": "https://www.fda.gov/media/119933/download",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "This document supersedes “Cybersecurity in Medical Devices: Quality System Considerations and Content of Premarket Submissions,” issued June 27, 2025.",
+        "supports": "FDA issued its current premarket cybersecurity guidance on 3 February 2026, superseding the 27 June 2025 version."
+      },
+      {
+        "text": "equivalent-strength cryptographic protection that are expected to be considered cryptographically strong throughout the service life of the device.",
+        "supports": "FDA recommends cryptography expected to remain strong throughout the service life of the device."
+      },
+      {
+        "text": "enacted on December 29, 2022, added section 524B",
+        "supports": "FDA medical device cybersecurity authority: FDORA adds section 524B to the FD&C Act."
+      },
+      {
+        "text": "issued June 27, 2025.",
+        "supports": "FDA medical device cybersecurity authority: Premarket cybersecurity guidance reissued."
+      },
+      {
+        "text": "Document issued on February 3, 2026.",
+        "supports": "FDA medical device cybersecurity authority: Current premarket cybersecurity guidance issued, superseding June 2025 version."
+      }
+    ]
+  },
+  {
+    "id": "fda-cyber-faq",
+    "title": "Cybersecurity in Medical Devices Frequently Asked Questions (FAQs)",
+    "authors": "U.S. Food and Drug Administration",
+    "publisher": "U.S. Food and Drug Administration",
+    "date": "2026-11-10",
+    "url": "https://www.fda.gov/medical-devices/digital-health-center-excellence/cybersecurity-medical-devices-frequently-asked-questions-faqs",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Congress granted the FDA explicit cybersecurity regulatory authority in 2022 by adding Section 524B to the FD&C Act. This authority took effect on March 29, 2023.",
+        "supports": "Section 524B of the FD&C Act (added by FDORA, enacted 29 December 2022) took effect on 29 March 2023 for premarket submissions of cyber devices."
+      },
+      {
+        "text": "This authority took effect on March 29, 2023.",
+        "supports": "FDA medical device cybersecurity authority: Section 524B takes effect for premarket submissions of cyber devices."
+      }
+    ]
+  },
+  {
+    "id": "hhs-hipaa-nprm-2025",
+    "title": "HIPAA Security Rule To Strengthen the Cybersecurity of Electronic Protected Health Information (proposed rule, 90 FR 898)",
+    "authors": "Office for Civil Rights, U.S. Department of Health and Human Services",
+    "publisher": "Federal Register (govinfo.gov)",
+    "date": "2025-01-06",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-06/pdf/2024-30983.pdf",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Encrypt all electronic protected health information at rest and in transit, except to the extent that an exception at paragraph (b)(3) of this section applies.",
+        "supports": "The January 2025 HIPAA Security Rule NPRM proposes mandatory encryption of all ePHI at rest and in transit, with limited exceptions."
+      },
+      {
+        "text": "Scientists warn that when such quantum computers are built, they will have the ability to break many of the systems for asymmetric cryptography that are in use today.",
+        "supports": "The NPRM notes that cryptographically relevant quantum computers would break much of the asymmetric cryptography protecting ePHI."
+      },
+      {
+        "text": "ePHI at rest (i.e., stored in an information system or electronic media) is considered secured if it is encrypted in a manner consistent with NIST Special Publication 800–111",
+        "supports": "Under current HHS guidance, ePHI at rest is \"secured\" (breach safe harbor) if encrypted consistently with NIST SP 800-111."
+      },
+      {
+        "text": "Encrypt all electronic protected health information at rest and in transit",
+        "supports": "HIPAA Security Rule update (RIN 0945-AA22): NPRM published (90 FR 898) proposing mandatory encryption of ePHI at rest and in transit."
+      },
+      {
+        "text": "before March 7, 2025.",
+        "supports": "HIPAA Security Rule update (RIN 0945-AA22): Comment period closes."
+      },
+      {
+        "text": "quantum computing may be available in the near future, which may have ramifications for data privacy and security.",
+        "supports": "NPRM anticipates quantum computing"
+      }
+    ]
+  },
+  {
+    "id": "reginfo-0945aa22-spring2025",
+    "title": "Unified Agenda, Spring 2025: RIN 0945-AA22, HIPAA Security Rule to Strengthen the Cybersecurity of Electronic Protected Health Information",
+    "authors": "HHS Office for Civil Rights",
+    "publisher": "Office of Information and Regulatory Affairs (reginfo.gov)",
+    "date": "2025",
+    "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202504&RIN=0945-AA22",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Final Action 05/00/2026",
+        "supports": "In the Spring 2025 Unified Agenda the HIPAA Security Rule update was at Final Rule Stage with final action projected for May 2026."
+      }
+    ]
+  },
+  {
+    "id": "reginfo-0945aa22-2026",
+    "title": "Unified Agenda, 2026 publication: RIN 0945-AA22, HIPAA Security Rule to Strengthen the Cybersecurity of Electronic Protected Health Information",
+    "authors": "HHS Office for Civil Rights",
+    "publisher": "Office of Information and Regulatory Affairs (reginfo.gov)",
+    "date": "2026",
+    "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=0945-AA22",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Final Action 07/00/2027",
+        "supports": "In the 2026 Unified Agenda the HIPAA Security Rule update moved to Long-Term Actions with final action projected for July 2027 (no final rule as of 2026-12-01)."
+      }
+    ]
+  },
+  {
+    "id": "hhs-breach-guidance-2009",
+    "title": "Guidance Specifying the Technologies and Methodologies That Render Protected Health Information Unusable, Unreadable, or Indecipherable to Unauthorized Individuals (74 FR 19006)",
+    "authors": "U.S. Department of Health and Human Services",
+    "publisher": "Federal Register (govinfo.gov)",
+    "date": "2009-04-27",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2009-04-27/pdf/E9-9512.pdf",
+    "kind": "legal",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "Valid encryption processes for data in motion are those that comply with the requirements of Federal Information Processing Standards (FIPS) 140–2.",
+        "supports": "HHS 2009 guidance: valid encryption for data in motion complies with FIPS 140-2, including TLS per NIST SP 800-52."
+      },
+      {
+        "text": "standards described in NIST Special Publications 800–52, Guidelines for the Selection and Use of Transport Layer Security (TLS) Implementations",
+        "supports": "TLS per SP 800-52 for data in motion"
+      }
+    ]
+  },
+  {
+    "id": "hscc-malts-2023",
+    "title": "Health Industry Cybersecurity: Managing Legacy Technology Security (HIC-MaLTS)",
+    "authors": "Health Sector Coordinating Council Cybersecurity Working Group",
+    "publisher": "Health Sector Coordinating Council",
+    "date": "2023-03",
+    "url": "https://healthsectorcouncil.org/wp-content/uploads/2023/03/Health-Industry-Cybersecurity-Managing-Legacy-Technology-Security-HIC-MaLTS.pdf",
+    "kind": "government",
+    "accessed": "2026-12-01",
+    "quotes": [
+      {
+        "text": "In organizations lacking the staff and resources to routinely refresh their infrastructure, which is not uncommon, these legacy technologies and their associated risks can persist indefinitely.",
+        "supports": "HSCC: in healthcare organizations lacking resources to refresh infrastructure, legacy technologies and their risks can persist indefinitely."
+      }
+    ]
+  }
+]
