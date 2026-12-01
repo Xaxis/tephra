@@ -170,7 +170,7 @@
     "Dual EC, 2006 to 2013: a generator publicly suspected of a backdoor stayed in the NIST standard for {c-dual-ec-drbg-public-to-nist-advice} after the warning, and NIST reopened the standard only days after leaked documents described NSA's SIGINT Enabling program [@schneier-wired-dual-ec-2007; @nist-sp800-90-historical-info; @nist-vcat-report-2014].",
     "Juniper, 2012 to 2015: an unauthorized change to the Dual EC constant in ScreenOS stayed hidden for about {c-juniper-screenos-introduced-to-public}, and the generator was exploitable by whoever chose the constant from 2008 until April 2016 [@checkoway-juniper-dual-ec-2016].",
     "Taiwan, 2013: weak keys on certified smart cards, about 10,000 of which had been issued without health tests, let researchers factor {s-taiwan-keys-factored} from the public certificate database; replacement ran through {s-taiwan-remediation} [@bernstein-taiwan-coppersmith-2013].",
-    "ROCA, 2017: Estonia suspended the certificates of {c-roca-estonia-cards-suspended} once the full research was published [@err-suspend-certificates-2017], and nearly 300,000 not renewed by the deadline were voided [@err-300000-not-renewed-2018]."
+    "ROCA, 2017: Estonia suspended the certificates of nearly {c-roca-estonia-cards-suspended} once the full research was published [@err-suspend-certificates-2017], and nearly 300,000 not renewed by the deadline were voided [@err-300000-not-renewed-2018]."
   ],
   "cases": [],
   "facts": [

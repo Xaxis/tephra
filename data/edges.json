@@ -7,7 +7,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Libraries draw keys and nonces from a standard DRBG; a backdoored DRBG design would sit in some builds, as Dual_EC did in RSA BSAFE."
+    "note": "Libraries draw keys and nonces from a standard DRBG; a backdoored DRBG design would sit in some builds, as Dual_EC did in RSA BSAFE.",
+    "sources": [
+      "checkoway-dual-ec-tls-2014"
+    ]
   },
   {
     "from": "drbg",
@@ -17,7 +20,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Libraries draw keys and nonces from a standard DRBG; a backdoored DRBG design would sit in some builds, as Dual_EC did in RSA BSAFE."
+    "note": "Libraries draw keys and nonces from a standard DRBG; a backdoored DRBG design would sit in some builds, as Dual_EC did in RSA BSAFE.",
+    "sources": [
+      "checkoway-dual-ec-tls-2014"
+    ]
   },
   {
     "from": "drbg",
@@ -27,7 +33,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Platform libraries implement standard DRBGs for key generation."
+    "note": "Platform libraries implement standard DRBGs for key generation.",
+    "sources": [
+      "checkoway-dual-ec-tls-2014"
+    ]
   },
   {
     "from": "drbg",
@@ -37,7 +46,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Platform libraries implement standard DRBGs for key generation."
+    "note": "Platform libraries implement standard DRBGs for key generation.",
+    "sources": [
+      "checkoway-dual-ec-tls-2014"
+    ]
   },
   {
     "from": "drbg",
@@ -47,7 +59,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "HSMs generate keys with certified DRBGs."
+    "note": "HSMs generate keys with certified DRBGs.",
+    "sources": [
+      "aws-kms-cryptography"
+    ]
   },
   {
     "from": "drbg",
@@ -57,7 +72,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "HSMs generate keys with certified DRBGs."
+    "note": "HSMs generate keys with certified DRBGs.",
+    "sources": [
+      "aws-kms-cryptography"
+    ]
   },
   {
     "from": "os-entropy",
@@ -67,7 +85,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "OpenSSL seeds from the operating system; the Debian bug broke exactly this path."
+    "note": "OpenSSL seeds from the operating system; the Debian bug broke exactly this path.",
+    "sources": [
+      "debian-dsa1571-2008",
+      "yilek-debian-keys-2009"
+    ]
   },
   {
     "from": "os-entropy",
@@ -77,7 +99,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "OpenSSL seeds from the operating system; the Debian bug broke exactly this path."
+    "note": "OpenSSL seeds from the operating system; the Debian bug broke exactly this path.",
+    "sources": [
+      "debian-dsa1571-2008",
+      "yilek-debian-keys-2009"
+    ]
   },
   {
     "from": "os-entropy",
@@ -87,7 +113,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Platform crypto is the OS entropy source's main consumer."
+    "note": "Platform crypto is the OS entropy source's main consumer.",
+    "sources": [
+      "google-android-securerandom-2013"
+    ]
   },
   {
     "from": "os-entropy",
@@ -97,7 +126,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Platform crypto is the OS entropy source's main consumer."
+    "note": "Platform crypto is the OS entropy source's main consumer.",
+    "sources": [
+      "google-android-securerandom-2013"
+    ]
   },
   {
     "from": "os-entropy",
@@ -107,7 +139,11 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Software wallets generate keys and signature nonces from OS randomness; Android's 2013 SecureRandom flaw led to stolen bitcoin."
+    "note": "Software wallets generate keys and signature nonces from OS randomness; Android's 2013 SecureRandom flaw led to stolen bitcoin.",
+    "sources": [
+      "bitcoin-org-android-alert-2013",
+      "milksad-disclosure-2023"
+    ]
   },
   {
     "from": "os-entropy",
@@ -117,7 +153,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Messaging apps generate identity and session keys from platform randomness."
+    "note": "Messaging apps generate identity and session keys from platform randomness.",
+    "sources": []
   },
   {
     "from": "os-entropy",
@@ -127,7 +164,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Messaging apps generate identity and session keys from platform randomness."
+    "note": "Messaging apps generate identity and session keys from platform randomness.",
+    "sources": []
   },
   {
     "from": "hw-rng",
@@ -137,7 +175,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Cards, TPMs and security keys generate keys with their own hardware RNGs."
+    "note": "Cards, TPMs and security keys generate keys with their own hardware RNGs.",
+    "sources": [
+      "bernstein-taiwan-coppersmith-2013"
+    ]
   },
   {
     "from": "hw-rng",
@@ -147,7 +188,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Cards, TPMs and security keys generate keys with their own hardware RNGs."
+    "note": "Cards, TPMs and security keys generate keys with their own hardware RNGs.",
+    "sources": [
+      "bernstein-taiwan-coppersmith-2013"
+    ]
   },
   {
     "from": "hw-rng",
@@ -157,7 +201,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "HSMs use hardware noise sources."
+    "note": "HSMs use hardware noise sources.",
+    "sources": []
   },
   {
     "from": "hw-rng",
@@ -167,7 +212,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "HSMs use hardware noise sources."
+    "note": "HSMs use hardware noise sources.",
+    "sources": []
   },
   {
     "from": "hw-rng",
@@ -177,7 +223,8 @@
       "kind": "ref",
       "ref": "w-minor"
     },
-    "note": "Operating systems mix CPU hardware RNG output into their pools."
+    "note": "Operating systems mix CPU hardware RNG output into their pools.",
+    "sources": []
   },
   {
     "from": "hw-rng",
@@ -187,7 +234,8 @@
       "kind": "ref",
       "ref": "w-minor"
     },
-    "note": "Operating systems mix CPU hardware RNG output into their pools."
+    "note": "Operating systems mix CPU hardware RNG output into their pools.",
+    "sources": []
   },
   {
     "from": "openssl-family",
@@ -197,7 +245,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "OpenSSL and BoringSSL terminate most server-side TLS (Apache, nginx, most CDNs)."
+    "note": "OpenSSL and BoringSSL terminate most server-side TLS (Apache, nginx, most CDNs).",
+    "sources": [
+      "durumeric-matter-of-heartbleed-2014"
+    ]
   },
   {
     "from": "openssl-family",
@@ -207,7 +258,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "OpenSSL and BoringSSL terminate most server-side TLS (Apache, nginx, most CDNs)."
+    "note": "OpenSSL and BoringSSL terminate most server-side TLS (Apache, nginx, most CDNs).",
+    "sources": [
+      "durumeric-matter-of-heartbleed-2014"
+    ]
   },
   {
     "from": "platform-crypto",
@@ -217,7 +271,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Clients (browsers, OS stacks) and Windows servers use platform TLS libraries."
+    "note": "Clients (browsers, OS stacks) and Windows servers use platform TLS libraries.",
+    "sources": [
+      "langley-apple-gotofail-2014",
+      "cisa-ed-20-02-2020"
+    ]
   },
   {
     "from": "platform-crypto",
@@ -227,7 +285,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Clients (browsers, OS stacks) and Windows servers use platform TLS libraries."
+    "note": "Clients (browsers, OS stacks) and Windows servers use platform TLS libraries.",
+    "sources": [
+      "langley-apple-gotofail-2014",
+      "cisa-ed-20-02-2020"
+    ]
   },
   {
     "from": "web-pki",
@@ -237,7 +299,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "TLS server authentication rests on Web PKI certificates."
+    "note": "TLS server authentication rests on Web PKI certificates.",
+    "sources": [
+      "helme-top1m-2026",
+      "ma-tracing-roots-2021"
+    ]
   },
   {
     "from": "openssl-family",
@@ -247,7 +313,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "OpenSSH uses libcrypto from the OpenSSL family for most algorithms."
+    "note": "OpenSSH uses libcrypto from the OpenSSL family for most algorithms.",
+    "sources": [
+      "debian-dsa1571-2008"
+    ]
   },
   {
     "from": "openssl-family",
@@ -257,7 +326,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "OpenSSH uses libcrypto from the OpenSSL family for most algorithms."
+    "note": "OpenSSH uses libcrypto from the OpenSSL family for most algorithms.",
+    "sources": [
+      "debian-dsa1571-2008"
+    ]
   },
   {
     "from": "openssl-family",
@@ -267,7 +339,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "OpenVPN and many appliances build on OpenSSL."
+    "note": "OpenVPN and many appliances build on OpenSSL.",
+    "sources": [
+      "debian-dsa1571-2008"
+    ]
   },
   {
     "from": "openssl-family",
@@ -277,7 +352,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "OpenVPN and many appliances build on OpenSSL."
+    "note": "OpenVPN and many appliances build on OpenSSL.",
+    "sources": [
+      "debian-dsa1571-2008"
+    ]
   },
   {
     "from": "platform-crypto",
@@ -287,7 +365,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "OS-native IPsec stacks use platform crypto."
+    "note": "OS-native IPsec stacks use platform crypto.",
+    "sources": []
   },
   {
     "from": "platform-crypto",
@@ -297,7 +376,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "OS-native IPsec stacks use platform crypto."
+    "note": "OS-native IPsec stacks use platform crypto.",
+    "sources": []
   },
   {
     "from": "gov-pki",
@@ -307,7 +387,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "IPsec VPNs authenticate with enterprise certificates."
+    "note": "IPsec VPNs authenticate with enterprise certificates.",
+    "sources": []
   },
   {
     "from": "openssl-family",
@@ -317,7 +398,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Mail servers sign DKIM and run S/MIME with OpenSSL."
+    "note": "Mail servers sign DKIM and run S/MIME with OpenSSL.",
+    "sources": []
   },
   {
     "from": "openssl-family",
@@ -327,7 +409,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Mail servers sign DKIM and run S/MIME with OpenSSL."
+    "note": "Mail servers sign DKIM and run S/MIME with OpenSSL.",
+    "sources": []
   },
   {
     "from": "gov-pki",
@@ -337,7 +420,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "S/MIME certificates come from enterprise and government CAs."
+    "note": "S/MIME certificates come from enterprise and government CAs.",
+    "sources": []
   },
   {
     "from": "code-signing",
@@ -347,7 +431,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Boot chains verify images against code-signing keys."
+    "note": "Boot chains verify images against code-signing keys.",
+    "sources": [
+      "microsoft-secure-boot-expiry-2026"
+    ]
   },
   {
     "from": "code-signing",
@@ -357,7 +444,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Update channels sign with code-signing keys."
+    "note": "Update channels sign with code-signing keys.",
+    "sources": [
+      "cabforum-code-signing-br",
+      "apple-code-signing"
+    ]
   },
   {
     "from": "platform-crypto",
@@ -367,7 +458,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Updates are verified by the platform's own signature checks."
+    "note": "Updates are verified by the platform's own signature checks.",
+    "sources": [
+      "cisa-ed-20-02-2020"
+    ]
   },
   {
     "from": "platform-crypto",
@@ -377,7 +471,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Bootloaders reuse platform verification code."
+    "note": "Bootloaders reuse platform verification code.",
+    "sources": []
   },
   {
     "from": "secure-elements",
@@ -387,7 +482,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Passkey and security-key private keys live in secure hardware."
+    "note": "Passkey and security-key private keys live in secure hardware.",
+    "sources": [
+      "ninjalab-eucleak-2024",
+      "yubico-ysa-2024-03"
+    ]
   },
   {
     "from": "platform-crypto",
@@ -397,7 +496,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Platform authenticators and token verifiers use platform crypto."
+    "note": "Platform authenticators and token verifiers use platform crypto.",
+    "sources": []
   },
   {
     "from": "hsm",
@@ -407,7 +507,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Identity providers keep token-signing keys in HSMs and KMS."
+    "note": "Identity providers keep token-signing keys in HSMs and KMS.",
+    "sources": []
   },
   {
     "from": "secure-elements",
@@ -417,7 +518,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Disk keys are sealed by TPMs and secure enclaves."
+    "note": "Disk keys are sealed by TPMs and secure enclaves.",
+    "sources": [
+      "microsoft-tpm-fundamentals",
+      "microsoft-bitlocker-configure"
+    ]
   },
   {
     "from": "platform-crypto",
@@ -427,7 +532,12 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "BitLocker, FileVault and Android encryption are platform crypto."
+    "note": "BitLocker, FileVault and Android encryption are platform crypto.",
+    "sources": [
+      "microsoft-bitlocker-configure",
+      "apple-filevault",
+      "cryptsetup-faq"
+    ]
   },
   {
     "from": "hsm",
@@ -437,7 +547,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Cloud storage keys are wrapped by KMS."
+    "note": "Cloud storage keys are wrapped by KMS.",
+    "sources": [
+      "aws-kms-cryptography"
+    ]
   },
   {
     "from": "secure-elements",
@@ -447,7 +560,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Card keys live in the chip."
+    "note": "Card keys live in the chip.",
+    "sources": [
+      "emvco-quantum-emv-chip-threat-2025"
+    ]
   },
   {
     "from": "secure-elements",
@@ -457,7 +573,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Card keys live in the chip."
+    "note": "Card keys live in the chip.",
+    "sources": [
+      "emvco-quantum-emv-chip-threat-2025"
+    ]
   },
   {
     "from": "hsm",
@@ -467,7 +586,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Issuers and acquirers process cryptograms and PINs in payment HSMs."
+    "note": "Issuers and acquirers process cryptograms and PINs in payment HSMs.",
+    "sources": [
+      "abi-payment-hsm-ranking-2025",
+      "fsisac-pqc-pci-use-cases-atm-pos-2025"
+    ]
   },
   {
     "from": "hsm",
@@ -477,7 +600,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Issuers and acquirers process cryptograms and PINs in payment HSMs."
+    "note": "Issuers and acquirers process cryptograms and PINs in payment HSMs.",
+    "sources": [
+      "abi-payment-hsm-ranking-2025",
+      "fsisac-pqc-pci-use-cases-atm-pos-2025"
+    ]
   },
   {
     "from": "gov-pki",
@@ -487,7 +614,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Document signers chain to each country's signing CA."
+    "note": "Document signers chain to each country's signing CA.",
+    "sources": [
+      "icao-doc9303-p12-2021"
+    ]
   },
   {
     "from": "secure-elements",
@@ -497,7 +627,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Passport and ID chips are secure elements."
+    "note": "Passport and ID chips are secure elements.",
+    "sources": [
+      "nemec-roca-2017",
+      "ria-cyber-assessment-2018"
+    ]
   },
   {
     "from": "secure-elements",
@@ -507,7 +641,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Passport and ID chips are secure elements."
+    "note": "Passport and ID chips are secure elements.",
+    "sources": [
+      "nemec-roca-2017",
+      "ria-cyber-assessment-2018"
+    ]
   },
   {
     "from": "hsm",
@@ -517,7 +655,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "National security keys are generated and held in certified hardware."
+    "note": "National security keys are generated and held in certified hardware.",
+    "sources": []
   },
   {
     "from": "hsm",
@@ -527,7 +666,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "National security keys are generated and held in certified hardware."
+    "note": "National security keys are generated and held in certified hardware.",
+    "sources": []
   },
   {
     "from": "gov-pki",
@@ -537,7 +677,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "V2X messages are signed with certificates from the vehicle PKI (SCMS)."
+    "note": "V2X messages are signed with certificates from the vehicle PKI (SCMS).",
+    "sources": [
+      "etsi-ts102941-v221"
+    ]
   },
   {
     "from": "openssl-family",
@@ -547,7 +690,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "OPC UA stacks and gateways often build on OpenSSL."
+    "note": "OPC UA stacks and gateways often build on OpenSSL.",
+    "sources": []
   },
   {
     "from": "openssl-family",
@@ -557,7 +701,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "OPC UA stacks and gateways often build on OpenSSL."
+    "note": "OPC UA stacks and gateways often build on OpenSSL.",
+    "sources": []
   },
   {
     "from": "secure-elements",
@@ -567,7 +712,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Subscriber keys live in the SIM or eSIM."
+    "note": "Subscriber keys live in the SIM or eSIM.",
+    "sources": [
+      "3gpp-ts33501-v19-7-2026",
+      "gsma-sgp22-v3-1-2023"
+    ]
   },
   {
     "from": "secure-elements",
@@ -577,7 +726,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Subscriber keys live in the SIM or eSIM."
+    "note": "Subscriber keys live in the SIM or eSIM.",
+    "sources": [
+      "3gpp-ts33501-v19-7-2026",
+      "gsma-sgp22-v3-1-2023"
+    ]
   },
   {
     "from": "hsm",
@@ -587,7 +740,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Operators keep subscriber master keys in HSMs."
+    "note": "Operators keep subscriber master keys in HSMs.",
+    "sources": []
   },
   {
     "from": "hsm",
@@ -597,7 +751,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Operators keep subscriber master keys in HSMs."
+    "note": "Operators keep subscriber master keys in HSMs.",
+    "sources": []
   },
   {
     "from": "hsm",
@@ -607,7 +762,10 @@
       "kind": "ref",
       "ref": "w-minor"
     },
-    "note": "Custodians hold keys in HSMs or MPC systems."
+    "note": "Custodians hold keys in HSMs or MPC systems.",
+    "sources": [
+      "fireblocks-bitforge-2023"
+    ]
   },
   {
     "from": "tls",
@@ -617,7 +775,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "HTTPS is TLS."
+    "note": "HTTPS is TLS.",
+    "sources": [
+      "helme-top1m-2026"
+    ]
   },
   {
     "from": "tls",
@@ -627,17 +788,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "HTTPS is TLS."
-  },
-  {
-    "from": "web-pki",
-    "to": "web",
-    "facet": "A",
-    "weight": {
-      "kind": "ref",
-      "ref": "w-major"
-    },
-    "note": "Browsers check every site's certificate against the Web PKI."
+    "note": "HTTPS is TLS.",
+    "sources": [
+      "helme-top1m-2026"
+    ]
   },
   {
     "from": "dns",
@@ -647,7 +801,6 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "A forged DNS answer sends users to the wrong server, stopped only where TLS still holds.",
     "lagMonths": {
       "kind": "assumption",
       "value": 0,
@@ -655,7 +808,9 @@
       "high": 1,
       "confidence": "low",
       "basis": "DNS spoofing is usable at once."
-    }
+    },
+    "note": "A forged DNS answer sends users to the wrong server, stopped only where TLS still holds.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -665,7 +820,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Every API call and tenant connection is TLS."
+    "note": "Every API call and tenant connection is TLS.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -675,7 +831,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Every API call and tenant connection is TLS."
+    "note": "Every API call and tenant connection is TLS.",
+    "sources": []
   },
   {
     "from": "passkeys",
@@ -685,7 +842,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Cloud consoles and APIs authenticate with signed tokens."
+    "note": "Cloud consoles and APIs authenticate with signed tokens.",
+    "sources": [
+      "csrb-storm-0558-report-2024",
+      "oidc-core"
+    ]
   },
   {
     "from": "storage-encryption",
@@ -695,7 +856,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Data at rest is encrypted under KMS-wrapped keys."
+    "note": "Data at rest is encrypted under KMS-wrapped keys.",
+    "sources": [
+      "aws-kms-cryptography"
+    ]
   },
   {
     "from": "ssh",
@@ -705,7 +869,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Machines are administered over SSH."
+    "note": "Machines are administered over SSH.",
+    "sources": []
   },
   {
     "from": "ssh",
@@ -715,7 +880,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Machines are administered over SSH."
+    "note": "Machines are administered over SSH.",
+    "sources": []
   },
   {
     "from": "hsm",
@@ -725,7 +891,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Cloud KMS and HSM services hold customers' keys."
+    "note": "Cloud KMS and HSM services hold customers' keys.",
+    "sources": [
+      "aws-kms-cryptography"
+    ]
   },
   {
     "from": "hsm",
@@ -735,7 +904,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Cloud KMS and HSM services hold customers' keys."
+    "note": "Cloud KMS and HSM services hold customers' keys.",
+    "sources": [
+      "aws-kms-cryptography"
+    ]
   },
   {
     "from": "update-signing",
@@ -745,7 +917,13 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Updates are trusted because they are signed."
+    "note": "Updates are trusted because they are signed.",
+    "sources": [
+      "debian-archive-signing-keys",
+      "android-apk-v2",
+      "apple-code-signing",
+      "mozilla-mar-format"
+    ]
   },
   {
     "from": "boot-signing",
@@ -755,7 +933,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "The boot chain decides what code runs first."
+    "note": "The boot chain decides what code runs first.",
+    "sources": [
+      "microsoft-secure-boot-expiry-2026"
+    ]
   },
   {
     "from": "tls",
@@ -765,7 +946,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Updates and packages are fetched over TLS."
+    "note": "Updates and packages are fetched over TLS.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -775,7 +957,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Updates and packages are fetched over TLS."
+    "note": "Updates and packages are fetched over TLS.",
+    "sources": []
   },
   {
     "from": "ssh",
@@ -785,7 +968,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Source code moves over SSH (Git)."
+    "note": "Source code moves over SSH (Git).",
+    "sources": []
   },
   {
     "from": "ssh",
@@ -795,7 +979,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Source code moves over SSH (Git)."
+    "note": "Source code moves over SSH (Git).",
+    "sources": []
   },
   {
     "from": "ssh",
@@ -805,7 +990,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Remote administration is mostly SSH."
+    "note": "Remote administration is mostly SSH.",
+    "sources": [
+      "haque-pqc-ssh-2026"
+    ]
   },
   {
     "from": "ssh",
@@ -815,7 +1003,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Remote administration is mostly SSH."
+    "note": "Remote administration is mostly SSH.",
+    "sources": [
+      "haque-pqc-ssh-2026"
+    ]
   },
   {
     "from": "vpn",
@@ -825,7 +1016,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Administrators reach internal systems through VPNs."
+    "note": "Administrators reach internal systems through VPNs.",
+    "sources": [
+      "cisa-ed-24-01-sd1-2024"
+    ]
   },
   {
     "from": "vpn",
@@ -835,17 +1029,32 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Administrators reach internal systems through VPNs."
+    "note": "Administrators reach internal systems through VPNs.",
+    "sources": [
+      "cisa-ed-24-01-sd1-2024"
+    ]
   },
   {
     "from": "dnssec",
     "to": "dns",
     "facet": "A",
     "weight": {
-      "kind": "ref",
-      "ref": "w-partial"
+      "kind": "assumption",
+      "value": 0.1,
+      "low": 0.03,
+      "high": 0.4,
+      "confidence": "low",
+      "basis": "Only lookups that a validating resolver checks against a signed zone depend on DNSSEC: 40% of users sit behind validating resolvers [#di-dnssec-validation-world-2026] and about 30 million domains are signed [#di-dnssec-signed-domains-2026], a minority of all names.",
+      "facts": [
+        "di-dnssec-validation-world-2026",
+        "di-dnssec-signed-domains-2026"
+      ]
     },
-    "note": "Only validating resolvers check DNSSEC; most lookups are not protected by it."
+    "note": "DNSSEC protects only lookups that a validating resolver checks against a signed zone; elsewhere answers carry no signature to forge.",
+    "sources": [
+      "apnic-dnssec-validation-2026",
+      "dnssec-tools-stats-2026"
+    ]
   },
   {
     "from": "tls",
@@ -855,7 +1064,8 @@
       "kind": "ref",
       "ref": "w-minor"
     },
-    "note": "Encrypted DNS (DoH, DoT) protects a share of lookups."
+    "note": "Encrypted DNS (DoH, DoT) protects a share of lookups.",
+    "sources": []
   },
   {
     "from": "email-crypto",
@@ -863,9 +1073,12 @@
     "facet": "C",
     "weight": {
       "kind": "ref",
-      "ref": "w-major"
+      "ref": "w-minor"
     },
-    "note": "DKIM authenticates senders; S/MIME and OpenPGP protect a minority of content."
+    "note": "End-to-end S/MIME and OpenPGP protect a minority of mail that no source opened here measures; transport TLS carries the rest.",
+    "sources": [
+      "heise-dkim-2025"
+    ]
   },
   {
     "from": "email-crypto",
@@ -875,7 +1088,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "DKIM authenticates senders; S/MIME and OpenPGP protect a minority of content."
+    "note": "DKIM authenticates senders; S/MIME and OpenPGP protect a minority of content.",
+    "sources": [
+      "heise-dkim-2025"
+    ]
   },
   {
     "from": "tls",
@@ -885,7 +1101,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Mail moves between servers and to clients over TLS."
+    "note": "Mail moves between servers and to clients over TLS.",
+    "sources": [
+      "uriports-mta-sts-2026",
+      "rfc8461"
+    ]
   },
   {
     "from": "tls",
@@ -893,9 +1113,13 @@
     "facet": "A",
     "weight": {
       "kind": "ref",
-      "ref": "w-major"
+      "ref": "w-partial"
     },
-    "note": "Mail moves between servers and to clients over TLS."
+    "note": "Server-to-server mail TLS is mostly opportunistic and unauthenticated: only 0.7% of the top million domains publish MTA-STS, so forged certificates matter mainly for client access to mailboxes.",
+    "sources": [
+      "uriports-mta-sts-2026",
+      "rfc8461"
+    ]
   },
   {
     "from": "vpn",
@@ -905,7 +1129,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Remote access and site links."
+    "note": "Remote access and site links.",
+    "sources": []
   },
   {
     "from": "vpn",
@@ -915,7 +1140,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Remote access and site links."
+    "note": "Remote access and site links.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -925,7 +1151,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Internal apps and SaaS."
+    "note": "Internal apps and SaaS.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -935,7 +1162,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Internal apps and SaaS."
+    "note": "Internal apps and SaaS.",
+    "sources": []
   },
   {
     "from": "passkeys",
@@ -945,7 +1173,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Single sign-on and device sign-in."
+    "note": "Single sign-on and device sign-in.",
+    "sources": []
   },
   {
     "from": "gov-pki",
@@ -955,7 +1184,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Device and user certificates from the corporate CA."
+    "note": "Device and user certificates from the corporate CA.",
+    "sources": []
   },
   {
     "from": "storage-encryption",
@@ -965,7 +1195,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Laptop and server disk encryption."
+    "note": "Laptop and server disk encryption.",
+    "sources": []
   },
   {
     "from": "emv",
@@ -973,9 +1204,13 @@
     "facet": "C",
     "weight": {
       "kind": "ref",
-      "ref": "w-core"
+      "ref": "w-partial"
     },
-    "note": "Card-present payments are EMV."
+    "note": "Chip authentication needs no long-term secrecy, so EMVCo holds harvest-now-decrypt-later does not apply; confidentiality exposure is PIN blocks and key loading rather than recorded transactions.",
+    "sources": [
+      "emvco-quantum-emv-chip-threat-2025",
+      "emvco-newsletter-q2-2026"
+    ]
   },
   {
     "from": "emv",
@@ -985,7 +1220,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Card-present payments are EMV."
+    "note": "Card-present payments are EMV.",
+    "sources": [
+      "emvco-quantum-emv-chip-threat-2025",
+      "emvco-newsletter-q2-2026"
+    ]
   },
   {
     "from": "tls",
@@ -995,7 +1234,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Online card payments and network links run over TLS."
+    "note": "Online card payments and network links run over TLS.",
+    "sources": [
+      "emvco-quantum-emv-chip-threat-2025"
+    ]
   },
   {
     "from": "tls",
@@ -1005,7 +1247,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Online card payments and network links run over TLS."
+    "note": "Online card payments and network links run over TLS.",
+    "sources": [
+      "emvco-quantum-emv-chip-threat-2025"
+    ]
   },
   {
     "from": "hsm",
@@ -1015,7 +1260,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Payment HSMs process every PIN and cryptogram."
+    "note": "Payment HSMs process every PIN and cryptogram.",
+    "sources": [
+      "abi-payment-hsm-ranking-2025"
+    ]
   },
   {
     "from": "hsm",
@@ -1025,7 +1273,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Payment HSMs process every PIN and cryptogram."
+    "note": "Payment HSMs process every PIN and cryptogram.",
+    "sources": [
+      "abi-payment-hsm-ranking-2025"
+    ]
   },
   {
     "from": "tls",
@@ -1035,7 +1286,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Message transport between banks and networks."
+    "note": "Message transport between banks and networks.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -1045,7 +1297,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Message transport between banks and networks."
+    "note": "Message transport between banks and networks.",
+    "sources": []
   },
   {
     "from": "hsm",
@@ -1055,7 +1308,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Payment messages are signed with HSM-held keys."
+    "note": "Payment messages are signed with HSM-held keys.",
+    "sources": [
+      "bis-project-leap-phase2-2025"
+    ]
   },
   {
     "from": "gov-pki",
@@ -1065,7 +1321,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Network PKIs authenticate member institutions."
+    "note": "Network PKIs authenticate member institutions.",
+    "sources": []
   },
   {
     "from": "vpn",
@@ -1075,7 +1332,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Private network links between members."
+    "note": "Private network links between members.",
+    "sources": [
+      "bis-project-leap-phase2-2025"
+    ]
   },
   {
     "from": "tls",
@@ -1085,7 +1345,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Banking apps and websites are HTTPS."
+    "note": "Banking apps and websites are HTTPS.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -1095,7 +1356,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Banking apps and websites are HTTPS."
+    "note": "Banking apps and websites are HTTPS.",
+    "sources": []
   },
   {
     "from": "passkeys",
@@ -1105,7 +1367,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Customer authentication increasingly uses passkeys and signed tokens."
+    "note": "Customer authentication increasingly uses passkeys and signed tokens.",
+    "sources": []
   },
   {
     "from": "chain-signatures",
@@ -1115,7 +1378,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Every bitcoin is controlled by a signature key."
+    "note": "Every bitcoin is controlled by a signature key.",
+    "sources": [
+      "chaincode-milton-shikhelman-2025"
+    ]
   },
   {
     "from": "chain-hashing",
@@ -1125,7 +1391,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Proof of work and transaction ids are SHA-256."
+    "note": "Proof of work and transaction ids are SHA-256.",
+    "sources": [
+      "chaincode-milton-shikhelman-2025"
+    ]
   },
   {
     "from": "chain-signatures",
@@ -1135,7 +1404,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Every account is controlled by a signature key."
+    "note": "Every account is controlled by a signature key.",
+    "sources": [
+      "babbush-ecc-cryptocurrency-whitepaper-2026",
+      "buterin-quantum-emergency-2024"
+    ]
   },
   {
     "from": "chain-signatures",
@@ -1145,7 +1418,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Custodians move coins by signing."
+    "note": "Custodians move coins by signing.",
+    "sources": [
+      "glassnode-quantum-exposed-supply-2026"
+    ]
   },
   {
     "from": "hsm",
@@ -1155,7 +1431,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Cold storage keys live in HSMs or MPC systems."
+    "note": "Cold storage keys live in HSMs or MPC systems.",
+    "sources": [
+      "fireblocks-bitforge-2023"
+    ]
   },
   {
     "from": "tls",
@@ -1165,7 +1444,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Exchange APIs and customer sessions."
+    "note": "Exchange APIs and customer sessions.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -1175,7 +1455,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Exchange APIs and customer sessions."
+    "note": "Exchange APIs and customer sessions.",
+    "sources": []
   },
   {
     "from": "emrtd",
@@ -1185,7 +1466,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Passports and eIDs are the chip protocol."
+    "note": "Passports and eIDs are the chip protocol.",
+    "sources": [
+      "icao-doc9303-p12-2021",
+      "icao-epassport-basics"
+    ]
   },
   {
     "from": "emrtd",
@@ -1195,7 +1480,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Passports and eIDs are the chip protocol."
+    "note": "Passports and eIDs are the chip protocol.",
+    "sources": [
+      "icao-doc9303-p12-2021",
+      "icao-epassport-basics"
+    ]
   },
   {
     "from": "tls",
@@ -1205,7 +1494,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Online services are HTTPS."
+    "note": "Online services are HTTPS.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -1215,7 +1505,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Online services are HTTPS."
+    "note": "Online services are HTTPS.",
+    "sources": []
   },
   {
     "from": "emrtd",
@@ -1225,7 +1516,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "National eID cards and wallets sign people in."
+    "note": "National eID cards and wallets sign people in.",
+    "sources": [
+      "ria-roca-eid-lessons-pdf-2018"
+    ]
   },
   {
     "from": "gov-pki",
@@ -1235,7 +1529,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Government services trust national certificate hierarchies."
+    "note": "Government services trust national certificate hierarchies.",
+    "sources": [
+      "foxit-black-tulip-final-2012",
+      "mozilla-diginotar-removal-followup-2011"
+    ]
   },
   {
     "from": "national-security-crypto",
@@ -1245,7 +1543,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Classified links use approved algorithms."
+    "note": "Classified links use approved algorithms.",
+    "sources": [
+      "nsa-cnsa-2-faq-2024",
+      "nsa-cnsa2-csa-2022"
+    ]
   },
   {
     "from": "national-security-crypto",
@@ -1255,7 +1557,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Classified links use approved algorithms."
+    "note": "Classified links use approved algorithms.",
+    "sources": [
+      "nsa-cnsa-2-faq-2024",
+      "nsa-cnsa2-csa-2022"
+    ]
   },
   {
     "from": "vpn",
@@ -1265,7 +1571,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Sensitive but unclassified networks use commercial VPNs."
+    "note": "Sensitive but unclassified networks use commercial VPNs.",
+    "sources": []
   },
   {
     "from": "vpn",
@@ -1275,7 +1582,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Sensitive but unclassified networks use commercial VPNs."
+    "note": "Sensitive but unclassified networks use commercial VPNs.",
+    "sources": []
   },
   {
     "from": "ics-protocols",
@@ -1283,9 +1591,15 @@
     "facet": "A",
     "weight": {
       "kind": "ref",
-      "ref": "w-major"
+      "ref": "w-partial"
     },
-    "note": "Authenticated control traffic, where any exists."
+    "note": "DNP3, Modbus and Profibus as commonly deployed have little or no security and many legacy OT systems cannot encrypt, so only the authenticated share of control traffic depends on these signatures.",
+    "sources": [
+      "nist-sp800-82r3",
+      "nistir-7628r1",
+      "opcua-part2-2025",
+      "modbus-tcp-security-2021"
+    ]
   },
   {
     "from": "vpn",
@@ -1295,7 +1609,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Utilities connect sites over VPNs."
+    "note": "Utilities connect sites over VPNs.",
+    "sources": []
   },
   {
     "from": "vpn",
@@ -1305,7 +1620,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Utilities connect sites over VPNs."
+    "note": "Utilities connect sites over VPNs.",
+    "sources": []
   },
   {
     "from": "boot-signing",
@@ -1315,7 +1631,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Signed controller firmware."
+    "note": "Signed controller firmware.",
+    "sources": []
   },
   {
     "from": "boot-signing",
@@ -1325,7 +1642,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Device firmware signing."
+    "note": "Device firmware signing.",
+    "sources": [
+      "espressif-sbv2",
+      "nxp-an4581"
+    ]
   },
   {
     "from": "tls",
@@ -1335,7 +1656,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Device-to-cloud links."
+    "note": "Device-to-cloud links.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -1345,7 +1667,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Device-to-cloud links."
+    "note": "Device-to-cloud links.",
+    "sources": []
   },
   {
     "from": "secure-elements",
@@ -1355,7 +1678,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Device identity in secure chips."
+    "note": "Device identity in secure chips.",
+    "sources": []
   },
   {
     "from": "secure-elements",
@@ -1365,7 +1689,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Device identity in secure chips."
+    "note": "Device identity in secure chips.",
+    "sources": []
   },
   {
     "from": "gnss-space",
@@ -1375,7 +1700,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Command links and signal authentication."
+    "note": "Command links and signal authentication.",
+    "sources": [
+      "gsc-osnma-sis-icd",
+      "ccsds-355x0b2"
+    ]
   },
   {
     "from": "gnss-space",
@@ -1385,7 +1714,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Command links and signal authentication."
+    "note": "Command links and signal authentication.",
+    "sources": [
+      "gsc-osnma-sis-icd",
+      "ccsds-355x0b2"
+    ]
   },
   {
     "from": "v2x",
@@ -1395,7 +1728,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Signed safety messages and firmware."
+    "note": "Signed safety messages and firmware.",
+    "sources": [
+      "etsi-ts103097-v211",
+      "etsi-ts102941-v221"
+    ]
   },
   {
     "from": "boot-signing",
@@ -1405,7 +1742,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "ECU secure boot."
+    "note": "ECU secure boot.",
+    "sources": []
   },
   {
     "from": "cellular",
@@ -1415,7 +1753,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Telematics connections."
+    "note": "Telematics connections.",
+    "sources": []
   },
   {
     "from": "cellular",
@@ -1425,7 +1764,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Telematics connections."
+    "note": "Telematics connections.",
+    "sources": []
   },
   {
     "from": "cellular",
@@ -1435,7 +1775,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Subscriber authentication and radio encryption."
+    "note": "Subscriber authentication and radio encryption.",
+    "sources": [
+      "3gpp-ts33501-v19-7-2026",
+      "gsma-pq03-2024"
+    ]
   },
   {
     "from": "cellular",
@@ -1445,7 +1789,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Subscriber authentication and radio encryption."
+    "note": "Subscriber authentication and radio encryption.",
+    "sources": [
+      "3gpp-ts33501-v19-7-2026",
+      "gsma-pq03-2024"
+    ]
   },
   {
     "from": "vpn",
@@ -1455,7 +1803,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "IPsec protects backhaul and core links."
+    "note": "IPsec protects backhaul and core links.",
+    "sources": [
+      "gsma-pq06-2026"
+    ]
   },
   {
     "from": "vpn",
@@ -1465,7 +1816,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "IPsec protects backhaul and core links."
+    "note": "IPsec protects backhaul and core links.",
+    "sources": [
+      "gsma-pq06-2026"
+    ]
   },
   {
     "from": "tls",
@@ -1475,7 +1829,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Health portals and records exchange."
+    "note": "Health portals and records exchange.",
+    "sources": [
+      "hhs-breach-guidance-2009",
+      "hhs-hipaa-nprm-2025"
+    ]
   },
   {
     "from": "tls",
@@ -1485,7 +1843,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Health portals and records exchange."
+    "note": "Health portals and records exchange.",
+    "sources": [
+      "hhs-breach-guidance-2009",
+      "hhs-hipaa-nprm-2025"
+    ]
   },
   {
     "from": "storage-encryption",
@@ -1495,7 +1857,11 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Records at rest."
+    "note": "Records at rest.",
+    "sources": [
+      "hhs-breach-guidance-2009",
+      "hhs-hipaa-nprm-2025"
+    ]
   },
   {
     "from": "boot-signing",
@@ -1505,7 +1871,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Medical device firmware."
+    "note": "Medical device firmware.",
+    "sources": []
   },
   {
     "from": "e2ee-messaging",
@@ -1515,7 +1882,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "End-to-end encryption is the product."
+    "note": "End-to-end encryption is the product.",
+    "sources": [
+      "whatsapp-encryption-overview-2026",
+      "signal-pqxdh-2023"
+    ]
   },
   {
     "from": "e2ee-messaging",
@@ -1525,7 +1896,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "End-to-end encryption is the product."
+    "note": "End-to-end encryption is the product.",
+    "sources": [
+      "whatsapp-encryption-overview-2026",
+      "signal-pqxdh-2023"
+    ]
   },
   {
     "from": "tls",
@@ -1535,7 +1910,8 @@
       "kind": "ref",
       "ref": "w-minor"
     },
-    "note": "Transport to servers."
+    "note": "Transport to servers.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -1545,7 +1921,8 @@
       "kind": "ref",
       "ref": "w-minor"
     },
-    "note": "Transport to servers."
+    "note": "Transport to servers.",
+    "sources": []
   },
   {
     "from": "boot-signing",
@@ -1555,7 +1932,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Phones and laptops boot only signed code."
+    "note": "Phones and laptops boot only signed code.",
+    "sources": [
+      "microsoft-secure-boot-expiry-2026"
+    ]
   },
   {
     "from": "update-signing",
@@ -1565,7 +1945,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Apps and OS updates."
+    "note": "Apps and OS updates.",
+    "sources": [
+      "apple-code-signing"
+    ]
   },
   {
     "from": "storage-encryption",
@@ -1575,7 +1958,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Device encryption."
+    "note": "Device encryption.",
+    "sources": [
+      "microsoft-bitlocker-configure",
+      "apple-filevault"
+    ]
   },
   {
     "from": "passkeys",
@@ -1585,7 +1972,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Device sign-in and passkeys."
+    "note": "Device sign-in and passkeys.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -1595,7 +1983,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Sign-in pages and sessions are HTTPS."
+    "note": "Sign-in pages and sessions are HTTPS.",
+    "sources": []
   },
   {
     "from": "tls",
@@ -1605,7 +1994,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Sign-in pages and sessions are HTTPS."
+    "note": "Sign-in pages and sessions are HTTPS.",
+    "sources": []
   },
   {
     "from": "passkeys",
@@ -1615,7 +2005,12 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Federated sign-in and passkeys."
+    "note": "Federated sign-in and passkeys.",
+    "sources": [
+      "csrb-storm-0558-report-2024",
+      "oidc-core",
+      "fido-7-billion-2026"
+    ]
   },
   {
     "from": "email",
@@ -1625,7 +2020,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Email is the recovery channel for most accounts."
+    "note": "Email is the recovery channel for most accounts.",
+    "sources": []
   },
   {
     "from": "card-payments",
@@ -1635,7 +2031,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Card revenue and fraud liability."
+    "note": "Card revenue and fraud liability.",
+    "sources": []
   },
   {
     "from": "card-payments",
@@ -1645,7 +2042,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Card revenue and fraud liability."
+    "note": "Card revenue and fraud liability.",
+    "sources": []
   },
   {
     "from": "interbank",
@@ -1655,7 +2053,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Settlement between institutions."
+    "note": "Settlement between institutions.",
+    "sources": [
+      "hudson-prosperity-at-risk-2023",
+      "bis-project-leap-phase2-2025"
+    ]
   },
   {
     "from": "interbank",
@@ -1665,7 +2067,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Settlement between institutions."
+    "note": "Settlement between institutions.",
+    "sources": [
+      "hudson-prosperity-at-risk-2023",
+      "bis-project-leap-phase2-2025"
+    ]
   },
   {
     "from": "online-banking",
@@ -1675,7 +2081,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Retail customer access."
+    "note": "Retail customer access.",
+    "sources": []
   },
   {
     "from": "online-banking",
@@ -1685,7 +2092,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Retail customer access."
+    "note": "Retail customer access.",
+    "sources": []
   },
   {
     "from": "cloud",
@@ -1695,7 +2103,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Banks increasingly run on cloud."
+    "note": "Banks increasingly run on cloud.",
+    "sources": []
   },
   {
     "from": "cloud",
@@ -1705,7 +2114,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Banks increasingly run on cloud."
+    "note": "Banks increasingly run on cloud.",
+    "sources": []
   },
   {
     "from": "enterprise-it",
@@ -1715,7 +2125,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Internal operations."
+    "note": "Internal operations.",
+    "sources": []
   },
   {
     "from": "enterprise-it",
@@ -1725,27 +2136,41 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Internal operations."
+    "note": "Internal operations.",
+    "sources": []
   },
   {
     "from": "bitcoin",
     "to": "digital-assets",
     "facet": "A",
     "weight": {
-      "kind": "ref",
-      "ref": "w-major"
+      "kind": "record",
+      "value": 0.578,
+      "fact": "a-btc-dominance"
     },
-    "note": "The largest asset by value."
+    "note": "Bitcoin was 57.8% of crypto market value on 1 December 2026.",
+    "sources": []
   },
   {
     "from": "smart-chains",
     "to": "digital-assets",
     "facet": "A",
     "weight": {
-      "kind": "ref",
-      "ref": "w-major"
+      "kind": "assumption",
+      "value": 0.42,
+      "low": 0.3,
+      "high": 0.45,
+      "confidence": "medium",
+      "basis": "Assets other than bitcoin were about 42% of crypto market value [#a-btc-dominance]; the low end leaves out USDT and USDC (about 11% [#a-mcap-tether][#a-mcap-usd-coin]), whose issuers can freeze and reissue tokens [#a-usdt-usdc-admin].",
+      "facts": [
+        "a-btc-dominance",
+        "a-mcap-tether",
+        "a-mcap-usd-coin",
+        "a-usdt-usdc-admin"
+      ]
     },
-    "note": "Ethereum, stablecoins and DeFi."
+    "note": "Ethereum, stablecoins and the other smart-contract chains hold the rest of crypto market value.",
+    "sources": []
   },
   {
     "from": "custody",
@@ -1753,9 +2178,10 @@
     "facet": "A",
     "weight": {
       "kind": "ref",
-      "ref": "w-major"
+      "ref": "w-partial"
     },
-    "note": "Where most holders keep their assets."
+    "note": "Custodians' own signing adds exposure beyond the chains: exchange-related exposed balances are 1.63 million BTC, 8.1% of issued supply, and pipelines like Bybit's fail without any break.",
+    "sources": []
   },
   {
     "from": "id-documents",
@@ -1765,7 +2191,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Borders and legal identity."
+    "note": "Borders and legal identity.",
+    "sources": [
+      "ria-roca-eid-lessons-pdf-2018"
+    ]
   },
   {
     "from": "id-documents",
@@ -1775,7 +2204,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Borders and legal identity."
+    "note": "Borders and legal identity.",
+    "sources": [
+      "ria-roca-eid-lessons-pdf-2018"
+    ]
   },
   {
     "from": "e-government",
@@ -1785,7 +2217,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Citizen services."
+    "note": "Citizen services.",
+    "sources": [
+      "ria-roca-eid-lessons-pdf-2018"
+    ]
   },
   {
     "from": "e-government",
@@ -1795,7 +2230,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Citizen services."
+    "note": "Citizen services.",
+    "sources": [
+      "ria-roca-eid-lessons-pdf-2018"
+    ]
   },
   {
     "from": "enterprise-it",
@@ -1805,7 +2243,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Agencies run on ordinary IT."
+    "note": "Agencies run on ordinary IT.",
+    "sources": []
   },
   {
     "from": "enterprise-it",
@@ -1815,7 +2254,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Agencies run on ordinary IT."
+    "note": "Agencies run on ordinary IT.",
+    "sources": []
   },
   {
     "from": "email",
@@ -1825,7 +2265,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Official correspondence."
+    "note": "Official correspondence.",
+    "sources": [
+      "csrb-storm-0558-report-2024"
+    ]
   },
   {
     "from": "email",
@@ -1835,7 +2278,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Official correspondence."
+    "note": "Official correspondence.",
+    "sources": [
+      "csrb-storm-0558-report-2024"
+    ]
   },
   {
     "from": "classified-comms",
@@ -1845,7 +2291,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Command and intelligence."
+    "note": "Command and intelligence.",
+    "sources": [
+      "nsa-cnsa-2-faq-2024"
+    ]
   },
   {
     "from": "classified-comms",
@@ -1855,7 +2304,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Command and intelligence."
+    "note": "Command and intelligence.",
+    "sources": [
+      "nsa-cnsa-2-faq-2024"
+    ]
   },
   {
     "from": "satellites",
@@ -1865,7 +2317,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Communications, navigation and reconnaissance."
+    "note": "Communications, navigation and reconnaissance.",
+    "sources": []
   },
   {
     "from": "satellites",
@@ -1875,7 +2328,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Communications, navigation and reconnaissance."
+    "note": "Communications, navigation and reconnaissance.",
+    "sources": []
   },
   {
     "from": "enterprise-it",
@@ -1885,7 +2339,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Contractors and unclassified networks."
+    "note": "Contractors and unclassified networks.",
+    "sources": []
   },
   {
     "from": "enterprise-it",
@@ -1895,7 +2350,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Contractors and unclassified networks."
+    "note": "Contractors and unclassified networks.",
+    "sources": []
   },
   {
     "from": "cloud",
@@ -1905,7 +2361,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "The providers' own business."
+    "note": "The providers' own business.",
+    "sources": []
   },
   {
     "from": "cloud",
@@ -1915,7 +2372,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "The providers' own business."
+    "note": "The providers' own business.",
+    "sources": []
   },
   {
     "from": "software-supply",
@@ -1925,7 +2383,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Shipping software is the business."
+    "note": "Shipping software is the business.",
+    "sources": []
   },
   {
     "from": "web",
@@ -1935,7 +2394,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Online platforms."
+    "note": "Online platforms.",
+    "sources": []
   },
   {
     "from": "web",
@@ -1945,7 +2405,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Online platforms."
+    "note": "Online platforms.",
+    "sources": []
   },
   {
     "from": "remote-admin",
@@ -1955,7 +2416,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Operations."
+    "note": "Operations.",
+    "sources": []
   },
   {
     "from": "remote-admin",
@@ -1965,7 +2427,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Operations."
+    "note": "Operations.",
+    "sources": []
   },
   {
     "from": "mobile-networks",
@@ -1975,7 +2438,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "The operators' networks."
+    "note": "The operators' networks.",
+    "sources": []
   },
   {
     "from": "mobile-networks",
@@ -1985,7 +2449,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "The operators' networks."
+    "note": "The operators' networks.",
+    "sources": []
   },
   {
     "from": "dns",
@@ -1995,7 +2460,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Operators run resolvers."
+    "note": "Operators run resolvers.",
+    "sources": []
   },
   {
     "from": "satellites",
@@ -2005,7 +2471,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Satellite links and network timing."
+    "note": "Satellite links and network timing.",
+    "sources": []
   },
   {
     "from": "satellites",
@@ -2015,7 +2482,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Satellite links and network timing."
+    "note": "Satellite links and network timing.",
+    "sources": []
   },
   {
     "from": "grid-ics",
@@ -2025,7 +2493,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Control of generation and distribution."
+    "note": "Control of generation and distribution.",
+    "sources": [
+      "cisa-insight-pqc-ci-2022"
+    ]
   },
   {
     "from": "grid-ics",
@@ -2035,7 +2506,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Control of generation and distribution."
+    "note": "Control of generation and distribution.",
+    "sources": [
+      "cisa-insight-pqc-ci-2022"
+    ]
   },
   {
     "from": "iot",
@@ -2045,7 +2519,11 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Smart meters and field devices."
+    "note": "Smart meters and field devices.",
+    "sources": [
+      "desnz-smart-meters-q3-2026",
+      "bsi-tr03116-3"
+    ]
   },
   {
     "from": "satellites",
@@ -2055,7 +2533,8 @@
       "kind": "ref",
       "ref": "w-minor"
     },
-    "note": "GNSS timing for grid synchronization."
+    "note": "GNSS timing for grid synchronization.",
+    "sources": []
   },
   {
     "from": "vehicles",
@@ -2065,7 +2544,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Vehicles and signalling."
+    "note": "Vehicles and signalling.",
+    "sources": []
   },
   {
     "from": "vehicles",
@@ -2075,7 +2555,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Vehicles and signalling."
+    "note": "Vehicles and signalling.",
+    "sources": []
   },
   {
     "from": "satellites",
@@ -2083,9 +2564,10 @@
     "facet": "A",
     "weight": {
       "kind": "ref",
-      "ref": "w-major"
+      "ref": "w-partial"
     },
-    "note": "Navigation."
+    "note": "ADS-B and AIS have no authentication and civil GPS authentication is not yet operational, so transport's cryptographic dependence on space is mainly Galileo OSNMA (tachographs) and satellite links.",
+    "sources": []
   },
   {
     "from": "grid-ics",
@@ -2095,7 +2577,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Rail and port control systems."
+    "note": "Rail and port control systems.",
+    "sources": [
+      "cisa-insight-pqc-ci-2022"
+    ]
   },
   {
     "from": "grid-ics",
@@ -2105,7 +2590,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Factory control."
+    "note": "Factory control.",
+    "sources": [
+      "cisa-insight-pqc-ci-2022"
+    ]
   },
   {
     "from": "iot",
@@ -2115,7 +2603,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Sensors and robots."
+    "note": "Sensors and robots.",
+    "sources": []
   },
   {
     "from": "iot",
@@ -2125,7 +2614,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Sensors and robots."
+    "note": "Sensors and robots.",
+    "sources": []
   },
   {
     "from": "software-supply",
@@ -2135,7 +2625,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Industrial software updates."
+    "note": "Industrial software updates.",
+    "sources": []
   },
   {
     "from": "health-it",
@@ -2145,7 +2636,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Records and devices."
+    "note": "Records and devices.",
+    "sources": [
+      "nao-wannacry-2018"
+    ]
   },
   {
     "from": "health-it",
@@ -2155,7 +2649,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Records and devices."
+    "note": "Records and devices.",
+    "sources": [
+      "nao-wannacry-2018"
+    ]
   },
   {
     "from": "enterprise-it",
@@ -2165,7 +2662,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Hospital IT."
+    "note": "Hospital IT.",
+    "sources": [
+      "nao-wannacry-2018"
+    ]
   },
   {
     "from": "enterprise-it",
@@ -2175,7 +2675,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Hospital IT."
+    "note": "Hospital IT.",
+    "sources": [
+      "nao-wannacry-2018"
+    ]
   },
   {
     "from": "messaging",
@@ -2185,7 +2688,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Private conversations."
+    "note": "Private conversations.",
+    "sources": []
   },
   {
     "from": "messaging",
@@ -2195,7 +2699,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Private conversations."
+    "note": "Private conversations.",
+    "sources": []
   },
   {
     "from": "personal-devices",
@@ -2205,7 +2710,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Phones and computers."
+    "note": "Phones and computers.",
+    "sources": []
   },
   {
     "from": "personal-devices",
@@ -2215,7 +2721,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Phones and computers."
+    "note": "Phones and computers.",
+    "sources": []
   },
   {
     "from": "accounts",
@@ -2225,7 +2732,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Online life."
+    "note": "Online life.",
+    "sources": []
   },
   {
     "from": "accounts",
@@ -2235,7 +2743,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Online life."
+    "note": "Online life.",
+    "sources": []
   },
   {
     "from": "online-banking",
@@ -2245,7 +2754,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Personal finances."
+    "note": "Personal finances.",
+    "sources": []
   },
   {
     "from": "online-banking",
@@ -2255,7 +2765,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Personal finances."
+    "note": "Personal finances.",
+    "sources": []
   },
   {
     "from": "iot",
@@ -2265,7 +2776,8 @@
       "kind": "ref",
       "ref": "w-minor"
     },
-    "note": "Home devices."
+    "note": "Home devices.",
+    "sources": []
   },
   {
     "from": "iot",
@@ -2275,7 +2787,8 @@
       "kind": "ref",
       "ref": "w-minor"
     },
-    "note": "Home devices."
+    "note": "Home devices.",
+    "sources": []
   },
   {
     "from": "messaging",
@@ -2285,7 +2798,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Source and activist communication."
+    "note": "Source and activist communication.",
+    "sources": [
+      "signal-pqxdh-2023"
+    ]
   },
   {
     "from": "messaging",
@@ -2295,7 +2811,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Source and activist communication."
+    "note": "Source and activist communication.",
+    "sources": [
+      "signal-pqxdh-2023"
+    ]
   },
   {
     "from": "email",
@@ -2305,7 +2824,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Correspondence and archives."
+    "note": "Correspondence and archives.",
+    "sources": []
   },
   {
     "from": "email",
@@ -2315,7 +2835,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Correspondence and archives."
+    "note": "Correspondence and archives.",
+    "sources": []
   },
   {
     "from": "personal-devices",
@@ -2325,7 +2846,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Notes, files and contacts."
+    "note": "Notes, files and contacts.",
+    "sources": []
   },
   {
     "from": "personal-devices",
@@ -2335,7 +2857,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Notes, files and contacts."
+    "note": "Notes, files and contacts.",
+    "sources": []
   },
   {
     "from": "households",
@@ -2345,7 +2868,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Private life is lived on these systems."
+    "note": "Private life is lived on these systems.",
+    "sources": []
   },
   {
     "from": "households",
@@ -2355,7 +2879,8 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Private life is lived on these systems."
+    "note": "Private life is lived on these systems.",
+    "sources": []
   },
   {
     "from": "civil-society",
@@ -2365,7 +2890,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Free press and association."
+    "note": "Free press and association.",
+    "sources": []
   },
   {
     "from": "civil-society",
@@ -2375,7 +2901,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Free press and association."
+    "note": "Free press and association.",
+    "sources": []
   },
   {
     "from": "telecom",
@@ -2385,7 +2912,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Calls and texts."
+    "note": "Calls and texts.",
+    "sources": []
   },
   {
     "from": "financial-sector",
@@ -2393,9 +2921,13 @@
     "facet": "C",
     "weight": {
       "kind": "ref",
-      "ref": "w-core"
+      "ref": "w-partial"
     },
-    "note": "The banking system."
+    "note": "Money rests on payments being genuine and final; confidentiality losses in finance hurt, but EMVCo holds recorded chip payments yield nothing reusable.",
+    "sources": [
+      "bis-project-leap-2023",
+      "hudson-prosperity-at-risk-2023"
+    ]
   },
   {
     "from": "financial-sector",
@@ -2405,7 +2937,11 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "The banking system."
+    "note": "The banking system.",
+    "sources": [
+      "bis-project-leap-2023",
+      "hudson-prosperity-at-risk-2023"
+    ]
   },
   {
     "from": "digital-assets",
@@ -2415,7 +2951,8 @@
       "kind": "ref",
       "ref": "w-minor"
     },
-    "note": "A growing share of savings for some."
+    "note": "A growing share of savings for some.",
+    "sources": []
   },
   {
     "from": "tech-sector",
@@ -2423,9 +2960,10 @@
     "facet": "A",
     "weight": {
       "kind": "ref",
-      "ref": "w-core"
+      "ref": "w-partial"
     },
-    "note": "Software vendors and their update channels."
+    "note": "Software trust reaches society through the supply chain itself, now a direct edge; the sector's own platforms add only part of the exposure.",
+    "sources": []
   },
   {
     "from": "government",
@@ -2433,9 +2971,10 @@
     "facet": "C",
     "weight": {
       "kind": "ref",
-      "ref": "w-core"
+      "ref": "w-major"
     },
-    "note": "Identity documents and registries."
+    "note": "Population registers and document data are held by government; a confidentiality break exposes much but not all of what identity rests on.",
+    "sources": []
   },
   {
     "from": "government",
@@ -2443,9 +2982,10 @@
     "facet": "A",
     "weight": {
       "kind": "ref",
-      "ref": "w-core"
+      "ref": "w-partial"
     },
-    "note": "Identity documents and registries."
+    "note": "Identity documents and eIDs now reach identity directly; government's other systems add part of the authenticity exposure.",
+    "sources": []
   },
   {
     "from": "financial-sector",
@@ -2455,7 +2995,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Banks verify identity."
+    "note": "Banks verify identity.",
+    "sources": []
   },
   {
     "from": "energy",
@@ -2465,7 +3006,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Power and water."
+    "note": "Power and water.",
+    "sources": []
   },
   {
     "from": "transport",
@@ -2475,17 +3017,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Vehicles and signalling."
-  },
-  {
-    "from": "health",
-    "to": "safety",
-    "facet": "C",
-    "weight": {
-      "kind": "ref",
-      "ref": "w-major"
-    },
-    "note": "Patient safety."
+    "note": "Vehicles and signalling.",
+    "sources": []
   },
   {
     "from": "health",
@@ -2495,7 +3028,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Patient safety."
+    "note": "Patient safety.",
+    "sources": []
   },
   {
     "from": "manufacturing",
@@ -2505,7 +3039,8 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Industrial accidents."
+    "note": "Industrial accidents.",
+    "sources": []
   },
   {
     "from": "defense",
@@ -2515,7 +3050,10 @@
       "kind": "ref",
       "ref": "w-core"
     },
-    "note": "Classified archives."
+    "note": "Classified archives.",
+    "sources": [
+      "us-eo13526-2009"
+    ]
   },
   {
     "from": "government",
@@ -2525,7 +3063,8 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Diplomatic and administrative records."
+    "note": "Diplomatic and administrative records.",
+    "sources": []
   },
   {
     "from": "health",
@@ -2535,7 +3074,10 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Medical histories."
+    "note": "Medical histories.",
+    "sources": [
+      "cisa-insight-pqc-ci-2022"
+    ]
   },
   {
     "from": "civil-society",
@@ -2545,7 +3087,10 @@
       "kind": "ref",
       "ref": "w-major"
     },
-    "note": "Sources and private correspondence."
+    "note": "Sources and private correspondence.",
+    "sources": [
+      "enisa-black-tulip-2011"
+    ]
   },
   {
     "from": "households",
@@ -2555,6 +3100,242 @@
       "kind": "ref",
       "ref": "w-partial"
     },
-    "note": "Private lives."
+    "note": "Private lives.",
+    "sources": []
+  },
+  {
+    "from": "tls",
+    "to": "web",
+    "facet": "A",
+    "as": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Forged certificates let an interceptor read the sessions it relays: DigiNotar's were used to eavesdrop on web browsing in Iran, and TURKTRUST and CNNIC intermediates ended up in interception proxies.",
+    "sources": [
+      "enisa-black-tulip-2011",
+      "foxit-black-tulip-final-2012",
+      "mozilla-turktrust-2013",
+      "google-cnnic-2015"
+    ]
+  },
+  {
+    "from": "tls",
+    "to": "email",
+    "facet": "A",
+    "as": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Forged certificates let an interceptor read mailbox sessions; DigiNotar's were used to eavesdrop on email in Iran.",
+    "sources": [
+      "enisa-black-tulip-2011"
+    ]
+  },
+  {
+    "from": "dnssec",
+    "to": "email",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "DANE pins mail servers' TLS keys in signed DNS records on about 4.6 million domains, so a DNSSEC break removes that authentication.",
+    "sources": [
+      "dnssec-tools-stats-2026"
+    ]
+  },
+  {
+    "from": "drbg",
+    "to": "vpn",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "Juniper ScreenOS VPN appliances used a Dual_EC-based generator from 2008 to 2016, so a DRBG weakness reached their IPsec traffic.",
+    "sources": [
+      "checkoway-juniper-dual-ec-2016"
+    ]
+  },
+  {
+    "from": "drbg",
+    "to": "vpn",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "Juniper ScreenOS VPN appliances used a Dual_EC-based generator from 2008 to 2016; keys drawn from a weak generator also weaken authentication.",
+    "sources": [
+      "checkoway-juniper-dual-ec-2016"
+    ]
+  },
+  {
+    "from": "os-entropy",
+    "to": "iot",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Weak boot-time entropy left RSA keys recoverable for 0.5% of TLS hosts in 2012, nearly all of them routers, firewalls and other embedded devices.",
+    "sources": [
+      "heninger-mining-ps-qs-2012",
+      "hastings-weak-keys-ietf98-2017"
+    ]
+  },
+  {
+    "from": "os-entropy",
+    "to": "iot",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "The same weak device keys let an attacker impersonate the devices; years later the population fell mainly through device churn.",
+    "sources": [
+      "heninger-mining-ps-qs-2012",
+      "hastings-weak-keys-ietf98-2017"
+    ]
+  },
+  {
+    "from": "hsm",
+    "to": "web-pki",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "CA signing keys live in HSMs, so an HSM break hands over keys that sign for any name; a CNNIC-issued intermediate key kept outside an HSM ended up in an interception proxy.",
+    "sources": [
+      "google-cnnic-2015"
+    ]
+  },
+  {
+    "from": "hsm",
+    "to": "code-signing",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "CA/Browser Forum rules require code-signing private keys to be generated, stored and used in a hardware crypto module.",
+    "sources": [
+      "cabforum-code-signing-br"
+    ]
+  },
+  {
+    "from": "software-supply",
+    "to": "software-trust",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Trust in code is trust in signed updates: SolarWinds showed a compromised trusted update breaching federal agencies, and the EU rates securing software updates as high quantum risk.",
+    "sources": [
+      "eu-nis-cg-pqc-roadmap-2025",
+      "gao-solarwinds-2022",
+      "cisa-ed-21-01-2020",
+      "microsoft-crowdstrike-2024"
+    ]
+  },
+  {
+    "from": "id-documents",
+    "to": "identity",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-core"
+    },
+    "note": "Passports and ID cards are how identity is proven at borders and in person; forged chips pass verification.",
+    "sources": [
+      "icao-doc9303-p12-2021",
+      "ria-roca-eid-lessons-pdf-2018"
+    ]
+  },
+  {
+    "from": "e-government",
+    "to": "identity",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-major"
+    },
+    "note": "Online identity runs through national eIDs and government sign-in; Estonia's ID card underpinned close to 5,000 services.",
+    "sources": [
+      "ria-roca-eid-lessons-pdf-2018"
+    ]
+  },
+  {
+    "from": "financial-sector",
+    "to": "secrets-of-the-past",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Europol names long-term investment strategies and confidential agreements as finance's harvest-now-decrypt-later targets; the Dutch handbook lists financial organisations among exposed holders.",
+    "sources": [
+      "europol-qsff-2025",
+      "aivd-cwi-tno-pqc-handbook-2024"
+    ]
+  },
+  {
+    "from": "tech-sector",
+    "to": "secrets-of-the-past",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-partial"
+    },
+    "note": "Intellectual property and sensitive technology stay damaging for 10 to 20 years by the Dutch handbook, and CISA counts protecting sensitive information among the functions with long secrecy needs.",
+    "sources": [
+      "aivd-cwi-tno-pqc-handbook-2024",
+      "cisa-insight-pqc-ci-2022"
+    ]
+  },
+  {
+    "from": "manufacturing",
+    "to": "secrets-of-the-past",
+    "facet": "C",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "CISA lists industrial trade secrets among long-secrecy data, though such data rarely crosses networks.",
+    "sources": [
+      "cisa-insight-pqc-ci-2022"
+    ]
+  },
+  {
+    "from": "gnss-space",
+    "to": "vehicles",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "Newly registered EU trucks and buses carry OSNMA-capable tachographs since December 2025, so Galileo's navigation signatures now reach road vehicles.",
+    "sources": [
+      "gsc-osnma-one-year"
+    ]
+  },
+  {
+    "from": "tls",
+    "to": "vehicles",
+    "facet": "A",
+    "weight": {
+      "kind": "ref",
+      "ref": "w-minor"
+    },
+    "note": "ERTMS rail signalling secures train-to-trackside links end to end with TLS (ECDHE-ECDSA or ECDHE-RSA).",
+    "sources": [
+      "era-subset-146-v400",
+      "era-subset-137-v400"
+    ]
   }
 ]

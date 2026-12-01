@@ -2,13 +2,30 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-hudson-fedwire-gdp-decline",
+      "x-hudson-fedwire-gdp-at-risk",
+      "x-capgemini-sector-planning",
+      "x-europol-qsff-unprepared",
+      "dc-g7-ceg-critical-2030-32",
+      "x-crowdstrike-f500-direct-loss",
+      "x-us-bsa-record-retention",
+      "x-us-broker-record-retention"
+    ],
+    "sources": [
+      "hudson-prosperity-at-risk-2023",
+      "bis-project-leap-phase2-2025",
+      "capgemini-future-encrypted-2025",
+      "europol-qsff-2025",
+      "g7-ceg-pqc-roadmap-2026",
+      "bis-paper-158-2025"
+    ],
     "id": "financial-sector",
     "name": "Banking and finance",
     "label": "Finance",
     "domain": "finance",
     "summary": "Banks, payment networks, insurers and markets.",
+    "detail": "Banks, payment networks, insurers and markets depend on interbank settlement above all, then on card payments, online banking and the clouds and enterprise systems they run on. The one macroeconomic estimate opened, a Hudson Institute model, puts a quantum-enabled compromise of a bank's Fedwire access at a 10 to 17% fall in annual US real GDP through settlement failures [@hudson-prosperity-at-risk-2023]. Banking is among the earliest movers on post-quantum planning, though in a 2023 survey 86% of financial organisations felt unprepared, and the G7 Cyber Expert Group points to 2030 to 2032 for the most critical systems [@capgemini-future-encrypted-2025; @europol-qsff-2025; @g7-ceg-pqc-roadmap-2026]. The sector has no replacement time of its own here: it recovers as its systems do.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -17,19 +34,45 @@
       "confidence": "low",
       "basis": "A designated critical infrastructure sector; losses compound through settlement."
     },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 6,
+      "low": 5,
+      "high": 15,
+      "confidence": "low",
+      "basis": "US Bank Secrecy Act records are kept 5 years [#x-us-bsa-record-retention] and broker-dealer records 6 [#x-us-broker-record-retention]; long-term investment strategies and confidential agreements last longer [@europol-qsff-2025].",
+      "facts": [
+        "x-us-bsa-record-retention",
+        "x-us-broker-record-retention"
+      ]
+    },
     "ring": 4,
     "kind": "sector"
   },
   {
-    "flags": {},
+    "flags": {
+      "irreversible": true
+    },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "a-mcap-total",
+      "a-btc-dominance",
+      "a-btc-sovereign-exposure-glassnode",
+      "a-btc-binance-exposure-glassnode",
+      "a-btc-exposed-p11-2026-11",
+      "a-ibit-2026-exposed-keys"
+    ],
+    "sources": [
+      "coingecko-markets-2026-12-01",
+      "glassnode-quantum-exposed-supply-2026",
+      "ishares-ibit-10q-q3-2026"
+    ],
     "id": "digital-assets",
     "name": "Digital-asset holders",
     "label": "Digital assets",
     "domain": "finance",
     "summary": "Individuals, funds, companies and states holding cryptocurrencies.",
+    "detail": "Individuals, funds, companies and states held about US$2.1 trillion in crypto assets on 1 December 2026, 57.8% of it bitcoin [@coingecko-markets-2026-12-01]. Exposure depends on the chain and on how coins are held: Glassnode finds no at-rest exposure for the US, UK and El Salvador government holdings but 85% of one large exchange's balance [@glassnode-quantum-exposed-supply-2026]. Stolen coins cannot be recovered, and even holders whose own coins are safe are exposed through the price, as BlackRock's bitcoin trust told investors in November 2026 [@ishares-ibit-10q-q3-2026].",
     "criticality": {
       "kind": "assumption",
       "value": 3,
@@ -44,13 +87,32 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-estonia-service-dependency",
+      "s-diginotar-gov-services",
+      "s-storm0558-emails",
+      "x-us-eo2026-deadlines",
+      "x-eu-roadmap-high-risk-2030",
+      "x-oncd-federal-migration-cost",
+      "dc-uk-20-year-rule",
+      "x-eo13526-auto-25"
+    ],
+    "sources": [
+      "ria-roca-eid-lessons-pdf-2018",
+      "foxit-black-tulip-final-2012",
+      "csrb-storm-0558-report-2024",
+      "whitehouse-eo-pqc-2026",
+      "omb-m-26-15-2026",
+      "eu-nis-cg-pqc-roadmap-2025",
+      "oncd-pqc-report-2024",
+      "tna-transfer-legal-obligations"
+    ],
     "id": "government",
     "name": "Government and public services",
     "label": "Government",
     "domain": "government",
     "summary": "Civilian government, tax, benefits, borders and courts.",
+    "detail": "Civilian government runs borders and legal identity on passports and ID cards, citizen services on e-government and eIDs, and its own work on ordinary enterprise IT and email. Estonia lists ID-card authentication and digital signatures as vital services, and the Netherlands lost the certificates behind citizen authentication when DigiNotar fell [@ria-roca-eid-lessons-pdf-2018; @foxit-black-tulip-final-2012]. Forged access tokens let Storm-0558 download about 60,000 State Department emails [@csrb-storm-0558-report-2024]. Governments set the migration deadlines (US priority systems by 2030 and 2031, EU high-risk use by 2030) but meet them on hardware and document cycles [@whitehouse-eo-pqc-2026; @eu-nis-cg-pqc-roadmap-2025].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -59,19 +121,43 @@
       "confidence": "low",
       "basis": "The state's ability to function and to prove identity."
     },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 20,
+      "low": 10,
+      "high": 50,
+      "confidence": "low",
+      "basis": "UK department records go to the archives at 20 years [#dc-uk-20-year-rule]; US classified records are automatically declassified at 25 [#x-eo13526-auto-25].",
+      "facts": [
+        "dc-uk-20-year-rule",
+        "x-eo13526-auto-25"
+      ]
+    },
     "ring": 4,
     "kind": "sector"
   },
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-eo13526-auto-25",
+      "x-eo13526-human-sources-50-75",
+      "dc-cnsa2-new-acquisitions-2027",
+      "dc-cnsa2-complete-2035",
+      "x-agency-hndl-us-2023"
+    ],
+    "sources": [
+      "eo-13526-2009",
+      "nsa-cnsa-2-faq-2024",
+      "cisa-nsa-nist-quantum-readiness-2023",
+      "nato-quantum-strategy-2024"
+    ],
     "id": "defense",
     "name": "Defense and intelligence",
     "label": "Defense",
     "domain": "government",
     "summary": "Militaries, intelligence services and their contractors.",
+    "detail": "Militaries and intelligence services depend on classified networks, on satellites for communications, navigation and reconnaissance, and on contractors' ordinary IT. Their records stay classified for 25 years by default and up to 75 for human sources and weapons design [@eo-13526-2009], which is why NSA requires CNSA 2.0 for new acquisitions from 2027 and quantum resistance across national security systems by 2035 [@nsa-cnsa-2-faq-2024]. US agencies warn that adversaries could be collecting encrypted data today to decrypt later [@cisa-nsa-nist-quantum-readiness-2023].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -80,19 +166,38 @@
       "confidence": "low",
       "basis": "National security."
     },
+    "secrecyYears": {
+      "kind": "record",
+      "value": 25,
+      "fact": "x-eo13526-auto-25",
+      "low": 10,
+      "high": 75,
+      "note": "Automatic declassification at 25 years; human-source and weapons-design records run to 50 and 75."
+    },
     "ring": 4,
     "kind": "sector"
   },
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-cisa-ncf-enablers-four",
+      "x-rand-ncf-critical-enablers",
+      "x-crowdstrike-devices",
+      "x-nl-exposed-organisation-types"
+    ],
+    "sources": [
+      "cisa-insight-pqc-ci-2022",
+      "rand-ncf-quantum-2022",
+      "microsoft-crowdstrike-2024",
+      "aivd-cwi-tno-pqc-handbook-2024"
+    ],
     "id": "tech-sector",
     "name": "Technology and cloud",
     "label": "Technology",
     "domain": "internet",
     "summary": "Software vendors, cloud providers and online platforms.",
+    "detail": "Software vendors, cloud providers and online platforms are the enabling layer: CISA expects other sectors to act only after the functions that provide internet services, identity, IT products and protection of sensitive information create the products that let them update [@cisa-insight-pqc-ci-2022]. Their exposure runs through cloud platforms, the software supply chain, the web and remote administration. Concentration matters more than percentages: a faulty update on under 1% of Windows machines had broad economic and societal effects because those machines ran critical services [@microsoft-crowdstrike-2024].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -101,19 +206,42 @@
       "confidence": "low",
       "basis": "Every other sector runs on it."
     },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 10,
+      "low": 5,
+      "high": 20,
+      "confidence": "low",
+      "basis": "Intellectual property and sensitive technology are among the data the Dutch handbook rates as damaging for 10 to 20 years [@aivd-cwi-tno-pqc-handbook-2024]."
+    },
     "ring": 4,
     "kind": "sector"
   },
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-mobile-connections-2026",
+      "dc-suci-imsi-catchers",
+      "dc-ss7-no-crypto",
+      "x-capgemini-sector-planning",
+      "dc-gsma-pq06-hybrid",
+      "x-uk-ncsc-sector-order"
+    ],
+    "sources": [
+      "gsma-mobile-economy-2026",
+      "gsma-pq03-2024",
+      "enisa-signalling-security-2018",
+      "capgemini-future-encrypted-2025",
+      "gsma-pq06-2026",
+      "ncsc-uk-pqc-timelines-2025"
+    ],
     "id": "telecom",
     "name": "Telecommunications",
     "label": "Telecom",
     "domain": "internet",
     "summary": "Fixed and mobile operators and internet carriers.",
+    "detail": "Operators run 8.8 billion mobile connections and the backhaul and interconnect between them [@gsma-mobile-economy-2026]. Their cryptographic exposure is in subscriber-identity concealment, eSIM provisioning and IKEv2 backhaul, while SS7 and Diameter interconnect has no cryptography to break [@gsma-pq03-2024; @enisa-signalling-security-2018]. Telecom is among the earliest planners, with 45% of Capgemini's early adopters planning adoption within two years, and the GSMA taskforce has published guidance and base-station prototypes [@capgemini-future-encrypted-2025; @gsma-pq06-2026].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -122,19 +250,43 @@
       "confidence": "low",
       "basis": "The networks everything else uses."
     },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 2,
+      "high": 20,
+      "confidence": "low",
+      "basis": "SIM provisioning data stays sensitive for several years [#dc-gsma-sim-data-lifespan]; recorded calls and messages can matter for decades.",
+      "facts": [
+        "dc-gsma-sim-data-lifespan"
+      ]
+    },
     "ring": 4,
     "kind": "sector"
   },
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-cisa-ics-concentrated-vulnerability",
+      "x-wef-2026-systemic-exposure",
+      "dc-uk-smart-meters-q3-2026",
+      "dc-smgw-ecdsa-pki",
+      "dc-smart-grid-life-20"
+    ],
+    "sources": [
+      "cisa-insight-pqc-ci-2022",
+      "wef-gco-2026",
+      "desnz-smart-meters-q3-2026",
+      "bsi-tr03116-3",
+      "nistir-7628r1"
+    ],
     "id": "energy",
     "name": "Energy and utilities",
     "label": "Energy",
     "domain": "industry",
     "summary": "Electricity, gas, oil and water.",
+    "detail": "Electricity, gas, oil and water depend on industrial control systems, smart meters and GNSS timing. CISA names ICS dependence a concentrated vulnerability because the hardware is replaced on long cycles and spread over wide areas, and WEF expects the greatest systemic quantum exposure to come from embedded and industrial systems that cannot easily migrate [@cisa-insight-pqc-ci-2022; @wef-gco-2026]. Smart meters add public-key infrastructure at scale: Great Britain had 42 million smart and advanced meters in 2026, and Germany's gateway PKI signs with ECDSA [@desnz-smart-meters-q3-2026; @bsi-tr03116-3].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -149,13 +301,28 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-adsb-no-security",
+      "dc-ais-protocol-spoofable",
+      "dc-gps-chimera-proposed",
+      "dc-osnma-tachograph",
+      "dc-us-vio-2025",
+      "x-cisa-ics-concentrated-vulnerability"
+    ],
+    "sources": [
+      "strohmeier-adsb-2015",
+      "trendmicro-ais-security-2014",
+      "ietf-gnss-chimera-2026",
+      "gsc-osnma-one-year",
+      "spglobal-vehicle-age-2025",
+      "cisa-insight-pqc-ci-2022"
+    ],
     "id": "transport",
     "name": "Transport and logistics",
     "label": "Transport",
     "domain": "industry",
     "summary": "Road, rail, air, shipping and the logistics chains they carry.",
+    "detail": "Road, rail, air and sea depend on vehicles, signalling and navigation. Much of it has no cryptography to lose (ADS-B and AIS are unauthenticated, and civil GPS has no operational authentication), so a break matters where signatures were added: V2X messages, rail end-to-end security and OSNMA tachographs [@strohmeier-adsb-2015; @trendmicro-ais-security-2014; @ietf-gnss-chimera-2026; @gsc-osnma-one-year]. Rail, pipelines and mass transit also run on industrial control systems that CISA flags for their long replacement cycles [@cisa-insight-pqc-ci-2022].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -170,13 +337,24 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-uk-ncsc-sector-order",
+      "dc-ot-lifetime-10-15",
+      "x-cisa-ics-concentrated-vulnerability",
+      "x-cisa-long-secrecy-ncfs"
+    ],
+    "sources": [
+      "ncsc-uk-pqc-timelines-2025",
+      "nist-sp800-82r3",
+      "cisa-insight-pqc-ci-2022",
+      "aivd-cwi-tno-pqc-handbook-2024"
+    ],
     "id": "manufacturing",
     "name": "Manufacturing and industry",
     "label": "Manufacturing",
     "domain": "industry",
     "summary": "Factories, chemicals and industrial production.",
+    "detail": "Factories and chemical plants run on industrial control systems, sensors and robots, and industrial software updates. The NCSC expects sectors that rely on operational technology to face a less clear migration path with fewer products, and OT components last 10 to 15 years [@ncsc-uk-pqc-timelines-2025; @nist-sp800-82r3]. Industrial trade secrets are among the long-secrecy data CISA lists [@cisa-insight-pqc-ci-2022].",
     "criticality": {
       "kind": "assumption",
       "value": 3,
@@ -185,19 +363,45 @@
       "confidence": "low",
       "basis": "Production and supply chains."
     },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 10,
+      "low": 5,
+      "high": 20,
+      "confidence": "low",
+      "basis": "CISA counts industrial trade secrets among long-secrecy data [#x-cisa-long-secrecy-ncfs], and the Dutch handbook rates intellectual property as damaging for 10 to 20 years [@aivd-cwi-tno-pqc-handbook-2024].",
+      "facts": [
+        "x-cisa-long-secrecy-ncfs"
+      ]
+    },
     "ring": 4,
     "kind": "sector"
   },
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-wannacry-nhs-trusts",
+      "x-wannacry-nhs-cost",
+      "x-crowdstrike-f500-direct-loss",
+      "x-cisa-long-secrecy-ncfs",
+      "dc-hscc-legacy-persist",
+      "x-us-hospital-record-retention"
+    ],
+    "sources": [
+      "nao-wannacry-2018",
+      "dhsc-cyber-resilience-2018",
+      "cybersecuritydive-crowdstrike-losses-2024",
+      "cisa-insight-pqc-ci-2022",
+      "hscc-malts-2023",
+      "ecfr-42-cfr-482-24"
+    ],
     "id": "health",
     "name": "Health and care",
     "label": "Health",
     "domain": "people",
     "summary": "Hospitals, clinics, insurers and public health.",
+    "detail": "Hospitals, clinics, insurers and public health depend on health records, medical devices and ordinary hospital IT. Shared failures reach far: WannaCry hit at least 80 of 236 NHS trusts, and healthcare carried the largest Fortune 500 losses in the CrowdStrike outage, about USD 1.94 billion [@nao-wannacry-2018; @cybersecuritydive-crowdstrike-losses-2024]. Health information is among the long-secrecy categories, while legacy medical technology can persist indefinitely [@cisa-insight-pqc-ci-2022; @hscc-malts-2023].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -206,19 +410,41 @@
       "confidence": "low",
       "basis": "Life and death; records sensitive for a lifetime."
     },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 25,
+      "low": 10,
+      "high": 75,
+      "confidence": "low",
+      "basis": "US hospitals must keep records at least 5 years [#x-us-hospital-record-retention], a floor; CISA counts health information among long-secrecy data [#x-cisa-long-secrecy-ncfs], and a diagnosis can matter for a lifetime.",
+      "facts": [
+        "x-us-hospital-record-retention",
+        "x-cisa-long-secrecy-ncfs"
+      ]
+    },
     "ring": 4,
     "kind": "sector"
   },
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-heartbleed-public-response",
+      "di-whatsapp-users-2025",
+      "di-passkeys-7-billion-2026"
+    ],
+    "sources": [
+      "pew-heartbleed-2014",
+      "techcrunch-whatsapp-3b-2025",
+      "fido-7-billion-2026",
+      "aivd-cwi-tno-pqc-handbook-2024"
+    ],
     "id": "households",
     "name": "Households and individuals",
     "label": "Households",
     "domain": "people",
     "summary": "People, in their homes and on their phones.",
+    "detail": "People live on their phones and computers, messaging apps, online accounts and banking apps, and a growing number of home devices. They have little control over migration: their protection changes when vendors ship updates and services move. After Heartbleed, 39% of US internet users changed passwords or closed accounts within about three weeks and 6% believed their personal information had been taken [@pew-heartbleed-2014].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -227,19 +453,37 @@
       "confidence": "low",
       "basis": "Everyone."
     },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 15,
+      "low": 2,
+      "high": 50,
+      "confidence": "low",
+      "basis": "The Dutch handbook rates special personal information as still damaging after 10 to 20 years [@aivd-cwi-tno-pqc-handbook-2024]."
+    },
     "ring": 4,
     "kind": "sector"
   },
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-signal-hndl-response",
+      "x-diginotar-iran-users",
+      "x-eo13526-human-sources-50-75"
+    ],
+    "sources": [
+      "signal-pqxdh-2023",
+      "enisa-black-tulip-2011",
+      "foxit-black-tulip-final-2012",
+      "eo-13526-2009"
+    ],
     "id": "civil-society",
     "name": "Journalism and civil society",
     "label": "Civil society",
     "domain": "people",
     "summary": "Reporters, sources, activists, lawyers and dissidents.",
+    "detail": "Reporters, sources, activists, lawyers and dissidents depend on private messaging, email and their own devices, and their confidentiality must often last decades. Signal added post-quantum key agreement in 2023 against harvest-now-decrypt-later, but anything recorded before then keeps its old protection [@signal-pqxdh-2023]. DigiNotar's forged certificates were used to eavesdrop on email and web browsing in Iran for almost two months, and a Dutch MP said this had put lives at risk [@enisa-black-tulip-2011].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -247,6 +491,17 @@
       "high": 5,
       "confidence": "low",
       "basis": "Source protection and safety depend on confidentiality that must last decades."
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 25,
+      "low": 10,
+      "high": 75,
+      "confidence": "low",
+      "basis": "US practice keeps information that would reveal human sources secret for 50 to 75 years [#x-eo13526-human-sources-50-75]; journalists' sources and dissidents face comparable stakes.",
+      "facts": [
+        "x-eo13526-human-sources-50-75"
+      ]
     },
     "ring": 4,
     "kind": "sector"

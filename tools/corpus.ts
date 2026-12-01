@@ -31,15 +31,37 @@ interface Fact {
 }
 
 /** Topics in the order their ids win when the same document appears twice. */
-const ORDER = ["quantum", "primitives", "cases", "disclosure", "systemic", "deps-internet", "deps-critical", "assets", "society"];
+const ORDER = [
+  "quantum",
+  "primitives",
+  "cases",
+  "disclosure",
+  "systemic",
+  "deps-internet",
+  "deps-critical",
+  "assets",
+  "society",
+];
 
 const root = new URL("..", import.meta.url).pathname;
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), "utf8"));
 
+/** Hosts that moved, old to new: the same post under either is one source. */
+const HOST_MOVES: [string, string][] = [
+  ["googleonlinesecurity.blogspot.com", "security.googleblog.com"],
+];
+
 function norm(url: string): string {
   let u = url.trim().replace(/^https?:\/\/web\.archive\.org\/web\/[^/]+\//, "");
   u = u.replace(/^http:\/\//, "https://").replace(/^https:\/\/www\./, "https://");
-  u = u.replace(/\.txt$/, "").replace(/\/+$/, "").replace(/#.*$/, "");
+  // A publisher that moved its blog to a new host is still one document.
+  for (const [from, to] of HOST_MOVES) u = u.replace(`https://${from}/`, `https://${to}/`);
+  // defense.gov serves one file under /-1/-1/0/ and /-1/-1/1/ (its CDN's variant flag).
+  u = u.replace(/^(https:\/\/media\.defense\.gov\/.+\/-1\/-1\/)[01]\//, (_, head) => `${head}0/`);
+  u = u
+    .replace(/\.txt$/, "")
+    .replace(/\/+$/, "")
+    .replace(/#.*$/, "");
   return u.toLowerCase();
 }
 
@@ -64,12 +86,16 @@ for (const topic of topics) {
     const twin = byUrl.get(key);
     const target = same ? s.id : twin;
     if (same && twin && twin !== s.id) {
-      console.error(`${s.id} in ${topic}: also the id of a different document`);
+      console.error(`${s.id} in ${topic}: shares its URL with ${twin}; kept as two sources`);
     }
     if (target) {
       const t = sources.get(target) as Source;
       const seen = new Set((t.quotes ?? []).map((q) => q.text));
-      for (const q of s.quotes ?? []) if (!seen.has(q.text)) (t.quotes ??= []).push(q);
+      for (const q of s.quotes ?? []) {
+        if (seen.has(q.text)) continue;
+        t.quotes ??= [];
+        t.quotes.push(q);
+      }
       if (target !== s.id) alias.set(s.id, target);
       local.set(s0.id, target);
       continue;
@@ -82,7 +108,9 @@ for (const topic of topics) {
   for (const f of fraw.facts as Fact[]) {
     // Optional text fields come as null from some topics; the schema wants them absent.
     const clean = Object.fromEntries(
-      Object.entries(f).filter(([k, v]) => v !== null || k === "value" || k === "low" || k === "high"),
+      Object.entries(f).filter(
+        ([k, v]) => v !== null || k === "value" || k === "low" || k === "high",
+      ),
     ) as Fact;
     facts.push({
       ...clean,
@@ -95,9 +123,13 @@ for (const topic of topics) {
 // An id folded in one topic may be cited by a fact of an earlier topic under its alias.
 for (const f of facts) f.sources = [...new Set(f.sources.map((id) => alias.get(id) ?? id))];
 
-const missing = facts.flatMap((f) => f.sources.filter((id) => !sources.has(id)).map((id) => `${f.id} -> ${id}`));
+const missing = facts.flatMap((f) =>
+  f.sources.filter((id) => !sources.has(id)).map((id) => `${f.id} -> ${id}`),
+);
 if (missing.length) {
-  console.error(`facts cite ${missing.length} unknown sources:\n  ${missing.slice(0, 20).join("\n  ")}`);
+  console.error(
+    `facts cite ${missing.length} unknown sources:\n  ${missing.slice(0, 20).join("\n  ")}`,
+  );
   process.exit(1);
 }
 
@@ -117,11 +149,15 @@ if (process.argv.includes("--check")) {
     }
   });
   if (stale.length) {
-    console.error(`out of date with research/: ${stale.map(([p]) => p).join(", ")}. Run node tools/corpus.ts`);
+    console.error(
+      `out of date with research/: ${stale.map(([p]) => p).join(", ")}. Run node tools/corpus.ts`,
+    );
     process.exit(1);
   }
   console.log("data/ matches research/");
 } else {
   for (const [p, text] of Object.entries(out)) writeFileSync(join(root, p), text);
-  console.log(`${sorted.length} sources (${alias.size} folded), ${facts.length} facts from ${topics.length} topics`);
+  console.log(
+    `${sorted.length} sources (${alias.size} folded), ${facts.length} facts from ${topics.length} topics`,
+  );
 }

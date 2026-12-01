@@ -40,7 +40,7 @@
           "low": 1,
           "high": 1,
           "confidence": "high",
-          "basis": "Issuing certificates costs nothing once the key is held: DigiNotar's intruder issued {c-diginotar-rogue-certs} [@foxit-black-tulip-final-2012].",
+          "basis": "Issuing certificates costs nothing once the key is held: DigiNotar's intruder issued at least {c-diginotar-rogue-certs} [@foxit-black-tulip-final-2012].",
           "facts": [
             "c-diginotar-rogue-certs"
           ]
@@ -54,6 +54,10 @@
           "basis": "Immediate."
         },
         "describe": "Certificates for any name, on demand."
+      },
+      "remediation": {
+        "kind": "ref",
+        "ref": "distrust-speed"
       }
     },
     {
@@ -144,6 +148,10 @@
           "basis": "Immediate."
         },
         "describe": "Signed malware on demand."
+      },
+      "remediation": {
+        "kind": "ref",
+        "ref": "distrust-speed"
       }
     }
   ],

@@ -108,7 +108,11 @@ export const RefQuantity = z.object({
   complement: z.boolean().default(false),
 });
 
-export const Quantity = z.discriminatedUnion("kind", [RecordQuantity, AssumedQuantity, RefQuantity]);
+export const Quantity = z.discriminatedUnion("kind", [
+  RecordQuantity,
+  AssumedQuantity,
+  RefQuantity,
+]);
 export type Quantity = z.infer<typeof Quantity>;
 
 /** A named, global assumption (data/assumptions.json): model parameters shared across nodes. */
@@ -203,7 +207,15 @@ export const Node = z.object({
     })
     .default({ hardwareBound: false, irreversible: false }),
   /** For protocols and foundations: the primitive mix per failure mode, in parts. */
-  facets: z.object({ C: z.array(FacetPart).optional(), A: z.array(FacetPart).optional() }).default({}),
+  facets: z
+    .object({ C: z.array(FacetPart).optional(), A: z.array(FacetPart).optional() })
+    .default({}),
+  /**
+   * How dependencies combine. "any": the node fails if any dependency does (a system needs every
+   * protocol it runs on). "mix": the node is made of its dependencies, and its exposure is their
+   * weighted share (a sector is its systems). Absent: "mix" for sectors and society, else "any".
+   */
+  combine: z.enum(["any", "mix"]).optional(),
   facts: z.array(Id).default([]),
   sources: z.array(Id).default([]),
 });
@@ -251,6 +263,12 @@ export const Scope = z.object({
   description: z.string().min(1),
   breaks: z.array(Break).min(1),
   capacity: Capacity,
+  /**
+   * How fast fixes spread for this kind of break, as a multiple of each node's replacement time
+   * (which is calibrated to an algorithm migration): a patch or a distrust spreads in weeks, a new
+   * algorithm in years. Absent means 1.
+   */
+  remediation: Quantity.optional(),
 });
 
 export const Scenario = z.object({
@@ -290,12 +308,7 @@ export type Scenario = z.infer<typeof Scenario>;
 // ---------------------------------------------------------------------------------------------
 // Dissemination: actors, channels and discovery paths.
 
-export const ActorGroup = z.enum([
-  "discoverers",
-  "gatekeepers",
-  "builders",
-  "world",
-]);
+export const ActorGroup = z.enum(["discoverers", "gatekeepers", "builders", "world"]);
 
 export const Actor = z.object({
   id: Id,

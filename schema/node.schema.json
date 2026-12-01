@@ -977,6 +977,13 @@
         }
       }
     },
+    "combine": {
+      "type": "string",
+      "enum": [
+        "any",
+        "mix"
+      ]
+    },
     "facts": {
       "default": [],
       "type": "array",

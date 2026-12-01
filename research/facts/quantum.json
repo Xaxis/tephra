@@ -4206,7 +4206,7 @@
     {
       "id": "q-apple-os26-ssh-vpn",
       "subject": "apple-os",
-      "claim": "Apple added quantum-secure key exchange to the macOS 26 SSH client and to native IKEv2 VPN in its OS 26 releases.",
+      "claim": "Apple upgraded the macOS 26 SSH client, used to log in remotely and transfer files, with a quantum-secure key exchange.",
       "value": null,
       "unit": "",
       "low": null,

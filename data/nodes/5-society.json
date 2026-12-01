@@ -2,13 +2,24 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-agency-hndl-us-2023",
+      "x-pclob-702-volume",
+      "x-pclob-upstream-backbone",
+      "x-signal-hndl-response"
+    ],
+    "sources": [
+      "cisa-nsa-nist-quantum-readiness-2023",
+      "pclob-702-2014",
+      "signal-pqxdh-2023",
+      "aivd-cwi-tno-pqc-handbook-2024"
+    ],
     "id": "private-life",
     "name": "Private communication",
     "label": "Private life",
     "domain": "people",
     "summary": "The ability to speak, write and store things privately.",
+    "detail": "The ability to speak, write and store things privately rests on what households and civil society use every day (messaging, email, phones and accounts) and on the networks that carry calls. US agencies warn that data may be collected now and decrypted later, so a confidentiality break reaches backwards into whatever was recorded [@cisa-nsa-nist-quantum-readiness-2023]. Bulk collection is documented: NSA acquired about 250 million internet communications a year under Section 702 as of 2011, though no source says encrypted traffic is kept for later decryption [@pclob-702-2014].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -17,19 +28,40 @@
       "confidence": "low",
       "basis": "A precondition of free expression."
     },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 20,
+      "low": 5,
+      "high": 50,
+      "confidence": "low",
+      "basis": "Private conversations and personal data stay sensitive for decades; the Dutch handbook puts special personal information at 10 to 20 years of impact [@aivd-cwi-tno-pqc-handbook-2024]."
+    },
     "ring": 5,
     "kind": "society"
   },
   {
-    "flags": {},
+    "flags": {
+      "irreversible": true
+    },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-hudson-fedwire-gdp-decline",
+      "x-hudson-fedwire-gdp-at-risk",
+      "dc-chips-daily-value",
+      "a-mcap-total"
+    ],
+    "sources": [
+      "hudson-prosperity-at-risk-2023",
+      "bis-project-leap-2023",
+      "bis-paper-158-2025",
+      "coingecko-markets-2026-12-01"
+    ],
     "id": "money",
     "name": "Money and settlement",
     "label": "Money",
     "domain": "finance",
     "summary": "Confidence that payments are genuine and final.",
+    "detail": "Confidence that payments are genuine and final rests on the financial sector's settlement systems and, for a growing minority, on digital assets. Hudson's model of a quantum-enabled attack on Fedwire runs through settlement failure: liquidity problems for receiving parties, contract breaches and payment and obligation failures [@hudson-prosperity-at-risk-2023]. The BIS describes the quantum threat as potentially exposing all financial transactions and much stored financial data [@bis-project-leap-2023]. Settled forgeries are final, so losses accepted before recovery are permanent.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -44,13 +76,23 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-eu-roadmap-software-updates-high-risk",
+      "x-solarwinds-ed2101",
+      "x-crowdstrike-devices"
+    ],
+    "sources": [
+      "eu-nis-cg-pqc-roadmap-2025",
+      "gao-solarwinds-2022",
+      "cisa-ed-21-01-2020",
+      "microsoft-crowdstrike-2024"
+    ],
     "id": "software-trust",
     "name": "Trust in software",
     "label": "Software trust",
     "domain": "internet",
     "summary": "Confidence that the code running on devices is what its makers shipped.",
+    "detail": "Confidence that the code on a device is what its maker shipped rests on the software supply chain and the companies that run it. The EU roadmap rates securing software updates as high risk because the transition is long and the impact high [@eu-nis-cg-pqc-roadmap-2025]. SolarWinds showed a compromised trusted update breaching several federal agencies, and CISA ordered the product disconnected or powered down [@gao-solarwinds-2022; @cisa-ed-21-01-2020]; a signature-scheme break would let anyone produce such updates until keys and verifiers change.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -65,13 +107,24 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-estonia-service-dependency",
+      "x-roca-spain-cards",
+      "x-estonia-recovery-rate",
+      "x-m2615-impersonation",
+      "dc-icao-epassports-circulation"
+    ],
+    "sources": [
+      "ria-roca-eid-lessons-pdf-2018",
+      "omb-m-26-15-2026",
+      "icao-epassport-basics"
+    ],
     "id": "identity",
     "name": "Identity and borders",
     "label": "Identity",
     "domain": "government",
     "summary": "Proving who someone is, to a border guard, a bank or a court.",
+    "detail": "Proving who someone is, to a border guard, a bank or a court, rests on identity documents, national eIDs and government registries. ROCA showed the stakes: Estonia's ID card underpinned close to 5,000 services and was legally a vital service, while Spain revoked 17 million cards and documents from at least 10 countries were affected [@ria-roca-eid-lessons-pdf-2018]. OMB warns that a cryptographically relevant quantum computer could impersonate devices, systems and people [@omb-m-26-15-2026].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -84,15 +137,26 @@
     "kind": "society"
   },
   {
-    "flags": {},
+    "flags": {
+      "irreversible": true
+    },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-nsm10-societal-consequences",
+      "x-cisa-ics-concentrated-vulnerability",
+      "x-m2615-impersonation"
+    ],
+    "sources": [
+      "whitehouse-nsm-10-2022",
+      "cisa-insight-pqc-ci-2022",
+      "omb-m-26-15-2026"
+    ],
     "id": "safety",
     "name": "Physical safety",
     "label": "Safety",
     "domain": "industry",
     "summary": "Power that stays on, vehicles that obey their drivers, devices that keep patients alive.",
+    "detail": "Power that stays on, vehicles that obey their drivers and devices that keep patients alive depend on the energy, transport, health and industrial sectors. NSM-10 warns that a cryptographically relevant quantum computer could undermine supervisory and control systems for critical infrastructure [@whitehouse-nsm-10-2022], and the systems involved are the slowest to replace [@cisa-insight-pqc-ci-2022]. Physical harm cannot be undone, so forged commands that are acted on are permanent losses.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -107,13 +171,34 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-agency-hndl-us-2023",
+      "x-agency-hndl-us-eo-2026",
+      "x-agency-hndl-oncd-bulk",
+      "x-cisa-hndl-practical-limits",
+      "x-eo13526-auto-25",
+      "x-eo13526-human-sources-50-75",
+      "x-nl-data-owner-accountability",
+      "x-pclob-702-volume"
+    ],
+    "sources": [
+      "cisa-nsa-nist-quantum-readiness-2023",
+      "eu-nis-cg-pqc-roadmap-2025",
+      "cccs-pqc-roadmap-2025",
+      "aivd-cwi-tno-pqc-handbook-2024",
+      "cisa-insight-pqc-ci-2022",
+      "rand-ncf-quantum-2022",
+      "eo-13526-2009",
+      "oncd-pqc-report-2024",
+      "whitehouse-eo-pqc-2026",
+      "pclob-702-2014"
+    ],
     "id": "secrets-of-the-past",
     "name": "Secrets of the past",
     "label": "Past secrets",
     "domain": "government",
     "summary": "Everything encrypted in the past that someone recorded: diplomatic cables, sources, medical histories, private lives.",
+    "detail": "Everything encrypted in the past that someone recorded: diplomatic and military traffic, sources, medical histories, financial strategies, trade secrets and private lives. US, EU, Canadian and Dutch authorities all treat harvest-now-decrypt-later as a present risk [@cisa-nsa-nist-quantum-readiness-2023; @eu-nis-cg-pqc-roadmap-2025; @cccs-pqc-roadmap-2025; @aivd-cwi-tno-pqc-handbook-2024], while CISA and RAND note that most long-secrecy data rarely crosses networks [@cisa-insight-pqc-ci-2022; @rand-ncf-quantum-2022]. What was recorded and is later decrypted cannot be remediated, and US classified records stay sensitive for 25 to 75 years [@eo-13526-2009].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -121,6 +206,14 @@
       "high": 5,
       "confidence": "low",
       "basis": "Cannot be remediated once read."
+    },
+    "secrecyYears": {
+      "kind": "record",
+      "value": 50,
+      "fact": "x-eo13526-human-sources-50-75",
+      "low": 25,
+      "high": 75,
+      "note": "The longest-lived classes: human sources and weapons design, exempt at 50 years with a 75-year ceiling; ordinary classified records are declassified at 25."
     },
     "ring": 5,
     "kind": "society"

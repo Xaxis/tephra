@@ -76,7 +76,7 @@
         "low": 3,
         "high": 45,
         "confidence": "low",
-        "basis": "Breaks of public algorithms go to ePrint with no embargo {d-nsa-eprint-immediate}; SIKE's team was told 8 days before its break was posted {c-sike-notified-to-public}. About two weeks allows for checking the result and warning maintainers.",
+        "basis": "Breaks of public algorithms go to ePrint with no embargo [#d-nsa-eprint-immediate]; SIKE's team was told 8 days before its break was posted [#c-sike-notified-to-public]. About two weeks allows for checking the result and warning maintainers.",
         "facts": [
           "d-nsa-eprint-immediate",
           "c-sike-notified-to-public"
@@ -88,7 +88,7 @@
         "low": 30,
         "high": 250,
         "confidence": "low",
-        "basis": "Finders who warn affected vendors first wait months: the SHA-1 chosen-prefix authors told GnuPG 98 days before posting {c-shattered-shambles-notified-to-public} and OpenSSL 24 days before {d-nsa-shambles-short-lead-others}.",
+        "basis": "Finders who warn affected vendors first wait months: the SHA-1 chosen-prefix authors told GnuPG 98 days before posting [#c-shattered-shambles-notified-to-public] and OpenSSL 24 days before [#d-nsa-shambles-short-lead-others].",
         "facts": [
           "c-shattered-shambles-notified-to-public",
           "d-nsa-shambles-short-lead-others"
@@ -126,7 +126,7 @@
       "low": 0.4,
       "high": 0.95,
       "confidence": "low",
-      "basis": "Finders of a break in a standard usually warn its maintainers: SIKE's team was told before the posting {c-sike-notified-to-public}. Not always: the SHA-1 chosen-prefix authors said they could not notify everyone [@leurent-peyrin-shambles-site-2020], and no notice is documented before the Rainbow break.",
+      "basis": "Finders of a break in a standard usually warn its maintainers: SIKE's team was told 8 days before the posting [#c-sike-notified-to-public]. Not always: the SHA-1 chosen-prefix authors said they could not notify everyone [@leurent-peyrin-shambles-site-2020], and no notice is documented before the Rainbow break.",
       "facts": [
         "c-sike-notified-to-public"
       ]
@@ -147,7 +147,7 @@
         "low": 10,
         "high": 90,
         "confidence": "low",
-        "basis": "Judgment, matched to the slow end of publication: the SHA-1 chosen-prefix authors reached OpenSSL 24 days before posting {d-nsa-shambles-short-lead-others}.",
+        "basis": "Judgment, matched to the slow end of publication: the SHA-1 chosen-prefix authors reached OpenSSL 24 days before posting [#d-nsa-shambles-short-lead-others].",
         "facts": [
           "d-nsa-shambles-short-lead-others"
         ]
@@ -179,7 +179,7 @@
         "low": 0.5,
         "high": 7,
         "confidence": "medium",
-        "basis": "Finding to first report took a median of 1 day across seven cases: the same day for Psychic Signatures, xz and Bitcoin {c-psychic-signatures-discovered-to-notified} {c-xz-backdoor-discovered-to-notified} {c-bitcoin-cve-2018-17144-discovered-to-notified} and 1 day for ROCA {c-roca-discovered-to-notified}.",
+        "basis": "Finding to first report took a median of 1 day across seven cases: the same day for Psychic Signatures, xz and Bitcoin [#c-psychic-signatures-discovered-to-notified][#c-xz-backdoor-discovered-to-notified][#c-bitcoin-cve-2018-17144-discovered-to-notified] and 1 day for ROCA [#c-roca-discovered-to-notified].",
         "facts": [
           "c-psychic-signatures-discovered-to-notified",
           "c-xz-backdoor-discovered-to-notified",
@@ -193,7 +193,7 @@
         "low": 7,
         "high": 45,
         "confidence": "medium",
-        "basis": "The slow end of the same cases: Heartbleed 11 days {c-heartbleed-discovered-to-notified}, EUCLEAK 14 {c-eucleak-discovered-to-notified}, ProxyLogon 26 {c-ms-mapp-leak-proxylogon-discovered-to-notified}.",
+        "basis": "The slow end of the same cases: Heartbleed 11 days [#c-heartbleed-discovered-to-notified], EUCLEAK 14 [#c-eucleak-discovered-to-notified], ProxyLogon 26 [#c-ms-mapp-leak-proxylogon-discovered-to-notified].",
         "facts": [
           "c-heartbleed-discovered-to-notified",
           "c-eucleak-discovered-to-notified",
@@ -261,7 +261,7 @@
       "low": 0.1,
       "high": 0.6,
       "confidence": "low",
-      "basis": "Some finders bring in a coordinator or national agency beside the vendor: xz went to the distros list the same day {c-xz-backdoor-discovered-to-notified} and EUCLEAK to ANSSI and BSI with the vendors {c-eucleak-discovered-to-notified}, but most cases in the record went to the vendor alone. No published share.",
+      "basis": "Some finders bring in a coordinator or national agency beside the vendor: xz went to the distros list the same day [#c-xz-backdoor-discovered-to-notified] and EUCLEAK to ANSSI and BSI with the vendors [#c-eucleak-discovered-to-notified], but most cases in the record went to the vendor alone. No published share.",
       "facts": [
         "c-xz-backdoor-discovered-to-notified",
         "c-eucleak-discovered-to-notified"
@@ -384,7 +384,7 @@
       "low": 0.5,
       "high": 0.95,
       "confidence": "low",
-      "basis": "The 2017 charter requires review of newly found flaws that are not public, but handles classified categories outside review and lets partner agreements constrain disclosure [@whitehouse-vep-charter-2017]; the FBI declined to submit the iPhone flaw it bought [@mozilla-vep-history-2017], and the process fell into disuse from 2010 to 2014 {d-eq-vep-dormant-2010-2014}.",
+      "basis": "The 2017 charter requires review of newly found flaws that are not public, but handles classified categories outside review and lets partner agreements constrain disclosure [@whitehouse-vep-charter-2017]; the FBI declined to submit the iPhone flaw it bought [@mozilla-vep-history-2017], and the process fell into disuse from 2010 to 2014 [#d-eq-vep-dormant-2010-2014].",
       "facts": [
         "d-eq-vep-dormant-2010-2014"
       ]
@@ -551,7 +551,7 @@
       "low": 0.01,
       "high": 0.15,
       "confidence": "low",
-      "basis": "The VEP charter lets an agency share mitigations without disclosing the flaw {d-eq-vep-options}, and an agency that approves cryptography also sets its replacement schedule, as NSA does for national security systems {q-cnsa2-nss-2035}. No case in the record shows guidance driven by a held break, so the chance is judgment and kept low.",
+      "basis": "The VEP charter lets an agency share mitigations without disclosing the flaw [#d-eq-vep-options], and an agency that approves cryptography also sets its replacement schedule, as NSA does for national security systems, which it intends to be quantum-resistant by 2035 [#q-cnsa2-nss-2035]. No case in the record shows guidance driven by a held break, so the chance is judgment and kept low.",
       "facts": [
         "d-eq-vep-options",
         "q-cnsa2-nss-2035"
@@ -565,7 +565,7 @@
         "low": 90,
         "high": 1095,
         "confidence": "low",
-        "basis": "Judgment: guidance follows planning cycles of years, as NSA's CNSA 2.0 schedule runs from new acquisitions in 2027 {q-cnsa2-acquisitions-2027} to all national security systems by 2035 {q-cnsa2-nss-2035}.",
+        "basis": "Judgment: guidance follows planning cycles of years, as NSA's CNSA 2.0 schedule runs from new acquisitions in 2027 [#q-cnsa2-acquisitions-2027] to all national security systems by 2035 [#q-cnsa2-nss-2035].",
         "facts": [
           "q-cnsa2-acquisitions-2027",
           "q-cnsa2-nss-2035"
@@ -611,7 +611,7 @@
       {
         "case": "eternalblue",
         "days": 1826,
-        "note": "Held more than five years before the Shadow Brokers took it {c-eternalblue-holding-period}; China-linked groups had Equation Group tools at least a year before the public dump."
+        "note": "Held more than five years before the Shadow Brokers took it [#c-eternalblue-holding-period]; China-linked groups had Equation Group tools at least a year before the public dump."
       }
     ],
     "sources": [
@@ -726,7 +726,7 @@
         "low": 1,
         "high": 10,
         "confidence": "low",
-        "basis": "CERT/CC forwards reports to vendors as soon as practical [@certcc-disclosure-policy], and acknowledging a report within 24 to 48 hours is the norm {d-coord-cvd-ack-time}; finding the right contact can take longer.",
+        "basis": "CERT/CC forwards reports to vendors as soon as practical [@certcc-disclosure-policy], and acknowledging a report within 24 to 48 hours is the norm [#d-coord-cvd-ack-time]; finding the right contact can take longer.",
         "facts": [
           "d-coord-cvd-ack-time"
         ]
@@ -795,7 +795,7 @@
       "low": 0.5,
       "high": 1,
       "confidence": "low",
-      "basis": "Standards processes are public, and NIST can withdraw a standard at once or in phases {d-nsa-ir7977-withdrawal-modes}.",
+      "basis": "Standards processes are public, and NIST can withdraw a standard at once or in phases [#d-nsa-ir7977-withdrawal-modes].",
       "facts": [
         "d-nsa-ir7977-withdrawal-modes"
       ]
@@ -808,7 +808,7 @@
         "low": 30,
         "high": 365,
         "confidence": "low",
-        "basis": "NIST dropped Rainbow 130 days after its public break {c-rainbow-break-to-rejection} and advised against Dual EC 5 days after the 2013 reporting {c-dual-ec-drbg-snowden-to-nist-advice}.",
+        "basis": "NIST dropped Rainbow 130 days after its public break [#c-rainbow-break-to-rejection] and advised against Dual EC 5 days after the 2013 reporting [#c-dual-ec-drbg-snowden-to-nist-advice].",
         "facts": [
           "c-rainbow-break-to-rejection",
           "c-dual-ec-drbg-snowden-to-nist-advice"
@@ -820,7 +820,7 @@
         "low": 180,
         "high": 1460,
         "confidence": "low",
-        "basis": "Standards can sit on a warning for years: NIST took 2232 days after the 2007 public warning about Dual EC to advise against it {c-dual-ec-drbg-public-to-nist-advice}.",
+        "basis": "Standards can sit on a warning for years: NIST took 2232 days after the 2007 public warning about Dual EC to advise against it [#c-dual-ec-drbg-public-to-nist-advice].",
         "facts": [
           "c-dual-ec-drbg-public-to-nist-advice"
         ]
@@ -863,7 +863,7 @@
       "low": 0.3,
       "high": 0.95,
       "confidence": "low",
-      "basis": "Large vendors pre-notify: OpenSSL sends details about two weeks before release {d-norms-openssl-prenotify}, Microsoft briefs MAPP members ahead of the patch {d-coord-mapp-2021-lead}, and Heartbleed's early-warning set included several large providers before release {c-heartbleed-early-warning-set}. Small maintainers often tell no one.",
+      "basis": "Large vendors pre-notify: OpenSSL sends details about two weeks before release [#d-norms-openssl-prenotify], Microsoft briefs MAPP members ahead of the patch [#d-coord-mapp-2021-lead], and Heartbleed's early-warning set included several large providers before release [#c-heartbleed-early-warning-set]. Small maintainers often tell no one.",
       "facts": [
         "d-norms-openssl-prenotify",
         "d-coord-mapp-2021-lead",
@@ -878,7 +878,7 @@
         "low": 7,
         "high": 60,
         "confidence": "low",
-        "basis": "Partners hear shortly before the fix: about 14 days before release for OpenSSL {d-norms-openssl-prenotify} and 12 days before the patch for the 2021 Exchange flaw {d-coord-mapp-2021-lead}. With fixes taking about two months, that is about a month after the vendor learns.",
+        "basis": "Partners hear shortly before the fix: about 14 days before release for OpenSSL [#d-norms-openssl-prenotify] and 12 days before the patch for the 2021 Exchange flaw [#d-coord-mapp-2021-lead]. With fixes taking about two months, that is about a month after the vendor learns.",
         "facts": [
           "d-norms-openssl-prenotify",
           "d-coord-mapp-2021-lead"
@@ -1100,7 +1100,7 @@
       "low": 0.3,
       "high": 0.9,
       "confidence": "low",
-      "basis": "In about half the cases in the record the fix and the advisory came the same day. In the rest the fix stayed quiet for days to months: 17 days for Storm-0558's key invalidation {c-storm-0558-key-invalidated-to-public}, 31 days for Zerologon's details {c-zerologon-advisory-to-details}, about 100 days for Zcash's covert fix {c-zcash-counterfeiting-2019-public-to-patch}.",
+      "basis": "In about half the cases in the record the fix and the advisory came the same day. In the rest the fix stayed quiet for days to months: 17 days for Storm-0558's key invalidation [#c-storm-0558-key-invalidated-to-public], 31 days for Zerologon's details [#c-zerologon-advisory-to-details], about 100 days for Zcash's covert fix [#c-zcash-counterfeiting-2019-public-to-patch].",
       "facts": [
         "c-storm-0558-key-invalidated-to-public",
         "c-zerologon-advisory-to-details",
@@ -1115,7 +1115,7 @@
         "low": 0.25,
         "high": 7,
         "confidence": "low",
-        "basis": "When a fix gives the flaw away it does so fast: Project Zero now treats patch-to-exploit time as zero {d-norms-pz-zero-patch-to-exploit}.",
+        "basis": "When a fix gives the flaw away it does so fast: Project Zero now treats patch-to-exploit time as zero [#d-norms-pz-zero-patch-to-exploit].",
         "facts": [
           "d-norms-pz-zero-patch-to-exploit"
         ]
@@ -1160,7 +1160,7 @@
       "low": 0.6,
       "high": 1,
       "confidence": "medium",
-      "basis": "Once a flaw is public, vendors and standards bodies move in days: browsers distrusted DigiNotar the same day {c-diginotar-public-to-patch}, NIST advised against Dual EC within 5 days {c-dual-ec-drbg-snowden-to-nist-advice}, Microsoft revoked the Flame certificates in 6 {c-flame-md5-public-to-patch}, and Adobe patched the Flash flaw leaked from Hacking Team within days [@krebs-hacking-team-flash-2015]. Some products are never fixed.",
+      "basis": "Once a flaw is public, vendors and standards bodies move in days: browsers distrusted DigiNotar the same day [#c-diginotar-public-to-patch], NIST advised against Dual EC within 5 days [#c-dual-ec-drbg-snowden-to-nist-advice], Microsoft revoked the Flame certificates in 6 [#c-flame-md5-public-to-patch], and Adobe patched the Flash flaw leaked from Hacking Team within days [@krebs-hacking-team-flash-2015]. Some products are never fixed.",
       "facts": [
         "c-diginotar-public-to-patch",
         "c-dual-ec-drbg-snowden-to-nist-advice",
@@ -1175,7 +1175,7 @@
         "low": 1,
         "high": 30,
         "confidence": "medium",
-        "basis": "The same cases: 0, 5 and 6 days; RSA told its customers to drop Dual EC in 14 {c-dual-ec-drbg-snowden-to-rsa-advisory}.",
+        "basis": "The same cases: 0, 5 and 6 days; RSA told its customers to drop Dual EC in 14 [#c-dual-ec-drbg-snowden-to-rsa-advisory].",
         "facts": [
           "c-dual-ec-drbg-snowden-to-rsa-advisory"
         ]
@@ -1186,7 +1186,7 @@
         "low": 30,
         "high": 240,
         "confidence": "low",
-        "basis": "Answers to a mathematical break take longer: NIST dropped Rainbow 130 days after its break {c-rainbow-break-to-rejection}, OpenSSL's Logjam protection took 22 days {c-logjam-public-to-patch-openssl} and Signal's KyberSlash patch 21 {c-kyberslash-public-to-signal-patch}.",
+        "basis": "Answers to a mathematical break take longer: NIST dropped Rainbow 130 days after its break [#c-rainbow-break-to-rejection], OpenSSL's Logjam protection took 22 days [#c-logjam-public-to-patch-openssl] and Signal's KyberSlash patch 21 [#c-kyberslash-public-to-signal-patch].",
         "facts": [
           "c-rainbow-break-to-rejection",
           "c-logjam-public-to-patch-openssl",
@@ -1336,7 +1336,7 @@
         "low": 0.5,
         "high": 7,
         "confidence": "medium",
-        "basis": "Vendors read the same news as everyone: Gemalto published its own investigation 6 days after The Intercept's report {c-gemalto-sim-keys-public-to-vendor-response}, and browsers acted on DigiNotar the day it became public {c-diginotar-public-to-patch}.",
+        "basis": "Vendors read the same news as everyone: Gemalto published its own investigation 6 days after The Intercept's report [#c-gemalto-sim-keys-public-to-vendor-response], and browsers acted on DigiNotar the day it became public [#c-diginotar-public-to-patch].",
         "facts": [
           "c-gemalto-sim-keys-public-to-vendor-response",
           "c-diginotar-public-to-patch"
@@ -1382,7 +1382,7 @@
         "low": 2,
         "high": 60,
         "confidence": "low",
-        "basis": "NIST answered the 2013 Dual EC reporting in 5 days {c-dual-ec-drbg-snowden-to-nist-advice}, and the IETF's review panel answers in 2 to 4 weeks [@ietf-cfrg-crypto-review-panel].",
+        "basis": "NIST answered the 2013 Dual EC reporting in 5 days [#c-dual-ec-drbg-snowden-to-nist-advice], and the IETF's review panel answers in 2 to 4 weeks [@ietf-cfrg-crypto-review-panel].",
         "facts": [
           "c-dual-ec-drbg-snowden-to-nist-advice"
         ]
@@ -1393,7 +1393,7 @@
         "low": 30,
         "high": 240,
         "confidence": "low",
-        "basis": "For a candidate break NIST waited for its next decision point, 130 days for Rainbow {c-rainbow-break-to-rejection}.",
+        "basis": "For a candidate break NIST waited for its next decision point, 130 days for Rainbow [#c-rainbow-break-to-rejection].",
         "facts": [
           "c-rainbow-break-to-rejection"
         ]
@@ -1535,7 +1535,7 @@
         "low": 0.01,
         "high": 0.12,
         "confidence": "low",
-        "basis": "No published value. State-held flaws do reach other hostile groups: more China-linked groups used the ProxyLogon flaws days before the patch {c-ms-mapp-leak-proxylogon-multi-actor-to-patch}, and an exploit shown at China's Tianfu Cup was used in the wild 3 days later {d-eq-cn-tianfu-3days}. Cryptanalytic capabilities are guarded more tightly than exploits {d-nsa-bullrun-fact-of-fragility}, so the rate is kept low.",
+        "basis": "No published value. State-held flaws do reach other hostile groups: more APT groups used the ProxyLogon flaws 2 days before the patch [#c-ms-mapp-leak-proxylogon-multi-actor-to-patch], and an exploit shown at China's Tianfu Cup was used in the wild 3 days later [#d-eq-cn-tianfu-3days]. Cryptanalytic capabilities are guarded closely: a GCHQ document judged that revealing even the fact of decryption could lose them [#d-nsa-bullrun-fact-of-fragility], so the rate is kept low.",
         "facts": [
           "c-ms-mapp-leak-proxylogon-multi-actor-to-patch",
           "d-eq-cn-tianfu-3days",

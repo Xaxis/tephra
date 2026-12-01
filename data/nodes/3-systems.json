@@ -2,13 +2,37 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-tls-pq-negotiated-top1m-helme-2026",
+      "di-cert-ecdsa-top1m-2026",
+      "di-cert-rsa-ct-2025",
+      "di-chrome-no-pq-x509-2026",
+      "di-sc081-47-days-2029",
+      "x-diginotar-iran-users",
+      "s-heartbleed-top100-24h",
+      "s-heartbleed-patch-month",
+      "s-heartbleed-cert-replacement",
+      "s-sha1-ssl-pulse-half",
+      "s-sha1-ssl-pulse-90pct",
+      "s-tls10-ssl-pulse-half",
+      "x-eu-roadmap-high-risk-definition"
+    ],
+    "sources": [
+      "helme-top1m-2026",
+      "google-quantum-safe-https-2026",
+      "cloudflare-ct-insights-2025",
+      "enisa-black-tulip-2011",
+      "foxit-black-tulip-final-2012",
+      "durumeric-matter-of-heartbleed-2014",
+      "ssllabs-ssl-pulse-dataset",
+      "cabforum-sc081v3-2025"
+    ],
     "id": "web",
     "name": "The web",
     "label": "The web",
     "domain": "internet",
     "summary": "Websites, web apps and the APIs behind phone apps.",
+    "detail": "Websites, web apps and the APIs behind phone apps reach users over TLS, and browsers authenticate every site through Web PKI certificates [@helme-top1m-2026]. In June 2026, 44% of responding top-million sites negotiated hybrid post-quantum key exchange, but server certificates were all still RSA or ECDSA and Chrome had no immediate plan to admit post-quantum X.509 certificates, so a break of those signatures lets anyone impersonate sites until certificates change [@helme-top1m-2026; @google-quantum-safe-https-2026]. Forged certificates have been used to intercept users before: DigiNotar's were used to eavesdrop on web browsing and email in Iran for almost two months [@enisa-black-tulip-2011]. Large operators fix within days (all but 5 of the Alexa Top 100 patched Heartbleed within 24 hours) while the tail takes years, and re-keying lags patching badly [@durumeric-matter-of-heartbleed-2014].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -23,7 +47,24 @@
       "low": 4,
       "high": 36,
       "confidence": "low",
-      "basis": "TODO: server software and certificates turn over in months at large sites, years at small ones."
+      "basis": "Client-enforced changes halve the exposed web within a year: SHA-1 certificates fell from 85% to 45% of popular sites about 8 months after Chrome's announcement [#s-sha1-ssl-pulse-2014-09][#s-sha1-ssl-pulse-half]. Unenforced ones take years, as server support for TLS 1.0 took about 44 months to halve [#s-tls10-ssl-pulse-half].",
+      "facts": [
+        "s-sha1-ssl-pulse-half",
+        "s-sha1-ssl-pulse-90pct",
+        "s-tls10-ssl-pulse-half",
+        "s-heartbleed-patch-month"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 1,
+      "high": 20,
+      "confidence": "low",
+      "basis": "Most web sessions lose value within a few years; the minority carrying health, financial or identity data meets the EU's high-risk test of damage still significant after 10 years [#x-eu-roadmap-high-risk-definition].",
+      "facts": [
+        "x-eu-roadmap-high-risk-definition"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -31,13 +72,31 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-aws-kms-aes256gcm",
+      "di-gcp-kms-pq",
+      "di-azure-kv-no-pq",
+      "s-storm0558-scale",
+      "s-storm0558-rotation-stopped",
+      "s-heartbleed-as-concentration",
+      "s-le-caa-replaced",
+      "s-heartbleed-cert-replacement"
+    ],
+    "sources": [
+      "aws-kms-cryptography",
+      "gcp-kms-algorithms",
+      "azure-key-vault-keys",
+      "csrb-storm-0558-report-2024",
+      "durumeric-matter-of-heartbleed-2014",
+      "letsencrypt-caa-revoking-2020",
+      "aivd-cwi-tno-pqc-handbook-2024"
+    ],
     "id": "cloud",
     "name": "Cloud platforms",
     "label": "Cloud",
     "domain": "internet",
     "summary": "The hyperscale clouds and SaaS platforms where most organizations now run.",
+    "detail": "The hyperscale clouds terminate tenant traffic over TLS, sign their own access tokens and hold customers' keys in HSM-backed key services, while their bulk data path is symmetric: AWS KMS encrypts with AES-256-GCM inside FIPS 140-3 Level 3 HSMs [@aws-kms-cryptography]. A break reaches them through TLS, token signing and the RSA and elliptic-curve keys customers keep there, which Google flags as quantum-susceptible [@gcp-kms-algorithms]. Storm-0558 showed what one stolen token-signing key does: forged tokens opened the mailboxes of 22 organizations and 503 personal accounts [@csrb-storm-0558-report-2024]. Concentration cuts both ways: ten autonomous systems held over half of Heartbleed-vulnerable HTTPS hosts, so a few operators' fixes move much of the exposure, while tenants' own certificates trail [@durumeric-matter-of-heartbleed-2014].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -52,7 +111,20 @@
       "low": 3,
       "high": 24,
       "confidence": "low",
-      "basis": "TODO: providers control their own stack and can roll changes fleet-wide quickly."
+      "basis": "A few operators carry most of the exposure and fix at the head of the curve: ten autonomous systems held over half of Heartbleed-vulnerable hosts [#s-heartbleed-as-concentration], and Let's Encrypt replaced 1.7 million certificates in under 48 hours [#s-le-caa-replaced]. Tenant keys trail, as only 10% of Heartbleed-affected sites replaced certificates within a month [#s-heartbleed-cert-replacement].",
+      "facts": [
+        "s-heartbleed-as-concentration",
+        "s-le-caa-replaced",
+        "s-heartbleed-cert-replacement"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 10,
+      "low": 3,
+      "high": 20,
+      "confidence": "low",
+      "basis": "Cloud-hosted data includes intellectual property and confidential contracts, which the Dutch PQC handbook rates as still damaging after 10 to 20 years [@aivd-cwi-tno-pqc-handbook-2024]."
     },
     "ring": 3,
     "kind": "system"
@@ -60,13 +132,35 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-debian-archive-key-rsa4096",
+      "di-android-signing-key-25-years",
+      "di-apple-mandatory-code-signing",
+      "di-code-signing-460-days",
+      "di-secure-boot-kek-2011-expiry",
+      "di-secure-boot-pca-2011-expiry",
+      "x-eu-roadmap-software-updates-high-risk",
+      "x-solarwinds-ed2101",
+      "x-crowdstrike-devices"
+    ],
+    "sources": [
+      "debian-archive-signing-keys",
+      "android-app-signing",
+      "apple-code-signing",
+      "cabforum-code-signing-br",
+      "mozilla-mar-format",
+      "gao-solarwinds-2022",
+      "cisa-ed-21-01-2020",
+      "microsoft-crowdstrike-2024",
+      "microsoft-secure-boot-expiry-2026",
+      "eu-nis-cg-pqc-roadmap-2025"
+    ],
     "id": "software-supply",
     "name": "Software updates and supply chain",
     "label": "Software updates",
     "domain": "internet",
     "summary": "How every device and server gets new code: OS updates, package managers, app stores, CI/CD pipelines.",
+    "detail": "Operating systems, package managers and app stores trust code because it is signed: Debian's archive keys are RSA-4096 with ten-year lives, Android signing keys are meant to last at least 25 years, and iOS runs only Apple-signed code [@debian-archive-signing-keys; @android-app-signing; @apple-code-signing]. A trusted-update compromise let SolarWinds' attacker into several federal agencies, and one faulty legitimate update took down 8.5 million machines in the CrowdStrike outage; Tephra's reading is that forged signatures would combine the first's trust abuse with the second's reach [@gao-solarwinds-2022; @microsoft-crowdstrike-2024]. Roots live long, so replacement is slow: Microsoft's 2011 Secure Boot CAs served about 15 years, and the EU roadmap rates securing software updates as high risk because the transition takes more than 8 years [@microsoft-secure-boot-expiry-2026; @eu-nis-cg-pqc-roadmap-2025].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -77,11 +171,16 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 18,
-      "low": 6,
-      "high": 48,
+      "value": 24,
+      "low": 9,
+      "high": 96,
       "confidence": "low",
-      "basis": "TODO: update channels can re-key, but clients pinned to old keys must first be updated."
+      "basis": "Vendors can re-sign and push new keys within months, but clients that pin old roots must be updated first: Android signing keys are meant to last 25 years [#di-android-signing-key-25-years], Debian's archive key 10 [#di-debian-archive-key-rsa4096], and the EU judges the software-update transition to take more than 8 years [#x-eu-roadmap-software-updates-high-risk].",
+      "facts": [
+        "di-android-signing-key-25-years",
+        "di-debian-archive-key-rsa4096",
+        "x-eu-roadmap-software-updates-high-risk"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -89,13 +188,32 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-ssh-pq-hosts-2026",
+      "di-openssh-pq-default-9-0",
+      "di-ssh-hostkey-rsa-offered-2024",
+      "di-ssh-openssh-exposed-2024",
+      "di-openssh-sha1-rsa-deprecation",
+      "s-terrapin-patched-18-days",
+      "s-terrapin-exposure",
+      "di-ivanti-unpatched-2025",
+      "di-ivanti-cisa-disconnect-2024"
+    ],
+    "sources": [
+      "haque-pqc-ssh-2026",
+      "yurichev-ssh-survey-2024",
+      "openssh-release-notes",
+      "baumer-terrapin-2024",
+      "securityweek-ivanti-2025",
+      "cisa-ed-24-01-sd1-2024",
+      "qualys-regresshion-2024"
+    ],
     "id": "remote-admin",
     "name": "Remote administration",
     "label": "Remote admin",
     "domain": "internet",
     "summary": "How operators reach servers, routers and cloud machines.",
+    "detail": "Operators reach servers, routers and cloud machines mostly over SSH and VPNs. SSH key exchange is moving to post-quantum hybrids, but host keys are RSA, Ed25519 and ECDSA, and in 2026 only 45% of 1.52 million SSH hosts supported post-quantum key exchange [@haque-pqc-ssh-2026; @yurichev-ssh-survey-2024]. A break exposes recorded administrative sessions and lets an attacker impersonate hosts or administrators. Fixes reach a fifth of servers within weeks (3.4 million SSH servers had the Terrapin countermeasure 18 days after disclosure), but algorithm changes take years and unpatched VPN appliances linger, as more than 5,113 Ivanti instances did two months after fixes [@baumer-terrapin-2024; @securityweek-ivanti-2025].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -110,7 +228,13 @@
       "low": 6,
       "high": 48,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Terrapin's countermeasure reached about 22% of SSH servers in 18 days [#s-terrapin-patched-18-days], but algorithm changes trail by years: four years after OpenSSH made post-quantum key exchange its default [#di-openssh-pq-default-9-0], 45% of hosts supported it [#di-ssh-pq-hosts-2026], and ssh-rsa took 19 months from notice to default-off [#di-openssh-sha1-rsa-deprecation].",
+      "facts": [
+        "s-terrapin-patched-18-days",
+        "di-openssh-pq-default-9-0",
+        "di-ssh-pq-hosts-2026",
+        "di-openssh-sha1-rsa-deprecation"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -118,13 +242,30 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-dnssec-validation-world-2026",
+      "di-dnssec-signed-domains-2026",
+      "di-dnssec-ksk-alg13-2026",
+      "di-dnssec-ksk-alg8-2026",
+      "di-dnssec-rsa-zsk-1024-2026",
+      "di-root-ksk-algorithm-8",
+      "di-root-ksk-2017-postponement",
+      "di-root-ksk-2017-exposure-estimate",
+      "di-root-ksk-2024-rollover"
+    ],
+    "sources": [
+      "apnic-dnssec-validation-2026",
+      "dnssec-tools-stats-2026",
+      "iana-root-anchors",
+      "icann-ksk-postponed-2017",
+      "icann-ksk-rollover-page-2026"
+    ],
     "id": "dns",
     "name": "The Domain Name System",
     "label": "DNS",
     "domain": "internet",
     "summary": "Name resolution for every connection.",
+    "detail": "Every connection starts with a name lookup, but cryptography protects only lookups that a validating resolver checks against a signed zone: 40% of users sit behind validating resolvers, and about 30 million domains have signed delegations [@apnic-dnssec-validation-2026; @dnssec-tools-stats-2026]. Where DNSSEC is used its keys are mostly ECDSA P-256 and RSA (90% of RSA zone-signing keys are 1024-bit), and the root trust anchor is RSA, so a break of either lets forged answers validate [@dnssec-tools-stats-2026; @iana-root-anchors]. The root has rolled its key but never its algorithm, and its first rollover slipped a year because resolvers were not ready [@icann-ksk-postponed-2017].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -135,11 +276,16 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 24,
+      "value": 36,
       "low": 12,
-      "high": 60,
+      "high": 96,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "The root's first key rollover slipped a year because resolvers were not ready [#di-root-ksk-2017-postponement], and KSK-2024 began signing 27 months after it became a trust anchor [#di-root-ksk-2024-rollover]; the root has never changed algorithm, which a break would require.",
+      "facts": [
+        "di-root-ksk-2017-postponement",
+        "di-root-ksk-2024-rollover",
+        "di-root-ksk-2010-lifetime"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -147,13 +293,31 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-dkim-le1024-2024",
+      "di-dkim-sub1024-2024",
+      "di-dkim-weak-keys-2012",
+      "di-dkim-rfc8301-floor",
+      "di-mta-sts-top1m-2026",
+      "s-storm0558-emails",
+      "x-us-broker-record-retention"
+    ],
+    "sources": [
+      "rfc8461",
+      "heise-dkim-2025",
+      "sidn-dkim-2025",
+      "cert-vu-268267-2012",
+      "uriports-mta-sts-2026",
+      "haque-pqc-tls-2026",
+      "csrb-storm-0558-report-2024",
+      "aivd-cwi-tno-pqc-handbook-2024"
+    ],
     "id": "email",
     "name": "Email",
     "label": "Email",
     "domain": "internet",
     "summary": "Business and personal mail, and the archives of it.",
+    "detail": "Mail moves between servers over opportunistic TLS and is signed with DKIM [@rfc8461; @heise-dkim-2025]; end-to-end S/MIME and OpenPGP cover a share no source opened here measures. Almost half of DKIM keys on top domains were 1024-bit RSA or shorter in 2024, and only 0.7% of top domains publish MTA-STS, so most server-to-server TLS is not authenticated to begin with [@heise-dkim-2025; @uriports-mta-sts-2026]. A break exposes mail recorded in transit and lets forged mail pass DKIM; forged access tokens already gave Storm-0558 about 60,000 State Department emails [@csrb-storm-0558-report-2024]. Weak keys linger: DKIM keys under 1024 bits were still in use twelve years after CERT/CC said to replace them [@cert-vu-268267-2012; @sidn-dkim-2025].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -165,10 +329,26 @@
     "replacementMonths": {
       "kind": "assumption",
       "value": 24,
-      "low": 6,
-      "high": 60,
+      "low": 9,
+      "high": 72,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "A few providers host most mailboxes and can rotate keys quickly, but the tail is slow: 1,726 DKIM records on top domains were still below 1024 bits in 2024 [#di-dkim-sub1024-2024], twelve years after CERT/CC's warning [#di-dkim-weak-keys-2012].",
+      "facts": [
+        "di-dkim-sub1024-2024",
+        "di-dkim-weak-keys-2012",
+        "di-dkim-le1024-2024"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 10,
+      "low": 5,
+      "high": 25,
+      "confidence": "low",
+      "basis": "US broker-dealers must keep records at least 6 years [#x-us-broker-record-retention]; correspondence about contracts and state business stays sensitive for 10 to 20 years by the Dutch handbook's measure [@aivd-cwi-tno-pqc-handbook-2024].",
+      "facts": [
+        "x-us-broker-record-retention"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -176,13 +356,33 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-piv-algorithms",
+      "di-oidc-rs256-mandatory",
+      "di-kerberos-rc4-2026",
+      "x-capgemini-central-inventory",
+      "x-capgemini-sudden-break-response",
+      "s-zerologon-ed-deadline",
+      "di-ivanti-cisa-disconnect-2024",
+      "x-cisa-long-secrecy-ncfs"
+    ],
+    "sources": [
+      "nist-sp-800-78-5",
+      "oidc-core",
+      "microsoft-beyond-rc4-2025",
+      "capgemini-future-encrypted-2025",
+      "cisa-ed-20-04-2020",
+      "cisa-ed-24-01-sd1-2024",
+      "microsoft-bitlocker-configure",
+      "aivd-cwi-tno-pqc-handbook-2024",
+      "cisa-insight-pqc-ci-2022"
+    ],
     "id": "enterprise-it",
     "name": "Enterprise networks and identity",
     "label": "Enterprise IT",
     "domain": "internet",
     "summary": "Corporate networks, directory services, device management and remote access.",
+    "detail": "Organizations run on directory services, single sign-on, VPN remote access, device and smart-card certificates from their own CAs (US federal PIV cards use RSA 2048 or 3072) and disk encryption, so a break arrives through TLS, VPNs and token and certificate signatures at once [@nist-sp-800-78-5; @oidc-core]. Few know where their cryptography is: 35% of large organizations keep a central cryptographic inventory, and 40% said they could respond effectively to a critical flaw in a widely used cryptographic library [@capgemini-future-encrypted-2025]. Enterprise change is slow even under orders: retiring RC4 from Kerberos defaults took about 18 years, and CISA has had to set emergency deadlines of days for domain controllers and VPN appliances [@microsoft-beyond-rc4-2025; @cisa-ed-20-04-2020; @cisa-ed-24-01-sd1-2024].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -193,27 +393,69 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 24,
-      "low": 9,
-      "high": 60,
+      "value": 30,
+      "low": 12,
+      "high": 72,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Only 23% of large organizations say their infrastructure supports quick algorithm replacement [#x-capgemini-central-inventory], and retiring RC4 from Kerberos defaults took about 18 years from AES availability [#di-kerberos-rc4-2026]; emergency directives compress patching to days, not re-keying.",
+      "facts": [
+        "x-capgemini-central-inventory",
+        "x-capgemini-sudden-break-response",
+        "di-kerberos-rc4-2026"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 10,
+      "low": 5,
+      "high": 20,
+      "confidence": "low",
+      "basis": "Internal documents include intellectual property, confidential contracts and personal data, which the Dutch handbook rates as damaging for 10 to 20 years [@aivd-cwi-tno-pqc-handbook-2024]; CISA lists industrial trade secrets among long-secrecy data [#x-cisa-long-secrecy-ncfs].",
+      "facts": [
+        "x-cisa-long-secrecy-ncfs"
+      ]
     },
     "ring": 3,
     "kind": "system"
   },
   {
     "flags": {
-      "irreversible": false
+      "irreversible": false,
+      "hardwareBound": true
     },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-emv-cards-in-circulation-2025",
+      "dc-emv-card-present-share-2025",
+      "dc-emv-2key-3des-popular",
+      "dc-emv-offline-auth-rsa",
+      "dc-card-break-impact-offline",
+      "dc-emvco-hndl-not-applicable",
+      "dc-rkl-rsa2048",
+      "dc-payment-hsm-vendors",
+      "dc-card-validity-3-5y",
+      "dc-pos-terminal-upgrade-cycle",
+      "dc-us-emv-liability-shift",
+      "dc-us-emv-storefronts-2019",
+      "dc-emvco-no-pqc-roadmap-2026"
+    ],
+    "sources": [
+      "emvco-newsletter-q2-2026",
+      "emvco-quantum-emv-chip-threat-2025",
+      "europol-qsff-prioritising-pqc-2026",
+      "visa-vsdc-ca-key-assessment-2021",
+      "fsisac-pqc-pci-use-cases-atm-pos-2025",
+      "abi-payment-hsm-ranking-2025",
+      "chase-expired-debit-card",
+      "visa-us-chip-migration-2011",
+      "visa-chip-card-update-2019-06"
+    ],
     "id": "card-payments",
     "name": "Card payments",
     "label": "Card payments",
     "domain": "finance",
     "summary": "Card-present and online card transactions through the card networks.",
+    "detail": "More than 15.6 billion EMV chip cards were in circulation at the end of 2025, and 97% of card-present transactions used the chip [@emvco-newsletter-q2-2026]. Online authorization uses symmetric cryptograms (two-key Triple DES is still in popular use), while offline card authentication rests on RSA certificate chains held in every card and terminal; a public-key break enables counterfeit cards for offline payments rather than forged online authorizations, and EMVCo holds that harvest-now-decrypt-later does not apply [@emvco-quantum-emv-chip-threat-2025; @europol-qsff-prioritising-pqc-2026]. E-commerce rides on TLS, and payment HSMs and RSA-2048 remote key loading sit behind terminals and issuers [@fsisac-pqc-pci-use-cases-atm-pos-2025]. Cards turn over in 3 to 5 years and terminals in 5 to 7, but only once scheme keys and terminals support a new algorithm; the US chip migration took four years to its liability shift and nearly eight to reach 80% of storefronts [@chase-expired-debit-card; @europol-qsff-prioritising-pqc-2026; @visa-chip-card-update-2019-06].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -224,11 +466,29 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 36,
-      "low": 12,
-      "high": 72,
+      "value": 48,
+      "low": 24,
+      "high": 96,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Cards are reissued every 3 to 5 years [#dc-card-validity-3-5y] and POS terminals every 5 to 7 [#dc-pos-terminal-upgrade-cycle]; the US chip migration took four years from announcement to the liability shift [#dc-us-emv-liability-shift] and nearly eight to reach 80% of storefronts [#dc-us-emv-storefronts-2019].",
+      "facts": [
+        "dc-card-validity-3-5y",
+        "dc-pos-terminal-upgrade-cycle",
+        "dc-us-emv-liability-shift",
+        "dc-us-emv-storefronts-2019"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 3,
+      "low": 1,
+      "high": 5,
+      "confidence": "low",
+      "basis": "EMVCo holds that chip authentication needs no long-term confidentiality [#dc-emvco-hndl-not-applicable]; card numbers lapse with the card, after 3 to 5 years [#dc-card-validity-3-5y].",
+      "facts": [
+        "dc-emvco-hndl-not-applicable",
+        "dc-card-validity-3-5y"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -238,13 +498,34 @@
       "irreversible": true
     },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-swift-institutions",
+      "dc-swift-gdp-every-3-days",
+      "dc-chips-daily-value",
+      "dc-t2-bah-signature-rsa",
+      "dc-leap2-hsm-software-substitute",
+      "dc-leap2-hybrid-readiness",
+      "dc-hudson-fedwire-gdp",
+      "dc-swift-iso20022-adoption-2025",
+      "dc-g7-ceg-critical-2030-32",
+      "x-us-bsa-record-retention",
+      "x-us-broker-record-retention"
+    ],
+    "sources": [
+      "swift-annual-review-2024",
+      "tch-chips-2026",
+      "ecb-t2-2026",
+      "bis-project-leap-phase2-2025",
+      "hudson-prosperity-at-risk-2023",
+      "g7-ceg-pqc-roadmap-2026",
+      "europol-qsff-2025"
+    ],
     "id": "interbank",
     "name": "Interbank messaging and settlement",
     "label": "Interbank",
     "domain": "finance",
     "summary": "SWIFT, Fedwire, TARGET2 and the other systems that move money between banks.",
+    "detail": "Swift links more than 11,500 institutions and carries the equivalent of world GDP about every three days, and CHIPS alone settles over USD 2 trillion on an average day [@swift-annual-review-2024; @tch-chips-2026]. Payment messages are signed with HSM-held keys (the signature on each T2 message header uses RSA today) and travel over private networks and TLS [@bis-project-leap-phase2-2025]. Settled payments are final, so forged instructions cannot be unwound; one think-tank model puts a quantum-enabled compromise of a bank's Fedwire access at a 10 to 17% fall in annual US real GDP [@hudson-prosperity-at-risk-2023]. A handful of operators can move together, but testing a post-quantum signature on T2 meant replacing the HSM with a software key, and the G7 Cyber Expert Group points to 2030 to 2032 for the most critical systems [@bis-project-leap-phase2-2025; @g7-ceg-pqc-roadmap-2026].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -255,11 +536,29 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 24,
-      "low": 9,
-      "high": 60,
+      "value": 36,
+      "low": 12,
+      "high": 72,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Project Leap had to swap the HSM for a software key to test a post-quantum signature on T2 [#dc-leap2-hsm-software-substitute], Swift's ISO 20022 format migration had reached about 40% of cross-border messages seven months before its deadline [#dc-swift-iso20022-adoption-2025], and the G7 Cyber Expert Group points to 2030 to 2032 for the most critical systems [#dc-g7-ceg-critical-2030-32].",
+      "facts": [
+        "dc-leap2-hsm-software-substitute",
+        "dc-leap2-hybrid-readiness",
+        "dc-swift-iso20022-adoption-2025",
+        "dc-g7-ceg-critical-2030-32"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 6,
+      "low": 5,
+      "high": 15,
+      "confidence": "low",
+      "basis": "US Bank Secrecy Act records are kept 5 years [#x-us-bsa-record-retention] and broker-dealer records 6 [#x-us-broker-record-retention]; Europol adds long-term investment strategies and confidential agreements, which stay sensitive longer [@europol-qsff-2025].",
+      "facts": [
+        "x-us-bsa-record-retention",
+        "x-us-broker-record-retention"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -267,13 +566,25 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-webauthn-es256-default",
+      "di-oidc-rs256-mandatory",
+      "x-capgemini-sector-planning",
+      "s-heartbleed-patch-month",
+      "x-us-bsa-record-retention"
+    ],
+    "sources": [
+      "w3c-webauthn-l3-2026",
+      "oidc-core",
+      "capgemini-future-encrypted-2025",
+      "durumeric-matter-of-heartbleed-2014"
+    ],
     "id": "online-banking",
     "name": "Online and mobile banking",
     "label": "Online banking",
     "domain": "finance",
     "summary": "Customer access to accounts, transfers and payments apps.",
+    "detail": "Customers reach their banks through HTTPS websites and apps and sign in increasingly with passkeys and signed tokens, whose defaults are ECDSA P-256 and RSA [@w3c-webauthn-l3-2026; @oidc-core]. A break of TLS or of those signatures exposes sessions and lets attackers impersonate the bank or the customer. Banks move early: banking led Capgemini's early adopters in planning post-quantum adoption within two years, and 73% of Heartbleed-vulnerable sites patched within a month [@capgemini-future-encrypted-2025; @durumeric-matter-of-heartbleed-2014].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -288,7 +599,22 @@
       "low": 4,
       "high": 36,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Bank sites and apps move with their TLS stacks and app updates: 73% of Heartbleed-vulnerable hosts patched within a month [#s-heartbleed-patch-month], and banking leads post-quantum planning [#x-capgemini-sector-planning]; re-enrolling customers' credentials takes longer.",
+      "facts": [
+        "s-heartbleed-patch-month",
+        "x-capgemini-sector-planning"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 2,
+      "high": 10,
+      "confidence": "low",
+      "basis": "Bank Secrecy Act records are kept 5 years [#x-us-bsa-record-retention]; most session content loses value sooner.",
+      "facts": [
+        "x-us-bsa-record-retention"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -298,13 +624,36 @@
       "irreversible": true
     },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "a-btc-exposed-p11-2026-11",
+      "a-btc-exposed-bip361",
+      "a-btc-exposed-glassnode",
+      "a-btc-satoshi-hrf",
+      "a-mcap-bitcoin",
+      "a-bip360-merged",
+      "a-chaincode-dual-track",
+      "a-chaincode-5-15-years",
+      "a-bip361-phase-a",
+      "a-bip361-phase-b",
+      "a-segwit-adoption",
+      "a-hourglass-v2-duration",
+      "a-bitcoin-emergency-precedents"
+    ],
+    "sources": [
+      "chaincode-milton-shikhelman-2025",
+      "projecteleven-risq-list-metrics-2026",
+      "bip-0361-pq-migration-sunset",
+      "glassnode-quantum-exposed-supply-2026",
+      "presidio-bitcoin-quantum-readiness-2026",
+      "bip360-p2mr",
+      "beast-casey-hourglass-v2-2026"
+    ],
     "id": "bitcoin",
     "name": "Bitcoin",
     "label": "Bitcoin",
     "domain": "finance",
     "summary": "The largest digital asset, secured by secp256k1 signatures and SHA-256 proof of work.",
+    "detail": "Every bitcoin is controlled by a secp256k1 signature key, and proof of work, transaction ids and address hashes use SHA-256 [@chaincode-milton-shikhelman-2025]. Coins whose public key is already on-chain are exposed at rest: Project Eleven counted 7.2 million BTC in November 2026, and BIP-361 says over 34% of all bitcoin had revealed a key [@projecteleven-risq-list-metrics-2026; @bip-0361-pq-migration-sunset]. A forged signature moves coins irreversibly. No post-quantum output type has been activated (BIP-360 is still a draft), and Chaincode puts a full migration path at about 7 years (5 at best, 15 at worst), BIP-361 would sunset legacy spends about five years after activation, and coins whose owners are gone may never move [@bip360-p2mr; @chaincode-milton-shikhelman-2025; @bip-0361-pq-migration-sunset; @presidio-bitcoin-quantum-readiness-2026]. Tephra reads coins whose owners are gone as a permanent tail, not a measured share.",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -317,9 +666,15 @@
       "kind": "assumption",
       "value": 72,
       "low": 24,
-      "high": 144,
+      "high": 180,
       "confidence": "low",
-      "basis": "TODO: a quantum-safe soft fork plus migration of every coin."
+      "basis": "Chaincode puts a full post-quantum path at about 7 years, 5 at best and 15 at worst [#a-chaincode-5-15-years], with contingency measures in about 2 [#a-chaincode-dual-track]; BIP-361 sunsets legacy spends five years after activation [#a-bip361-phase-b], and SegWit took about 6 years to reach 90% of transactions [#a-segwit-adoption].",
+      "facts": [
+        "a-chaincode-dual-track",
+        "a-chaincode-5-15-years",
+        "a-bip361-phase-b",
+        "a-segwit-adoption"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -329,13 +684,32 @@
       "irreversible": true
     },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "a-eth-eoa-exposure",
+      "a-eth-vitalik-most-exposed",
+      "a-account-chains-exposed",
+      "a-eth-admin-stablecoins",
+      "a-usdt-usdc-admin",
+      "a-eth-vitalik-recovery-fork",
+      "a-eth-ef-pq-team",
+      "a-eth-target-2028",
+      "a-mcap-ethereum",
+      "a-mcap-tether",
+      "a-mcap-usd-coin"
+    ],
+    "sources": [
+      "buterin-quantum-emergency-2024",
+      "babbush-ecc-cryptocurrency-whitepaper-2026",
+      "ethereum-org-future-proofing-2026",
+      "ef-pqai-0-2026",
+      "coingecko-markets-2026-12-01"
+    ],
     "id": "smart-chains",
     "name": "Ethereum and smart-contract chains",
     "label": "Smart chains",
     "domain": "finance",
     "summary": "Ethereum and other account-based chains, with their stablecoins, bridges and decentralized finance.",
+    "detail": "An Ethereum account reveals its public key with its first transaction, so most active accounts are exposed at rest, and chains such as Solana use the key itself as the address [@buterin-quantum-emergency-2024; @babbush-ecc-cryptocurrency-whitepaper-2026]. Stablecoins and bridges concentrate the risk in a few admin keys: about US$200 billion of stablecoins and tokenized assets sit behind quantum-exposed admin keys [@babbush-ecc-cryptocurrency-whitepaper-2026]. Forged transactions are final unless the chain forks; Buterin has sketched an emergency hard fork, and the Ethereum Foundation targets core post-quantum milestones by about 2029, with December 2028 proposed [@buterin-quantum-emergency-2024; @ethereum-org-future-proofing-2026; @ef-pqai-0-2026].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -350,7 +724,12 @@
       "low": 18,
       "high": 120,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "The Ethereum Foundation targets core post-quantum milestones by about 2029 [#a-eth-ef-pq-team], with December 2028 proposed [#a-eth-target-2028], after which every account must still move to a new scheme; account abstraction lets users do that on their own schedule.",
+      "facts": [
+        "a-eth-ef-pq-team",
+        "a-eth-target-2028",
+        "a-eth-eip8141-hegota"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -360,13 +739,29 @@
       "irreversible": true
     },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "a-btc-exchange-exposed-glassnode-a",
+      "a-btc-coinbase-exposure-glassnode",
+      "a-btc-binance-exposure-glassnode",
+      "a-btc-exchange-safe-trend-glassnode",
+      "a-bybit-loss",
+      "a-bybit-cause",
+      "a-bitforge-2023",
+      "a-migration-presidio-value"
+    ],
+    "sources": [
+      "glassnode-quantum-exposed-supply-2026",
+      "fireblocks-bitforge-2023",
+      "fbi-ic3-bybit-2025",
+      "nccgroup-bybit-analysis-2025",
+      "presidio-bitcoin-quantum-readiness-2026"
+    ],
     "id": "custody",
     "name": "Exchanges and custodians",
     "label": "Exchanges",
     "domain": "finance",
     "summary": "Where most people hold digital assets: exchanges, custodians, and the ETF custodians behind them.",
+    "detail": "Exchanges, custodians and ETF custodians hold coins in hot and cold wallets signed through HSMs or multi-party computation, so they inherit each chain's signature exposure plus their own signing pipelines [@glassnode-quantum-exposed-supply-2026; @fireblocks-bitforge-2023]. Glassnode puts exchange-related exposed balances at 1.63 million BTC, with exposure ranging from about 5% of one exchange's labeled balance to 85% and 100% of others' [@glassnode-quantum-exposed-supply-2026]. The pipelines already fail without any break: the Bybit theft of about US$1.5 billion came from a tampered signing interface [@fbi-ic3-bybit-2025; @nccgroup-bybit-analysis-2025]. Custodians can move value quickly, since about 90% of bitcoin's value could move in about 1.1 days of block space [@presidio-bitcoin-quantum-readiness-2026].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -381,7 +776,12 @@
       "low": 3,
       "high": 36,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Value is concentrated, so about 90% of bitcoin's value could move in about 1.1 days of block space [#a-migration-presidio-value]; custodians can cut at-rest exposure by key hygiene alone, which is why it ranges from 5% to 100% of labeled balances [#a-btc-coinbase-exposure-glassnode][#a-btc-binance-exposure-glassnode], but full protection waits on the chains.",
+      "facts": [
+        "a-migration-presidio-value",
+        "a-btc-coinbase-exposure-glassnode",
+        "a-btc-binance-exposure-glassnode"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -391,13 +791,32 @@
       "hardwareBound": true
     },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-icao-epassports-circulation",
+      "dc-icao-epassport-states",
+      "dc-icao-pkd-participants",
+      "dc-icao-10-year-lifetime",
+      "dc-icao-csca-validity",
+      "dc-germany-revocation-physical-valid",
+      "dc-estonia-roca-update-share",
+      "dc-roca-spain-17m",
+      "dc-mdl-tsa-jurisdictions"
+    ],
+    "sources": [
+      "icao-epassport-basics",
+      "icao-doc9303-p12-2021",
+      "icao-pkd-participants-2025",
+      "bsi-tr03116-2-2025",
+      "ria-cyber-assessment-2018",
+      "nemec-roca-2017",
+      "aamva-mdl-guidelines-2026"
+    ],
     "id": "id-documents",
     "name": "Passports and ID cards",
     "label": "ID documents",
     "domain": "government",
     "summary": "Machine-readable travel documents and national eID cards, and the border systems that check them.",
+    "detail": "Over a billion ePassports from more than 140 issuers carry chips whose data is signed by each country's document signers, and national ID cards add on-chip keys for authentication and signatures [@icao-epassport-basics; @icao-doc9303-p12-2021]. A break of those signatures lets forged chips pass verification, and a chip's signature cannot be refreshed during the document's life, so recovery means reissuing documents valid for up to 10 years [@icao-doc9303-p12-2021]. ROCA showed both paths: Estonia's cards could generate new keys, so 94% of those in digital use were updated, most of them remotely, about seven months after notification, while Spain revoked 17 million cards [@ria-cyber-assessment-2018].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -408,11 +827,27 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 72,
-      "low": 24,
+      "value": 60,
+      "low": 6,
       "high": 120,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Passports are valid up to 10 years and their chip signatures cannot be refreshed [#dc-icao-10-year-lifetime], so full replacement means reissue; cards that can generate new keys re-key far faster, as Estonia updated 94% of digitally used cards about seven months after notification [#dc-estonia-roca-update-share].",
+      "facts": [
+        "dc-icao-10-year-lifetime",
+        "dc-estonia-roca-update-share",
+        "dc-roca-spain-17m"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 10,
+      "low": 5,
+      "high": 50,
+      "confidence": "low",
+      "basis": "Chips hold facial images and often fingerprints, which never change; the documents themselves live up to 10 years [#dc-icao-10-year-lifetime].",
+      "facts": [
+        "dc-icao-10-year-lifetime"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -420,13 +855,31 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "x-estonia-service-dependency",
+      "x-estonia-revocation-availability-cost",
+      "x-estonia-recovery-rate",
+      "x-estonia-ivote-2017",
+      "x-estonia-signature-volume",
+      "x-estonia-thin-fallback",
+      "s-diginotar-gov-services",
+      "x-diginotar-pkioverheid",
+      "dc-eudi-end-2026"
+    ],
+    "sources": [
+      "ria-roca-eid-lessons-pdf-2018",
+      "foxit-black-tulip-final-2012",
+      "mozilla-diginotar-removal-followup-2011",
+      "eu-reg-2024-1183",
+      "tna-transfer-legal-obligations",
+      "eu-nis-cg-pqc-roadmap-2025"
+    ],
     "id": "e-government",
     "name": "E-government and digital identity",
     "label": "E-government",
     "domain": "government",
     "summary": "Online tax, benefits, voting (in Estonia), health portals and digital-identity wallets.",
+    "detail": "Tax, benefits, health portals and, in Estonia, voting run over HTTPS and sign citizens in with national eIDs and government PKIs. Estonia's ID card was the authentication and signing means for close to 5,000 public and private services, and revoking it at once would have disrupted e-health, tax and government document exchange, so the response had to keep services running while cards were re-keyed [@ria-roca-eid-lessons-pdf-2018]. When DigiNotar was compromised, the PKIoverheid certificates behind Dutch citizen authentication and vehicle and real-estate registration were revoked [@foxit-black-tulip-final-2012]. Estonia's recovery took about seven months from notification to final revocation, and digital signing grew rather than fell [@ria-roca-eid-lessons-pdf-2018].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -438,24 +891,62 @@
     "replacementMonths": {
       "kind": "assumption",
       "value": 24,
-      "low": 9,
+      "low": 6,
       "high": 60,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Estonia, a small and agile state, re-keyed the eID behind its e-services in about seven months from notification to final revocation, reaching 94% of electronically used cards [#x-estonia-recovery-rate]; larger states with older systems are assumed slower.",
+      "facts": [
+        "x-estonia-recovery-rate",
+        "x-estonia-service-dependency"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 20,
+      "low": 10,
+      "high": 50,
+      "confidence": "low",
+      "basis": "UK department records go to the archives at 20 years [#dc-uk-20-year-rule], and the EU treats government data whose disclosure still does significant damage after 10 years as high risk [#x-eu-roadmap-high-risk-definition].",
+      "facts": [
+        "dc-uk-20-year-rule",
+        "x-eu-roadmap-high-risk-definition"
+      ]
     },
     "ring": 3,
     "kind": "system"
   },
   {
-    "flags": {},
+    "flags": {
+      "hardwareBound": true
+    },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-cnsa2-algorithms",
+      "dc-cnsa2-deprecates-rsa-ecc",
+      "dc-cnsa2-new-acquisitions-2027",
+      "dc-cnsa2-phaseout-2030",
+      "dc-cnsa2-complete-2035",
+      "dc-cnsa2-fielded-hardware-refresh",
+      "dc-cnsa2-firmware-lock-in",
+      "dc-nsm10-haipe-symmetric",
+      "dc-eo13526-25-years",
+      "dc-eo13526-50-years",
+      "dc-eo13526-75-years",
+      "x-eo13526-default-classification"
+    ],
+    "sources": [
+      "nsa-cnsa-2-faq-2024",
+      "nsa-cnsa2-csa-2022",
+      "us-eo13526-2009",
+      "whitehouse-nsm-10-2022",
+      "nato-quantum-strategy-2024"
+    ],
     "id": "classified-comms",
     "name": "Military and classified communications",
     "label": "Classified comms",
     "domain": "government",
     "summary": "Command, intelligence and diplomatic networks.",
+    "detail": "Command, intelligence and diplomatic networks use the algorithms approved for national security systems, now moving from CNSA 1.0 to CNSA 2.0 (ML-KEM-1024, ML-DSA-87, AES-256) [@nsa-cnsa-2-faq-2024]. What is recorded today must stay secret for decades: US classified records are declassified automatically at 25 years, and exempted ones at up to 50 and 75 [@us-eo13526-2009]. NSM-10 required symmetric protections around quantum-vulnerable key exchanges by the end of 2023, which limits the recorded-past exposure where it was done [@whitehouse-nsm-10-2022]. Replacement runs on hardware cycles: equipment that cannot support CNSA 2.0 is to be phased out by the end of 2030 and all systems quantum-resistant by 2035, and NSA warns fielded equipment may need a hardware refresh [@nsa-cnsa-2-faq-2024].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -466,11 +957,24 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 48,
-      "low": 18,
-      "high": 96,
+      "value": 60,
+      "low": 24,
+      "high": 108,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "CNSA 2.0 gives fielded equipment until the end of 2030 to be phased out [#dc-cnsa2-phaseout-2030] and all national security systems until 2035 [#dc-cnsa2-complete-2035], and NSA warns fielded equipment may need a hardware refresh [#dc-cnsa2-fielded-hardware-refresh].",
+      "facts": [
+        "dc-cnsa2-phaseout-2030",
+        "dc-cnsa2-complete-2035",
+        "dc-cnsa2-fielded-hardware-refresh"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "record",
+      "value": 25,
+      "fact": "dc-eo13526-25-years",
+      "low": 10,
+      "high": 75,
+      "note": "Automatic declassification at 25 years; default classification periods start at 10 and exempted records run to 75."
     },
     "ring": 3,
     "kind": "system"
@@ -480,13 +984,33 @@
       "hardwareBound": true
     },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-dnp3-modbus-no-security",
+      "dc-ot-no-crypto-capability",
+      "dc-modbus-security-rsa",
+      "dc-opcua-rsa-ecc",
+      "dc-iec62351-9-keys",
+      "dc-ot-lifetime-10-15",
+      "dc-ot-lifespan-20",
+      "dc-smart-grid-life-20",
+      "x-cisa-ics-concentrated-vulnerability",
+      "x-wef-2026-systemic-exposure"
+    ],
+    "sources": [
+      "nistir-7628r1",
+      "nist-sp800-82r3",
+      "modbus-tcp-security-2021",
+      "opcua-part2-2025",
+      "iec-syc-62351",
+      "cisa-insight-pqc-ci-2022",
+      "wef-gco-2026"
+    ],
     "id": "grid-ics",
     "name": "Industrial control and the grid",
     "label": "Grid and ICS",
     "domain": "industry",
     "summary": "SCADA and control systems for power, water, oil and gas, and manufacturing.",
+    "detail": "Power, water, oil and gas and factories run on control systems whose protocols mostly carry no cryptography: DNP3, Modbus and Profibus as commonly deployed have few or no security capabilities, and many legacy systems cannot encrypt [@nistir-7628r1; @nist-sp800-82r3]. Where security exists it is public key: Modbus/TCP Security requires RSA, OPC UA uses RSA and elliptic curves and IEC 62351 manages certificates, alongside the VPNs that link sites [@modbus-tcp-security-2021; @opcua-part2-2025; @iec-syc-62351]. A break lets forged commands and firmware through where those protections were the barrier. CISA calls ICS dependence a concentrated vulnerability because hardware is replaced on long cycles: OT components last 10 to 15 years and systems over 20 [@cisa-insight-pqc-ci-2022; @nist-sp800-82r3].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -497,11 +1021,16 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 96,
-      "low": 36,
-      "high": 180,
+      "value": 120,
+      "low": 48,
+      "high": 240,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "OT components last 10 to 15 years [#dc-ot-lifetime-10-15] and systems can exceed 20 [#dc-ot-lifespan-20], with smart grid equipment expected to last 20 [#dc-smart-grid-life-20]; turning over half of such a fleet takes about a decade unless compensating controls come first.",
+      "facts": [
+        "dc-ot-lifetime-10-15",
+        "dc-ot-lifespan-20",
+        "dc-smart-grid-life-20"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -511,13 +1040,33 @@
       "hardwareBound": true
     },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-iot-devices-2025",
+      "dc-esp32-sbv2-bound",
+      "dc-nxp-hab-srk-otp",
+      "dc-iot-firmware-age-de",
+      "dc-iot-firmware-delay-eu",
+      "dc-cra-support-period",
+      "s-psqs-tls-factored",
+      "s-psqs-manufacturer-concentration",
+      "s-weakkeys-patching-low",
+      "dc-uk-smart-meters-q3-2026"
+    ],
+    "sources": [
+      "iota-iot-2025",
+      "espressif-sbv2",
+      "nxp-an4581",
+      "heninger-mining-ps-qs-2012",
+      "hastings-weak-keys-ietf98-2017",
+      "fraunhofer-isi-iot-2023",
+      "eu-cra-2024"
+    ],
     "id": "iot",
     "name": "IoT and embedded devices",
     "label": "IoT",
     "domain": "industry",
     "summary": "Cameras, routers, meters, building systems and the billions of small computers in everything.",
+    "detail": "About 21 billion connected devices were expected by the end of 2025, from cameras and routers to meters and building controls [@iota-iot-2025]. Their root of trust is often a public-key hash burned into fuses and checked by unchangeable ROM, which fixes the accepted signature algorithm for the device's life [@espressif-sbv2; @nxp-an4581]. Weak randomness has broken them at scale before: in 2012, RSA keys were recoverable for 0.5% of TLS hosts, 99% of them on devices from 41 manufacturers, and years later the vulnerable population was falling only through device churn [@heninger-mining-ps-qs-2012; @hastings-weak-keys-ietf98-2017]. Updates arrive late (930 days behind across the EU at the end of 2021), so recovery follows hardware turnover [@fraunhofer-isi-iot-2023].",
     "criticality": {
       "kind": "assumption",
       "value": 3,
@@ -532,7 +1081,13 @@
       "low": 36,
       "high": 180,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Root keys fused at manufacture fix the signature algorithm for the device's life [#dc-esp32-sbv2-bound], firmware updates lagged 930 days across the EU [#dc-iot-firmware-delay-eu], and the 2012 weak-key devices declined only as they were retired [#s-weakkeys-patching-low]; the EU now requires at least five years of support [#dc-cra-support-period].",
+      "facts": [
+        "dc-esp32-sbv2-bound",
+        "dc-iot-firmware-delay-eu",
+        "s-weakkeys-patching-low",
+        "dc-cra-support-period"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -542,13 +1097,33 @@
       "hardwareBound": true
     },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-sdls-baseline-aes-gcm",
+      "dc-sdls-preloaded-sa",
+      "dc-osnma-ecdsa-root",
+      "dc-osnma-merkle-renewal",
+      "dc-gps-chimera-proposed",
+      "dc-satsec-few-encrypt",
+      "dc-geo-design-life",
+      "dc-geo-beyond-design-life",
+      "dc-starlink-satellites-2026",
+      "x-cisa-long-secrecy-ncfs"
+    ],
+    "sources": [
+      "ccsds-355x0b2",
+      "gsc-osnma-sis-icd",
+      "ietf-gnss-chimera-2026",
+      "rub-satsec-press-2023",
+      "spacenews-geo-15yr",
+      "mcdowell-starlink-stats-2026",
+      "cisa-insight-pqc-ci-2022"
+    ],
     "id": "satellites",
     "name": "Satellites and navigation",
     "label": "Satellites",
     "domain": "industry",
     "summary": "Communications and Earth-observation satellites, and the navigation signals (GPS, Galileo) used for position and time.",
+    "detail": "Satellite links are protected mostly with symmetric keys (CCSDS Space Data Link Security uses AES-GCM), so a public-key break reaches them through ground-segment key distribution, while some missions preload keys before launch [@ccsds-355x0b2]. Galileo's navigation authentication signs its root keys with ECDSA, anchored in a hash-based Merkle root renewed only after more than 10 years; GPS has no operational civil authentication, and few satellite developers encrypt or authenticate telecommands at all [@gsc-osnma-sis-icd; @ietf-gnss-chimera-2026; @rub-satsec-press-2023]. On-orbit hardware cannot be swapped: geostationary satellites are designed for 15 years and 31% were flying beyond that in 2020 [@spacenews-geo-15yr].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -559,11 +1134,27 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 120,
-      "low": 60,
+      "value": 108,
+      "low": 48,
       "high": 180,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Geostationary satellites are designed for 15 years [#dc-geo-design-life] and 31% fly beyond it [#dc-geo-beyond-design-life], and Galileo's navigation trust anchor is renewed only after more than 10 years [#dc-osnma-merkle-renewal]; ground segments and short-lived low-orbit fleets can move faster.",
+      "facts": [
+        "dc-geo-design-life",
+        "dc-geo-beyond-design-life",
+        "dc-osnma-merkle-renewal"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 10,
+      "low": 2,
+      "high": 25,
+      "confidence": "low",
+      "basis": "CISA counts wireless and satellite access services among the functions with long secrecy needs [#x-cisa-long-secrecy-ncfs].",
+      "facts": [
+        "x-cisa-long-secrecy-ncfs"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -573,13 +1164,38 @@
       "hardwareBound": true
     },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-v2x-ecdsa",
+      "dc-v2x-eu-root-curves",
+      "dc-etcs-e2e-tls-ecc",
+      "dc-euroradio-3des",
+      "dc-osnma-tachograph",
+      "dc-adsb-no-security",
+      "dc-ais-protocol-spoofable",
+      "dc-ldacs-service-life",
+      "dc-us-vehicle-age-2025",
+      "dc-us-vio-2025",
+      "dc-un-r155-eu-dates",
+      "dc-un-r156-eu-date"
+    ],
+    "sources": [
+      "etsi-ts103097-v211",
+      "etsi-ts102941-v221",
+      "era-subset-146-v400",
+      "era-subset-037-2-v400",
+      "gsc-osnma-one-year",
+      "strohmeier-adsb-2015",
+      "trendmicro-ais-security-2014",
+      "rfc9372-ldacs",
+      "spglobal-vehicle-age-2025",
+      "uk-vca-un-r155-r156-dates"
+    ],
     "id": "vehicles",
     "name": "Vehicles and transport systems",
     "label": "Vehicles",
     "domain": "industry",
     "summary": "Connected cars, V2X roadside systems, rail signalling and aviation datalinks.",
+    "detail": "Connected cars sign V2X safety messages with ECDSA certificates and verify signed firmware, rail signalling runs end-to-end security over TLS with elliptic curves, and new EU trucks and buses must carry OSNMA-capable tachographs since December 2025 [@etsi-ts103097-v211; @era-subset-146-v400; @gsc-osnma-one-year]. Aviation's ADS-B and maritime AIS have no authentication to lose [@strohmeier-adsb-2015; @trendmicro-ais-security-2014]. A break lets forged safety messages, firmware or signalling be accepted where signatures were the barrier. Fleets turn over slowly: the average US light vehicle is 12.8 years old and about 4.5% are scrapped each year, and in the EU only vehicle types approved since July 2022 must support software updates [@spglobal-vehicle-age-2025; @uk-vca-un-r155-r156-dates].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -590,25 +1206,58 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 96,
+      "value": 120,
       "low": 48,
       "high": 180,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "US light vehicles average 12.8 years old [#dc-us-vehicle-age-2025] and are scrapped at about 4.5% a year [#dc-us-vio-2025], so replacing half of a hardware-bound fleet by turnover takes over a decade; vehicles type-approved under UN R156 since 2022 can take software fixes [#dc-un-r156-eu-date].",
+      "facts": [
+        "dc-us-vehicle-age-2025",
+        "dc-us-vio-2025",
+        "dc-un-r156-eu-date"
+      ]
     },
     "ring": 3,
     "kind": "system"
   },
   {
-    "flags": {},
+    "flags": {
+      "hardwareBound": true
+    },
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-mobile-connections-2026",
+      "dc-milenage-aes-kernel",
+      "dc-suci-profile-a-x25519",
+      "dc-suci-profile-b-p256",
+      "dc-esim-p256-mandatory",
+      "dc-suci-imsi-catchers",
+      "dc-esim-sndl-profile",
+      "dc-suci-legacy-unchanged",
+      "dc-ota-3des-deprecated",
+      "dc-gsma-pq06-hybrid",
+      "dc-uk-3g-switchoff",
+      "dc-gsma-sim-data-lifespan",
+      "dc-ss7-no-crypto"
+    ],
+    "sources": [
+      "3gpp-ts33501-v19-7-2026",
+      "3gpp-ts35206-milenage-2025",
+      "gsma-sgp22-v3-1-2023",
+      "gsma-pq06-2026",
+      "gsma-pq03-2024",
+      "gsma-pq01-2023",
+      "etsi-ts102225-ota-2025",
+      "ofcom-2g3g-switchoff-2025",
+      "gsma-mobile-economy-2026",
+      "enisa-signalling-security-2018"
+    ],
     "id": "mobile-networks",
     "name": "Mobile networks",
     "label": "Mobile networks",
     "domain": "industry",
     "summary": "The operators' radio and core networks.",
+    "detail": "Subscriber authentication is symmetric (keys in the SIM, processed by AES-based MILENAGE or Keccak-based TUAK), but 5G conceals subscriber identities with elliptic-curve ECIES, consumer eSIM provisioning uses P-256, and base-station backhaul uses IKEv2 key exchange [@3gpp-ts33501-v19-7-2026; @gsma-sgp22-v3-1-2023; @gsma-pq06-2026]. GSMA says a quantum computer would bring back IMSI catchers, and a recorded eSIM profile download decrypted later would expose all past communications of that profile [@gsma-pq03-2024]. Recovery is slow: GSMA expects existing ECIES systems to stay unchanged, fielded SIMs keep their algorithms, and network generations take decades to retire, as UK 3G ran from 2003 until switch-offs in 2024 and 2025 [@gsma-pq03-2024; @etsi-ts102225-ota-2025; @ofcom-2g3g-switchoff-2025].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -619,11 +1268,28 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 48,
-      "low": 18,
-      "high": 96,
+      "value": 60,
+      "low": 24,
+      "high": 120,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "GSMA expects existing ECIES deployments to stay unchanged [#dc-suci-legacy-unchanged], fielded SIMs keep deprecated algorithms [#dc-ota-3des-deprecated], and network generations retire over decades, as UK 3G switch-off ran from 2024 to a planned finish in early 2026 [#dc-uk-3g-switchoff]; operators can re-key core and backhaul links faster.",
+      "facts": [
+        "dc-suci-legacy-unchanged",
+        "dc-ota-3des-deprecated",
+        "dc-uk-3g-switchoff"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 5,
+      "low": 2,
+      "high": 20,
+      "confidence": "low",
+      "basis": "SIM provisioning data has a lifespan of several years [#dc-gsma-sim-data-lifespan], and a decrypted eSIM profile download would expose all past communications of that profile [#dc-esim-sndl-profile].",
+      "facts": [
+        "dc-gsma-sim-data-lifespan",
+        "dc-esim-sndl-profile"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -631,13 +1297,32 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "dc-hhs-at-rest-800-111",
+      "dc-hhs-in-transit-fips",
+      "dc-hipaa-nprm-encrypt",
+      "dc-hipaa-nprm-quantum",
+      "dc-hipaa-nprm-status-2026",
+      "dc-fda-crypto-service-life",
+      "dc-hscc-legacy-persist",
+      "x-wannacry-nhs-trusts",
+      "x-us-hospital-record-retention"
+    ],
+    "sources": [
+      "hhs-breach-guidance-2009",
+      "hhs-hipaa-nprm-2025",
+      "fda-premarket-cyber-2026",
+      "hscc-malts-2023",
+      "reginfo-0945aa22-2026",
+      "nao-wannacry-2018",
+      "ecfr-42-cfr-482-24"
+    ],
     "id": "health-it",
     "name": "Health records and medical devices",
     "label": "Health IT",
     "domain": "people",
     "summary": "Hospital systems, electronic health records and connected medical devices.",
+    "detail": "Health records are protected at rest by symmetric storage encryption and in transit by TLS, the two methods HHS recognizes [@hhs-breach-guidance-2009; @hhs-hipaa-nprm-2025]; connected medical devices add signed firmware whose algorithms were not documented in the sources opened, and FDA asks for cryptography that stays strong for a device's service life [@fda-premarket-cyber-2026]. A break exposes records captured in transit for a patient's lifetime and lets forged updates or data into clinical systems. Hospitals refresh slowly: HSCC warns legacy technologies can persist indefinitely, the rule that would mandate encryption has slipped to July 2027, and WannaCry reached at least 80 of 236 NHS trusts [@hscc-malts-2023; @reginfo-0945aa22-2026; @nao-wannacry-2018].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -648,11 +1333,27 @@
     },
     "replacementMonths": {
       "kind": "assumption",
-      "value": 48,
-      "low": 18,
-      "high": 120,
+      "value": 60,
+      "low": 24,
+      "high": 144,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "HSCC warns legacy medical technology can persist indefinitely [#dc-hscc-legacy-persist], and the HIPAA rule requiring encryption at rest and in transit has slipped to July 2027 [#dc-hipaa-nprm-status-2026]; health IT is assumed slower than general enterprise IT.",
+      "facts": [
+        "dc-hscc-legacy-persist",
+        "dc-hipaa-nprm-status-2026"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 25,
+      "low": 10,
+      "high": 75,
+      "confidence": "low",
+      "basis": "US hospitals must keep records at least 5 years [#x-us-hospital-record-retention], a floor rather than a measure of sensitivity; CISA counts health information among long-secrecy data [#x-cisa-long-secrecy-ncfs], and a diagnosis can matter for a lifetime.",
+      "facts": [
+        "x-us-hospital-record-retention",
+        "x-cisa-long-secrecy-ncfs"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -660,13 +1361,31 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-whatsapp-users-2025",
+      "di-whatsapp-no-pq-2026",
+      "di-signal-pqxdh-2023",
+      "di-signal-spqr-2025",
+      "di-imessage-pq3-2024",
+      "di-telegram-mtproto-primitives",
+      "di-mls-mti-suite",
+      "x-signal-hndl-response"
+    ],
+    "sources": [
+      "techcrunch-whatsapp-3b-2025",
+      "whatsapp-encryption-overview-2026",
+      "signal-pqxdh-2023",
+      "apple-imessage-pq3-2024",
+      "telegram-mtproto-auth-key",
+      "rfc9420",
+      "matrix-olm-spec"
+    ],
     "id": "messaging",
     "name": "Private messaging",
     "label": "Messaging",
     "domain": "people",
     "summary": "Signal, WhatsApp, iMessage and other chat apps.",
+    "detail": "End-to-end encryption is the product. WhatsApp alone has more than 3 billion monthly users on a classical Curve25519 design, while Signal and iMessage added post-quantum key agreement in 2023 and 2024 specifically against harvest-now-decrypt-later [@techcrunch-whatsapp-3b-2025; @whatsapp-encryption-overview-2026; @signal-pqxdh-2023; @apple-imessage-pq3-2024]. Messages recorded before an upgrade keep their old protection, so a break exposes whatever was captured earlier. Apps update themselves and a few vendors carry most users, so fixes can ship in months once a vendor acts, yet WhatsApp was still classical in October 2026, three years after Signal moved [@whatsapp-encryption-overview-2026].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -681,7 +1400,23 @@
       "low": 3,
       "high": 24,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Messaging apps update themselves and a few vendors carry most users; Signal shipped post-quantum key agreement in 2023 [#di-signal-pqxdh-2023] and Apple in 2024 [#di-imessage-pq3-2024], while WhatsApp's design was still classical in October 2026 [#di-whatsapp-no-pq-2026], so speed depends on each vendor acting.",
+      "facts": [
+        "di-signal-pqxdh-2023",
+        "di-imessage-pq3-2024",
+        "di-whatsapp-no-pq-2026"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 20,
+      "low": 5,
+      "high": 50,
+      "confidence": "low",
+      "basis": "Signal added post-quantum key agreement explicitly against harvest-now-decrypt-later [#x-signal-hndl-response]; private conversations about sources, health and relationships stay sensitive for decades.",
+      "facts": [
+        "x-signal-hndl-response"
+      ]
     },
     "ring": 3,
     "kind": "system"
@@ -689,13 +1424,34 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-apple-mandatory-code-signing",
+      "di-secure-boot-kek-2011-expiry",
+      "di-bitlocker-xts-aes128",
+      "di-filevault-aes-xts",
+      "di-tpm-ek-rsa",
+      "s-secure-boot-unupdated-consequence",
+      "s-roca-tpm-share",
+      "s-roca-tpm-remediation-path",
+      "s-eucleak-no-update"
+    ],
+    "sources": [
+      "microsoft-secure-boot-expiry-2026",
+      "apple-code-signing",
+      "microsoft-bitlocker-configure",
+      "apple-filevault",
+      "microsoft-tpm-fundamentals",
+      "nemec-roca-2017",
+      "ncsc-roca-guidance-2017",
+      "yubico-ysa-2024-03",
+      "aivd-cwi-tno-pqc-handbook-2024"
+    ],
     "id": "personal-devices",
     "name": "Phones and personal computers",
     "label": "Personal devices",
     "domain": "people",
     "summary": "The phones and laptops people carry, and what is stored on them.",
+    "detail": "Phones and laptops boot only signed code, install signed updates, encrypt storage with keys sealed in TPMs or secure enclaves, and unlock with platform passkeys [@microsoft-secure-boot-expiry-2026; @apple-code-signing; @microsoft-bitlocker-configure; @apple-filevault]. Disk encryption itself is symmetric (BitLocker defaults to XTS-AES 128), so a public-key break hits the boot and update chain and the hardware that seals keys, whose TPM endorsement key is an RSA key pair [@microsoft-bitlocker-configure; @microsoft-tpm-fundamentals]. Operating systems patch fast but roots move slowly: Microsoft's 2011 Secure Boot CAs served about 15 years, ROCA-affected TPMs needed fixes from every device maker, and YubiKeys cannot be updated at all [@microsoft-secure-boot-expiry-2026; @ncsc-roca-guidance-2017; @yubico-ysa-2024-03].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -708,9 +1464,22 @@
       "kind": "assumption",
       "value": 36,
       "low": 12,
-      "high": 72,
+      "high": 84,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Operating systems patch within months, but boot keys and TPMs move with firmware and hardware: devices that miss Microsoft's 2023 Secure Boot certificates keep booting without new boot-level protections [#s-secure-boot-unupdated-consequence], and ROCA-affected TPMs needed separate fixes from every device maker [#s-roca-tpm-remediation-path].",
+      "facts": [
+        "s-secure-boot-unupdated-consequence",
+        "s-roca-tpm-remediation-path",
+        "s-eucleak-no-update"
+      ]
+    },
+    "secrecyYears": {
+      "kind": "assumption",
+      "value": 10,
+      "low": 2,
+      "high": 30,
+      "confidence": "low",
+      "basis": "Device contents mix short-lived data with lifelong personal records; the Dutch handbook puts special personal data at 10 to 20 years of impact [@aivd-cwi-tno-pqc-handbook-2024]."
     },
     "ring": 3,
     "kind": "system"
@@ -718,13 +1487,29 @@
   {
     "flags": {},
     "facets": {},
-    "facts": [],
-    "sources": [],
+    "facts": [
+      "di-passkeys-7-billion-2026",
+      "di-passkeys-top100-2025",
+      "di-webauthn-es256-default",
+      "di-oidc-rs256-mandatory",
+      "s-storm0558-scale",
+      "x-heartbleed-public-response"
+    ],
+    "sources": [
+      "fido-7-billion-2026",
+      "fido-world-passkey-day-2025",
+      "w3c-webauthn-l3-2026",
+      "oidc-core",
+      "oidc-discovery",
+      "csrb-storm-0558-report-2024",
+      "pew-heartbleed-2014"
+    ],
     "id": "accounts",
     "name": "Online accounts and sign-in",
     "label": "Accounts",
     "domain": "people",
     "summary": "Email, social, shopping and work accounts, and the single sign-on systems that link them.",
+    "detail": "Sign-in runs over HTTPS and increasingly on passkeys (an estimated 7 billion by October 2026) and signed identity tokens; WebAuthn defaults to ECDSA P-256, and OpenID Connect requires every provider to support RSA signatures [@fido-7-billion-2026; @w3c-webauthn-l3-2026; @oidc-core]. A forged token or passkey signature opens accounts without any password, as one stolen signing key did for Storm-0558 [@csrb-storm-0558-report-2024]. Identity providers can rotate signing keys quickly, but re-enrolling billions of passkeys would take years; after Heartbleed, 39% of US internet users changed passwords or closed accounts within about three weeks [@pew-heartbleed-2014].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -737,9 +1522,13 @@
       "kind": "assumption",
       "value": 12,
       "low": 4,
-      "high": 36,
+      "high": 48,
       "confidence": "low",
-      "basis": "TODO"
+      "basis": "Token-signing keys at the large identity providers can be rotated in days, but 7 billion passkeys [#di-passkeys-7-billion-2026] would need re-enrolment; after Heartbleed 39% of US internet users changed passwords or closed accounts within about three weeks [#x-heartbleed-public-response].",
+      "facts": [
+        "di-passkeys-7-billion-2026",
+        "x-heartbleed-public-response"
+      ]
     },
     "ring": 3,
     "kind": "system"

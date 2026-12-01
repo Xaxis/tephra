@@ -10524,26 +10524,6 @@
     ]
   },
   {
-    "id": "google-diginotar-2011",
-    "title": "An update on attempted man-in-the-middle attacks",
-    "authors": "Heather Adkins",
-    "publisher": "Google Online Security Blog",
-    "date": "2011-08-29",
-    "url": "https://security.googleblog.com/2011/08/update-on-attempted-man-in-middle.html",
-    "kind": "vendor",
-    "accessed": "2026-12-01",
-    "quotes": [
-      {
-        "text": "The people affected were primarily located in Iran.",
-        "supports": "Victim location"
-      },
-      {
-        "text": "To further protect the safety and privacy of our users, we plan to disable the DigiNotar certificate authority in Chrome while investigations continue.",
-        "supports": "Browser response"
-      }
-    ]
-  },
-  {
     "id": "google-diginotar-mitm-blog-2011",
     "title": "An update on attempted man-in-the-middle attacks",
     "authors": "Heather Adkins (Google)",
@@ -10568,6 +10548,10 @@
       {
         "text": "we plan to disable the DigiNotar certificate authority in Chrome while investigations continue.",
         "supports": "Chrome distrust."
+      },
+      {
+        "text": "To further protect the safety and privacy of our users, we plan to disable the DigiNotar certificate authority in Chrome while investigations continue.",
+        "supports": "Browser response"
       }
     ]
   },
@@ -19220,6 +19204,46 @@
       {
         "text": "U/OO/194427-22 | PP-24-4014 | December 2024 Ver. 2.1",
         "supports": "Version and date."
+      },
+      {
+        "text": "Use 256-bit keys for all classification levels. FIPS PUB 203 ML-KEM-1024 for all classification levels. FIPS PUB 204 ML-DSA-87 for all classification levels. FIPS PUB 180-4 Use SHA-384 or SHA-512 for all classification levels.",
+        "supports": "CNSA 2.0 requires AES with 256-bit keys, ML-KEM-1024 and ML-DSA-87 for all classification levels, and SHA-384 or SHA-512 for hashing."
+      },
+      {
+        "text": "NSA intends that all NSS will be quantum-resistant by 2035, in accordance with the goal espoused in NSM-10.",
+        "supports": "NSA intends all National Security Systems to be quantum-resistant by 2035, in line with NSM-10."
+      },
+      {
+        "text": "Any NSS currently validated against a NIAP or CSfC profile continues to be approved for the life of that validation, and no requirement to transition will be enforced prior to December 31, 2025.",
+        "supports": "NSS validated against a NIAP or CSfC profile stay approved for the life of that validation, and no transition requirement is enforced before 31 December 2025."
+      },
+      {
+        "text": "As industry adopts CNSA 2.0 algorithms, NSA will require transition of fielded equipment to CNSA 2.0 as well. In some circumstances, this may require a hardware refresh.",
+        "supports": "NSA warns that moving fielded NSS equipment to CNSA 2.0 may require a hardware refresh, and expects these equipment transitions to be completed by 31 December 2030."
+      },
+      {
+        "text": "In many firmware-signing cases the validation algorithm is not easily updated. Thus, firmware-signing algorithms are frequently locked in for the life of a system.",
+        "supports": "NSA treats firmware signing as most urgent because firmware validation algorithms are often not updatable and are locked in for the life of a system."
+      },
+      {
+        "text": "It revoked the previous eight years of waivers to CNSSP 15, which therefore requires modernization of several NSS.",
+        "supports": "The 2024 CNSSP 15 update revoked the previous eight years of waivers to CNSSP 15, forcing modernization of several NSS."
+      },
+      {
+        "text": "High-grade equipment will follow the guidance in CJCSN 65104 and CNSSAM 01-07NSM5. Commercial equipment will follow CNSA 1.0 until the transition mandated by CNSSP 156, expected to occur sometime between 2025 and 2030, depending on equipment type.",
+        "supports": "NSA says high-grade NSS equipment follows separate cryptographic modernization guidance (CJCSN 6510 and CNSSAM 01-07-NSM), while commercial equipment follows CNSA 1.0 until the CNSSP 15 transition."
+      },
+      {
+        "text": "Some CSfC solutions may be implemented today using symmetric, pre-shared keys that protect against the long-term quantum computing threat.",
+        "supports": "For long data-life concerns, NSA notes some Commercial Solutions for Classified (CSfC) deployments can already use symmetric pre-shared keys to protect against the quantum threat."
+      },
+      {
+        "text": "By December 31, 2030, all equipment and services that cannot support CNSA 2.0 must be phased out unless otherwise noted",
+        "supports": "Equipment and services that cannot support CNSA 2.0 must be phased out."
+      },
+      {
+        "text": "by December 31, 2031, CNSA 2.0 algorithms are mandated for use unless otherwise noted.",
+        "supports": "CNSA 2.0 algorithms mandated for use."
       }
     ]
   },
@@ -19264,74 +19288,6 @@
       {
         "text": "U/OO/194427-22 | PP-22-1338 | SEP 2022 Ver. 1.0",
         "supports": "NSA announces CNSA 2.0 with per-category milestones."
-      }
-    ]
-  },
-  {
-    "id": "nsa-cnsa2-faq-2024",
-    "title": "The Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ (U/OO/194427-22, PP-24-4014, Ver. 2.1)",
-    "authors": "National Security Agency",
-    "publisher": "National Security Agency",
-    "date": "2024-12",
-    "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/1/CSI_CNSA_2.0_FAQ_.PDF",
-    "kind": "government",
-    "accessed": "2026-12-01",
-    "quotes": [
-      {
-        "text": "Use 256-bit keys for all classification levels. FIPS PUB 203 ML-KEM-1024 for all classification levels. FIPS PUB 204 ML-DSA-87 for all classification levels. FIPS PUB 180-4 Use SHA-384 or SHA-512 for all classification levels.",
-        "supports": "CNSA 2.0 requires AES with 256-bit keys, ML-KEM-1024 and ML-DSA-87 for all classification levels, and SHA-384 or SHA-512 for hashing."
-      },
-      {
-        "text": "CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be required to be CNSA 2.0 compliant unless otherwise noted.",
-        "supports": "Under the updated CNSSP 15, all new acquisitions for US National Security Systems must be CNSA 2.0 compliant from 1 January 2027 unless otherwise noted."
-      },
-      {
-        "text": "By December 31, 2030, all equipment and services that cannot support CNSA 2.0 must be phased out unless otherwise noted, and by December 31, 2031, CNSA 2.0 algorithms are mandated for use unless otherwise noted.",
-        "supports": "By 31 December 2030 all NSS equipment and services that cannot support CNSA 2.0 must be phased out, and by 31 December 2031 CNSA 2.0 algorithms are mandated, unless otherwise noted."
-      },
-      {
-        "text": "NSA intends that all NSS will be quantum-resistant by 2035, in accordance with the goal espoused in NSM-10.",
-        "supports": "NSA intends all National Security Systems to be quantum-resistant by 2035, in line with NSM-10."
-      },
-      {
-        "text": "Any NSS currently validated against a NIAP or CSfC profile continues to be approved for the life of that validation, and no requirement to transition will be enforced prior to December 31, 2025.",
-        "supports": "NSS validated against a NIAP or CSfC profile stay approved for the life of that validation, and no transition requirement is enforced before 31 December 2025."
-      },
-      {
-        "text": "As industry adopts CNSA 2.0 algorithms, NSA will require transition of fielded equipment to CNSA 2.0 as well. In some circumstances, this may require a hardware refresh.",
-        "supports": "NSA warns that moving fielded NSS equipment to CNSA 2.0 may require a hardware refresh, and expects these equipment transitions to be completed by 31 December 2030."
-      },
-      {
-        "text": "In many firmware-signing cases the validation algorithm is not easily updated. Thus, firmware-signing algorithms are frequently locked in for the life of a system.",
-        "supports": "NSA treats firmware signing as most urgent because firmware validation algorithms are often not updatable and are locked in for the life of a system."
-      },
-      {
-        "text": "It revoked the previous eight years of waivers to CNSSP 15, which therefore requires modernization of several NSS.",
-        "supports": "The 2024 CNSSP 15 update revoked the previous eight years of waivers to CNSSP 15, forcing modernization of several NSS."
-      },
-      {
-        "text": "High-grade equipment will follow the guidance in CJCSN 65104 and CNSSAM 01-07NSM5. Commercial equipment will follow CNSA 1.0 until the transition mandated by CNSSP 156, expected to occur sometime between 2025 and 2030, depending on equipment type.",
-        "supports": "NSA says high-grade NSS equipment follows separate cryptographic modernization guidance (CJCSN 6510 and CNSSAM 01-07-NSM), while commercial equipment follows CNSA 1.0 until the CNSSP 15 transition."
-      },
-      {
-        "text": "Some CSfC solutions may be implemented today using symmetric, pre-shared keys that protect against the long-term quantum computing threat.",
-        "supports": "For long data-life concerns, NSA notes some Commercial Solutions for Classified (CSfC) deployments can already use symmetric pre-shared keys to protect against the quantum threat."
-      },
-      {
-        "text": "U/OO/194427-22 | PP-24-4014 | December 2024 Ver. 2.1",
-        "supports": "CNSA 2.0 FAQ v2.1 publishes the CNSSP 15 dates."
-      },
-      {
-        "text": "By December 31, 2030, all equipment and services that cannot support CNSA 2.0 must be phased out unless otherwise noted",
-        "supports": "Equipment and services that cannot support CNSA 2.0 must be phased out."
-      },
-      {
-        "text": "by December 31, 2031, CNSA 2.0 algorithms are mandated for use unless otherwise noted.",
-        "supports": "CNSA 2.0 algorithms mandated for use."
-      },
-      {
-        "text": "NSA intends that all NSS will be quantum-resistant by 2035",
-        "supports": "All NSS quantum-resistant."
       }
     ]
   },

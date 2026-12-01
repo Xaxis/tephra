@@ -20,9 +20,12 @@ import {
   Source,
 } from "./schema.ts";
 
-/** The workspace root: the nearest folder above this file with pnpm-workspace.yaml. */
+/**
+ * The workspace root: the nearest folder with pnpm-workspace.yaml above this file, or above the
+ * working directory when a bundler has moved this file (Next's server build does).
+ */
 export function root(): string {
-  let dir = import.meta.dirname;
+  let dir = import.meta.dirname ?? process.cwd();
   for (;;) {
     if (existsSync(path.join(dir, "pnpm-workspace.yaml"))) return dir;
     const up = path.dirname(dir);

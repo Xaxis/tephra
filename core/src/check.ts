@@ -12,6 +12,8 @@
  */
 import type { Dataset, Quantity } from "./schema.ts";
 
+const EM_DASH = String.fromCharCode(0x2014);
+
 export interface Problem {
   where: string;
   message: string;
@@ -63,8 +65,9 @@ export function check(d: Dataset): Problem[] {
   const prose = (where: string, text: string | undefined) => {
     if (!text) return;
     src(where, citations(text));
-    for (const m of text.matchAll(/\{([a-z0-9][a-z0-9.-]*)\}/g)) {
-      if (!facts.has(m[1] as string)) bad(where, `unknown fact {${m[1]}}`);
+    for (const m of text.matchAll(/\{([a-z0-9][a-z0-9.-]*)\}|\[#([a-z0-9][a-z0-9.-]*)\]/g)) {
+      const id = (m[1] ?? m[2]) as string;
+      if (!facts.has(id)) bad(where, `unknown fact ${id}`);
     }
   };
   const qty = (where: string, q: Quantity | undefined) => {
@@ -76,7 +79,10 @@ export function check(d: Dataset): Problem[] {
     if (q.kind === "record") {
       const f = factById.get(q.fact);
       if (!f) bad(where, `unknown fact ${q.fact}`);
-      else if (f.value === null || Math.abs(f.value - q.value) > 1e-9 * Math.max(1, Math.abs(f.value)))
+      else if (
+        f.value === null ||
+        Math.abs(f.value - q.value) > 1e-9 * Math.max(1, Math.abs(f.value))
+      )
         bad(where, `record value ${q.value} does not equal fact ${q.fact} (${f.value})`);
     } else {
       if (!(q.low <= q.value && q.value <= q.high)) bad(where, `needs low <= value <= high`);
@@ -153,14 +159,16 @@ export function check(d: Dataset): Problem[] {
     for (const c of s.cases) if (!cases.has(c)) bad(w, `unknown case ${c}`);
     if (!s.scopes.some((x) => x.id === s.defaultScope)) bad(w, `unknown default scope`);
     if (!paths.has(s.defaultPath)) bad(w, `unknown default path ${s.defaultPath}`);
-    if (s.defaultYear < s.years[0] || s.defaultYear > s.years[1]) bad(w, "default year out of range");
+    if (s.defaultYear < s.years[0] || s.defaultYear > s.years[1])
+      bad(w, "default year out of range");
     for (const sc of s.scopes) {
       qty(`${w}/${sc.id} capacity.start`, sc.capacity.start);
       qty(`${w}/${sc.id} capacity.rampMonths`, sc.capacity.rampMonths);
       for (const b of sc.breaks) {
         if (!nodes.has(b.node)) bad(`${w}/${sc.id}`, `breaks unknown node ${b.node}`);
         const bn = nodeById.get(b.node);
-        if (bn && bn.ring > 1) bad(`${w}/${sc.id}`, `breaks ${b.node}, outside the inner two rings`);
+        if (bn && bn.ring > 1)
+          bad(`${w}/${sc.id}`, `breaks ${b.node}, outside the inner two rings`);
         qty(`${w}/${sc.id} ${b.node}.severity`, b.severity);
       }
     }
@@ -209,14 +217,15 @@ export function check(d: Dataset): Problem[] {
   for (const x of d.assets.exposures) {
     qty(`assets ${x.id}`, x.amount);
     for (const u of x.under)
-      if (!d.scenarios.some((s) => s.id === u.scenario)) bad(`assets ${x.id}`, `unknown scenario ${u.scenario}`);
+      if (!d.scenarios.some((s) => s.id === u.scenario))
+        bad(`assets ${x.id}`, `unknown scenario ${u.scenario}`);
   }
   for (const r of d.assets.responses) src(`assets ${r.id}`, r.sources);
 
   // House style: no em dashes anywhere in the data.
   const text = JSON.stringify(d);
-  if (text.includes("—")) {
-    const at = text.indexOf("—");
+  if (text.includes(EM_DASH)) {
+    const at = text.indexOf(EM_DASH);
     bad("data", `em dash near: ${text.slice(Math.max(0, at - 60), at + 20)}`);
   }
   return problems;

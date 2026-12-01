@@ -133,22 +133,37 @@ For a scenario, a scope, a discovery path and a break year, the model computes m
 2. **Protocol facets**: vulnerability is the share-weighted breakage of its configurations:
    `V = Σ share_c · broken_c`, where `broken_c` is the product of its required primitives
    (`all`) or their union (`any`).
-3. **Downstream nodes** combine their dependencies with a noisy-OR, each dependency delayed by its
-   lag: `V_n(t) = 1 − Π_e (1 − w_e · E_dep(t − lag_e))`.
+3. **Downstream nodes** combine their dependencies, each delayed by its lag. A system fails if any
+   protocol it runs on does, a noisy-OR: `V_n(t) = 1 − Π_e (1 − w_e · E_dep(t − lag_e))`. A sector
+   or a part of society is *made of* its systems, so it takes their weighted share instead:
+   `V_n(t) = Σ_e w_e · E_dep(t − lag_e) / max(1, Σ_e w_e)`. A node's `combine` field overrides the
+   default for its stratum.
 4. **Remediation** `R_n(t)`: once a fix is possible (public disclosure, or earlier for coordinated
-   paths), each node replaces the broken dependency along a logistic curve whose median is the
-   node's replacement time. Exposure is what is left: `E_n = V_n · (1 − R_n)`.
+   paths), each node replaces the broken dependency along a log-logistic curve whose median is the
+   node's replacement time. Exposure is what is left. A node's own replacement applies to what it
+   runs itself (its configurations, or the break at its origin). Through a dependency, the slower
+   of two clocks governs: the fix spreading upstream and the node taking it, so
+   `E_through = w · V_dep · (1 − min(R_dep, R_own))`. A broken primitive has no upstream fix; the
+   node replaces it on its own clock. No node recovers before what it depends on. Replacement times
+   are calibrated to algorithm migrations; a scope whose fix is a patch or a distrust scales them by
+   its `remediation` quantity (`patch-speed`, `distrust-speed`).
 5. **Exploitation** `X(t)`: who can actually use the break. While secret, only the holder, against
    chosen targets (a small breadth); once public, anyone with the capacity. The *pressure* on a
-   node is `E_n · X`.
+   node is `E_n · X`; the field draws exposure as a column's height and pressure as its glow, so a
+   break held in secret stands tall but dark and ignites when it goes public.
 6. **Recorded past**: for confidentiality, the share of traffic recorded before the break that used
    vulnerable configurations is exposed permanently. It never remediates.
 7. **Recoverability** per node: weeks, months, years, decades or never, from its replacement time
    and its flags (hardware-bound keys, irreversible actions, retroactive exposure).
 
-**Uncertainty.** Every assumption has a low, base and high value. The model runs 200 seeded Monte
-Carlo samples (triangular distributions) and reports the 10th, 50th and 90th percentiles. The base
-run drives the animation; the bands drive the charts.
+**Uncertainty.** Every assumption has a low, base and high value. The model runs seeded Monte
+Carlo samples (triangular distributions; 200 from the command line, 120 in the browser so a slider
+answers within a second) and reports the 10th, 50th and 90th percentiles. The base run drives the
+animation; the bands drive the charts.
+
+**Reading the outputs.** A node has *arrived* when its exposure first passes 20% (`ARRIVAL`) and
+has *recovered* when it falls back under 5% (`RECOVERY`). Both thresholds are presentation choices,
+stated on the method page, not findings.
 
 ## 5. The dissemination model
 
@@ -177,11 +192,13 @@ dissemination model's distribution for the chosen discovery path.
   every chart and for the 2D field; a pnpm workspace with `core/` (schemas, models, checks; pure and
   browser-safe), `data/`, `web/`, `tools/`. Deployed on Vercel as project `tephra`.
 - **Pages**:
-  - `/`: the story. A scroll-driven narrative for non-experts: one break, five strata, then who knew
-    and when. The field animates with the scroll.
-  - `/field`: the fallout explorer. Scenario, scope, discovery path, break year, assumption
-    sliders, a scrubbable timeline, the 3D field (2D fallback), and a detail panel for every node.
-  - `/field/[scenario]`: a scenario's narrative page, static, linking into the explorer preset.
+  - `/`: the entry for non-experts. A field playing one break over seven years, how to read it in
+    three lines, every scenario as a card with its headline numbers, and the ledger of records and
+    assumptions behind them.
+  - `/field` and `/field/[scenario]`: the fallout explorer, one static page per scenario. Scenario,
+    scope, discovery path, break year, assumption sliders, a scrubbable timeline, the 3D field (2D
+    map fallback), the scenario's narrative and precedents, and a detail panel for every node. All
+    state is in the URL, so any view can be shared.
   - `/channels`: the dissemination explorer. Animated flows of one sampled run, outcome
     distributions over many runs, adjustable parameters, history plotted against the model.
   - `/compare`: scenarios side by side.
@@ -215,3 +232,14 @@ dissemination model's distribution for the chosen discovery path.
 | 2026-12-01 | JSON data, zod schemas exported to JSON Schema | The brief asks for versioned JSON with schemas; one source of truth for types, validation and the published schemas. |
 | 2026-12-01 | No em dashes in content | House style across the owner's projects. |
 | 2026-12-01 | Code MIT, research and data CC BY 4.0 | Open source for code, attribution-required reuse for the corpus. |
+| 2026-12-01 | `data/` is the source of truth; `research/` is folded into `data/sources.json` and `data/facts.json` by `tools/corpus.ts` | Nine topics were researched in parallel and cite the same documents under different ids. One merge step folds duplicates by normalized URL (and known host moves), keeps every quote, and records each folded id in `research/aliases.json`, so the corpus stays readable per topic while the site cites one id per document. |
+| 2026-12-01 | Ring and domain names live in `core/src/names.ts` | The schema, the checker and the site all name strata and domains; one module keeps the field, the atlas and the downloads in step. |
+| 2026-12-01 | The asset layer names its nodes (`assets.nodes`) | The assets page reads which graph nodes are digital assets from data, instead of a list typed into page code. |
+| 2026-12-01 | A scenario page is the explorer itself, preset | A separate narrative page duplicated the explorer's panel; one page with the narrative in its panel keeps a reader on the field. |
+| 2026-12-01 | The 3D field renders on demand under reduced motion | Reduced motion means no autoplay, no rotation and no continuous frames; the scene draws one frame per change, which also lets screenshots wait for a settled frame. |
+| 2026-12-01 | Through a dependency, the slower of the upstream fix and the node's own replacement governs | Multiplying the two counted one upgrade twice (a web server upgrading TLS is TLS being upgraded) and let systems recover before the protocols they run on. The slower clock is the conservative reading of "both must happen", and keeps a node with a slow migration of its own exposed after its protocol is fixed. |
+| 2026-12-01 | Sectors and society take the weighted share of their systems, not a noisy-OR | Treating a sector's systems as independent ways for it to fail put every sector above all of its inputs (safety at 67% with energy at 52%). A sector is the sum of its parts; the weights cap at their total so a lone minor dependency counts at its weight. |
+| 2026-12-01 | A scope's fix speed scales replacement times | Replacement times are fitted to algorithm migrations; under the slower-of-two rule they also governed patches and distrusts, so a Heartbleed-class bug took years. Patch and distrust speeds are cited assumptions applied per scope. |
+| 2026-12-01 | Prose cites a fact with `[#fact-id]` when it states the number itself | `{fact-id}` fills in the value; used after a number the sentence already gave, it printed the value twice. The record mark links to the fact without repeating it. |
+| 2026-12-01 | Times past the ten-year window read "not within 10 yr", never "never" | With remediation fitted to measured deprecation tails, most nodes stay above the 5% recovery line at the horizon. The model cannot see past its window, so the site says so. |
+| 2026-12-01 | Verbatim quotes are exempt from the em dash rule | A source's words are kept as written; everything Tephra writes follows the rule, which `tools/style.ts` enforces. |

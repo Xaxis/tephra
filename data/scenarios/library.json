@@ -58,6 +58,10 @@
           "basis": "Immediate."
         },
         "describe": "Anyone with a script, against any reachable server."
+      },
+      "remediation": {
+        "kind": "ref",
+        "ref": "patch-speed"
       }
     },
     {
@@ -104,6 +108,10 @@
           "basis": "Immediate."
         },
         "describe": "Forgeries on demand."
+      },
+      "remediation": {
+        "kind": "ref",
+        "ref": "patch-speed"
       }
     },
     {
@@ -148,6 +156,10 @@
           "basis": "Immediate."
         },
         "describe": "Full control for whoever planted it."
+      },
+      "remediation": {
+        "kind": "ref",
+        "ref": "patch-speed"
       }
     }
   ],

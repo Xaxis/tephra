@@ -22,7 +22,7 @@
       "low": 4,
       "high": 48,
       "confidence": "low",
-      "basis": "Past TLS deprecations halved in about 2.5 months (SSLv3 after POODLE {s-sslv3-half-life}), 8 months (SHA-1 certificates {s-sha1-ssl-pulse-half}), 2 years (RC4 {s-rc4-ssl-pulse-half}) and 44 months (TLS 1.0 {s-tls10-ssl-pulse-half}). Browsers and CDNs move in months, but only 12.8% of origins supported post-quantum key exchange in September 2026 {q-cf-origin-pq-2026-09a}."
+      "basis": "Past TLS deprecations halved in about 2.5 months (SSLv3 after POODLE [#s-sslv3-half-life]), 8 months (SHA-1 certificates [#s-sha1-ssl-pulse-half]), 2 years (RC4 [#s-rc4-ssl-pulse-half]) and 44 months (TLS 1.0 [#s-tls10-ssl-pulse-half]). Browsers and CDNs move in months, but only 12.8% of origins supported post-quantum key exchange in September 2026 [#q-cf-origin-pq-2026-09a]."
     },
     "secrecyYears": {
       "kind": "assumption",
@@ -47,7 +47,7 @@
                 "low": 0.3,
                 "high": 0.65,
                 "confidence": "low",
-                "basis": "73% of human traffic to Cloudflare was post-quantum in December 2026 {q-cf-pq-share-2026-12} and about 44% of top-1M sites negotiated X25519MLKEM768 in June 2026 {di-tls-pq-negotiated-top1m-helme-2026}, but only 9 to 15% of origin servers support it {di-tls-pq-origin-https-ip-2026}{q-cf-origin-pq-2026-09b}. The 2026 mean across all TLS connections is assumed to sit between."
+                "basis": "73% of human traffic to Cloudflare was post-quantum in December 2026 [#q-cf-pq-share-2026-12] and about 44% of top-1M sites negotiated X25519MLKEM768 in June 2026 [#di-tls-pq-negotiated-top1m-helme-2026], but only 9 to 15% of origin servers support it [#di-tls-pq-origin-https-ip-2026][#q-cf-origin-pq-2026-09b]. The 2026 mean across all TLS connections is assumed to sit between."
               },
               "asOf": 2026,
               "projection": [
@@ -59,7 +59,7 @@
                     "low": 0,
                     "high": 0.01,
                     "confidence": "medium",
-                    "basis": "Essentially none: 0.5% of origins supported post-quantum key exchange in 2023 {q-cf-origin-pq-2026-09a}, and Chrome turned a hybrid on by default only in April 2024 {q-chrome-124-default}."
+                    "basis": "Essentially none: 0.5% of origins supported post-quantum key exchange in 2023 [#q-cf-origin-pq-2026-09a], and Chrome turned a hybrid on by default only in April 2024 [#q-chrome-124-default]."
                   }
                 },
                 {
@@ -70,7 +70,7 @@
                     "low": 0.02,
                     "high": 0.12,
                     "confidence": "low",
-                    "basis": "Cloudflare reached 13% of TLS 1.3 traffic by the end of November 2024 {q-cf-pq-share-2024-11}; the year's mean across all TLS is assumed lower."
+                    "basis": "Cloudflare reached 13% of TLS 1.3 traffic by the end of November 2024 [#q-cf-pq-share-2024-11]; the year's mean across all TLS is assumed lower."
                   }
                 },
                 {
@@ -81,7 +81,7 @@
                     "low": 0.15,
                     "high": 0.4,
                     "confidence": "low",
-                    "basis": "29% of human traffic to Cloudflare was post-quantum at the start of 2025 {q-cf-pq-share-2025-01}, and OpenSSL 3.5 made the hybrid a default key share in April {q-openssl-35}; server-to-server traffic lagged {q-cf-origin-pq-2026-09a}."
+                    "basis": "29% of human traffic to Cloudflare was post-quantum at the start of 2025 [#q-cf-pq-share-2025-01], and OpenSSL 3.5 made the hybrid a default key share in April [#q-openssl-35]; server-to-server traffic lagged [#q-cf-origin-pq-2026-09a]."
                   }
                 },
                 {
@@ -92,7 +92,7 @@
                     "low": 0.6,
                     "high": 0.92,
                     "confidence": "low",
-                    "basis": "Projection: browsers, OpenSSL, Go and Java already offer the hybrid by default {di-client-pq-defaults}, and OpenSSL 3.5 is the long-term baseline to 2030 {q-openssl-35-lts}; the origin lag is assumed to close at about the pace TLS 1.0 support halved, 44 months {s-tls10-ssl-pulse-half}."
+                    "basis": "Projection: browsers, OpenSSL, Go and Java already offer the hybrid by default [#di-client-pq-defaults], and OpenSSL 3.5 is the long-term baseline to 2030 [#q-openssl-35-lts]; the origin lag is assumed to close at about the pace TLS 1.0 support halved, 44 months [#s-tls10-ssl-pulse-half]."
                   }
                 },
                 {
@@ -103,7 +103,7 @@
                     "low": 0.8,
                     "high": 0.98,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -123,7 +123,7 @@
                 "low": 0,
                 "high": 0.01,
                 "confidence": "medium",
-                "basis": "The CNSA 2.0 TLS profile requires ML-KEM-1024 on its own {q-cnsa2-mlkem1024-tls}, but national security systems are a tiny share of TLS connections."
+                "basis": "The CNSA 2.0 TLS profile requires ML-KEM-1024 for key establishment [#q-cnsa2-mlkem1024-tls], but national security systems are a tiny share of TLS connections."
               },
               "asOf": 2026,
               "projection": [
@@ -135,7 +135,7 @@
                     "low": 0,
                     "high": 0.03,
                     "confidence": "low",
-                    "basis": "Projection: NSA expects networking equipment to adopt CNSA 2.0 by 2030 {q-cnsa2-networking-2030}."
+                    "basis": "Projection: NSA expects networking equipment to adopt CNSA 2.0 by 2030 [#q-cnsa2-networking-2030]."
                   }
                 },
                 {
@@ -146,7 +146,7 @@
                     "low": 0,
                     "high": 0.06,
                     "confidence": "low",
-                    "basis": "Projection: all national security systems are to be quantum-resistant by 2035 {q-cnsa2-nss-2035}; pure ML-KEM stays a niche of all TLS."
+                    "basis": "Projection: all national security systems are to be quantum-resistant by 2035 [#q-cnsa2-nss-2035]; pure ML-KEM stays a niche of all TLS."
                   }
                 }
               ],
@@ -187,7 +187,7 @@
                     "low": 0.2,
                     "high": 0.6,
                     "confidence": "low",
-                    "basis": "98.4% of Cloudflare connections used ECDHE in April 2017 {p-tls-ecdhe-share-cloudflare-2017}; the split between X25519 and P-256 is assumed."
+                    "basis": "98.4% of Cloudflare connections used ECDHE in April 2017 [#p-tls-ecdhe-share-cloudflare-2017]; the split between X25519 and P-256 is assumed."
                   }
                 },
                 {
@@ -209,7 +209,7 @@
                     "low": 0.7,
                     "high": 0.9,
                     "confidence": "low",
-                    "basis": "Assumed to peak just before hybrids, with RSA key transport down to a few percent {p-rsa-tls-kex-share-2019}."
+                    "basis": "Assumed to peak just before hybrids, with RSA key transport down to 7% of TLS connections in 2019 [#p-rsa-tls-kex-share-2019]."
                   }
                 },
                 {
@@ -220,7 +220,7 @@
                     "low": 0.65,
                     "high": 0.88,
                     "confidence": "low",
-                    "basis": "The complement of the hybrid's first year {q-cf-pq-share-2024-11}."
+                    "basis": "The complement of the hybrid's first year, when it reached {q-cf-pq-share-2024-11} of TLS 1.3 traffic to Cloudflare."
                   }
                 },
                 {
@@ -231,7 +231,7 @@
                     "low": 0.45,
                     "high": 0.75,
                     "confidence": "low",
-                    "basis": "The complement of the hybrid's rise {q-cf-pq-share-2025-01}."
+                    "basis": "The complement of the hybrid's rise to {q-cf-pq-share-2025-01} of human traffic to Cloudflare at the start of 2025."
                   }
                 },
                 {
@@ -253,7 +253,7 @@
                     "low": 0.01,
                     "high": 0.12,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -283,7 +283,7 @@
                     "low": 0.6,
                     "high": 0.85,
                     "confidence": "low",
-                    "basis": "Before X25519, ECDHE ran on P-256, and by 2017 ECDHE carried 98.4% of Cloudflare connections {p-tls-ecdhe-share-cloudflare-2017}; RSA key transport and finite-field DHE are assumed to be the 2015 remainder."
+                    "basis": "Before X25519, ECDHE ran on P-256, and by 2017 ECDHE carried 98.4% of Cloudflare connections [#p-tls-ecdhe-share-cloudflare-2017]; RSA key transport and finite-field DHE are assumed to be the 2015 remainder."
                   }
                 },
                 {
@@ -294,7 +294,7 @@
                     "low": 0.3,
                     "high": 0.6,
                     "confidence": "low",
-                    "basis": "The complement of X25519's early share among ECDHE connections {p-tls-ecdhe-share-cloudflare-2017}; assumed."
+                    "basis": "The complement of X25519's early share among ECDHE connections [#p-tls-ecdhe-share-cloudflare-2017]; assumed."
                   }
                 },
                 {
@@ -327,7 +327,7 @@
                     "low": 0.01,
                     "high": 0.08,
                     "confidence": "low",
-                    "basis": "Projection: declines with the classical groups as hybrids spread {di-client-pq-defaults}."
+                    "basis": "Projection: declines with the classical groups as hybrids spread [#di-client-pq-defaults]."
                   }
                 },
                 {
@@ -338,7 +338,7 @@
                     "low": 0,
                     "high": 0.04,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -368,7 +368,7 @@
                     "low": 0.1,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "Assumed from the 2019 measurement {p-rsa-tls-kex-share-2019} and the slower spread of forward secrecy before then."
+                    "basis": "Assumed from RSA key transport carrying 7% of TLS connections in 2019 [#p-rsa-tls-kex-share-2019] and the slower spread of forward secrecy before then."
                   }
                 },
                 {
@@ -410,7 +410,7 @@
                     "low": 0,
                     "high": 0.01,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -428,7 +428,7 @@
                 "low": 0,
                 "high": 0.02,
                 "confidence": "low",
-                "basis": "Assumed: finite-field DHE is rare after major browsers dropped it; the related Logjam exposure fell to 0.027% of SSL Pulse sites by 2025 {s-logjam-ssl-pulse-2025}."
+                "basis": "Assumed: finite-field DHE is rare after major browsers dropped it; the related Logjam exposure fell to 0.027% of SSL Pulse sites by 2025 [#s-logjam-ssl-pulse-2025]."
               },
               "asOf": 2026,
               "projection": [
@@ -440,7 +440,7 @@
                     "low": 0.03,
                     "high": 0.15,
                     "confidence": "low",
-                    "basis": "In 2015 the most common 1024-bit DH group served 18% of popular HTTPS sites {p-dh1024-https-share}; fewer connections negotiated DHE, since most clients preferred ECDHE {p-tls-ecdhe-share-cloudflare-2017}."
+                    "basis": "In 2015 the most common 1024-bit DH group served 18% of popular HTTPS sites [#p-dh1024-https-share]; fewer connections negotiated DHE, since most clients preferred ECDHE [#p-tls-ecdhe-share-cloudflare-2017]."
                   }
                 },
                 {
@@ -496,7 +496,7 @@
                 "low": 0.35,
                 "high": 0.65,
                 "confidence": "low",
-                "basis": "TLS 1.3 makes AES-128-GCM its one mandatory suite {p-tls13-mti-aead}, and AES-GCM carried 71.2% of Cloudflare connections in 2017 {p-tls-aesgcm-share-cloudflare-2017}; the split between AES-128 and AES-256 is not measured."
+                "basis": "TLS 1.3 makes AES-128-GCM its one mandatory suite [#p-tls13-mti-aead], and AES-GCM carried 71.2% of Cloudflare connections in 2017 [#p-tls-aesgcm-share-cloudflare-2017]; the split between AES-128 and AES-256 is not measured."
               },
               "asOf": 2026,
               "projection": [],
@@ -514,7 +514,7 @@
                 "low": 0.2,
                 "high": 0.5,
                 "confidence": "low",
-                "basis": "AES-256-GCM is a recommended TLS 1.3 suite {p-tls13-mti-aead}; its share of connections is assumed, not measured."
+                "basis": "AES-256-GCM is a recommended TLS 1.3 suite [#p-tls13-mti-aead]; its share of connections is assumed, not measured."
               },
               "asOf": 2026,
               "projection": [],
@@ -532,7 +532,7 @@
                 "low": 0.08,
                 "high": 0.25,
                 "confidence": "low",
-                "basis": "ChaCha20-Poly1305 carried 15.3% of Cloudflare connections in April 2017 {p-tls-chacha-share-cloudflare-2017}; the share is assumed to have held."
+                "basis": "ChaCha20-Poly1305 carried 15.3% of Cloudflare connections in April 2017 [#p-tls-chacha-share-cloudflare-2017]; the share is assumed to have held."
               },
               "asOf": 2026,
               "projection": [],
@@ -557,7 +557,7 @@
                 "low": 0.3,
                 "high": 0.65,
                 "confidence": "low",
-                "basis": "On top-1M sites RSA leaf keys fell behind ECDSA in June 2026, 306,042 against 340,498 {di-cert-ecdsa-top1m-2026}, while more than 65% of all logged certificates were still RSA in 2025 {di-cert-rsa-ct-2025}."
+                "basis": "On top-1M sites RSA leaf keys fell behind ECDSA in June 2026, 306,042 against 340,498 [#di-cert-ecdsa-top1m-2026], while more than 65% of all logged certificates were still RSA in 2025 [#di-cert-rsa-ct-2025]."
               },
               "asOf": 2026,
               "projection": [
@@ -569,7 +569,7 @@
                     "low": 0.15,
                     "high": 0.5,
                     "confidence": "low",
-                    "basis": "Projection: ECDSA keeps gaining as it did from 2022 to 2026 {di-cert-ecdsa-top1m-2026}, and Merkle Tree Certificates begin to carry authentication {di-cloudflare-pq-auth-target-2029}."
+                    "basis": "Projection: ECDSA keeps gaining as it did from 2022 to 2026 [#di-cert-ecdsa-top1m-2026], and Merkle Tree Certificates begin to carry authentication [#di-cloudflare-pq-auth-target-2029]."
                   }
                 },
                 {
@@ -580,7 +580,7 @@
                     "low": 0.03,
                     "high": 0.35,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -598,7 +598,7 @@
                 "low": 0.35,
                 "high": 0.7,
                 "confidence": "low",
-                "basis": "ECDSA leaf keys overtook RSA on top-1M sites in June 2026, up from 165,438 against 392,191 in 2022 {di-cert-ecdsa-top1m-2026}."
+                "basis": "ECDSA leaf keys overtook RSA on top-1M sites in June 2026, up from 165,438 against 392,191 in 2022 [#di-cert-ecdsa-top1m-2026]."
               },
               "asOf": 2026,
               "projection": [
@@ -610,7 +610,7 @@
                     "low": 0.35,
                     "high": 0.7,
                     "confidence": "low",
-                    "basis": "Projection: gains from RSA offset by early post-quantum authentication {di-cloudflare-pq-auth-target-2029}."
+                    "basis": "Projection: gains from RSA offset by early post-quantum authentication [#di-cloudflare-pq-auth-target-2029]."
                   }
                 },
                 {
@@ -621,7 +621,7 @@
                     "low": 0.08,
                     "high": 0.45,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -639,7 +639,7 @@
                 "low": 0,
                 "high": 0.01,
                 "confidence": "high",
-                "basis": "The CA/Browser Forum did not allow ML-DSA in TLS certificates as of June 2026 {q-cabf-mldsa-2026}, and Chrome plans post-quantum web authentication through Merkle Tree Certificates instead {di-chrome-no-pq-x509-2026}."
+                "basis": "The CA/Browser Forum did not allow ML-DSA in TLS certificates as of June 2026 [#q-cabf-mldsa-2026], and Chrome plans post-quantum web authentication through Merkle Tree Certificates instead [#di-chrome-no-pq-x509-2026]."
               },
               "asOf": 2026,
               "projection": [
@@ -651,7 +651,7 @@
                     "low": 0.03,
                     "high": 0.35,
                     "confidence": "low",
-                    "basis": "Projection: Chrome's quantum-resistant root store from Q3 2027 {di-chrome-no-pq-x509-2026} and Cloudflare's target of post-quantum authentication by 2029 {di-cloudflare-pq-auth-target-2029}."
+                    "basis": "Projection: Chrome's quantum-resistant root store from Q3 2027 [#di-chrome-no-pq-x509-2026] and Cloudflare's target of post-quantum authentication by 2029 [#di-cloudflare-pq-auth-target-2029]."
                   }
                 },
                 {
@@ -662,7 +662,7 @@
                     "low": 0.3,
                     "high": 0.85,
                     "confidence": "low",
-                    "basis": "Projection: the 2035 disallowance of classical signatures {q-ir8547-disallow-2035}."
+                    "basis": "Projection: the 2035 disallowance of classical signatures [#q-ir8547-disallow-2035]."
                   }
                 }
               ],
@@ -686,7 +686,7 @@
                 "low": 0.9,
                 "high": 1,
                 "confidence": "medium",
-                "basis": "TLS 1.3 transcripts and signatures hash with SHA-256 or SHA-384 {p-tls13-mti-aead}{p-tls13-mti-signatures}, both SHA-2, which Tephra models as one primitive."
+                "basis": "TLS 1.3 transcripts and signatures hash with SHA-256 or SHA-384 [#p-tls13-mti-aead][#p-tls13-mti-signatures], both SHA-2, which Tephra models as one primitive."
               },
               "asOf": 2026,
               "projection": [],
@@ -786,7 +786,7 @@
       "low": 8,
       "high": 60,
       "confidence": "low",
-      "basis": "Terrapin's countermeasure reached 3.4 million servers in 18 days {s-terrapin-patched-18-days} and 28 of 33 vendors in about two months {s-terrapin-vendors}, but SSH defaults linger: three years after OpenSSH disabled ssh-rsa (SHA-1) by default {di-openssh-sha1-rsa-deprecation}, 52,337 of about 65,000 hosts still offered it {di-ssh-rsa-sha1-offered-2024}."
+      "basis": "Terrapin's countermeasure reached 3.4 million servers in 18 days [#s-terrapin-patched-18-days] and 28 of 33 vendors in about two months [#s-terrapin-vendors], but SSH defaults linger: three years after OpenSSH disabled ssh-rsa (SHA-1) by default [#di-openssh-sha1-rsa-deprecation], 52,337 of about 65,000 hosts still offered it [#di-ssh-rsa-sha1-offered-2024]."
     },
     "secrecyYears": {
       "kind": "assumption",
@@ -811,7 +811,7 @@
                 "low": 0.3,
                 "high": 0.6,
                 "confidence": "low",
-                "basis": "45.2% of 1.52 million SSH hosts supported post-quantum key exchange in 2026 {di-ssh-pq-hosts-2026}, and OpenSSH clients have preferred it since 2022 {di-openssh-pq-default-9-0}, so negotiated sessions are assumed to follow server support."
+                "basis": "45.2% of 1.52 million SSH hosts supported post-quantum key exchange in 2026 [#di-ssh-pq-hosts-2026], and OpenSSH clients have preferred it since 2022 [#di-openssh-pq-default-9-0], so negotiated sessions are assumed to follow server support."
               },
               "asOf": 2026,
               "projection": [
@@ -823,7 +823,7 @@
                     "low": 0,
                     "high": 0.01,
                     "confidence": "medium",
-                    "basis": "OpenSSH made a post-quantum hybrid its default only in April 2022 {q-openssh-90-default}."
+                    "basis": "OpenSSH made a post-quantum hybrid its default only in April 2022 [#q-openssh-90-default]."
                   }
                 },
                 {
@@ -834,7 +834,7 @@
                     "low": 0.1,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "In a spring 2024 survey 11,834 of about 65,000 SSH hosts offered sntrup761x25519 {di-ssh-sntrup-offered-2024}."
+                    "basis": "In a spring 2024 survey 11,834 of about 65,000 SSH hosts offered sntrup761x25519 [#di-ssh-sntrup-offered-2024]."
                   }
                 },
                 {
@@ -845,7 +845,7 @@
                     "low": 0.55,
                     "high": 0.9,
                     "confidence": "low",
-                    "basis": "Projection: OpenSSH and Apple clients negotiate it by default {q-openssh-100-default}{q-apple-os26-ssh-vpn} and server support follows OS upgrades, though SSH defaults have lingered for years {di-ssh-rsa-sha1-offered-2024}."
+                    "basis": "Projection: OpenSSH negotiates it by default [#q-openssh-100-default] and Apple gave the macOS 26 SSH client a quantum-secure exchange [#q-apple-os26-ssh-vpn]; server support follows OS upgrades, though SSH defaults have lingered for years [#di-ssh-rsa-sha1-offered-2024]."
                   }
                 },
                 {
@@ -856,7 +856,7 @@
                     "low": 0.75,
                     "high": 0.98,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -876,7 +876,7 @@
                 "low": 0.25,
                 "high": 0.55,
                 "confidence": "low",
-                "basis": "Classical-only hosts {di-ssh-pq-hosts-2026} mostly negotiate curve25519-sha256 with modern clients; the split with NIST-curve and finite-field exchange is assumed."
+                "basis": "Classical-only hosts, 54.8% of SSH hosts in 2026 [#di-ssh-pq-hosts-2026], mostly negotiate curve25519-sha256 with modern clients; the split with NIST-curve and finite-field exchange is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -888,7 +888,7 @@
                     "low": 0.2,
                     "high": 0.5,
                     "confidence": "low",
-                    "basis": "Assumed split: OpenSSH made Curve25519 its default exchange in January 2014 {p-openssh-curve25519-default-2014}, while one 1024-bit DH group still covered 26% of SSH servers in 2015 {p-dh1024-ssh-share}."
+                    "basis": "Assumed split: OpenSSH made Curve25519 its default exchange in January 2014 [#p-openssh-curve25519-default-2014], while one 1024-bit DH group still covered 26% of SSH servers in 2015 [#p-dh1024-ssh-share]."
                   }
                 },
                 {
@@ -899,7 +899,7 @@
                     "low": 0.5,
                     "high": 0.8,
                     "confidence": "low",
-                    "basis": "Assumed peak before the post-quantum default {q-openssh-90-default}."
+                    "basis": "Assumed peak before the post-quantum default [#q-openssh-90-default]."
                   }
                 },
                 {
@@ -910,7 +910,7 @@
                     "low": 0.45,
                     "high": 0.75,
                     "confidence": "low",
-                    "basis": "The complement of sntrup761x25519 support {di-ssh-sntrup-offered-2024} and legacy exchanges; assumed."
+                    "basis": "The complement of sntrup761x25519 support [#di-ssh-sntrup-offered-2024] and legacy exchanges; assumed."
                   }
                 },
                 {
@@ -932,7 +932,7 @@
                     "low": 0.01,
                     "high": 0.15,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -1006,7 +1006,7 @@
                     "low": 0,
                     "high": 0.05,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -1024,7 +1024,7 @@
                 "low": 0.04,
                 "high": 0.2,
                 "confidence": "low",
-                "basis": "15,732 of about 65,000 hosts still offered 1024-bit diffie-hellman-group1-sha1 in 2024 {di-ssh-dh-group1-2024}, mostly old embedded and network devices; offered is not negotiated, so the share in use is assumed lower."
+                "basis": "15,732 of about 65,000 hosts still offered 1024-bit diffie-hellman-group1-sha1 in 2024 [#di-ssh-dh-group1-2024], mostly old embedded and network devices; offered is not negotiated, so the share in use is assumed lower."
               },
               "asOf": 2026,
               "projection": [
@@ -1036,7 +1036,7 @@
                     "low": 0.2,
                     "high": 0.5,
                     "confidence": "low",
-                    "basis": "A single 1024-bit group covered 26% of SSH servers in 2015 {p-dh1024-ssh-share}, and other groups added more."
+                    "basis": "A single 1024-bit group covered 26% of SSH servers in 2015 [#p-dh1024-ssh-share], and other groups added more."
                   }
                 },
                 {
@@ -1058,7 +1058,7 @@
                     "low": 0.05,
                     "high": 0.2,
                     "confidence": "low",
-                    "basis": "Offered by about a quarter of hosts {di-ssh-dh-group1-2024}; the negotiated share is assumed."
+                    "basis": "Offered by about a quarter of hosts [#di-ssh-dh-group1-2024]; the negotiated share is assumed."
                   }
                 },
                 {
@@ -1103,7 +1103,7 @@
                 "low": 0.4,
                 "high": 0.7,
                 "confidence": "low",
-                "basis": "In October 2023, 63.2% of 15.2 million SSH servers preferred an encryption mode affected by Terrapin {s-terrapin-exposure}; chacha20-poly1305 is assumed to be most of that."
+                "basis": "In October 2023, 63.2% of 15.2 million SSH servers preferred an encryption mode affected by Terrapin [#s-terrapin-exposure]; chacha20-poly1305 is assumed to be most of that."
               },
               "asOf": 2026,
               "projection": [],
@@ -1164,7 +1164,7 @@
                 "low": 0.3,
                 "high": 0.6,
                 "confidence": "low",
-                "basis": "Ed25519 has been ssh-keygen's default since OpenSSH 9.5 {p-openssh-ed25519-default-2023}, and user keys are shifting from RSA to EdDSA {di-ssh-user-keys-trend-2025}; the share of keys in use is assumed."
+                "basis": "Ed25519 has been ssh-keygen's default since OpenSSH 9.5 [#p-openssh-ed25519-default-2023], and user keys are shifting from RSA to EdDSA [#di-ssh-user-keys-trend-2025]; the share of keys in use is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -1176,7 +1176,7 @@
                     "low": 0.25,
                     "high": 0.55,
                     "confidence": "low",
-                    "basis": "Projection: loses ground to the hybrid ML-DSA signature enabled in OpenSSH 10.6 {di-openssh-pq-signatures-10-6}."
+                    "basis": "Projection: loses ground to the hybrid ML-DSA signature enabled in OpenSSH 10.6 [#di-openssh-pq-signatures-10-6]."
                   }
                 },
                 {
@@ -1187,7 +1187,7 @@
                     "low": 0.1,
                     "high": 0.45,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -1205,7 +1205,7 @@
                 "low": 0.25,
                 "high": 0.55,
                 "confidence": "low",
-                "basis": "Nearly every host offers an RSA host key {di-ssh-hostkey-rsa-offered-2024} alongside Ed25519 {di-ssh-hostkey-ed25519-offered-2024}; which a client uses is set by preference and pinning, so the share is assumed."
+                "basis": "Nearly every host offers an RSA host key [#di-ssh-hostkey-rsa-offered-2024] alongside Ed25519 [#di-ssh-hostkey-ed25519-offered-2024]; which a client uses is set by preference and pinning, so the share is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -1217,7 +1217,7 @@
                     "low": 0.18,
                     "high": 0.5,
                     "confidence": "low",
-                    "basis": "Projection: slow decline as RSA user keys give way {di-ssh-user-keys-trend-2025}."
+                    "basis": "Projection: slow decline as RSA user keys give way [#di-ssh-user-keys-trend-2025]."
                   }
                 },
                 {
@@ -1228,7 +1228,7 @@
                     "low": 0.05,
                     "high": 0.4,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -1246,7 +1246,7 @@
                 "low": 0.05,
                 "high": 0.25,
                 "confidence": "low",
-                "basis": "60,339 of about 65,000 hosts offered an ECDSA P-256 host key in 2024 {di-ssh-hostkey-ecdsa-offered-2024}, but clients prefer other types; the share in use is assumed."
+                "basis": "60,339 of about 65,000 hosts offered an ECDSA P-256 host key in 2024 [#di-ssh-hostkey-ecdsa-offered-2024], but clients prefer other types; the share in use is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -1269,7 +1269,7 @@
                     "low": 0.02,
                     "high": 0.2,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -1287,7 +1287,7 @@
                 "low": 0,
                 "high": 0.02,
                 "confidence": "low",
-                "basis": "OpenSSH 10.6 enabled the hybrid ssh-mldsa44-ed25519 signature in October 2026 {di-openssh-pq-signatures-10-6}; few keys use it yet."
+                "basis": "OpenSSH 10.6 enabled the hybrid ssh-mldsa44-ed25519 signature in October 2026 [#di-openssh-pq-signatures-10-6]; few keys use it yet."
               },
               "asOf": 2026,
               "projection": [
@@ -1299,7 +1299,7 @@
                     "low": 0.05,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "Projection: adoption at roughly the pace of post-quantum key exchange after its 2022 default {di-ssh-pq-hosts-2026}, slowed because every host and user key must be regenerated."
+                    "basis": "Projection: adoption at roughly the pace of post-quantum key exchange, which reached {di-ssh-pq-hosts-2026} in 2026, four years after its 2022 default, but slower because every host and user key must be regenerated."
                   }
                 },
                 {
@@ -1310,7 +1310,7 @@
                     "low": 0.2,
                     "high": 0.7,
                     "confidence": "low",
-                    "basis": "Projection: NIST's 2035 disallowance {q-ir8547-disallow-2035}."
+                    "basis": "Projection: NIST's 2035 disallowance [#q-ir8547-disallow-2035]."
                   }
                 }
               ],
@@ -1383,7 +1383,7 @@
       "low": 12,
       "high": 72,
       "confidence": "low",
-      "basis": "VPN appliances patch slowly: more than 5,113 Ivanti Connect Secure instances were still unpatched in April 2025, two months after fixes {di-ivanti-unpatched-2025}, and CISA has ordered appliances disconnected outright {di-ivanti-cisa-disconnect-2024}. NSA expects VPNs to adopt CNSA 2.0 only by 2030 {q-cnsa2-networking-2030}."
+      "basis": "VPN appliances patch slowly: more than 5,113 Ivanti Connect Secure instances were still unpatched in April 2025, two months after fixes [#di-ivanti-unpatched-2025], and CISA has ordered appliances disconnected outright [#di-ivanti-cisa-disconnect-2024]. NSA expects VPNs to adopt CNSA 2.0 only by 2030 [#q-cnsa2-networking-2030]."
     },
     "secrecyYears": {
       "kind": "assumption",
@@ -1408,7 +1408,7 @@
                 "low": 0.2,
                 "high": 0.5,
                 "confidence": "low",
-                "basis": "IKEv2 makes the 2048-bit MODP group mandatory to implement {p-ikev2-modp2048-must}, so finite-field DH remains common in IPsec; no measured share was found."
+                "basis": "IKEv2 makes the 2048-bit MODP group mandatory to implement [#p-ikev2-modp2048-must], so finite-field DH remains common in IPsec; no measured share was found."
               },
               "asOf": 2026,
               "projection": [
@@ -1420,7 +1420,7 @@
                     "low": 0.55,
                     "high": 0.85,
                     "confidence": "low",
-                    "basis": "In 2015 a single 1024-bit group could expose 66% of IPsec VPNs {p-dh1024-ipsec-share}."
+                    "basis": "In 2015 a single 1024-bit group could expose 66% of IPsec VPNs [#p-dh1024-ipsec-share]."
                   }
                 },
                 {
@@ -1442,7 +1442,7 @@
                     "low": 0.05,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "Projection: NSA expects VPNs to adopt CNSA 2.0 by 2030 {q-cnsa2-networking-2030}; commercial gateways are assumed to lag."
+                    "basis": "Projection: NSA expects VPNs to adopt CNSA 2.0 by 2030 [#q-cnsa2-networking-2030]; commercial gateways are assumed to lag."
                   }
                 },
                 {
@@ -1453,7 +1453,7 @@
                     "low": 0.01,
                     "high": 0.12,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -1505,7 +1505,7 @@
                     "low": 0.05,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "Projection: replaced by hybrid exchanges {q-cnsa2-networking-2030}."
+                    "basis": "Projection: replaced by hybrid exchanges [#q-cnsa2-networking-2030]."
                   }
                 },
                 {
@@ -1516,7 +1516,7 @@
                     "low": 0.01,
                     "high": 0.12,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -1534,7 +1534,7 @@
                 "low": 0.12,
                 "high": 0.4,
                 "confidence": "low",
-                "basis": "WireGuard fixes its primitives to Curve25519 and ChaCha20-Poly1305 {di-wireguard-primitives}; its share of tunnels is assumed."
+                "basis": "WireGuard fixes its primitives to Curve25519 and ChaCha20-Poly1305 [#di-wireguard-primitives]; its share of tunnels is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -1568,7 +1568,7 @@
                     "low": 0.05,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "Projection: services move to post-quantum pre-shared keys {di-mullvad-pq-psk}."
+                    "basis": "Projection: services move to post-quantum pre-shared keys [#di-mullvad-pq-psk]."
                   }
                 },
                 {
@@ -1579,7 +1579,7 @@
                     "low": 0.01,
                     "high": 0.15,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -1597,7 +1597,7 @@
                 "low": 0.01,
                 "high": 0.1,
                 "confidence": "low",
-                "basis": "RFC 9370 lets IKEv2 add up to seven key exchanges {di-ikev2-multiple-ke}, but the ML-KEM for IKEv2 specification was unpublished in July 2026 {di-ikev2-mlkem-status-2026}."
+                "basis": "RFC 9370 lets IKEv2 add up to seven key exchanges [#di-ikev2-multiple-ke], but the ML-KEM for IKEv2 specification was unpublished in July 2026 [#di-ikev2-mlkem-status-2026]."
               },
               "asOf": 2026,
               "projection": [
@@ -1609,7 +1609,7 @@
                     "low": 0,
                     "high": 0.01,
                     "confidence": "medium",
-                    "basis": "RFC 9370 was published only in May 2023 {di-ikev2-multiple-ke}."
+                    "basis": "RFC 9370 was published only in May 2023 [#di-ikev2-multiple-ke]."
                   }
                 },
                 {
@@ -1620,7 +1620,7 @@
                     "low": 0.15,
                     "high": 0.6,
                     "confidence": "low",
-                    "basis": "Projection: NSA expects VPNs and routers to adopt CNSA 2.0 by 2030 {q-cnsa2-networking-2030}, and GSMA has prototyped hybrid ML-KEM IKEv2 for base station links {dc-gsma-pq06-hybrid}."
+                    "basis": "Projection: NSA expects VPNs and routers to adopt CNSA 2.0 by 2030 [#q-cnsa2-networking-2030], and GSMA has prototyped hybrid ML-KEM IKEv2 for base station links [#dc-gsma-pq06-hybrid]."
                   }
                 },
                 {
@@ -1631,7 +1631,7 @@
                     "low": 0.35,
                     "high": 0.8,
                     "confidence": "low",
-                    "basis": "Projection: NIST's 2035 disallowance {q-ir8547-disallow-2035}."
+                    "basis": "Projection: NIST's 2035 disallowance [#q-ir8547-disallow-2035]."
                   }
                 }
               ],
@@ -1651,7 +1651,7 @@
                 "low": 0.02,
                 "high": 0.12,
                 "confidence": "low",
-                "basis": "Mullvad negotiates WireGuard's pre-shared key with ML-KEM by default in its quantum-resistant tunnels {di-mullvad-pq-psk}; how many tunnels use such a key is not measured."
+                "basis": "Mullvad negotiates WireGuard's pre-shared key with ML-KEM by default in its quantum-resistant tunnels [#di-mullvad-pq-psk]; how many tunnels use such a key is not measured."
               },
               "asOf": 2026,
               "projection": [
@@ -1674,7 +1674,7 @@
                     "low": 0.08,
                     "high": 0.35,
                     "confidence": "low",
-                    "basis": "Projection: consumer services make post-quantum keys their default {di-mullvad-pq-psk}."
+                    "basis": "Projection: consumer services make post-quantum keys their default [#di-mullvad-pq-psk]."
                   }
                 },
                 {
@@ -1727,7 +1727,7 @@
                 "low": 0.25,
                 "high": 0.55,
                 "confidence": "low",
-                "basis": "IKEv2 and SSL VPN tunnels use AES, and government profiles require AES-256 {q-cnsa2-parameters}; the split is assumed."
+                "basis": "IKEv2 and SSL VPN tunnels use AES, and government profiles require AES-256 [#q-cnsa2-parameters]; the split is assumed."
               },
               "asOf": 2026,
               "projection": [],
@@ -1745,7 +1745,7 @@
                 "low": 0.15,
                 "high": 0.45,
                 "confidence": "low",
-                "basis": "WireGuard tunnels, post-quantum ones included, encrypt only with ChaCha20-Poly1305 {p-wireguard-chacha20}; the share follows the WireGuard share of key exchange."
+                "basis": "WireGuard tunnels, post-quantum ones included, encrypt only with ChaCha20-Poly1305 [#p-wireguard-chacha20]; the share follows the WireGuard share of key exchange."
               },
               "asOf": 2026,
               "projection": [],
@@ -1782,7 +1782,7 @@
                     "low": 0.2,
                     "high": 0.5,
                     "confidence": "low",
-                    "basis": "Projection: slow replacement under CNSA 2.0's 2030 networking date {q-cnsa2-networking-2030}."
+                    "basis": "Projection: slow replacement under CNSA 2.0's 2030 networking date [#q-cnsa2-networking-2030]."
                   }
                 },
                 {
@@ -1793,7 +1793,7 @@
                     "low": 0.05,
                     "high": 0.4,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -1834,7 +1834,7 @@
                     "low": 0.03,
                     "high": 0.25,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -1852,7 +1852,7 @@
                 "low": 0.15,
                 "high": 0.45,
                 "confidence": "low",
-                "basis": "WireGuard peers hold Curve25519 key pairs {p-wireguard-curve25519}; the share follows WireGuard's share of tunnels."
+                "basis": "WireGuard peers hold Curve25519 key pairs [#p-wireguard-curve25519]; the share follows WireGuard's share of tunnels."
               },
               "asOf": 2026,
               "projection": [
@@ -1905,7 +1905,7 @@
                     "low": 0.05,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "Projection: CNSA 2.0 networking by 2030 {q-cnsa2-networking-2030}."
+                    "basis": "Projection: CNSA 2.0 networking by 2030 [#q-cnsa2-networking-2030]."
                   }
                 },
                 {
@@ -1916,7 +1916,7 @@
                     "low": 0.2,
                     "high": 0.7,
                     "confidence": "low",
-                    "basis": "Projection: NIST's 2035 disallowance {q-ir8547-disallow-2035}."
+                    "basis": "Projection: NIST's 2035 disallowance [#q-ir8547-disallow-2035]."
                   }
                 }
               ],
@@ -1983,7 +1983,7 @@
       "low": 12,
       "high": 72,
       "confidence": "low",
-      "basis": "The first root KSK rollover slipped a year because many resolvers were not ready {di-root-ksk-2017-postponement}, and KSK-2024 began signing only in October 2026, with KSK-2017's revocation set for January 2027 {di-root-ksk-2024-rollover}. A change of algorithm, which has never been done at the root, is assumed slower than a rollover."
+      "basis": "The first root KSK rollover slipped a year because many resolvers were not ready [#di-root-ksk-2017-postponement], and KSK-2024 began signing only in October 2026, with KSK-2017's revocation set for January 2027 [#di-root-ksk-2024-rollover]. A change of algorithm, which has never been done at the root, is assumed slower than a rollover."
     },
     "flags": {},
     "facets": {
@@ -2000,7 +2000,7 @@
                 "low": 1,
                 "high": 1,
                 "confidence": "high",
-                "basis": "All three root zone KSKs, including KSK-2024 which began signing the root in October 2026, use algorithm 8, RSA/SHA-256 {di-root-ksk-algorithm-8}{di-root-ksk-2024-rollover}; every validating resolver trusts this one key."
+                "basis": "All three root zone KSKs, including KSK-2024 which began signing the root in October 2026, use algorithm 8, RSA/SHA-256 [#di-root-ksk-algorithm-8][#di-root-ksk-2024-rollover]; every validating resolver trusts this one key."
               },
               "asOf": 2026,
               "projection": [],
@@ -2025,7 +2025,7 @@
                 "low": 0.3,
                 "high": 0.5,
                 "confidence": "medium",
-                "basis": "11,655,112 surveyed signed domains, about 39% of KSKs, use algorithm 8 {di-dnssec-ksk-alg8-2026}."
+                "basis": "11,655,112 surveyed signed domains, about 39% of KSKs, use algorithm 8 [#di-dnssec-ksk-alg8-2026]."
               },
               "asOf": 2026,
               "projection": [],
@@ -2044,7 +2044,7 @@
                 "low": 0.48,
                 "high": 0.68,
                 "confidence": "medium",
-                "basis": "17,028,489 surveyed domains, about 57% of KSKs, use algorithm 13 {di-dnssec-ksk-alg13-2026}; the few percent on other algorithms are folded in here."
+                "basis": "17,028,489 surveyed domains, about 57% of KSKs, use algorithm 13 [#di-dnssec-ksk-alg13-2026]; the few percent on other algorithms are folded in here."
               },
               "asOf": 2026,
               "projection": [],
@@ -2063,7 +2063,7 @@
                 "low": 0.01,
                 "high": 0.04,
                 "confidence": "medium",
-                "basis": "573,685 surveyed domains, about 2% of KSKs, use algorithm 15 {di-dnssec-ksk-alg15-2026}."
+                "basis": "573,685 surveyed domains, about 2% of KSKs, use algorithm 15 [#di-dnssec-ksk-alg15-2026]."
               },
               "asOf": 2026,
               "projection": [],
@@ -2117,7 +2117,7 @@
       "low": 6,
       "high": 72,
       "confidence": "low",
-      "basis": "DKIM keys turn over slowly: CERT/CC warned about keys under 1024 bits in 2012 {di-dkim-weak-keys-2012}, yet 1,726 of 476,617 top-domain DKIM records were still shorter in 2024 {di-dkim-sub1024-2024}. A DKIM key change is one DNS record, so a determined migration can be fast, but encrypted mail needs every correspondent's client to change."
+      "basis": "DKIM keys turn over slowly: CERT/CC warned about keys under 1024 bits in 2012 [#di-dkim-weak-keys-2012], yet 1,726 of 476,617 top-domain DKIM records were still shorter in 2024 [#di-dkim-sub1024-2024]. A DKIM key change is one DNS record, so a determined migration can be fast, but encrypted mail needs every correspondent's client to change."
     },
     "secrecyYears": {
       "kind": "assumption",
@@ -2142,7 +2142,7 @@
                 "low": 0.55,
                 "high": 0.9,
                 "confidence": "low",
-                "basis": "Assumed: S/MIME certificates and most long-lived OpenPGP keys are RSA, as Debian's archive key still is {di-debian-archive-key-rsa4096}; no measured share of encrypted mail exists."
+                "basis": "Assumed: S/MIME certificates and most long-lived OpenPGP keys are RSA, as Debian's archive key still is [#di-debian-archive-key-rsa4096]; no measured share of encrypted mail exists."
               },
               "asOf": 2026,
               "projection": [
@@ -2165,7 +2165,7 @@
                     "low": 0.25,
                     "high": 0.7,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -2206,7 +2206,7 @@
                     "low": 0.03,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -2236,7 +2236,7 @@
                     "low": 0.01,
                     "high": 0.12,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -2277,7 +2277,7 @@
                     "low": 0.1,
                     "high": 0.6,
                     "confidence": "low",
-                    "basis": "Projection: NIST's 2035 disallowance {q-ir8547-disallow-2035}."
+                    "basis": "Projection: NIST's 2035 disallowance [#q-ir8547-disallow-2035]."
                   }
                 }
               ],
@@ -2303,7 +2303,7 @@
                 "low": 0.95,
                 "high": 1,
                 "confidence": "medium",
-                "basis": "DKIM signers must use RSA {di-dkim-rfc8301-floor} and Ed25519 signing is an optional addition [@rfc8463], assumed rarely used alone; almost half of top-domain DKIM keys were 1024 bits or smaller in 2024 {di-dkim-le1024-2024}."
+                "basis": "DKIM signers must use RSA [#di-dkim-rfc8301-floor] and Ed25519 signing is an optional addition [@rfc8463], assumed rarely used alone; almost half of top-domain DKIM keys were 1024 bits or smaller in 2024 [#di-dkim-le1024-2024]."
               },
               "asOf": 2026,
               "projection": [],
@@ -2378,7 +2378,7 @@
       "low": 3,
       "high": 24,
       "confidence": "low",
-      "basis": "Messaging apps update themselves: Apple said PQ3 would replace the old iMessage protocol in all supported conversations within 2024 {di-imessage-pq3-2024}, and Signal moved conversations to SPQR without user action {di-signal-spqr-2025}. WhatsApp's post-quantum work was still in progress in 2026 {q-whatsapp-pq-2026}."
+      "basis": "Messaging apps update themselves: Apple said PQ3 would replace the old iMessage protocol in all supported conversations within 2024 [#di-imessage-pq3-2024], and Signal moved conversations to SPQR without user action [#di-signal-spqr-2025]. WhatsApp's post-quantum work was still in progress in 2026 [#q-whatsapp-pq-2026]."
     },
     "secrecyYears": {
       "kind": "assumption",
@@ -2403,7 +2403,7 @@
                 "low": 0.02,
                 "high": 0.08,
                 "confidence": "low",
-                "basis": "Signal derives keys from X25519 and Kyber since 2023 {di-signal-pqxdh-2023} and added SPQR from October 2025 {di-signal-spqr-2025}, but Signal is small next to WhatsApp's 3 billion monthly users {di-whatsapp-users-2025}; the share is assumed."
+                "basis": "Signal derives keys from X25519 and Kyber since 2023 [#di-signal-pqxdh-2023] and added SPQR from October 2025 [#di-signal-spqr-2025], but Signal is small next to WhatsApp's 3 billion monthly users [#di-whatsapp-users-2025]; the share is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -2415,7 +2415,7 @@
                     "low": 0,
                     "high": 0.01,
                     "confidence": "medium",
-                    "basis": "PQXDH launched in September 2023 {di-signal-pqxdh-2023}."
+                    "basis": "PQXDH launched in September 2023 [#di-signal-pqxdh-2023]."
                   }
                 },
                 {
@@ -2426,7 +2426,7 @@
                     "low": 0.3,
                     "high": 0.85,
                     "confidence": "low",
-                    "basis": "Projection: WhatsApp's post-quantum work was in progress in 2026 {q-whatsapp-pq-2026}; it is assumed to ship before 2030, carrying most Signal-protocol traffic with it."
+                    "basis": "Projection: WhatsApp's post-quantum work was in progress in 2026 [#q-whatsapp-pq-2026]; it is assumed to ship before 2030, carrying most Signal-protocol traffic with it."
                   }
                 },
                 {
@@ -2457,7 +2457,7 @@
                 "low": 0.08,
                 "high": 0.3,
                 "confidence": "low",
-                "basis": "PQ3 combines Kyber with P-256 ECDH, and Apple said it would replace the old iMessage protocol in all supported conversations within 2024 {di-imessage-pq3-2024}{q-imessage-pq3}; iMessage's share of encrypted messages is assumed."
+                "basis": "PQ3 combines Kyber with P-256 ECDH, and Apple said it would replace the old iMessage protocol in all supported conversations within 2024 [#di-imessage-pq3-2024][#q-imessage-pq3]; iMessage's share of encrypted messages is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -2469,7 +2469,7 @@
                     "low": 0,
                     "high": 0.01,
                     "confidence": "medium",
-                    "basis": "PQ3 shipped with iOS 17.4 in 2024 {di-imessage-pq3-2024}."
+                    "basis": "PQ3 shipped with iOS 17.4 in 2024 [#di-imessage-pq3-2024]."
                   }
                 },
                 {
@@ -2480,7 +2480,7 @@
                     "low": 0.04,
                     "high": 0.2,
                     "confidence": "low",
-                    "basis": "Assumed partial rollout during 2024 {q-imessage-pq3}."
+                    "basis": "Assumed partial rollout during 2024 [#q-imessage-pq3]."
                   }
                 },
                 {
@@ -2510,7 +2510,7 @@
                 "low": 0.6,
                 "high": 0.88,
                 "confidence": "low",
-                "basis": "WhatsApp's 2026 whitepaper bases its encryption on the Signal protocol, whose key agreement runs on X25519 [@signal-x3dh-2016], with no post-quantum key exchange {di-whatsapp-no-pq-2026}, and MLS and Matrix's Olm rest on X25519 too {di-mls-mti-suite}{di-matrix-olm-primitives}; with over 3 billion WhatsApp users {di-whatsapp-users-2025}, this is most end-to-end encrypted messaging."
+                "basis": "WhatsApp's 2026 whitepaper bases its encryption on the Signal protocol, whose key agreement runs on X25519 [@signal-x3dh-2016], with no post-quantum key exchange [#di-whatsapp-no-pq-2026], and MLS and Matrix's Olm rest on X25519 too [#di-mls-mti-suite][#di-matrix-olm-primitives]; with over 3 billion WhatsApp users [#di-whatsapp-users-2025], this is most end-to-end encrypted messaging."
               },
               "asOf": 2026,
               "projection": [
@@ -2533,7 +2533,7 @@
                     "low": 0.65,
                     "high": 0.9,
                     "confidence": "low",
-                    "basis": "Assumed, before PQ3 {di-imessage-pq3-2024}."
+                    "basis": "Assumed, before PQ3 [#di-imessage-pq3-2024]."
                   }
                 },
                 {
@@ -2544,7 +2544,7 @@
                     "low": 0.05,
                     "high": 0.45,
                     "confidence": "low",
-                    "basis": "Projection: the complement of the post-quantum projections; much depends on when WhatsApp ships {q-whatsapp-pq-2026}."
+                    "basis": "Projection: the complement of the post-quantum projections; much depends on when WhatsApp ships [#q-whatsapp-pq-2026]."
                   }
                 },
                 {
@@ -2555,7 +2555,7 @@
                     "low": 0.01,
                     "high": 0.2,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -2573,7 +2573,7 @@
                 "low": 0,
                 "high": 0.02,
                 "confidence": "medium",
-                "basis": "Apple said PQ3 would replace the old protocol in all supported conversations within 2024 {q-imessage-pq3}; only devices too old to update are assumed to remain."
+                "basis": "Apple said PQ3 would replace the old protocol in all supported conversations within 2024 [#q-imessage-pq3]; only devices too old to update are assumed to remain."
               },
               "asOf": 2026,
               "projection": [
@@ -2596,7 +2596,7 @@
                     "low": 0.1,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "Before PQ3, iMessage keyed sessions with NIST-curve ECDH {di-imessage-pq3-2024}; the share is assumed."
+                    "basis": "Before PQ3, iMessage keyed sessions with NIST-curve ECDH, the P-256 exchange PQ3 keeps beside Kyber [#di-imessage-pq3-2024]; the share is assumed."
                   }
                 },
                 {
@@ -2607,7 +2607,7 @@
                     "low": 0.04,
                     "high": 0.2,
                     "confidence": "low",
-                    "basis": "Assumed midway through the replacement Apple announced for 2024 {q-imessage-pq3}."
+                    "basis": "Assumed midway through the replacement Apple announced for 2024 [#q-imessage-pq3]."
                   }
                 }
               ],
@@ -2630,7 +2630,7 @@
                 "low": 0.7,
                 "high": 0.95,
                 "confidence": "low",
-                "basis": "Assumed: Signal-protocol messengers encrypt messages with AES-256, as Matrix's Olm does {di-matrix-olm-primitives}; the share follows the Signal protocol's dominance {di-whatsapp-users-2025}."
+                "basis": "Assumed: Signal-protocol messengers encrypt messages with AES-256, as Matrix's Olm does [#di-matrix-olm-primitives]; the share follows the Signal protocol's dominance [#di-whatsapp-users-2025]."
               },
               "asOf": 2026,
               "projection": [],
@@ -2648,7 +2648,7 @@
                 "low": 0.02,
                 "high": 0.2,
                 "confidence": "low",
-                "basis": "MLS's mandatory suite uses AES-128-GCM {di-mls-mti-suite}; MLS deployments are assumed a small share."
+                "basis": "MLS's mandatory suite uses AES-128-GCM [#di-mls-mti-suite]; MLS deployments are assumed a small share."
               },
               "asOf": 2026,
               "projection": [],
@@ -2691,7 +2691,7 @@
                 "low": 0.65,
                 "high": 0.9,
                 "confidence": "low",
-                "basis": "Signal-protocol apps sign with XEdDSA on Curve25519 keys [@signal-x3dh-2016], MLS's mandatory suite uses Ed25519 {di-mls-mti-suite} and Matrix Curve25519 {di-matrix-olm-primitives}; the share is assumed."
+                "basis": "Signal-protocol apps sign with XEdDSA on Curve25519 keys [@signal-x3dh-2016], MLS's mandatory suite uses Ed25519 [#di-mls-mti-suite] and Matrix's Olm runs on Curve25519 [#di-matrix-olm-primitives]; the share is assumed."
               },
               "asOf": 2026,
               "projection": [],
@@ -2709,7 +2709,7 @@
                 "low": 0.1,
                 "high": 0.35,
                 "confidence": "low",
-                "basis": "Assumed: iMessage identity keys are on NIST curves, as its key exchange is {di-imessage-pq3-2024}; PQ3 changed key establishment only."
+                "basis": "Assumed: iMessage identity keys are on NIST curves, as its key exchange is [#di-imessage-pq3-2024]; PQ3 changed key establishment only."
               },
               "asOf": 2026,
               "projection": [],
@@ -2771,7 +2771,7 @@
       "low": 18,
       "high": 120,
       "confidence": "low",
-      "basis": "Boot roots are often fused into hardware: the i.MX root key hash sits in one-time-programmable fuses {dc-nxp-hab-srk-otp} and ESP32 Secure Boot v2 fixes the accepted algorithms at provisioning {dc-esp32-sbv2-bound}. Microsoft's 2011 Secure Boot CAs, replaced by 2023 CAs, ran to expiry in 2026 {s-secure-boot-2011-expiry}."
+      "basis": "Boot roots are often fused into hardware: the i.MX root key hash sits in one-time-programmable fuses [#dc-nxp-hab-srk-otp] and ESP32 Secure Boot v2 fixes the accepted algorithms at provisioning [#dc-esp32-sbv2-bound]. Microsoft's 2011 Secure Boot CAs ran to expiry in 2026 [#s-secure-boot-2011-expiry], and the 2011 KEK CA was replaced by a 2023 CA [#di-secure-boot-kek-2011-expiry]."
     },
     "flags": {
       "hardwareBound": true
@@ -2790,7 +2790,7 @@
                 "low": 0.65,
                 "high": 0.9,
                 "confidence": "low",
-                "basis": "NXP's High Assurance Boot verifies RSA signatures {dc-nxp-hab-rsa} and ESP32 accepts RSA-3072 or ECDSA {dc-esp32-sbv2-digest}; UEFI Secure Boot's Microsoft CAs {di-secure-boot-kek-2011-expiry} are assumed RSA too, and the share across all boot chains is assumed."
+                "basis": "NXP's High Assurance Boot verifies RSA signatures [#dc-nxp-hab-rsa] and ESP32 accepts RSA-3072 or ECDSA [#dc-esp32-sbv2-digest]; UEFI Secure Boot's Microsoft CAs [#di-secure-boot-kek-2011-expiry] are assumed RSA too, and the share across all boot chains is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -2802,7 +2802,7 @@
                     "low": 0.55,
                     "high": 0.85,
                     "confidence": "low",
-                    "basis": "Projection: CNSA 2.0 expects post-quantum firmware signing by 2030 {q-cnsa2-sw-fw-signing-2030}, but fused roots change only with new hardware {dc-nxp-hab-srk-otp}."
+                    "basis": "Projection: CNSA 2.0 expects post-quantum firmware signing by 2030 [#q-cnsa2-sw-fw-signing-2030], but fused roots change only with new hardware [#dc-nxp-hab-srk-otp]."
                   }
                 },
                 {
@@ -2813,7 +2813,7 @@
                     "low": 0.35,
                     "high": 0.75,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -2831,7 +2831,7 @@
                 "low": 0.1,
                 "high": 0.35,
                 "confidence": "low",
-                "basis": "ESP32 Secure Boot v2 accepts RSA-3072 or ECDSA keys {dc-esp32-sbv2-digest}; the ECDSA share across boot chains is assumed."
+                "basis": "ESP32 Secure Boot v2 accepts RSA-3072 or ECDSA keys [#dc-esp32-sbv2-digest]; the ECDSA share across boot chains is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -2854,7 +2854,7 @@
                     "low": 0.05,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -2872,7 +2872,7 @@
                 "low": 0,
                 "high": 0.01,
                 "confidence": "medium",
-                "basis": "CNSA 2.0 chooses stateful hash-based LMS and XMSS for firmware signing {q-cnsa2-slh-dsa-excluded}; commercial boot chains using them were rare in 2026."
+                "basis": "CNSA 2.0 chooses stateful hash-based LMS and XMSS for firmware signing [#q-cnsa2-slh-dsa-excluded]; commercial boot chains using them were rare in 2026."
               },
               "asOf": 2026,
               "projection": [
@@ -2884,7 +2884,7 @@
                     "low": 0.01,
                     "high": 0.12,
                     "confidence": "low",
-                    "basis": "Projection: CNSA 2.0 firmware signing by 2030 {q-cnsa2-sw-fw-signing-2030}; commercial devices are assumed to lag."
+                    "basis": "Projection: CNSA 2.0 firmware signing by 2030 [#q-cnsa2-sw-fw-signing-2030]; commercial devices are assumed to lag."
                   }
                 },
                 {
@@ -2925,7 +2925,7 @@
                     "low": 0.01,
                     "high": 0.12,
                     "confidence": "low",
-                    "basis": "Projection: CNSA 2.0 firmware signing by 2030 {q-cnsa2-sw-fw-signing-2030}."
+                    "basis": "Projection: CNSA 2.0 firmware signing by 2030 [#q-cnsa2-sw-fw-signing-2030]."
                   }
                 },
                 {
@@ -2959,7 +2959,7 @@
                 "low": 0.9,
                 "high": 1,
                 "confidence": "medium",
-                "basis": "Assumed: boot chains hash images and the fused key digests {dc-esp32-sbv2-digest}{dc-nxp-hab-srk-otp} with SHA-2."
+                "basis": "Assumed: boot chains hash images and the fused key digests [#dc-esp32-sbv2-digest][#dc-nxp-hab-srk-otp] with SHA-2."
               },
               "asOf": 2026,
               "projection": [],
@@ -3016,7 +3016,7 @@
       "low": 6,
       "high": 48,
       "confidence": "low",
-      "basis": "Package ecosystems can rotate keys within a release cycle, and Sigstore certificates last ten minutes {di-sigstore-10-minute-certs}, but release keys are long-lived (Debian's runs ten years {di-debian-archive-key-rsa4096}) and old clients pin old keys: Firefox 10 to 56 accepted only RSA-SHA1 update signatures {di-firefox-update-rsa4096}."
+      "basis": "Package ecosystems can rotate keys within a release cycle, and Sigstore certificates last ten minutes [#di-sigstore-10-minute-certs], but release keys are long-lived (Debian's runs ten years [#di-debian-archive-key-rsa4096]) and old clients pin old keys: Firefox 10 to 56 accepted only RSA-SHA1 update signatures [#di-firefox-update-rsa4096]."
     },
     "flags": {},
     "facets": {
@@ -3033,7 +3033,7 @@
                 "low": 0.6,
                 "high": 0.85,
                 "confidence": "low",
-                "basis": "Debian's archive key {di-debian-archive-key-rsa4096} and Firefox updates {di-firefox-update-rsa4096} are RSA-4096, and Chrome extensions carry RSA signatures {di-crx3-signatures}; no measured share across ecosystems exists."
+                "basis": "Debian's archive key [#di-debian-archive-key-rsa4096] and Firefox updates [#di-firefox-update-rsa4096] are RSA-4096, and Chrome extensions carry RSA signatures [#di-crx3-signatures]; no measured share across ecosystems exists."
               },
               "asOf": 2026,
               "projection": [
@@ -3045,7 +3045,7 @@
                     "low": 0.4,
                     "high": 0.75,
                     "confidence": "low",
-                    "basis": "Projection: CNSA 2.0 software signing by 2030 {q-cnsa2-sw-fw-signing-2030} and ML-DSA in Windows {di-windows-pqc-ga-2025}; long-lived keys keep RSA in place."
+                    "basis": "Projection: CNSA 2.0 software signing by 2030 [#q-cnsa2-sw-fw-signing-2030] and ML-DSA in Windows [#di-windows-pqc-ga-2025]; long-lived keys keep RSA in place."
                   }
                 },
                 {
@@ -3056,7 +3056,7 @@
                     "low": 0.15,
                     "high": 0.6,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -3074,7 +3074,7 @@
                 "low": 0.05,
                 "high": 0.25,
                 "confidence": "low",
-                "basis": "Chrome extensions carry P-256 signatures {di-crx3-signatures} and Android APK signing supports ECDSA {di-android-apk-algorithms}; the share is assumed."
+                "basis": "Chrome extensions carry P-256 signatures [#di-crx3-signatures] and Android APK signing supports ECDSA [#di-android-apk-algorithms]; the share is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -3097,7 +3097,7 @@
                     "low": 0.03,
                     "high": 0.22,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -3115,7 +3115,7 @@
                 "low": 0.03,
                 "high": 0.2,
                 "confidence": "low",
-                "basis": "TUF names Ed25519 among its signature schemes {di-tuf-signature-schemes}; the share is assumed."
+                "basis": "TUF names Ed25519 among its signature schemes [#di-tuf-signature-schemes]; the share is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -3138,7 +3138,7 @@
                     "low": 0.02,
                     "high": 0.18,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -3156,7 +3156,7 @@
                 "low": 0,
                 "high": 0.01,
                 "confidence": "medium",
-                "basis": "ML-DSA became available in Windows in November 2025 {di-windows-pqc-ga-2025}, but no major update channel signed with it in 2026."
+                "basis": "ML-DSA became available in Windows in November 2025 [#di-windows-pqc-ga-2025], but no major update channel signed with it in 2026."
               },
               "asOf": 2026,
               "projection": [
@@ -3168,7 +3168,7 @@
                     "low": 0.05,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "Projection: CNSA 2.0 software signing by 2030 {q-cnsa2-sw-fw-signing-2030}."
+                    "basis": "Projection: CNSA 2.0 software signing by 2030 [#q-cnsa2-sw-fw-signing-2030]."
                   }
                 },
                 {
@@ -3179,7 +3179,7 @@
                     "low": 0.15,
                     "high": 0.65,
                     "confidence": "low",
-                    "basis": "Projection: NIST's 2035 disallowance of classical signatures {q-ir8547-disallow-2035}."
+                    "basis": "Projection: NIST's 2035 disallowance of classical signatures [#q-ir8547-disallow-2035]."
                   }
                 }
               ],
@@ -3209,7 +3209,7 @@
                     "low": 0,
                     "high": 0.06,
                     "confidence": "low",
-                    "basis": "Projection: a 2026 NIST draft adds SLH-DSA parameter sets aimed at software and firmware signing {q-sp-800-230-six-sets}."
+                    "basis": "Projection: a 2026 NIST draft adds six SLH-DSA parameter sets aimed at software and firmware signing [#q-sp-800-230-six-sets]."
                   }
                 },
                 {
@@ -3220,7 +3220,7 @@
                     "low": 0.01,
                     "high": 0.12,
                     "confidence": "low",
-                    "basis": "Projection: modest use as the backup to ML-DSA {q-slh-dsa-backup-role}."
+                    "basis": "Projection: modest use as the backup to ML-DSA [#q-slh-dsa-backup-role]."
                   }
                 }
               ],
@@ -3243,7 +3243,7 @@
                 "low": 0.9,
                 "high": 1,
                 "confidence": "medium",
-                "basis": "Release signatures hash with SHA-2: Firefox's updates use SHA-384 {di-firefox-update-rsa4096}, and Tephra models SHA-2 as one primitive."
+                "basis": "Release signatures hash with SHA-2: Firefox's updates use SHA-384 [#di-firefox-update-rsa4096], and Tephra models SHA-2 as one primitive."
               },
               "asOf": 2026,
               "projection": [],
@@ -3307,7 +3307,7 @@
       "low": 6,
       "high": 48,
       "confidence": "low",
-      "basis": "Token signing keys can be rotated centrally by each identity provider, but passkeys are bound to their authenticators: about 7 billion were in use in October 2026 {di-passkeys-7-billion-2026}, and each would need re-registration under a new algorithm."
+      "basis": "Token signing keys can be rotated centrally by each identity provider, but passkeys are bound to their authenticators: about 7 billion were in use in October 2026 [#di-passkeys-7-billion-2026], and each would need re-registration under a new algorithm."
     },
     "flags": {},
     "facets": {
@@ -3324,7 +3324,7 @@
                 "low": 0.35,
                 "high": 0.65,
                 "confidence": "low",
-                "basis": "WebAuthn clients default to ES256 when a relying party states no preference {di-webauthn-es256-default}; the split with RS256-signed tokens is assumed."
+                "basis": "WebAuthn clients default to ES256 when a relying party states no preference [#di-webauthn-es256-default]; the split with RS256-signed tokens is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -3347,7 +3347,7 @@
                     "low": 0.1,
                     "high": 0.5,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -3365,7 +3365,7 @@
                 "low": 0.3,
                 "high": 0.6,
                 "confidence": "low",
-                "basis": "OpenID Connect requires providers to support RS256 and makes it the default for ID tokens {di-oidc-rs256-mandatory}, so most federated sign-in tokens are assumed RSA-signed."
+                "basis": "OpenID Connect requires providers to support RS256 and makes it the default for ID tokens [#di-oidc-rs256-mandatory], so most federated sign-in tokens are assumed RSA-signed."
               },
               "asOf": 2026,
               "projection": [
@@ -3377,7 +3377,7 @@
                     "low": 0.25,
                     "high": 0.55,
                     "confidence": "low",
-                    "basis": "Projection: token signers move first, as Microsoft plans early adoption by 2029 {q-msft-2033}."
+                    "basis": "Projection: token signers move first, as Microsoft plans early adoption by 2029 [#q-msft-2033]."
                   }
                 },
                 {
@@ -3388,7 +3388,7 @@
                     "low": 0.08,
                     "high": 0.45,
                     "confidence": "low",
-                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 {q-ir8547-disallow-2035}; a classical tail is assumed to remain."
+                    "basis": "Projection: NIST disallows quantum-vulnerable algorithms after 2035 [#q-ir8547-disallow-2035]; a classical tail is assumed to remain."
                   }
                 }
               ],
@@ -3406,7 +3406,7 @@
                 "low": 0.02,
                 "high": 0.1,
                 "confidence": "low",
-                "basis": "WebAuthn recommends relying parties accept EdDSA {di-webauthn-es256-default}; its share is assumed small."
+                "basis": "WebAuthn recommends relying parties accept EdDSA [#di-webauthn-es256-default]; its share is assumed small."
               },
               "asOf": 2026,
               "projection": [],
@@ -3436,7 +3436,7 @@
                     "low": 0.02,
                     "high": 0.25,
                     "confidence": "low",
-                    "basis": "Projection: Google targets 2029 for its own migration {q-google-pqc-2029} and Microsoft early adoption by 2029 {q-msft-2033}; authenticators and token libraries are assumed to follow."
+                    "basis": "Projection: Google targets 2029 for its own migration [#q-google-pqc-2029] and Microsoft early adoption by 2029 [#q-msft-2033]; authenticators and token libraries are assumed to follow."
                   }
                 },
                 {
@@ -3447,7 +3447,7 @@
                     "low": 0.15,
                     "high": 0.7,
                     "confidence": "low",
-                    "basis": "Projection: NIST's 2035 disallowance {q-ir8547-disallow-2035}."
+                    "basis": "Projection: NIST's 2035 disallowance [#q-ir8547-disallow-2035]."
                   }
                 }
               ],
@@ -3501,7 +3501,7 @@
       "low": 6,
       "high": 72,
       "confidence": "low",
-      "basis": "Keys can be rewrapped quickly, but a new cipher means re-encrypting the data, as NIST advised for DES-protected data in 2005 {p-des-reencrypt-stored-data}; full-disk tools can do this in the background, while archives and backups are assumed to lag for years."
+      "basis": "Keys can be rewrapped quickly, but a new cipher means re-encrypting the data, as NIST advised for DES-protected data in 2005 [#p-des-reencrypt-stored-data]; full-disk tools can do this in the background, while archives and backups are assumed to lag for years."
     },
     "secrecyYears": {
       "kind": "assumption",
@@ -3526,7 +3526,7 @@
                 "low": 0.15,
                 "high": 0.5,
                 "confidence": "low",
-                "basis": "BitLocker defaults to XTS-AES-128 {di-bitlocker-xts-aes128}, covering much of the Windows fleet; the share of all stored data is assumed."
+                "basis": "BitLocker defaults to XTS-AES-128 [#di-bitlocker-xts-aes128], covering much of the Windows fleet; the share of all stored data is assumed."
               },
               "asOf": 2026,
               "projection": [],
@@ -3544,7 +3544,7 @@
                 "low": 0.5,
                 "high": 0.85,
                 "confidence": "low",
-                "basis": "AWS KMS encrypts with AES-256-GCM {di-aws-kms-aes256gcm}, and LUKS and FileVault use AES-XTS {di-luks-aes-xts}{di-filevault-aes-xts}, assumed here at 256-bit keys; the share is assumed."
+                "basis": "AWS KMS encrypts with AES-256-GCM [#di-aws-kms-aes256gcm], and LUKS and FileVault use AES-XTS [#di-luks-aes-xts][#di-filevault-aes-xts], assumed here at 256-bit keys; the share is assumed."
               },
               "asOf": 2026,
               "projection": [],
@@ -3596,7 +3596,7 @@
       "low": 18,
       "high": 96,
       "confidence": "low",
-      "basis": "Cards are reissued on 3 to 5 year cycles {dc-card-validity-3-5y}, and the US move to chip took nearly eight years to reach 80% of storefronts {dc-us-emv-storefronts-2019}; EMVCo had no post-quantum roadmap in 2026 {dc-emvco-no-pqc-roadmap-2026}, so a replacement algorithm would also have to be specified."
+      "basis": "Cards are reissued on 3 to 5 year cycles [#dc-card-validity-3-5y], and the US move to chip took nearly eight years to reach 80% of storefronts [#dc-us-emv-storefronts-2019]; EMVCo had no post-quantum roadmap in 2026 [#dc-emvco-no-pqc-roadmap-2026], so a replacement algorithm would also have to be specified."
     },
     "flags": {
       "hardwareBound": true
@@ -3615,7 +3615,7 @@
                 "low": 0.4,
                 "high": 0.8,
                 "confidence": "low",
-                "basis": "Most online PIN encryption uses ISO formats 0, 1 or 3 with Triple-DES PIN keys; AES requires format 4 {dc-online-pin-3des}."
+                "basis": "Most online PIN encryption uses ISO formats 0, 1 or 3 with Triple-DES PIN keys; AES requires format 4 [#dc-online-pin-3des]."
               },
               "asOf": 2026,
               "projection": [],
@@ -3633,7 +3633,7 @@
                 "low": 0.05,
                 "high": 0.35,
                 "confidence": "low",
-                "basis": "AES PIN blocks need ISO format 4 {dc-online-pin-3des}; its share is assumed small."
+                "basis": "AES PIN blocks need ISO format 4 [#dc-online-pin-3des]; its share is assumed small."
               },
               "asOf": 2026,
               "projection": [],
@@ -3676,7 +3676,7 @@
                 "low": 0.05,
                 "high": 0.35,
                 "confidence": "low",
-                "basis": "Online cryptograms, verified by the issuer, cover most payment scenarios {dc-emv-online-cryptogram-symmetric}, and Europol judges forged card keys to matter for offline payments only {dc-card-break-impact-offline}; the offline share is assumed."
+                "basis": "Online cryptograms, verified by the issuer, cover most payment scenarios [#dc-emv-online-cryptogram-symmetric], and Europol judges forged card keys to matter for offline payments only [#dc-card-break-impact-offline]; the offline share is assumed."
               },
               "asOf": 2026,
               "projection": [],
@@ -3695,7 +3695,7 @@
                 "low": 0.4,
                 "high": 0.8,
                 "confidence": "low",
-                "basis": "Two-key Triple DES remains the EMV symmetric cipher in popular use {dc-emv-2key-3des-popular}; the share is assumed."
+                "basis": "Two-key Triple DES remains the EMV symmetric cipher in popular use [#dc-emv-2key-3des-popular]; the share is assumed."
               },
               "asOf": 2026,
               "projection": [],
@@ -3713,7 +3713,7 @@
                 "low": 0.1,
                 "high": 0.45,
                 "confidence": "low",
-                "basis": "AES has been in EMV specifications since 2010 but is less used than Triple DES {dc-emv-2key-3des-popular}; the share is assumed."
+                "basis": "AES has been in EMV specifications since 2010 but is less used than Triple DES [#dc-emv-2key-3des-popular]; the share is assumed."
               },
               "asOf": 2026,
               "projection": [],
@@ -3766,7 +3766,7 @@
       "low": 24,
       "high": 120,
       "confidence": "low",
-      "basis": "SegWit took about 6 years after activation to reach 90% of transactions {a-segwit-adoption} and Taproot about 7.5 years from conception to activation {a-taproot-conception}; BIP-361 would sunset legacy signatures about five years after activation {a-bip361-phase-b}, and BIP-360 was still a draft in 2026 {a-bip360-merged}."
+      "basis": "SegWit took about 6 years after activation to reach 90% of transactions [#a-segwit-adoption] and Taproot about 7.5 years from conception to activation [#a-taproot-conception]; BIP-361 would sunset legacy signatures about five years after activation [#a-bip361-phase-b], and BIP-360 was still a draft in 2026 [#a-bip360-merged]."
     },
     "flags": {
       "irreversible": true
@@ -3785,7 +3785,7 @@
                 "low": 0.85,
                 "high": 0.97,
                 "confidence": "low",
-                "basis": "Bitcoin alone was 57.8% of crypto market value on 1 December 2026 {a-btc-dominance} and Ethereum about 10% {a-mcap-ethereum}{a-mcap-total}, both on secp256k1 {p-bitcoin-secp256k1-ecdsa}{p-ethereum-secp256k1}; most other value, including stablecoins on those chains, is assumed to be too."
+                "basis": "Bitcoin alone was 57.8% of crypto market value on 1 December 2026 [#a-btc-dominance] and Ethereum about 10% [#a-mcap-ethereum][#a-mcap-total], both on secp256k1 [#p-bitcoin-secp256k1-ecdsa][#p-ethereum-secp256k1]; most other value, including stablecoins on those chains, is assumed to be too."
               },
               "asOf": 2026,
               "projection": [
@@ -3797,7 +3797,7 @@
                     "low": 0.75,
                     "high": 0.96,
                     "confidence": "low",
-                    "basis": "Projection: the Ethereum Foundation targets core post-quantum infrastructure by about 2029 {a-eth-ef-pq-team}, but moving coins needs every holder to act, as SegWit's six-year adoption showed {a-segwit-adoption}."
+                    "basis": "Projection: the Ethereum Foundation targets core post-quantum infrastructure by about 2029 [#a-eth-ef-pq-team], but moving coins needs every holder to act, as SegWit's six-year adoption showed [#a-segwit-adoption]."
                   }
                 },
                 {
@@ -3808,7 +3808,7 @@
                     "low": 0.35,
                     "high": 0.85,
                     "confidence": "low",
-                    "basis": "Projection: BIP-361 would restrict legacy spends about five years after activation {a-bip361-phase-b}; assumed partly in force by 2035, with lost and unmoved coins left on secp256k1."
+                    "basis": "Projection: BIP-361 would restrict legacy spends about five years after activation [#a-bip361-phase-b]; assumed partly in force by 2035, with lost and unmoved coins left on secp256k1."
                   }
                 }
               ],
@@ -3827,7 +3827,7 @@
                 "low": 0.03,
                 "high": 0.15,
                 "confidence": "low",
-                "basis": "Solana, about 2% of market value {a-mcap-solana}{a-mcap-total}, and Algorand sign with Ed25519 {a-sol-ed25519-addresses}{a-algorand-ed25519}, as do several smaller chains; the share is assumed."
+                "basis": "Solana, about 2% of market value [#a-mcap-solana][#a-mcap-total], and Algorand sign with Ed25519 [#a-sol-ed25519-addresses][#a-algorand-ed25519], as do several smaller chains; the share is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -3868,7 +3868,7 @@
                 "low": 0,
                 "high": 0.005,
                 "confidence": "high",
-                "basis": "No major chain had activated post-quantum signatures in 2026: BIP-360 was a draft {a-bip360-merged} that itself adds no post-quantum scheme {a-bip360-no-pq-sigs}."
+                "basis": "No major chain had activated post-quantum signatures in 2026: BIP-360 was a draft [#a-bip360-merged] that itself adds no post-quantum scheme [#a-bip360-no-pq-sigs]."
               },
               "asOf": 2026,
               "projection": [
@@ -3880,7 +3880,7 @@
                     "low": 0,
                     "high": 0.2,
                     "confidence": "low",
-                    "basis": "Projection: Ethereum's 2029 target for core post-quantum infrastructure {a-eth-ef-pq-team}; Bitcoin activation is assumed later."
+                    "basis": "Projection: Ethereum's 2029 target for core post-quantum infrastructure [#a-eth-ef-pq-team]; Bitcoin activation is assumed later."
                   }
                 },
                 {
@@ -3891,7 +3891,7 @@
                     "low": 0.05,
                     "high": 0.6,
                     "confidence": "low",
-                    "basis": "Projection: BIP-361's phases would force migration about five years after activation {a-bip361-phase-b}."
+                    "basis": "Projection: BIP-361's phases would force migration about five years after activation [#a-bip361-phase-b]."
                   }
                 }
               ],
@@ -3899,7 +3899,7 @@
                 "ml-dsa"
               ],
               "rule": "any",
-              "note": "BIP-360 names ML-DSA and SLH-DSA as candidates {a-bip360-no-pq-sigs}; Tephra assumes ML-DSA."
+              "note": "BIP-360 names ML-DSA and SLH-DSA as candidates [#a-bip360-no-pq-sigs]; Tephra assumes ML-DSA."
             }
           ]
         }
@@ -3943,7 +3943,7 @@
     "domain": "finance",
     "kind": "protocol",
     "summary": "SHA-256 in Bitcoin's proof of work, block and transaction ids, Merkle trees and addresses.",
-    "detail": "Bitcoin's proof of work, block and transaction ids and Merkle trees all use SHA-256, so the ledger's integrity rests on one hash function [@nakamoto-bitcoin-2008] {a-sha256-roles}. Collisions matter less here than preimages: a collision lets two parties disagree about what was committed, which is why SegWit moved script hashes from 160 to 256 bits, while a preimage break would let an attacker rewrite what hashes commit to [@bip-0141-segwit]. Changing the hash function would need a hard fork.",
+    "detail": "Bitcoin's proof of work, block and transaction ids and Merkle trees all use SHA-256, so the ledger's integrity rests on one hash function [@nakamoto-bitcoin-2008] [#a-sha256-roles]. Collisions matter less here than preimages: a collision lets two parties disagree about what was committed, which is why SegWit moved script hashes from 160 to 256 bits, while a preimage break would let an attacker rewrite what hashes commit to [@bip-0141-segwit]. Changing the hash function would need a hard fork.",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -3977,7 +3977,7 @@
                 "low": 1,
                 "high": 1,
                 "confidence": "high",
-                "basis": "Bitcoin uses SHA-256 for mining, transaction ids, signature hashing and, with RIPEMD-160, address hashes {a-sha256-roles}."
+                "basis": "Bitcoin uses SHA-256 for mining, transaction ids, signature hashing and, with RIPEMD-160, address hashes [#a-sha256-roles]."
               },
               "asOf": 2026,
               "projection": [],
@@ -4022,7 +4022,7 @@
       "low": 36,
       "high": 120,
       "confidence": "low",
-      "basis": "Passports last up to ten years {dc-icao-10-year-lifetime} and CSCA keys stay valid 13 to 15 years {dc-icao-csca-validity}, so reissuing over a billion ePassports {dc-icao-epassports-circulation} on normal cycles takes most of a decade; Estonia re-keyed 94% of its ID cards in digital use within five months when the cards allowed it {dc-estonia-roca-update-share}."
+      "basis": "Passports last up to ten years [#dc-icao-10-year-lifetime] and CSCA keys stay valid 13 to 15 years [#dc-icao-csca-validity], so reissuing over a billion ePassports [#dc-icao-epassports-circulation] on normal cycles takes most of a decade; Estonia re-keyed 94% of its ID cards in digital use within five months when the cards allowed it [#dc-estonia-roca-update-share]."
     },
     "secrecyYears": {
       "kind": "assumption",
@@ -4049,7 +4049,7 @@
                 "low": 0.4,
                 "high": 0.75,
                 "confidence": "low",
-                "basis": "German documents run PACE on Brainpool curves {dc-germany-brainpool}; the share of chips in circulation is assumed."
+                "basis": "German documents run PACE on Brainpool curves [#dc-germany-brainpool]; the share of chips in circulation is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -4072,7 +4072,7 @@
                     "low": 0.6,
                     "high": 0.9,
                     "confidence": "low",
-                    "basis": "Projection: documents with BAC only expire within ten years {dc-icao-10-year-lifetime}."
+                    "basis": "Projection: documents with BAC only expire within ten years [#dc-icao-10-year-lifetime]."
                   }
                 },
                 {
@@ -4083,7 +4083,7 @@
                     "low": 0.75,
                     "high": 0.95,
                     "confidence": "low",
-                    "basis": "Projection: assumed; ICAO's quantum-safe methods were still in development {dc-icao-pqc-work}."
+                    "basis": "Projection: assumed; ICAO's quantum-safe methods were still in development [#dc-icao-pqc-work]."
                   }
                 }
               ],
@@ -4132,7 +4132,7 @@
                 "low": 0.2,
                 "high": 0.5,
                 "confidence": "low",
-                "basis": "Older chips support only BAC, and two-key 3DES remains in use for German documents still in the field {dc-germany-3des-in-field}; the share is assumed."
+                "basis": "Older chips support only BAC, and two-key 3DES remains in use for German documents still in the field [#dc-germany-3des-in-field]; the share is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -4155,7 +4155,7 @@
                     "low": 0.05,
                     "high": 0.3,
                     "confidence": "low",
-                    "basis": "Projection: BAC-only documents age out within ten years {dc-icao-10-year-lifetime}."
+                    "basis": "Projection: BAC-only documents age out within ten years [#dc-icao-10-year-lifetime]."
                   }
                 },
                 {
@@ -4192,7 +4192,7 @@
                 "low": 0.35,
                 "high": 0.7,
                 "confidence": "low",
-                "basis": "ICAO lets document signers use RSA, DSA or ECDSA, and receiving States must verify all of them {dc-icao-signature-algorithms}; the RSA share of documents is assumed."
+                "basis": "ICAO lets document signers use RSA, DSA or ECDSA, and receiving States must verify all of them [#dc-icao-signature-algorithms]; the RSA share of documents is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -4204,7 +4204,7 @@
                     "low": 0.3,
                     "high": 0.65,
                     "confidence": "low",
-                    "basis": "Projection: newer LDS2 signers must use ECDSA {dc-icao-lds2-ecdsa}."
+                    "basis": "Projection: newer LDS2 signers must use ECDSA [#dc-icao-lds2-ecdsa]."
                   }
                 },
                 {
@@ -4215,7 +4215,7 @@
                     "low": 0.2,
                     "high": 0.6,
                     "confidence": "low",
-                    "basis": "Projection: assumed; quantum-safe ICAO methods were still in development {dc-icao-pqc-work}."
+                    "basis": "Projection: assumed; quantum-safe ICAO methods were still in development [#dc-icao-pqc-work]."
                   }
                 }
               ],
@@ -4233,7 +4233,7 @@
                 "low": 0.3,
                 "high": 0.65,
                 "confidence": "low",
-                "basis": "LDS2 signers must use ECDSA {dc-icao-lds2-ecdsa}, and German documents sign on Brainpool curves {dc-germany-brainpool}; the share is assumed."
+                "basis": "LDS2 signers must use ECDSA [#dc-icao-lds2-ecdsa], and German documents sign on Brainpool curves [#dc-germany-brainpool]; the share is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -4274,7 +4274,7 @@
                 "low": 0,
                 "high": 0.005,
                 "confidence": "high",
-                "basis": "BSI reports ICAO is still working on quantum-safe methods {dc-icao-pqc-work}."
+                "basis": "BSI reports ICAO is still working on quantum-safe methods [#dc-icao-pqc-work]."
               },
               "asOf": 2026,
               "projection": [
@@ -4286,7 +4286,7 @@
                     "low": 0,
                     "high": 0.05,
                     "confidence": "low",
-                    "basis": "Projection: no ICAO standard yet {dc-icao-pqc-work}."
+                    "basis": "Projection: no ICAO standard yet [#dc-icao-pqc-work]."
                   }
                 },
                 {
@@ -4297,7 +4297,7 @@
                     "low": 0,
                     "high": 0.35,
                     "confidence": "low",
-                    "basis": "Projection: assumed first post-quantum documents, still a minority of those in circulation after ten-year lifetimes {dc-icao-10-year-lifetime}."
+                    "basis": "Projection: assumed first post-quantum documents, still a minority of those in circulation after ten-year lifetimes [#dc-icao-10-year-lifetime]."
                   }
                 }
               ],
@@ -4336,7 +4336,7 @@
     "domain": "government",
     "kind": "protocol",
     "summary": "The algorithms approved for classified and national security systems: CNSA 1.0 (P-384, RSA-3072, AES-256) now moving to CNSA 2.0 (ML-KEM-1024, ML-DSA-87).",
-    "detail": "National security systems use NSA's approved suites, now moving from CNSA 1.0 to CNSA 2.0: ML-KEM-1024, ML-DSA-87 and AES-256, with LMS and XMSS for firmware signing [@nsa-cnsa-2-faq-2024]. NSM-10 required symmetric protections such as HAIPE exclusion keys around quantum-vulnerable key exchanges by the end of 2023 [@whitehouse-nsm-10-2022]. Unlike European agencies, NSA does not require hybrids, so CNSA 2.0 traffic rests on ML-KEM alone [@nsa-cnsa-2-faq-2024]. A classical break opens recorded traffic not wrapped in symmetric keys, much of it classified for 25 years or more [@us-eo13526-2009]; a lattice break would reach CNSA 2.0 once it is the norm, and fielded equipment is to move by the end of 2030 {dc-cnsa2-fielded-hardware-refresh}.",
+    "detail": "National security systems use NSA's approved suites, now moving from CNSA 1.0 to CNSA 2.0: ML-KEM-1024, ML-DSA-87 and AES-256, with LMS and XMSS for firmware signing [@nsa-cnsa-2-faq-2024]. NSM-10 required symmetric protections such as HAIPE exclusion keys around quantum-vulnerable key exchanges by the end of 2023 [@whitehouse-nsm-10-2022]. Unlike European agencies, NSA does not require hybrids, so CNSA 2.0 traffic rests on ML-KEM alone [@nsa-cnsa-2-faq-2024]. A classical break opens recorded traffic not wrapped in symmetric keys, much of it classified for 25 years or more [@us-eo13526-2009]; a lattice break would reach CNSA 2.0 once it is the norm, and fielded equipment is to move by the end of 2030 [#dc-cnsa2-fielded-hardware-refresh].",
     "criticality": {
       "kind": "assumption",
       "value": 5,
@@ -4351,7 +4351,7 @@
       "low": 24,
       "high": 120,
       "confidence": "low",
-      "basis": "NSA expects fielded equipment to finish moving to CNSA 2.0 by the end of 2030, possibly with a hardware refresh {dc-cnsa2-fielded-hardware-refresh}, and all national security systems to be quantum-resistant by 2035 {q-cnsa2-nss-2035}."
+      "basis": "NSA expects fielded equipment to finish moving to CNSA 2.0 by the end of 2030, possibly with a hardware refresh [#dc-cnsa2-fielded-hardware-refresh], and all national security systems to be quantum-resistant by 2035 [#q-cnsa2-nss-2035]."
     },
     "secrecyYears": {
       "kind": "assumption",
@@ -4376,7 +4376,7 @@
                 "low": 0.25,
                 "high": 0.7,
                 "confidence": "low",
-                "basis": "NSM-10 required symmetric-key protections such as HAIPE exclusion keys around quantum-vulnerable key exchanges by the end of 2023 {dc-nsm10-haipe-symmetric}; how much traffic they cover is not public."
+                "basis": "NSM-10 required symmetric-key protections such as HAIPE exclusion keys around quantum-vulnerable key exchanges by the end of 2023 [#dc-nsm10-haipe-symmetric]; how much traffic they cover is not public."
               },
               "asOf": 2026,
               "projection": [
@@ -4388,7 +4388,7 @@
                     "low": 0.1,
                     "high": 0.5,
                     "confidence": "low",
-                    "basis": "Assumed: exclusion keys predate NSM-10, which made such protections a requirement by the end of 2023 {dc-nsm10-haipe-symmetric}."
+                    "basis": "Assumed: exclusion keys predate NSM-10, which made such protections a requirement by the end of 2023 [#dc-nsm10-haipe-symmetric]."
                   }
                 },
                 {
@@ -4399,7 +4399,7 @@
                     "low": 0.05,
                     "high": 0.35,
                     "confidence": "low",
-                    "basis": "Projection: equipment that cannot support CNSA 2.0 is to be phased out by the end of 2030 {q-cnsa2-phaseout-2030}."
+                    "basis": "Projection: equipment that cannot support CNSA 2.0 is to be phased out by the end of 2030 [#q-cnsa2-phaseout-2030]."
                   }
                 },
                 {
@@ -4410,7 +4410,7 @@
                     "low": 0,
                     "high": 0.05,
                     "confidence": "low",
-                    "basis": "Projection: all national security systems quantum-resistant by 2035 {q-cnsa2-nss-2035}."
+                    "basis": "Projection: all national security systems quantum-resistant by 2035 [#q-cnsa2-nss-2035]."
                   }
                 }
               ],
@@ -4430,7 +4430,7 @@
                 "low": 0.2,
                 "high": 0.6,
                 "confidence": "low",
-                "basis": "The remainder of classical key establishment not covered by symmetric wrapping {dc-nsm10-haipe-symmetric}; assumed."
+                "basis": "The remainder of classical key establishment not covered by symmetric wrapping [#dc-nsm10-haipe-symmetric]; assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -4442,7 +4442,7 @@
                     "low": 0.5,
                     "high": 0.9,
                     "confidence": "low",
-                    "basis": "Assumed, before NSM-10's deadline {dc-nsm10-haipe-symmetric}."
+                    "basis": "Assumed, before NSM-10's deadline at the end of {dc-nsm10-haipe-symmetric}."
                   }
                 },
                 {
@@ -4453,7 +4453,7 @@
                     "low": 0.05,
                     "high": 0.35,
                     "confidence": "low",
-                    "basis": "Projection: phase-out by the end of 2030 {q-cnsa2-phaseout-2030}; a minority is assumed to miss the date."
+                    "basis": "Projection: phase-out by the end of 2030 [#q-cnsa2-phaseout-2030]; a minority is assumed to miss the date."
                   }
                 },
                 {
@@ -4464,7 +4464,7 @@
                     "low": 0,
                     "high": 0.05,
                     "confidence": "low",
-                    "basis": "Projection: all national security systems quantum-resistant by 2035 {q-cnsa2-nss-2035}."
+                    "basis": "Projection: all national security systems quantum-resistant by 2035 [#q-cnsa2-nss-2035]."
                   }
                 }
               ],
@@ -4483,7 +4483,7 @@
                 "low": 0.03,
                 "high": 0.2,
                 "confidence": "low",
-                "basis": "CNSA 2.0 uses ML-KEM-1024 and NSA will not require hybrids {q-cnsa2-hybrid-not-required}; deployment by 2026 is assumed small, since the algorithms are mandated from the end of 2031 {q-cnsa2-mandated-2031}."
+                "basis": "CNSA 2.0 uses ML-KEM-1024 and NSA will not require hybrids [#q-cnsa2-hybrid-not-required]; deployment by 2026 is assumed small, since the algorithms are mandated from the end of 2031 [#q-cnsa2-mandated-2031]."
               },
               "asOf": 2026,
               "projection": [
@@ -4495,7 +4495,7 @@
                     "low": 0,
                     "high": 0.01,
                     "confidence": "medium",
-                    "basis": "CNSA 2.0 was announced in 2022 [@nsa-cnsa2-csa-2022] and ML-KEM standardized only in 2024 {q-fips-203-205-approved}."
+                    "basis": "CNSA 2.0 was announced in 2022 [@nsa-cnsa2-csa-2022] and ML-KEM standardized only in 2024 [#q-fips-203-205-approved]."
                   }
                 },
                 {
@@ -4506,7 +4506,7 @@
                     "low": 0.45,
                     "high": 0.85,
                     "confidence": "low",
-                    "basis": "Projection: equipment that cannot support CNSA 2.0 is to be phased out by the end of 2030 {q-cnsa2-phaseout-2030}."
+                    "basis": "Projection: equipment that cannot support CNSA 2.0 is to be phased out by the end of 2030 [#q-cnsa2-phaseout-2030]."
                   }
                 },
                 {
@@ -4517,7 +4517,7 @@
                     "low": 0.9,
                     "high": 1,
                     "confidence": "low",
-                    "basis": "Projection: all national security systems are to be quantum-resistant by 2035 {q-cnsa2-nss-2035}."
+                    "basis": "Projection: all national security systems are to be quantum-resistant by 2035 [#q-cnsa2-nss-2035]."
                   }
                 }
               ],
@@ -4541,7 +4541,7 @@
                 "low": 1,
                 "high": 1,
                 "confidence": "high",
-                "basis": "CNSA 2.0 specifies AES-256 for all classification levels {q-cnsa2-parameters}, as CNSA 1.0 did."
+                "basis": "CNSA 2.0 specifies AES-256 for all classification levels [#q-cnsa2-parameters], as CNSA 1.0 did."
               },
               "asOf": 2026,
               "projection": [],
@@ -4566,7 +4566,7 @@
                 "low": 0.7,
                 "high": 0.95,
                 "confidence": "low",
-                "basis": "Assumed: most signatures in national security systems were still CNSA 1.0 in 2026, with CNSA 2.0 mandated from the end of 2031 {q-cnsa2-mandated-2031}."
+                "basis": "Assumed: most signatures in national security systems were still CNSA 1.0 in 2026, with CNSA 2.0 mandated from the end of 2031 [#q-cnsa2-mandated-2031]."
               },
               "asOf": 2026,
               "projection": [
@@ -4578,7 +4578,7 @@
                     "low": 0.15,
                     "high": 0.6,
                     "confidence": "low",
-                    "basis": "Projection: software and firmware signing is to be post-quantum by 2030 {q-cnsa2-sw-fw-signing-2030} and other equipment phased out by the end of 2030 {q-cnsa2-phaseout-2030}."
+                    "basis": "Projection: software and firmware signing is to be post-quantum by 2030 [#q-cnsa2-sw-fw-signing-2030] and other equipment phased out by the end of 2030 [#q-cnsa2-phaseout-2030]."
                   }
                 },
                 {
@@ -4589,7 +4589,7 @@
                     "low": 0,
                     "high": 0.08,
                     "confidence": "low",
-                    "basis": "Projection: quantum-resistant by 2035 {q-cnsa2-nss-2035}."
+                    "basis": "Projection: quantum-resistant by 2035 [#q-cnsa2-nss-2035]."
                   }
                 }
               ],
@@ -4608,7 +4608,7 @@
                 "low": 0.02,
                 "high": 0.15,
                 "confidence": "low",
-                "basis": "CNSA 2.0 specifies ML-DSA-87 {q-cnsa2-parameters}; early deployment is assumed."
+                "basis": "CNSA 2.0 specifies ML-DSA-87 [#q-cnsa2-parameters]; early deployment is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -4620,7 +4620,7 @@
                     "low": 0.2,
                     "high": 0.6,
                     "confidence": "low",
-                    "basis": "Projection: CNSA 2.0 transition dates of 2030 and 2031 {q-cnsa2-phaseout-2030}{q-cnsa2-mandated-2031}."
+                    "basis": "Projection: CNSA 2.0 transition dates of 2030 and 2031 [#q-cnsa2-phaseout-2030][#q-cnsa2-mandated-2031]."
                   }
                 },
                 {
@@ -4631,7 +4631,7 @@
                     "low": 0.4,
                     "high": 0.8,
                     "confidence": "low",
-                    "basis": "Projection: assumed main signature by 2035 {q-cnsa2-nss-2035}."
+                    "basis": "Projection: assumed main signature by 2035 [#q-cnsa2-nss-2035]."
                   }
                 }
               ],
@@ -4649,7 +4649,7 @@
                 "low": 0.02,
                 "high": 0.15,
                 "confidence": "low",
-                "basis": "NSA uses stateful LMS and XMSS for firmware and software signing {q-cnsa2-slh-dsa-excluded}; early deployment is assumed."
+                "basis": "NSA uses stateful LMS and XMSS for firmware and software signing [#q-cnsa2-slh-dsa-excluded]; early deployment is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -4661,7 +4661,7 @@
                     "low": 0.1,
                     "high": 0.4,
                     "confidence": "low",
-                    "basis": "Projection: software and firmware signing is to be post-quantum by 2030 {q-cnsa2-sw-fw-signing-2030}."
+                    "basis": "Projection: software and firmware signing is to be post-quantum by 2030 [#q-cnsa2-sw-fw-signing-2030]."
                   }
                 },
                 {
@@ -4703,7 +4703,6 @@
       "nist-pqc-news-2026",
       "nsa-cnsa-2-faq-2024",
       "nsa-cnsa2-csa-2022",
-      "nsa-cnsa2-faq-2024",
       "us-eo13526-2009",
       "whitehouse-nsm-10-2022"
     ]
@@ -4731,7 +4730,7 @@
       "low": 36,
       "high": 144,
       "confidence": "low",
-      "basis": "US light vehicles averaged 12.8 years old in 2025 {dc-us-vehicle-age-2025}, and EU cybersecurity type approval reached existing type approvals only in July 2024 {dc-un-r155-eu-dates}; vehicles that cannot take new keys and algorithms over the air leave service only with the fleet."
+      "basis": "US light vehicles averaged 12.8 years old in 2025 [#dc-us-vehicle-age-2025], and EU cybersecurity type approval reached existing type approvals only in July 2024 [#dc-un-r155-eu-dates]; vehicles that cannot take new keys and algorithms over the air leave service only with the fleet."
     },
     "flags": {
       "hardwareBound": true
@@ -4750,7 +4749,7 @@
                 "low": 0.7,
                 "high": 0.95,
                 "confidence": "low",
-                "basis": "C-ITS messages carry IEEE 1609.2 ECDSA signatures {dc-v2x-ecdsa} under roots on P-256 or Brainpool curves {dc-v2x-eu-root-curves}; the firmware share is assumed."
+                "basis": "C-ITS messages carry IEEE 1609.2 ECDSA signatures [#dc-v2x-ecdsa] under roots on P-256 or Brainpool curves [#dc-v2x-eu-root-curves]; the firmware share is assumed."
               },
               "asOf": 2026,
               "projection": [],
@@ -4818,7 +4817,7 @@
       "low": 36,
       "high": 180,
       "confidence": "low",
-      "basis": "Smart grid equipment is often required to last 20 years {dc-smart-grid-life-20}, and industrial security layers change only with the devices that carry them; the median assumes firmware updates for part of the fleet."
+      "basis": "Smart grid equipment is often required to last 20 years [#dc-smart-grid-life-20], and industrial security layers change only with the devices that carry them; the median assumes firmware updates for part of the fleet."
     },
     "flags": {
       "hardwareBound": true
@@ -4837,7 +4836,7 @@
                 "low": 0.45,
                 "high": 0.8,
                 "confidence": "low",
-                "basis": "OPC UA security policies are built on RSA and ECC {dc-opcua-rsa-ecc}, and Modbus/TCP Security devices with RSA keys must support RSA key exchange {dc-modbus-security-rsa}; RSA is assumed the larger share."
+                "basis": "OPC UA security policies are built on RSA and ECC [#dc-opcua-rsa-ecc], and Modbus/TCP Security devices with RSA keys must support RSA key exchange [#dc-modbus-security-rsa]; RSA is assumed the larger share."
               },
               "asOf": 2026,
               "projection": [],
@@ -4855,7 +4854,7 @@
                 "low": 0.05,
                 "high": 0.3,
                 "confidence": "low",
-                "basis": "OPC UA ECC policies use NIST, Brainpool and Edwards curves {dc-opcua-ecc-curves}, and Modbus/TCP Security requires P-256 for ECC devices {dc-modbus-security-ecc}; the share is assumed."
+                "basis": "OPC UA ECC policies use NIST, Brainpool and Edwards curves [#dc-opcua-ecc-curves], and Modbus/TCP Security requires P-256 for ECC devices [#dc-modbus-security-ecc]; the share is assumed."
               },
               "asOf": 2026,
               "projection": [],
@@ -4910,7 +4909,7 @@
     "domain": "industry",
     "kind": "protocol",
     "summary": "Command links to satellites and the new authenticated navigation signals (Galileo OSNMA) that let receivers reject spoofed positions.",
-    "detail": "Satellite command links and navigation signals depend on keys fixed at launch. The CCSDS link security baseline is AES-256-GCM, symmetric only, and some missions preload their security associations before launch [@ccsds-355x0b2], though surveyed developers report that few encrypt or authenticate commands at all [@rub-satsec-press-2023]. Galileo's OSNMA authenticates navigation data with an ECDSA-signed TESLA chain under a hash-based Merkle root expected to change only after more than ten years [@gsc-osnma-sis-icd]. A break of ECDSA would let an attacker spoof authenticated navigation; a break of AES would expose command links on geostationary satellites designed to fly about 15 years [@spacenews-geo-15yr].",
+    "detail": "Satellite command links and navigation signals depend on keys fixed at launch. The CCSDS link security baseline is AES-GCM, symmetric only, and some missions preload their security associations before launch [@ccsds-355x0b2], though surveyed developers report that few encrypt or authenticate commands at all [@rub-satsec-press-2023]. Galileo's OSNMA authenticates navigation data with an ECDSA-signed TESLA chain under a hash-based Merkle root expected to change only after more than ten years [@gsc-osnma-sis-icd]. A break of ECDSA would let an attacker spoof authenticated navigation; a break of AES would expose command links on geostationary satellites designed to fly about 15 years [@spacenews-geo-15yr].",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -4925,7 +4924,7 @@
       "low": 60,
       "high": 180,
       "confidence": "low",
-      "basis": "Geostationary satellites are designed for about 15 years {dc-geo-design-life} and 31% of commercial ones flew beyond their expected retirement in 2020 {dc-geo-beyond-design-life}; some missions preload security associations before launch {dc-sdls-preloaded-sa}, and OSNMA's Merkle root is expected to change only after more than ten years {dc-osnma-merkle-renewal}."
+      "basis": "Geostationary satellites are designed for about 15 years [#dc-geo-design-life] and 31% of commercial ones flew beyond their expected retirement in 2020 [#dc-geo-beyond-design-life]; some missions preload security associations before launch [#dc-sdls-preloaded-sa], and OSNMA's Merkle root is expected to change only after more than ten years [#dc-osnma-merkle-renewal]."
     },
     "flags": {
       "hardwareBound": true
@@ -4937,14 +4936,14 @@
           "configs": [
             {
               "id": "sat-aes256",
-              "label": "AES-256 (CCSDS SDLS)",
+              "label": "AES-GCM (CCSDS SDLS), taken as AES-256",
               "share": {
                 "kind": "assumption",
                 "value": 0.75,
                 "low": 0.5,
                 "high": 0.9,
                 "confidence": "low",
-                "basis": "The CCSDS link security baseline is AES-256-GCM {dc-sdls-baseline-aes-gcm}; links without encryption, which surveys find common {dc-satsec-few-encrypt}, are outside this node's mix."
+                "basis": "The CCSDS link security baseline is AES-GCM [#dc-sdls-baseline-aes-gcm]; the key length is assumed. Links without encryption, which surveys find common [#dc-satsec-few-encrypt], are outside this node's mix."
               },
               "asOf": 2026,
               "projection": [],
@@ -4987,7 +4986,7 @@
                 "low": 0.2,
                 "high": 0.6,
                 "confidence": "low",
-                "basis": "OSNMA authenticates its TESLA chain root with ECDSA under a hash-based Merkle root {dc-osnma-ecdsa-root}; the split between navigation and command authentication is assumed."
+                "basis": "OSNMA authenticates its TESLA chain root with ECDSA under a hash-based Merkle root [#dc-osnma-ecdsa-root]; the split between navigation and command authentication is assumed."
               },
               "asOf": 2026,
               "projection": [],
@@ -5006,7 +5005,7 @@
                 "low": 0.4,
                 "high": 0.8,
                 "confidence": "low",
-                "basis": "The CCSDS baseline authenticates telecommands with AES-256-GCM {dc-sdls-baseline-aes-gcm}; the split is assumed."
+                "basis": "The CCSDS baseline is authenticated encryption with AES-GCM [#dc-sdls-baseline-aes-gcm]; the split is assumed."
               },
               "asOf": 2026,
               "projection": [],
@@ -5043,7 +5042,7 @@
     "domain": "industry",
     "kind": "protocol",
     "summary": "SIM-based authentication and encryption on 4G and 5G (symmetric, with keys in SIMs), and 5G's subscriber-identity concealment (elliptic-curve ECIES).",
-    "detail": "Mobile networks authenticate subscribers and encrypt radio traffic with symmetric keys shared between the SIM and the home network: MILENAGE is built on AES and TUAK on Keccak, with 128 or 256-bit keys {dc-milenage-aes-kernel}{dc-tuak-256}{dc-5g-k-length}. Public-key cryptography enters in two places: 5G conceals the subscriber's identity with ECIES on X25519 or P-256, and consumer eSIM profiles download over a channel keyed with P-256 [@3gpp-ts33501-v19-7-2026; @gsma-sgp22-v3-1-2023]. GSMA finds the ECIES step quantum-vulnerable, warns that a recorded eSIM download decrypted later exposes all that profile's communications, and says a quantum computer would bring back IMSI catchers [@gsma-pq03-2024]. Radio encryption itself stays symmetric, so a public-key break reaches identities and eSIM-provisioned keys rather than every call.",
+    "detail": "Mobile networks authenticate subscribers and encrypt radio traffic with symmetric keys shared between the SIM and the home network: MILENAGE runs on a 128-bit keyed kernel [#dc-milenage-aes-kernel], and TUAK and 5G take subscriber keys of 128 or 256 bits [#dc-tuak-256][#dc-5g-k-length]. Public-key cryptography enters in two places: 5G conceals the subscriber's identity with ECIES on X25519 or P-256, and consumer eSIM profiles download over a channel keyed with P-256 [@3gpp-ts33501-v19-7-2026; @gsma-sgp22-v3-1-2023]. GSMA finds the ECIES step quantum-vulnerable, warns that a recorded eSIM download decrypted later exposes all that profile's communications, and says a quantum computer would bring back IMSI catchers [@gsma-pq03-2024]. Radio encryption itself stays symmetric, so a public-key break reaches identities and eSIM-provisioned keys rather than every call.",
     "criticality": {
       "kind": "assumption",
       "value": 4,
@@ -5058,7 +5057,7 @@
       "low": 24,
       "high": 120,
       "confidence": "low",
-      "basis": "SIM keys sit in cards and network gear: 2G and 3G will still be 1% and 5% of connections in 2030 {dc-legacy-2g3g-2030}, and GSMA expects existing ECIES-based identity concealment to stay unchanged {dc-suci-legacy-unchanged}. eSIMs, forecast at 42% of SIMs by 2030 {dc-esim-share-2030}, can take new profiles over the air."
+      "basis": "SIM keys sit in cards and network gear: 2G and 3G will still be 1% and 5% of connections in 2030 [#dc-legacy-2g3g-2030], and GSMA expects existing ECIES-based identity concealment to stay unchanged [#dc-suci-legacy-unchanged]. eSIMs, forecast at 42% of SIMs by 2030 [#dc-esim-share-2030], can take new profiles over the air."
     },
     "flags": {
       "hardwareBound": true
@@ -5070,14 +5069,14 @@
           "configs": [
             {
               "id": "aka-milenage",
-              "label": "MILENAGE on physical SIMs (AES-128)",
+              "label": "MILENAGE on physical SIMs, taken as AES-128",
               "share": {
                 "kind": "assumption",
                 "value": 0.83,
                 "low": 0.7,
                 "high": 0.92,
                 "confidence": "low",
-                "basis": "MILENAGE is built on a 128-bit AES kernel {dc-milenage-aes-kernel}; physical SIMs are assumed the remainder after eSIMs and 256-bit key sets."
+                "basis": "MILENAGE runs on a 128-bit keyed kernel [#dc-milenage-aes-kernel], assumed here to be AES-128; physical SIMs are assumed the remainder after eSIMs and 256-bit key sets."
               },
               "asOf": 2026,
               "projection": [
@@ -5111,7 +5110,7 @@
                     "low": 0.4,
                     "high": 0.7,
                     "confidence": "low",
-                    "basis": "Projection: GSMA forecasts eSIM at 42% of SIM technologies by 2030 {dc-esim-share-2030}."
+                    "basis": "Projection: GSMA forecasts eSIM at 42% of SIM technologies by 2030 [#dc-esim-share-2030]."
                   }
                 },
                 {
@@ -5140,7 +5139,7 @@
                 "low": 0.05,
                 "high": 0.2,
                 "confidence": "low",
-                "basis": "Consumer eSIM profiles download over a channel keyed with P-256 {dc-esim-p256-mandatory}, and GSMA warns a recorded download decrypted later exposes all that profile's communications {dc-esim-sndl-profile}; the 2026 share is assumed on the way to GSMA's 2030 forecast {dc-esim-share-2030}."
+                "basis": "Consumer eSIM profiles download over a channel keyed with P-256 [#dc-esim-p256-mandatory], and GSMA warns a recorded download decrypted later exposes all that profile's communications [#dc-esim-sndl-profile]; the 2026 share is assumed on the way to GSMA's 2030 forecast [#dc-esim-share-2030]."
               },
               "asOf": 2026,
               "projection": [
@@ -5174,7 +5173,7 @@
                     "low": 0.25,
                     "high": 0.45,
                     "confidence": "low",
-                    "basis": "Projection: GSMA forecasts eSIM at 42% of SIM technologies by 2030 {dc-esim-share-2030}."
+                    "basis": "Projection: GSMA forecasts eSIM at 42% of SIM technologies by 2030 [#dc-esim-share-2030]."
                   }
                 },
                 {
@@ -5205,7 +5204,7 @@
                 "low": 0.01,
                 "high": 0.1,
                 "confidence": "low",
-                "basis": "5G allows 128 or 256-bit subscriber keys {dc-5g-k-length} and TUAK supports 256-bit keys {dc-tuak-256}; eUICCs must support TUAK {dc-esim-milenage-tuak}, but its use is assumed small."
+                "basis": "5G allows 128 or 256-bit subscriber keys [#dc-5g-k-length] and TUAK supports 256-bit keys [#dc-tuak-256]; eUICCs must support TUAK [#dc-esim-milenage-tuak], but its use is assumed small."
               },
               "asOf": 2026,
               "projection": [
@@ -5236,7 +5235,7 @@
                 "aes-256"
               ],
               "rule": "any",
-              "note": "TUAK is Keccak-based; AES-256 stands in for a 256-bit symmetric primitive."
+              "note": "AES-256 stands in for a 256-bit symmetric primitive."
             }
           ]
         },
@@ -5252,7 +5251,7 @@
                 "low": 0.35,
                 "high": 0.8,
                 "confidence": "low",
-                "basis": "Handsets and home networks must implement both Profile A (X25519) and Profile B (P-256) {dc-suci-profile-a-x25519}{dc-suci-profile-b-p256}; which operators choose is not measured."
+                "basis": "Handsets and home networks must implement both Profile A (X25519) and Profile B (P-256) [#dc-suci-profile-a-x25519][#dc-suci-profile-b-p256]; which operators choose is not measured."
               },
               "asOf": 2026,
               "projection": [
@@ -5264,7 +5263,7 @@
                     "low": 0.3,
                     "high": 0.8,
                     "confidence": "low",
-                    "basis": "Projection: GSMA expects current ECIES systems to stay unchanged {dc-suci-legacy-unchanged}."
+                    "basis": "Projection: GSMA expects current ECIES systems to stay unchanged [#dc-suci-legacy-unchanged]."
                   }
                 },
                 {
@@ -5284,7 +5283,7 @@
                 "aes-128"
               ],
               "rule": "any",
-              "note": "ECIES encrypts the identity with AES-128 {dc-suci-aes128}, so either break exposes it."
+              "note": "ECIES encrypts the identity with AES-128 [#dc-suci-aes128], so either break exposes it."
             },
             {
               "id": "suci-p",
@@ -5295,7 +5294,7 @@
                 "low": 0.2,
                 "high": 0.65,
                 "confidence": "low",
-                "basis": "Profile B on P-256 is mandatory to implement {dc-suci-profile-b-p256}; its share of operators is assumed."
+                "basis": "Profile B on P-256 is mandatory to implement [#dc-suci-profile-b-p256]; its share of operators is assumed."
               },
               "asOf": 2026,
               "projection": [
@@ -5307,7 +5306,7 @@
                     "low": 0.2,
                     "high": 0.6,
                     "confidence": "low",
-                    "basis": "Projection: unchanged ECIES systems {dc-suci-legacy-unchanged}."
+                    "basis": "Projection: unchanged ECIES systems [#dc-suci-legacy-unchanged]."
                   }
                 },
                 {
@@ -5327,7 +5326,7 @@
                 "aes-128"
               ],
               "rule": "any",
-              "note": "ECIES encrypts the identity with AES-128 {dc-suci-aes128}, so either break exposes it."
+              "note": "ECIES encrypts the identity with AES-128 [#dc-suci-aes128], so either break exposes it."
             },
             {
               "id": "suci-pq",
@@ -5338,7 +5337,7 @@
                 "low": 0,
                 "high": 0.01,
                 "confidence": "medium",
-                "basis": "GSMA names ML-KEM the most suitable replacement {dc-suci-mlkem-suitable}, but no standard profile existed in 2026."
+                "basis": "GSMA names ML-KEM the most suitable replacement [#dc-suci-mlkem-suitable], but no standard profile existed in 2026."
               },
               "asOf": 2026,
               "projection": [
@@ -5350,7 +5349,7 @@
                     "low": 0,
                     "high": 0.15,
                     "confidence": "low",
-                    "basis": "Projection: operators can deploy their own protection schemes {dc-suci-sndl}."
+                    "basis": "Projection: operators can deploy their own protection schemes [#dc-suci-sndl]."
                   }
                 },
                 {
@@ -5379,14 +5378,14 @@
           "configs": [
             {
               "id": "auth-milenage",
-              "label": "MILENAGE on physical SIMs (AES-128)",
+              "label": "MILENAGE on physical SIMs, taken as AES-128",
               "share": {
                 "kind": "assumption",
                 "value": 0.83,
                 "low": 0.7,
                 "high": 0.92,
                 "confidence": "low",
-                "basis": "The subscriber key authenticates the SIM {dc-milenage-aes-kernel}; shares follow the AKA mix above."
+                "basis": "The subscriber key authenticates the SIM [#dc-milenage-aes-kernel]; shares follow the AKA mix above."
               },
               "asOf": 2026,
               "projection": [
@@ -5398,7 +5397,7 @@
                     "low": 0.4,
                     "high": 0.7,
                     "confidence": "low",
-                    "basis": "Projection: eSIM growth {dc-esim-share-2030}."
+                    "basis": "Projection: eSIM growth toward {dc-esim-share-2030} by 2030."
                   }
                 },
                 {
@@ -5427,7 +5426,7 @@
                 "low": 0.05,
                 "high": 0.2,
                 "confidence": "low",
-                "basis": "A key learned from a recorded eSIM download lets an attacker clone the subscription; GSMA notes SIM provisioning data enables cloning {dc-gsma-sim-data-lifespan}."
+                "basis": "A key learned from a recorded eSIM download lets an attacker clone the subscription; GSMA notes SIM provisioning data enables cloning [#dc-gsma-sim-data-lifespan]."
               },
               "asOf": 2026,
               "projection": [
@@ -5439,7 +5438,7 @@
                     "low": 0.25,
                     "high": 0.45,
                     "confidence": "low",
-                    "basis": "Projection: GSMA's eSIM forecast {dc-esim-share-2030}."
+                    "basis": "Projection: GSMA's eSIM forecast of {dc-esim-share-2030} by 2030."
                   }
                 },
                 {
@@ -5469,7 +5468,7 @@
                 "low": 0.01,
                 "high": 0.1,
                 "confidence": "low",
-                "basis": "256-bit subscriber keys are allowed {dc-5g-k-length}; their use is assumed small."
+                "basis": "256-bit subscriber keys are allowed [#dc-5g-k-length]; their use is assumed small."
               },
               "asOf": 2026,
               "projection": [

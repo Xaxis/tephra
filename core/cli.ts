@@ -49,7 +49,10 @@ switch (cmd) {
     const problems = check(d);
     for (const p of problems) console.error(`${p.where}: ${p.message}`);
     const free = uncited(d);
-    if (free.length) console.warn(`note: ${free.length} sources are not cited by any data: ${free.slice(0, 12).join(", ")}${free.length > 12 ? " ..." : ""}`);
+    if (free.length)
+      console.warn(
+        `note: ${free.length} sources are not cited by any data: ${free.slice(0, 12).join(", ")}${free.length > 12 ? " ..." : ""}`,
+      );
     // Schemas on disk must match the code.
     const stale = schemaFiles().filter(([file, text]) => {
       try {
@@ -58,7 +61,8 @@ switch (cmd) {
         return true;
       }
     });
-    for (const [file] of stale) console.error(`${path.relative(root(), file)} is stale: run pnpm schema`);
+    for (const [file] of stale)
+      console.error(`${path.relative(root(), file)} is stale: run pnpm schema`);
     if (problems.length || stale.length) process.exit(1);
     console.log(
       `data ok: ${d.sources.length} sources, ${d.facts.length} facts, ${d.assumptions.length} assumptions, ${d.nodes.length} nodes, ${d.edges.length} edges, ${d.scenarios.length} scenarios, ${d.actors.length} actors, ${d.channels.length} channels, ${d.paths.length} paths, ${d.cases.length} cases`,
@@ -75,20 +79,30 @@ switch (cmd) {
   case "model": {
     const d = data();
     const g = prepare(d);
-    const scenario = rest.find((a) => !a.startsWith("--") && !rest[rest.indexOf(a) - 1]?.startsWith("--")) ?? d.scenarios[0]?.id;
+    const scenario =
+      rest.find((a) => !a.startsWith("--") && !rest[rest.indexOf(a) - 1]?.startsWith("--")) ??
+      d.scenarios[0]?.id;
     if (!scenario) throw new Error("no scenarios");
     const t0 = performance.now();
-    const r = fallout(g, {
-      scenario,
-      scope: opt("scope"),
-      path: opt("path"),
-      year: opt("year") ? Number(opt("year")) : undefined,
-      overrides,
-    }, { samples: Number(opt("samples") ?? 200) });
+    const r = fallout(
+      g,
+      {
+        scenario,
+        scope: opt("scope"),
+        path: opt("path"),
+        year: opt("year") ? Number(opt("year")) : undefined,
+        overrides,
+      },
+      { samples: Number(opt("samples") ?? 200) },
+    );
     const ms = performance.now() - t0;
-    console.log(`${r.params.scenario}/${r.params.scope} via ${r.params.path}, break in ${r.params.year} (${r.samples} samples, ${ms.toFixed(0)} ms)`);
+    console.log(
+      `${r.params.scenario}/${r.params.scope} via ${r.params.path}, break in ${r.params.year} (${r.samples} samples, ${ms.toFixed(0)} ms)`,
+    );
     const t = r.timing;
-    console.log(`public: P50 ${mo(t.publicMonth.p50)} (${pct(t.publicMonth.share)} of runs within 10 years); fix: P50 ${mo(t.fixMonth.p50)}; adversary: P50 ${mo(t.adversaryMonth.p50)}`);
+    console.log(
+      `public: P50 ${mo(t.publicMonth.p50)} (${pct(t.publicMonth.share)} of runs within 10 years); fix: P50 ${mo(t.fixMonth.p50)}; adversary: P50 ${mo(t.adversaryMonth.p50)}`,
+    );
     const rows = r.summaries
       .map((s, i) => ({ s, n: g.nodes[i] }))
       .filter((x) => x.s.peak > 0.001)
@@ -101,7 +115,9 @@ switch (cmd) {
     if (r.rings) {
       console.log("ring exposure P50 at months 0, 12, 36, 60, 120:");
       r.rings.forEach((b, ring) => {
-        console.log(`  ring ${ring}: ${[0, 12, 36, 60, MONTHS].map((m) => pct(b.p50[m] ?? 0)).join("  ")}`);
+        console.log(
+          `  ring ${ring}: ${[0, 12, 36, 60, MONTHS].map((m) => pct(b.p50[m] ?? 0)).join("  ")}`,
+        );
       });
     }
     break;
@@ -111,25 +127,40 @@ switch (cmd) {
     const id = rest.find((a) => !a.startsWith("--")) ?? d.paths[0]?.id;
     const p = d.paths.find((x) => x.id === id);
     if (!p) throw new Error(`unknown path ${id}`);
-    const { summary: s } = simulate({ actors: d.actors, channels: d.channels, assumptions: d.assumptions, path: p, overrides }, Number(opt("runs") ?? 2000));
+    const { summary: s } = simulate(
+      { actors: d.actors, channels: d.channels, assumptions: d.assumptions, path: p, overrides },
+      Number(opt("runs") ?? 2000),
+    );
     console.log(`${p.id}: ${s.runs} runs`);
-    for (const [k, v] of Object.entries(s.branches)) console.log(`  ${BRANCH_LABELS[k as keyof typeof BRANCH_LABELS].padEnd(30)} ${pct(v)}`);
+    for (const [k, v] of Object.entries(s.branches))
+      console.log(`  ${BRANCH_LABELS[k as keyof typeof BRANCH_LABELS].padEnd(30)} ${pct(v)}`);
     const days = (x: number) => (Number.isFinite(x) ? `${x.toFixed(0)} d` : "n/a");
-    console.log(`  public within 10y ${pct(s.publicDays.share)}: P10 ${days(s.publicDays.p10)}, P50 ${days(s.publicDays.p50)}, P90 ${days(s.publicDays.p90)}`);
+    console.log(
+      `  public within 10y ${pct(s.publicDays.share)}: P10 ${days(s.publicDays.p10)}, P50 ${days(s.publicDays.p50)}, P90 ${days(s.publicDays.p90)}`,
+    );
     console.log(`  fix within 10y ${pct(s.fixDays.share)}: P50 ${days(s.fixDays.p50)}`);
-    console.log(`  adversary knows ${pct(s.adversaryDays.share)}: P50 ${days(s.adversaryDays.p50)}; before public ${pct(s.adversaryFirst)}; rediscovered ${pct(s.rediscovered)}`);
-    console.log(`  window (adversary knows, no fix): P50 ${days(s.windowDays.p50)}, P90 ${days(s.windowDays.p90)}`);
+    console.log(
+      `  adversary knows ${pct(s.adversaryDays.share)}: P50 ${days(s.adversaryDays.p50)}; before public ${pct(s.adversaryFirst)}; rediscovered ${pct(s.rediscovered)}`,
+    );
+    console.log(
+      `  window (adversary knows, no fix): P50 ${days(s.windowDays.p50)}, P90 ${days(s.windowDays.p90)}`,
+    );
     break;
   }
   default:
-    console.error("usage: node core/cli.ts check | schema | model SCENARIO [...] | channels PATH [...]");
+    console.error(
+      "usage: node core/cli.ts check | schema | model SCENARIO [...] | channels PATH [...]",
+    );
     process.exit(2);
 }
 
 function schemaFiles(): [string, string][] {
   const dir = path.join(root(), "schema");
   return Object.entries(SCHEMAS).map(([name, s]) => {
-    const json = z.toJSONSchema(s as z.ZodType, { io: "input", unrepresentable: "any" }) as Record<string, unknown>;
+    const json = z.toJSONSchema(s as z.ZodType, { io: "input", unrepresentable: "any" }) as Record<
+      string,
+      unknown
+    >;
     const doc = {
       $id: `https://tephra.space/schema/${name}.schema.json`,
       title: `Tephra ${name}`,

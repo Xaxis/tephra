@@ -7,8 +7,9 @@
  *   V  vulnerability: the share of the node that would fail if attacked, from its configurations
  *      (which primitives it uses, in what mix, with hybrids needing all their parts broken) and its
  *      dependencies (noisy-OR over incoming edges, each delayed by its lag);
- *   R  remediation: the share replaced, a log-logistic curve with the node's replacement time as
- *      its median, starting when a fix or mitigation is released;
+ *   R  remediation: each node replaces what it runs along a log-logistic curve with its replacement
+ *      time as median, starting when a fix or mitigation is released. Through a dependency, the
+ *      slower of the upstream fix and the node's own replacement governs;
  *   E  exposure, V times (1 - R), which is what flows downstream.
  *
  * Exploitation X(t) is separate: while the break is secret only its holder uses it, against a few
@@ -17,8 +18,9 @@
  * For confidentiality the model also reports the recorded past: the share of traffic captured
  * before the break that used configurations the break opens. Remediation cannot reach it.
  */
-import { HORIZON_DAYS, simulate } from "./dissemination.ts";
+
 import type { DisseminationRun } from "./dissemination.ts";
+import { HORIZON_DAYS, simulate } from "./dissemination.ts";
 import { percentile, rng, Values } from "./sample.ts";
 import type { Config, Dataset, Edge, Facet, FacetPart, Node, Scenario } from "./schema.ts";
 
@@ -62,7 +64,8 @@ export function prepare(data: Dataset): Graph {
   // Kahn's algorithm; the checker proves the graph is acyclic.
   const indeg = nodes.map((_, i) => (incoming[i] as Edge[]).length);
   const outgoing: number[][] = nodes.map(() => []);
-  for (const e of data.edges) (outgoing[index.get(e.from) as number] as number[]).push(index.get(e.to) as number);
+  for (const e of data.edges)
+    (outgoing[index.get(e.from) as number] as number[]).push(index.get(e.to) as number);
   const order: number[] = [];
   const ready = nodes
     .map((_, i) => i)
@@ -148,7 +151,10 @@ function facetSeries(
   const n = years.length;
   const ok = new Float32Array(n).fill(1);
   for (const part of parts) {
-    const resolved = part.configs.map((c) => ({ pts: anchors(c, v, shiftYears), b: configBreak(c, broken) }));
+    const resolved = part.configs.map((c) => ({
+      pts: anchors(c, v, shiftYears),
+      b: configBreak(c, broken),
+    }));
     if (resolved.every((r) => r.b === 0)) continue;
     for (let t = 0; t < n; t++) {
       let total = 0;
@@ -177,7 +183,7 @@ export interface Trajectory {
   E: Record<Facet, Float32Array>;
   /** Vulnerability before remediation. */
   V: Record<Facet, Float32Array>;
-  /** Share remediated per month. */
+  /** Share of the vulnerability that fixes have removed, per month: 1 - exposure / vulnerability. */
   R: Float32Array;
   /** Either failure: 1 - (1 - E_C)(1 - E_A). */
   any: Float32Array;
@@ -208,7 +214,9 @@ export function runOnce(
   if (!path) throw new Error(`unknown path ${r.pathId}`);
   const shift = v.a("migration-delay-years");
   const shape = v.a("remediation-shape");
-  const replaceScale = v.a("replacement-multiplier");
+  // Replacement times are calibrated to algorithm migrations; a patch or a distrust spreads faster.
+  const replaceScale =
+    v.a("replacement-multiplier") * (scope.remediation ? v.q(scope.remediation) : 1);
   const weaponize = v.a("public-weaponization-months");
   const window = v.a("recording-window-years");
   const perRing = v.a("lag-per-ring-months");
@@ -255,10 +263,16 @@ export function runOnce(
     const n = g.nodes[i] as Node;
     const tr = out[i] as Trajectory;
     const o = origin.get(n.id);
-    const median = n.replacementMonths ? v.q(n.replacementMonths) * replaceScale : Number.POSITIVE_INFINITY;
-    for (let t = 0; t < T; t++) {
-      tr.R[t] = Number.isFinite(median) ? remediated(t - timing.fixMonth, median, shape) : 0;
-    }
+    const median = n.replacementMonths
+      ? v.q(n.replacementMonths) * replaceScale
+      : Number.POSITIVE_INFINITY;
+    // The node's own replacement curve, when it has one. Its effective remediation (tr.R) is set
+    // below, from what its exposure actually is.
+    const ownR = Number.isFinite(median) ? new Float32Array(T) : null;
+    // A sector is made of its systems: its exposure is their weighted share, not "any of them".
+    const mix =
+      (n.combine ?? (n.kind === "sector" || n.kind === "society" ? "mix" : "any")) === "mix";
+    if (ownR) for (let t = 0; t < T; t++) ownR[t] = remediated(t - timing.fixMonth, median, shape);
     // Recorded past: configurations over the recording window, then dependencies.
     if (scenario.recordedPast) {
       const facet = n.facets.C;
@@ -273,11 +287,18 @@ export function runOnce(
         for (let k = 0; k < steps; k++) sum += series[k] as number;
         ok *= 1 - sum / steps;
       }
+      let mixSum = 0;
+      let mixW = 0;
       for (const e of g.incoming[i] as Edge[]) {
         if ((e.as ?? e.facet) !== "C" || e.facet !== "C") continue;
         const from = out[g.index.get(e.from) as number] as Trajectory;
-        ok *= 1 - Math.min(1, v.q(e.weight)) * from.past;
+        const w = Math.min(1, Math.max(0, v.q(e.weight)));
+        if (mix) {
+          mixSum += w * from.past;
+          mixW += w;
+        } else ok *= 1 - w * from.past;
       }
+      if (mix && mixW > 0) ok *= 1 - mixSum / Math.max(1, mixW);
       tr.past = 1 - ok;
     }
     for (const f of FACETS) {
@@ -286,7 +307,10 @@ export function runOnce(
       const k = deps.length;
       const weights = new Float64Array(k);
       const lags = new Float64Array(k);
-      const srcs: Float32Array[] = [];
+      const srcV: Float32Array[] = [];
+      const srcE: Float32Array[] = [];
+      // A broken primitive has no fix upstream: the dependent replaces it, on its own clock.
+      const upstreamFix: boolean[] = [];
       for (let j = 0; j < k; j++) {
         const e = deps[j] as Edge;
         const fromIndex = g.index.get(e.from) as number;
@@ -295,29 +319,67 @@ export function runOnce(
         // lag for each ring it crosses: harm reaches systems, then the institutions that run them,
         // then society, some months apart. Breaks reach protocols directly.
         const fromRing = (g.nodes[fromIndex] as Node).ring;
-        lags[j] = e.lagMonths ? v.q(e.lagMonths) : n.ring >= 3 ? perRing * (n.ring - Math.max(fromRing, 2)) : 0;
-        srcs.push((out[fromIndex] as Trajectory).E[e.facet]);
+        lags[j] = e.lagMonths
+          ? v.q(e.lagMonths)
+          : n.ring >= 3
+            ? perRing * (n.ring - Math.max(fromRing, 2))
+            : 0;
+        srcV.push((out[fromIndex] as Trajectory).V[e.facet]);
+        srcE.push((out[fromIndex] as Trajectory).E[e.facet]);
+        upstreamFix.push(fromRing > 0);
       }
       const own = facet ? facetSeries(facet, calendar, brokenIn(f), v, shift) : null;
       const self = o ? o[f] : 0;
       const V = tr.V[f];
       const Ef = tr.E[f];
-      const R = tr.R;
+      let wSum = 0;
+      for (let j = 0; j < k; j++) wSum += weights[j] as number;
       for (let t = 0; t < T; t++) {
-        let ok = 1 - self;
-        if (own) ok *= 1 - (own[t] as number);
+        const mine = ownR ? (ownR[t] as number) : 0;
+        // What the node itself runs: the break at its origin and its own configurations.
+        let vOk = 1 - self;
+        if (own) vOk *= 1 - (own[t] as number);
+        let eOk = 1 - (1 - vOk) * (1 - mine);
+        let vMix = 0;
+        let eMix = 0;
         for (let j = 0; j < k; j++) {
           const at = t - (lags[j] as number);
           if (at < 0) continue;
           const lo = Math.floor(at);
           const hi = lo + 1 < T ? lo + 1 : T - 1;
-          const src = srcs[j] as Float32Array;
-          const x = src[lo] as number;
-          ok *= 1 - (weights[j] as number) * (x + ((src[hi] as number) - x) * (at - lo));
+          const fr = at - lo;
+          const sv = srcV[j] as Float32Array;
+          const se = srcE[j] as Float32Array;
+          const vs = (sv[lo] as number) + ((sv[hi] as number) - (sv[lo] as number)) * fr;
+          const es = (se[lo] as number) + ((se[hi] as number) - (se[lo] as number)) * fr;
+          // A dependency is fixed for this node once the fix exists upstream and the node has
+          // taken it: the slower of the two governs. (Their product would count one upgrade
+          // twice, and let a system recover before the protocol it runs on.)
+          const up = upstreamFix[j] ? (vs > 0 ? 1 - es / vs : 0) : null;
+          const fix = up === null ? (ownR ? mine : 0) : ownR ? Math.min(up, mine) : up;
+          const w = weights[j] as number;
+          if (mix) {
+            vMix += w * vs;
+            eMix += w * vs * (1 - fix);
+          } else {
+            vOk *= 1 - w * vs;
+            eOk *= 1 - w * vs * (1 - fix);
+          }
         }
-        V[t] = 1 - ok;
-        Ef[t] = (1 - ok) * (1 - (R[t] as number));
+        // Weights that add past 1 overlap: the share is their weighted mean. Below 1, their sum.
+        if (mix && wSum > 0) {
+          vOk *= 1 - vMix / Math.max(1, wSum);
+          eOk *= 1 - eMix / Math.max(1, wSum);
+        }
+        V[t] = 1 - vOk;
+        Ef[t] = 1 - eOk;
       }
+    }
+    // Effective remediation: the share of the node's vulnerability that fixes have removed.
+    for (let t = 0; t < T; t++) {
+      const v0 = 1 - (1 - (tr.V.C[t] as number)) * (1 - (tr.V.A[t] as number));
+      const e0 = 1 - (1 - (tr.E.C[t] as number)) * (1 - (tr.E.A[t] as number));
+      tr.R[t] = v0 > 1e-9 ? Math.max(0, Math.min(1, 1 - e0 / v0)) : ownR ? (ownR[t] as number) : 0;
     }
     for (let t = 0; t < T; t++) {
       tr.any[t] = 1 - (1 - (tr.E.C[t] as number)) * (1 - (tr.E.A[t] as number));
@@ -327,7 +389,9 @@ export function runOnce(
 }
 
 function months(days: number): number {
-  return Number.isFinite(days) && days <= HORIZON_DAYS ? days / DAYS_PER_MONTH : Number.POSITIVE_INFINITY;
+  return Number.isFinite(days) && days <= HORIZON_DAYS
+    ? days / DAYS_PER_MONTH
+    : Number.POSITIVE_INFINITY;
 }
 
 export interface NodeSummary {
@@ -405,13 +469,28 @@ function summarizeNode(g: Graph, i: number, tr: Trajectory, v: Values): NodeSumm
   if (peak < ARRIVAL) recoverability = "unaffected";
   else if (n.ring === 0) recoverability = "decades";
   else {
-    // Prefer the node's own replacement time; nodes without one recover through their dependencies.
-    const own = n.replacementMonths ? v.q(n.replacementMonths) * v.a("replacement-multiplier") : Number.NaN;
-    const months = Number.isFinite(own) ? (n.flags.hardwareBound ? own * 1.5 : own) : recovered - peakMonth;
+    // How long recovery takes in the run, from the peak to exposure under RECOVERY. A node still
+    // exposed at the horizon takes at least the rest of it, and at least its own replacement time
+    // (half again for keys bound into hardware).
+    const own = n.replacementMonths
+      ? v.q(n.replacementMonths) * v.a("replacement-multiplier") * (n.flags.hardwareBound ? 1.5 : 1)
+      : 0;
+    const months = Number.isFinite(recovered)
+      ? recovered - peakMonth
+      : Math.max(MONTHS - peakMonth, own);
     recoverability =
       months < 2 ? "weeks" : months < 12 ? "months" : months < 96 ? "years" : "decades";
   }
-  return { id: n.id, arrival, peak, peakMonth, recovered, past: tr.past, recoverability, permanent };
+  return {
+    id: n.id,
+    arrival,
+    peak,
+    peakMonth,
+    recovered,
+    past: tr.past,
+    recoverability,
+    permanent,
+  };
 }
 
 /** Criticality-weighted mean exposure per ring for one run. */
@@ -507,7 +586,9 @@ export function fallout(
     fixMonth: medianMonth(start),
     adversaryMonth: medianMonth(adv),
   });
-  const summaries = g.nodes.map((_, i) => summarizeNode(g, i, base.nodes[i] as Trajectory, central));
+  const summaries = g.nodes.map((_, i) =>
+    summarizeNode(g, i, base.nodes[i] as Trajectory, central),
+  );
 
   let bands: Band[] | null = null;
   let rings: Band[] | null = null;

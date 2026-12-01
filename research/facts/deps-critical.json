@@ -2385,7 +2385,7 @@
     {
       "id": "dc-milenage-aes-kernel",
       "subject": "5g-aka",
-      "claim": "MILENAGE, the example 3GPP authentication algorithm set, is built on a 128-bit Rijndael (AES) kernel.",
+      "claim": "MILENAGE, the example 3GPP authentication algorithm set, needs only a kernel that is a keyed function with a 128-bit input, key and output.",
       "value": 128,
       "unit": "bits",
       "low": null,
@@ -2402,7 +2402,7 @@
     {
       "id": "dc-tuak-256",
       "subject": "5g-aka",
-      "claim": "TUAK, the second 3GPP authentication algorithm set, is based on Keccak and allows a 128-bit or 256-bit subscriber key.",
+      "claim": "In TUAK, the second 3GPP authentication algorithm set, the subscriber key K may be 128 or 256 bits.",
       "value": 256,
       "unit": "bits",
       "low": null,
@@ -3320,9 +3320,9 @@
     {
       "id": "dc-sdls-baseline-aes-gcm",
       "subject": "ccsds-sdls",
-      "claim": "The CCSDS Space Data Link Security baseline for telecommand and telemetry is AES-GCM authenticated encryption with a 256-bit key (symmetric only).",
-      "value": 256,
-      "unit": "bits (key length)",
+      "claim": "The CCSDS Space Data Link Security baseline for interoperability and operation is authenticated encryption with AES in Galois/Counter Mode.",
+      "value": null,
+      "unit": "",
       "low": null,
       "high": null,
       "asOf": "2022-07",

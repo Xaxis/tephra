@@ -41,7 +41,7 @@
           "low": 0.005,
           "high": 0.1,
           "confidence": "low",
-          "basis": "A first attack on a cipher this studied would likely be an agency-scale computation per key. The nearest published price is about {p-rsa1024-cost-lu} to factor one RSA-1024 key on rented GPUs [@lu-cognition-rsa260-2026]; at such prices only a few chosen keys are worth breaking.",
+          "basis": "A first attack on a cipher this studied would likely be an agency-scale computation per key. The nearest published price is about $30 million [#p-rsa1024-cost-lu] to factor one RSA-1024 key on rented GPUs [@lu-cognition-rsa260-2026]; at such prices only a few chosen keys are worth breaking.",
           "facts": [
             "p-rsa1024-cost-lu"
           ]

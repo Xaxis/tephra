@@ -4452,7 +4452,7 @@
     {
       "id": "q-apple-os26-ssh-vpn",
       "subject": "apple-os",
-      "claim": "Apple added quantum-secure key exchange to the macOS 26 SSH client and to native IKEv2 VPN in its OS 26 releases.",
+      "claim": "Apple upgraded the macOS 26 SSH client, used to log in remotely and transfer files, with a quantum-secure key exchange.",
       "value": null,
       "unit": "",
       "low": null,
@@ -34986,7 +34986,7 @@
       "kind": "documented",
       "confidence": "high",
       "sources": [
-        "nsa-cnsa2-faq-2024"
+        "nsa-cnsa-2-faq-2024"
       ],
       "quote": "Use 256-bit keys for all classification levels. FIPS PUB 203 ML-KEM-1024 for all classification levels. FIPS PUB 204 ML-DSA-87 for all classification levels. FIPS PUB 180-4 Use SHA-384 or SHA-512 for all classification levels.",
       "notes": "Algorithm table of the CNSA 2.0 FAQ v2.1. LMS and XMSS (NIST SP 800-208) are additionally allowed for firmware and software signing.",
@@ -35004,7 +35004,7 @@
       "kind": "documented",
       "confidence": "high",
       "sources": [
-        "nsa-cnsa2-faq-2024"
+        "nsa-cnsa-2-faq-2024"
       ],
       "quote": "CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be required to be CNSA 2.0 compliant unless otherwise noted.",
       "notes": "Deadline date 2027-01-01.",
@@ -35022,7 +35022,7 @@
       "kind": "documented",
       "confidence": "high",
       "sources": [
-        "nsa-cnsa2-faq-2024"
+        "nsa-cnsa-2-faq-2024"
       ],
       "quote": "By December 31, 2030, all equipment and services that cannot support CNSA 2.0 must be phased out unless otherwise noted, and by December 31, 2031, CNSA 2.0 algorithms are mandated for use unless otherwise noted.",
       "notes": "Two deadlines: phase-out 2030-12-31, mandatory use 2031-12-31.",
@@ -35040,7 +35040,7 @@
       "kind": "documented",
       "confidence": "high",
       "sources": [
-        "nsa-cnsa2-faq-2024"
+        "nsa-cnsa-2-faq-2024"
       ],
       "quote": "NSA intends that all NSS will be quantum-resistant by 2035, in accordance with the goal espoused in NSM-10.",
       "notes": "",
@@ -35058,7 +35058,7 @@
       "kind": "documented",
       "confidence": "high",
       "sources": [
-        "nsa-cnsa2-faq-2024"
+        "nsa-cnsa-2-faq-2024"
       ],
       "quote": "Any NSS currently validated against a NIAP or CSfC profile continues to be approved for the life of that validation, and no requirement to transition will be enforced prior to December 31, 2025.",
       "notes": "",
@@ -35076,7 +35076,7 @@
       "kind": "documented",
       "confidence": "high",
       "sources": [
-        "nsa-cnsa2-faq-2024"
+        "nsa-cnsa-2-faq-2024"
       ],
       "quote": "As industry adopts CNSA 2.0 algorithms, NSA will require transition of fielded equipment to CNSA 2.0 as well. In some circumstances, this may require a hardware refresh.",
       "notes": "Same FAQ answer ends: NSA expects these equipment transitions to be completed by December 31, 2030.",
@@ -35093,7 +35093,7 @@
       "kind": "documented",
       "confidence": "high",
       "sources": [
-        "nsa-cnsa2-faq-2024"
+        "nsa-cnsa-2-faq-2024"
       ],
       "quote": "In many firmware-signing cases the validation algorithm is not easily updated. Thus, firmware-signing algorithms are frequently locked in for the life of a system.",
       "notes": "",
@@ -35111,7 +35111,7 @@
       "kind": "documented",
       "confidence": "high",
       "sources": [
-        "nsa-cnsa2-faq-2024"
+        "nsa-cnsa-2-faq-2024"
       ],
       "quote": "It revoked the previous eight years of waivers to CNSSP 15, which therefore requires modernization of several NSS.",
       "notes": "",
@@ -35128,7 +35128,7 @@
       "kind": "documented",
       "confidence": "medium",
       "sources": [
-        "nsa-cnsa2-faq-2024"
+        "nsa-cnsa-2-faq-2024"
       ],
       "quote": "High-grade equipment will follow the guidance in CJCSN 65104 and CNSSAM 01-07NSM5. Commercial equipment will follow CNSA 1.0 until the transition mandated by CNSSP 156, expected to occur sometime between 2025 and 2030, depending on equipment type.",
       "notes": "Footnote markers 4, 5, 6 are fused into the PDF text (CJCSN 6510, CNSSAM 01-07-NSM, CNSSP 15). The FAQ does not use the term Type 1; reading high-grade equipment as the Type 1 class is an interpretation, so confidence is medium.",
@@ -36040,7 +36040,7 @@
     {
       "id": "dc-milenage-aes-kernel",
       "subject": "5g-aka",
-      "claim": "MILENAGE, the example 3GPP authentication algorithm set, is built on a 128-bit Rijndael (AES) kernel.",
+      "claim": "MILENAGE, the example 3GPP authentication algorithm set, needs only a kernel that is a keyed function with a 128-bit input, key and output.",
       "value": 128,
       "unit": "bits",
       "low": null,
@@ -36058,7 +36058,7 @@
     {
       "id": "dc-tuak-256",
       "subject": "5g-aka",
-      "claim": "TUAK, the second 3GPP authentication algorithm set, is based on Keccak and allows a 128-bit or 256-bit subscriber key.",
+      "claim": "In TUAK, the second 3GPP authentication algorithm set, the subscriber key K may be 128 or 256 bits.",
       "value": 256,
       "unit": "bits",
       "low": null,
@@ -36604,7 +36604,7 @@
       "kind": "documented",
       "confidence": "high",
       "sources": [
-        "nsa-cnsa2-faq-2024"
+        "nsa-cnsa-2-faq-2024"
       ],
       "quote": "Some CSfC solutions may be implemented today using symmetric, pre-shared keys that protect against the long-term quantum computing threat.",
       "notes": "",
@@ -37000,9 +37000,9 @@
     {
       "id": "dc-sdls-baseline-aes-gcm",
       "subject": "ccsds-sdls",
-      "claim": "The CCSDS Space Data Link Security baseline for telecommand and telemetry is AES-GCM authenticated encryption with a 256-bit key (symmetric only).",
-      "value": 256,
-      "unit": "bits (key length)",
+      "claim": "The CCSDS Space Data Link Security baseline for interoperability and operation is authenticated encryption with AES in Galois/Counter Mode.",
+      "value": null,
+      "unit": "",
       "low": null,
       "high": null,
       "asOf": "2022-07",
