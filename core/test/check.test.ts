@@ -57,6 +57,31 @@ describe("check", () => {
     assert.ok(check(d).some((p) => p.message.includes("no-such-node")));
   });
 
+  it("catches a second edge carrying the same failure between the same pair", () => {
+    const d = copy();
+    const e = d.edges.find((x) => !x.as);
+    assert.ok(e);
+    d.edges.push(structuredClone(e));
+    assert.ok(check(d).some((p) => p.message.includes("duplicates another")));
+  });
+
+  it("allows a forgery edge beside a secrecy edge between the same pair", () => {
+    const d = copy();
+    const e = d.edges.find(
+      (x) =>
+        x.facet === "A" &&
+        !x.as &&
+        !d.edges.some((y) => y.from === x.from && y.to === x.to && y.as === "C"),
+    );
+    assert.ok(e);
+    d.edges.push({ ...structuredClone(e), as: "C" });
+    const before = new Set(check(copy()).map((p) => p.message));
+    assert.deepEqual(
+      check(d).filter((p) => !before.has(p.message)),
+      [],
+    );
+  });
+
   it("catches a dependency cycle", () => {
     const d = copy();
     const e = d.edges[0];

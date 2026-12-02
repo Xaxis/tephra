@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cites } from "../../../components/Cites";
+import { FacetBadge } from "../../../components/FacetBadge";
 import { FieldSVG } from "../../../components/field/FieldSVG";
 import { Inline, Prose } from "../../../components/Prose";
 import { Quantity } from "../../../components/Quantity";
@@ -59,9 +60,9 @@ export default async function NodePage({ params }: { params: Promise<{ node: str
         const o = g.nodes[e[other]];
         if (!o) return null;
         return (
-          <li key={`${o.id}-${e.facet}-${e.implicit ? "i" : "e"}`}>
+          <li key={`${o.id}-${e.facet}-${e.as ?? e.facet}-${e.implicit ? "i" : "e"}`}>
             <Link href={`/atlas/${o.id}`} className="row-link">
-              <span className={`facet facet-${e.facet.toLowerCase()}`}>{e.facet}</span>
+              <FacetBadge facet={e.facet} as={e.as} />
               <span className="tl-name">{o.name}</span>
               <span className="tl-ring">{e.implicit ? "uses" : strength(e.w)}</span>
               <span className="num">{pct(e.w)}</span>

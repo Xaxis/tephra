@@ -87,6 +87,7 @@
 }
 .node-tag.ring-5 {
   font-family: var(--font-display);
+  text-rendering: geometricPrecision;
   font-size: 15px;
   font-style: italic;
   background: none;
@@ -243,6 +244,7 @@
 }
 .ex-scenario select {
   font-family: var(--font-display);
+  text-rendering: geometricPrecision;
   font-size: 24px;
   line-height: 1.15;
   padding: 4px 30px 6px 0;
@@ -540,6 +542,8 @@
 .panel {
   padding: 18px 20px 36px;
   display: grid;
+  /* An explicit track: an implicit auto column grows to its widest child and runs off the page. */
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
 }
 .panel-head {
@@ -550,6 +554,7 @@
 }
 .panel-title {
   font-family: var(--font-display);
+  text-rendering: geometricPrecision;
   font-size: 32px;
   margin: 4px 0 8px;
 }
@@ -575,7 +580,7 @@
 }
 .stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
@@ -717,9 +722,6 @@
 .facts {
   list-style: none;
   padding: 0;
-}
-.cites {
-  white-space: nowrap;
 }
 .cites .cite {
   margin-left: 0.2em;

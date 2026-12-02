@@ -7,6 +7,7 @@
     { "kind": "command", "label": "corpus merge", "entry": "tools/corpus.ts", "reach": "node tools/corpus.ts [--check]", "area": "tools" },
     { "kind": "command", "label": "style check", "entry": "tools/style.ts", "reach": "node tools/style.ts", "area": "tools" },
     { "kind": "command", "label": "screenshot", "entry": "tools/shot.ts", "reach": "heavy node tools/shot.ts URL OUT.png", "area": "tools" },
+    { "kind": "command", "label": "overflow", "entry": "tools/overflow.ts", "reach": "heavy node tools/overflow.ts [BASE] [PATH ...]", "area": "tools" },
     { "kind": "command", "label": "icons", "entry": "tools/icons.ts", "reach": "node tools/icons.ts", "area": "tools" },
     { "kind": "command", "label": "deploy", "entry": "tools/deploy.sh", "reach": "tools/deploy.sh [--check [SHA]]", "area": "deploy" },
     { "kind": "scene", "label": "field 3D engine", "entry": "web/components/field/engine.ts", "reach": "http://localhost:$PORT/field/crqc (canvas.field-canvas)", "area": "field" },

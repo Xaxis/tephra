@@ -21,8 +21,10 @@ import {
 import { RING_LABELS } from "../../lib/layout";
 import { toFieldRun } from "../../lib/run";
 import { useFallout } from "../../lib/use-fallout";
+import { Cites } from "../Cites";
+import { FacetBadge } from "../FacetBadge";
 import { Field } from "../field/Field";
-import { at } from "../field/types";
+import { at, type FieldEdge } from "../field/types";
 import { Inline, Prose } from "../Prose";
 import { Text, TextProvider, usePlain } from "../Text";
 import { ExposureChart, SplitBar } from "./ExposureChart";
@@ -260,7 +262,7 @@ function ExplorerView({ data, initialScenario }: { data: ExplorerData; initialSc
           mode={mode}
           onMode={setLive}
         />
-        <fieldset className="ex-view segmented" aria-label="View">
+        <fieldset className="ex-view segmented" aria-label="View" data-label-avoid>
           <button
             type="button"
             aria-pressed={mode === "auto" && live !== "2d"}
@@ -493,7 +495,7 @@ export function Slider({
 
 function FieldLegend({ recordedPast }: { recordedPast: boolean }) {
   return (
-    <div className="ex-legend">
+    <div className="ex-legend" data-label-avoid>
       <span>
         <i className="lg-col" /> Height: share exposed
       </span>
@@ -705,21 +707,20 @@ function NodePanel({
     .filter((x) => x.from === i)
     .sort((a, b) => b.w - a.w)
     .slice(0, 12);
-  const edgeRow = (other: number, facet: "C" | "A", w: number) => {
+  // The exposure shown is the other node's, on the facet the edge touches there: what fails
+  // upstream for a dependency, what it causes downstream for a dependent.
+  const edgeRow = (x: FieldEdge, side: "from" | "to") => {
+    const other = x[side];
     const o = graph.nodes[other];
     if (!o) return null;
+    const facet = side === "from" ? x.facet : (x.as ?? x.facet);
     const oe = at((facet === "C" ? run.EC : run.EA)[other] as Float32Array, month);
     return (
-      <li key={`${o.id}-${facet}`}>
+      <li key={`${o.id}-${x.facet}-${x.as ?? x.facet}-${x.implicit ? "i" : "e"}`}>
         <button type="button" onClick={() => onSelect(other)}>
-          <span
-            className={`facet facet-${facet.toLowerCase()}`}
-            title={facet === "C" ? "Confidentiality" : "Authenticity"}
-          >
-            {facet}
-          </span>
+          <FacetBadge facet={x.facet} as={x.as} />
           <span className="tl-name">{o.name}</span>
-          <span className="tl-ring">{strength(w)}</span>
+          <span className="tl-ring">{strength(x.w)}</span>
           <span className="num">{pct(oe)}</span>
         </button>
       </li>
@@ -793,13 +794,13 @@ function NodePanel({
       {deps.length > 0 && (
         <>
           <h3 className="ex-h">Depends on</h3>
-          <ul className="toplist edges">{deps.map((x) => edgeRow(x.from, x.facet, x.w))}</ul>
+          <ul className="toplist edges">{deps.map((x) => edgeRow(x, "from"))}</ul>
         </>
       )}
       {feeds.length > 0 && (
         <>
           <h3 className="ex-h">Carries the failure to</h3>
-          <ul className="toplist edges">{feeds.map((x) => edgeRow(x.to, x.facet, x.w))}</ul>
+          <ul className="toplist edges">{feeds.map((x) => edgeRow(x, "to"))}</ul>
         </>
       )}
       {notes && notes.facts.length > 0 && (
@@ -809,13 +810,7 @@ function NodePanel({
             {notes.facts.map((f) => (
               <li key={f.id}>
                 <span className="chip chip-record">Record</span> {f.claim}
-                <span className="cites">
-                  {f.sources.map((s) => (
-                    <a key={s.id} className="cite" href={`/sources#${s.id}`} title={s.title}>
-                      {s.label}
-                    </a>
-                  ))}
-                </span>
+                <Cites refs={f.sources} />
               </li>
             ))}
           </ul>

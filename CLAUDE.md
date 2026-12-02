@@ -32,6 +32,7 @@ pnpm test
 pnpm build                                  # the site
 tools/deploy.sh                             # production deploy of HEAD, then proves it live
 heavy node tools/shot.ts URL OUT.png        # screenshot (SwiftShader, reduced motion)
+heavy node tools/overflow.ts [PATH ...]     # fail on anything cut off sideways (every page by default)
 ```
 
 Port 4731 for this project's dev server. Heavy work (builds, browser runs) goes through

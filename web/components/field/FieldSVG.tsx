@@ -36,6 +36,69 @@ export function heatFill(burn: number, auth: number, remediated: number): string
   return c;
 }
 
+/** Width of one label character in field units, at the label's 0.21 font size. */
+const CHAR_W = 0.115;
+const LABEL_H = 0.26;
+
+/**
+ * Which nodes get a label, and where: the selected node and the break's origins first, then the
+ * most exposed protocols, systems and society nodes, each placed just outside its node and dropped
+ * when it would overlap one already placed. Small maps stay legible instead of stacking names.
+ */
+function placeLabels(
+  graph: FieldGraph,
+  exp: (i: number) => number,
+  selected: number | null | undefined,
+  origins: Set<number>,
+  scale: number,
+  limit: number,
+): { i: number; x: number; y: number }[] {
+  const cands = graph.nodes
+    .map((nd, i) => {
+      const e = exp(i);
+      const pri =
+        (i === selected ? 100 : 0) + (origins.has(i) ? 50 : 0) + e * 10 + (nd.ring === 5 ? 3 : 0);
+      const show = i === selected || origins.has(i) || (nd.ring >= 2 && e >= 0.35) || nd.ring === 5;
+      return { i, pri, show };
+    })
+    .filter((c) => c.show)
+    .sort((a, b) => b.pri - a.pri);
+  // The domain and ring names are drawn too, so node labels are kept off them.
+  const taken: [number, number, number, number][] = [
+    ...graph.wedges.map((w): [number, number, number, number] => {
+      const x = 7.55 * Math.cos(w.mid);
+      const y = 7.55 * Math.sin(w.mid) + 0.1;
+      const half = ((DOMAIN_NAMES[w.domain].split(" ")[0]?.length ?? 0) * 0.19) / 2;
+      return [x - half, y - 0.22, x + half, y + 0.05];
+    }),
+    ...RADII.map((r, k): [number, number, number, number] => {
+      const half = ((RING_LABELS[k]?.length ?? 0) * 0.13) / 2;
+      return [-half, r - 0.24, half, r - 0.03];
+    }),
+  ];
+  const out: { i: number; x: number; y: number }[] = [];
+  for (const { i } of cands) {
+    if (out.length >= limit) break;
+    const nd = graph.nodes[i] as FieldGraph["nodes"][number];
+    const r = Math.hypot(nd.x, nd.z) || 1;
+    const off = 0.42 * (nd.ring >= 3 ? 1 : -1);
+    const x = r3(nd.x + (nd.x / r) * off);
+    const y = r3(nd.z + (nd.z / r) * off + 0.08);
+    const w = nd.label.length * CHAR_W * scale;
+    const box: [number, number, number, number] = [
+      x - w / 2,
+      y - LABEL_H * scale,
+      x + w / 2,
+      y + 0.04 * scale,
+    ];
+    if (taken.some((t) => t[0] < box[2] && t[2] > box[0] && t[1] < box[3] && t[3] > box[1]))
+      continue;
+    taken.push(box);
+    out.push({ i, x, y });
+  }
+  return out;
+}
+
 export interface FieldSVGProps {
   graph: FieldGraph;
   run: FieldRun | null;
@@ -44,6 +107,10 @@ export interface FieldSVGProps {
   onSelect?: (i: number | null) => void;
   /** Show node labels (off for thumbnails). */
   labels?: boolean;
+  /** Label size as a multiple of the default, for small maps. */
+  labelScale?: number;
+  /** At most this many labels, the most important first. */
+  labelLimit?: number;
   /** Draw dependency lines (off for thumbnails). */
   edges?: boolean;
   className?: string;
@@ -57,6 +124,8 @@ export function FieldSVG({
   selected = null,
   onSelect,
   labels = true,
+  labelScale = 1,
+  labelLimit = Number.POSITIVE_INFINITY,
   edges = true,
   className,
   title,
@@ -187,21 +256,20 @@ export function FieldSVG({
         );
       })}
       {labels &&
-        graph.nodes.map((nd, i) => {
-          const e = exp(i);
-          const show =
-            i === selected || origins.has(i) || (nd.ring >= 2 && e >= 0.35) || nd.ring === 5;
-          if (!show) return null;
-          const out = nd.ring >= 3 ? 1 : -1;
-          const r = Math.hypot(nd.x, nd.z) || 1;
-          const off = 0.42 * out;
+        placeLabels(graph, exp, selected, origins, labelScale, labelLimit).map(({ i, x, y }) => {
+          const nd = graph.nodes[i] as FieldGraph["nodes"][number];
           return (
             <text
               key={`l-${nd.id}`}
-              x={r3(nd.x + (nd.x / r) * off)}
-              y={r3(nd.z + (nd.z / r) * off + 0.08)}
+              x={x}
+              y={y}
               textAnchor="middle"
               className="field-svg-label"
+              style={
+                labelScale === 1
+                  ? undefined
+                  : { fontSize: `${0.21 * labelScale}px`, strokeWidth: `${0.06 * labelScale}px` }
+              }
               fill={i === selected ? "var(--ink)" : "var(--ink-2)"}
             >
               {nd.label}

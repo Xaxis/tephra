@@ -11,8 +11,9 @@ ring by ring over ten years, and open any node.
 - timeline: strata core, markers (adversary, public, fixes start), play, keyboard scrubbing (arrows, shift for a year, Home/End, space).
 - 3d: `web/components/field/engine.ts`, three.js columns on a caldera, orbit, labels; reduced motion renders on demand and marks `canvas.field-canvas[data-idle="1"]`. Height is exposure; color and glow are `burnOf` (`web/lib/color.ts`: exposure times exploitation), so the same month reads dark while the break is secret and bright once it is public. The 2D map's `heatFill` uses the same rule.
 - 2d: `web/components/field/FieldSVG.tsx`, the server-rendered first paint, the no-WebGL fallback and the "Map" view.
+- labels: the 3D labels (`placeLabels` in `Field.tsx`) skip any spot taken by an element marked `data-label-avoid` (the legend, the 3D/Map switch). The 2D map's `placeLabels` puts the selected node and the origins first, then the most exposed, and drops any label that would overlap another, a domain name or a ring name; Compare passes `labelScale` and `labelLimit` so its small maps show fewer, larger names.
 - overview panel: reached count, society exposure, public/fix timing, adversary-first share, most exposed list, narrative, precedents, cases.
-- node panel: exposure now, chart with P10 to P90 band, depends on / carries to, facts, link to the atlas.
+- node panel: exposure now, chart with P10 to P90 band, depends on / carries to (each row's number is the other node's exposure on the facet the edge touches there, so an `A→C` row in "carries to" shows the dependent's secrecy), facts, link to the atlas.
 - sliders: every assumption with `slider: true`, with range, confidence and cited basis.
 
 ## How to reach it

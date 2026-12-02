@@ -82,17 +82,32 @@ export function Compare({ data }: { data: ExplorerData }) {
                   />{" "}
                   Scenario {key.toUpperCase()}
                 </span>
-                <select
-                  value={side.scenario}
-                  onChange={(e) => set(defaults(data, e.target.value))}
-                  aria-label={`Scenario ${key.toUpperCase()}`}
-                >
-                  {data.model.scenarios.map((x) => (
-                    <option key={x.id} value={x.id}>
-                      {x.title}
-                    </option>
-                  ))}
-                </select>
+                {/* The title is text; the native select sits invisibly over it, so the display
+                    face renders as it does in every heading and the control stays native. */}
+                <div className="compare-title">
+                  <span aria-hidden="true">
+                    {data.model.scenarios.find((x) => x.id === side.scenario)?.title}
+                  </span>
+                  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                    <path
+                      d="M2.5 4.5 6 8l3.5-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                    />
+                  </svg>
+                  <select
+                    value={side.scenario}
+                    onChange={(e) => set(defaults(data, e.target.value))}
+                    aria-label={`Scenario ${key.toUpperCase()}`}
+                  >
+                    {data.model.scenarios.map((x) => (
+                      <option key={x.id} value={x.id}>
+                        {x.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div className="compare-opts">
                   {s && s.scopes.length > 1 && (
                     <select
@@ -120,7 +135,15 @@ export function Compare({ data }: { data: ExplorerData }) {
                   </select>
                 </div>
               </header>
-              <Field graph={data.graph} run={r.run} month={month} selected={null} mode="2d" />
+              <Field
+                graph={data.graph}
+                run={r.run}
+                month={month}
+                selected={null}
+                mode="2d"
+                labelScale={1.7}
+                labelLimit={9}
+              />
               <table className="ring-table">
                 <thead>
                   <tr>

@@ -81,14 +81,23 @@ export function parse(
           const s = sources.get(id);
           return { id, label: s ? sourceLabel(s) : id, title: s?.title ?? id };
         });
-      // Pull the citation against the word it supports.
+      // Pull the citation against the word it supports; citations with only space between them
+      // join one group, which may wrap between its chips.
       const prev = out[out.length - 1];
-      if (prev?.t === "text") prev.s = prev.s.replace(/\s+$/, "");
-      out.push({ t: "cite", refs });
+      if (prev?.t === "text") {
+        prev.s = prev.s.replace(/\s+$/, "");
+        if (!prev.s) out.pop();
+      }
+      const group = out[out.length - 1];
+      if (group?.t === "cite") group.refs.push(...refs);
+      else out.push({ t: "cite", refs });
     } else if (m[2]) {
       const f = facts.get(m[2]);
       const prev = out[out.length - 1];
-      if (prev?.t === "text") prev.s = prev.s.replace(/\s+$/, "");
+      if (prev?.t === "text") {
+        prev.s = prev.s.replace(/\s+$/, "");
+        if (!prev.s) out.pop();
+      }
       out.push({ t: "mark", id: m[2], s: f ? factText(f) : m[2], claim: f?.claim ?? "" });
     } else if (m[3]) {
       const f = facts.get(m[3]);

@@ -147,6 +147,14 @@
       "tests": []
     },
     {
+      "id": "command:overflow",
+      "kind": "command",
+      "entry": "tools/overflow.ts",
+      "reach": "heavy node tools/overflow.ts [BASE] [PATH ...]",
+      "area": "tools",
+      "tests": []
+    },
+    {
       "id": "command:screenshot",
       "kind": "command",
       "entry": "tools/shot.ts",

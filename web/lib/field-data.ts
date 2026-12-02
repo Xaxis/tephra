@@ -59,6 +59,7 @@ export function fieldGraph(d: Dataset = data()): FieldGraph {
     from: index.get(e.from) as number,
     to: index.get(e.to) as number,
     facet: e.facet,
+    ...(e.as && e.as !== e.facet ? { as: e.as } : {}),
     w: central(e.weight, assumptions),
   }));
   for (const n of d.nodes) {

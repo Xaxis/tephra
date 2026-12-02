@@ -59,6 +59,16 @@ describe("parse", () => {
     assert.doesNotMatch(text, /\[@|\[#|\{share/);
   });
 
+  it("joins citations with only space between them into one group, held against the word", () => {
+    const p = parse("Broken [@nist-2024] [@nist-2024]; then fixed.", sources, facts);
+    assert.deepEqual(
+      p.map((s) => s.t),
+      ["text", "cite", "text"],
+    );
+    assert.equal(p[0]?.t === "text" && p[0].s, "Broken");
+    assert.equal(p[1]?.t === "cite" && p[1].refs.length, 2);
+  });
+
   it("marks a fact behind a stated number without printing its value again", () => {
     const p = parse("About 45% of hosts [#share-x] were exposed.", sources, facts);
     const mark = p.find((s) => s.t === "mark");

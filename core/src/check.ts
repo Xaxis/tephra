@@ -6,7 +6,8 @@
  * - every [@cite] in prose names a source;
  * - every record quantity equals the value of the fact it names;
  * - every assumption's low <= value <= high;
- * - edges never point inward, and the graph is acyclic;
+ * - edges never point inward, the graph is acyclic, and no two edges carry the same failure
+ *   (from, to, facet, as) between the same pair;
  * - configuration `needs` name primitives (ring 0);
  * - no em dashes anywhere in the data.
  */
@@ -122,8 +123,12 @@ export function check(d: Dataset): Problem[] {
     if (n.ring === 0 && (n.facets.C || n.facets.A)) bad(w, "primitives have no facets");
   }
 
+  const carried = new Set<string>();
   for (const e of d.edges) {
     const w = `edge ${e.from} -> ${e.to}`;
+    const key = `${e.from} ${e.to} ${e.facet} ${e.as ?? e.facet}`;
+    if (carried.has(key)) bad(w, `duplicates another ${e.facet}${e.as ? ` as ${e.as}` : ""} edge`);
+    carried.add(key);
     const a = nodeById.get(e.from);
     const b = nodeById.get(e.to);
     if (!a) bad(w, `unknown node ${e.from}`);

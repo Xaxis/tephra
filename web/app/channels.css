@@ -39,6 +39,7 @@
 }
 .ch-outcome b {
   font-family: var(--font-display);
+  text-rendering: geometricPrecision;
   font-weight: 400;
   font-size: 26px;
 }
@@ -143,7 +144,7 @@
 }
 .ch-clock {
   display: grid;
-  grid-template-columns: auto auto 1fr;
+  grid-template-columns: auto auto minmax(0, 1fr);
   align-items: center;
   gap: 14px;
 }
@@ -223,7 +224,7 @@
 }
 @media (max-width: 960px) {
   .ch-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .branchbar {
@@ -247,7 +248,7 @@
 }
 .branchlegend li {
   display: grid;
-  grid-template-columns: 14px 1fr auto;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
 }
@@ -317,7 +318,7 @@
 }
 @media (max-width: 960px) {
   .ch-lower {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .ch-sliders {

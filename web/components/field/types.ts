@@ -26,6 +26,8 @@ export interface FieldEdge {
   from: number;
   to: number;
   facet: Facet;
+  /** The failure it causes in `to`, when that is the other facet (forgery that exposes secrets). */
+  as?: Facet;
   /** Central weight, 0 to 1. */
   w: number;
   /** A primitive feeding a protocol through its configurations (not an explicit edge). */

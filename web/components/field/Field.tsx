@@ -23,6 +23,9 @@ export interface FieldProps {
   quiet?: boolean;
   /** No node labels left of this share of the width when the page is wide (copy overlaps it). */
   labelInset?: number;
+  /** For the 2D map: label size as a multiple of the default, and at most this many labels. */
+  labelScale?: number;
+  labelLimit?: number;
   onMode?: (m: "3d" | "2d") => void;
   autoRotate?: boolean;
 }
@@ -36,6 +39,8 @@ export function Field({
   mode = "auto",
   quiet,
   labelInset = 0,
+  labelScale,
+  labelLimit,
   onMode,
   autoRotate = true,
 }: FieldProps) {
@@ -155,7 +160,19 @@ export function Field({
       cands.push({ i, pri, x: pt.x, y: pt.y });
     });
     cands.sort((a, b) => b.pri - a.pri);
+    // Overlays on the stage (the legend, the view switch) mark themselves data-label-avoid.
     const taken: { x0: number; y0: number; x1: number; y1: number }[] = [];
+    const stage = box.closest("section") ?? box.parentElement;
+    for (const el of stage?.querySelectorAll<HTMLElement>("[data-label-avoid]") ?? []) {
+      const r2 = el.getBoundingClientRect();
+      if (!r2.width) continue;
+      taken.push({
+        x0: r2.left - rect.left - 4,
+        y0: r2.top - rect.top - 4,
+        x1: r2.right - rect.left + 4,
+        y1: r2.bottom - rect.top + 4,
+      });
+    }
     const show = new Map<number, { x: number; y: number }>();
     const max = q ? 10 : rect.width < 640 ? 14 : 30;
     for (const c of cands) {
@@ -202,6 +219,8 @@ export function Field({
           selected={selected}
           onSelect={onSelect}
           labels={!quiet}
+          labelScale={labelScale}
+          labelLimit={labelLimit}
         />
       )}
       <canvas

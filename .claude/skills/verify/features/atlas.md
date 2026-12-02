@@ -8,7 +8,7 @@ configuration mix, its numbers and its sources.
 ## Sub-features
 
 - index: the graph from above (2D), nodes grouped by ring with in/out counts.
-- node: hero with the node selected on the map, a per-scenario table (peak, when, recoverability), facets and configurations as Quantities (Record / Assumption chips), facts, dependency lists, sources.
+- node: hero with the node selected on the map, a per-scenario table (peak, when, recoverability), facets and configurations as Quantities (Record / Assumption chips), facts, dependency lists (a badge per edge: `C`, `A`, or `A→C` when a forgery upstream exposes secrets downstream, `web/components/FacetBadge.tsx`), sources (one citation group that wraps between chips).
 
 ## How to reach it
 

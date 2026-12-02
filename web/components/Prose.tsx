@@ -1,4 +1,5 @@
 import type { Paragraph } from "../lib/prose";
+import { Cites } from "./Cites";
 
 /** Renders resolved prose. Citations link to the source list; filled-in facts link to their record. */
 export function Inline({ p }: { p: Paragraph }) {
@@ -20,15 +21,7 @@ export function Inline({ p }: { p: Paragraph }) {
               {s.s}
             </a>
           );
-        return (
-          <span key={k} className="cites">
-            {s.refs.map((r) => (
-              <a key={r.id} className="cite" href={`/sources#${r.id}`} title={r.title}>
-                {r.label}
-              </a>
-            ))}
-          </span>
-        );
+        return <Cites key={k} refs={s.refs} />;
       })}
     </>
   );

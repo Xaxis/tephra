@@ -55,9 +55,12 @@ the short SHA on a deploy).
   ```sh
   curl -s localhost:4731/field/crqc | perl -0777 -ne 's/<(script|style)\b.*?<\/\1>//gs; s/<[^>]*>/ /g; print "$1\n" while /(\{[a-z][a-z0-9.-]*\}|\[[@#][a-z0-9][^\]]*\]|NaN|undefined|Infinity)/g'
   ```
+  prints nothing. The sitemap lists every page: loop over it for a full sweep.
   Record marks (`[#fact-id]` in data) render as `<a class="cite fact-mark">` linking to
   `/sources#fact-<id>`: `curl -s localhost:4731/method | grep -c fact-mark` is above zero.
-  prints nothing. The sitemap lists every page: loop over it for a full sweep.
+- **Layout**: after any CSS or markup change, `~/.claude/claude-core/bin/heavy node tools/overflow.ts`
+  (every page, 1440 and 390 wide) must print `overflow ok`. The body clips sideways overflow, so a
+  column pushed wide by an unbreakable run is cut off silently, not scrolled.
 - **Interactive state** lives in the URL, so a screenshot of a URL drives it:
   `~/.claude/claude-core/bin/heavy node tools/shot.ts "http://localhost:4731/field/crqc?m=30&node=tls" out.png`.
   Shots run with reduced motion; the 3D canvas marks `data-idle="1"` when its frame is settled and
