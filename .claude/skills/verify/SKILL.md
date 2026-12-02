@@ -59,7 +59,7 @@ the short SHA on a deploy).
   Record marks (`[#fact-id]` in data) render as `<a class="cite fact-mark">` linking to
   `/sources#fact-<id>`: `curl -s localhost:4731/method | grep -c fact-mark` is above zero.
 - **Layout**: after any CSS or markup change, `~/.claude/claude-core/bin/heavy node tools/overflow.ts`
-  (every page, 1440 and 390 wide) must print `overflow ok`. The body clips sideways overflow, so a
+  (every page and every node panel, 1440 and 390 wide) must print `overflow ok`. The body clips sideways overflow, so a
   column pushed wide by an unbreakable run is cut off silently, not scrolled.
 - **Interactive state** lives in the URL, so a screenshot of a URL drives it:
   `~/.claude/claude-core/bin/heavy node tools/shot.ts "http://localhost:4731/field/crqc?m=30&node=tls" out.png`.

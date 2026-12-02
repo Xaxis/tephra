@@ -314,10 +314,10 @@
 .more {
   font-size: 13px;
   color: var(--ink-2);
-  white-space: nowrap;
 }
+/* A no-break space keeps the arrow on the last word; the link itself may wrap (long node names). */
 .more::after {
-  content: " →";
+  content: "\00a0→";
 }
 
 /* Stage overlays */

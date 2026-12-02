@@ -7,7 +7,7 @@
  *   node tools/overflow.ts [BASE] [--sizes 1440x900,390x844] [PATH ...]
  *
  * BASE defaults to the dev server (http://localhost:4731). With no paths, every page in BASE's
- * sitemap is checked. Two kinds of finding: an element past the page edge (named with its parent),
+ * sitemap is checked, and the field's detail panel for every node in it. Two kinds of finding: an element past the page edge (named with its parent),
  * and a box that clips or scrolls (a card, a sidebar) holding content wider than itself. Code and
  * formulas, `.table-wrap` and the field's own layers are meant to scroll or clip sideways and are
  * left out, as is text cut with an ellipsis.
@@ -26,6 +26,9 @@ let paths = args;
 if (!paths.length) {
   const xml = await (await fetch(`${base}/sitemap.xml`)).text();
   paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1] as string).pathname);
+  // Node panels are URL state, not pages: open the field's panel for every node in the atlas.
+  const nodes = paths.flatMap((p) => p.match(/^\/atlas\/([^/]+)$/)?.[1] ?? []);
+  paths.push(...nodes.map((id) => `/field/crqc?node=${id}`));
 }
 
 const browser = await chromium.launch({ headless: true, args: CHROMIUM_ARGS });
